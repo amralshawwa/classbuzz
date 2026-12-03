@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My ClassBuzz</title>
+<meta name="theme-color" content="#0f7a80">
+<link rel="icon" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ClassBuzz">
+<style>
+:root{--navy:#0c1631;--teal:#0f7a80;--teal2:#14a3a8;--amber:#f5b301;--bg:#f4f7fb;--card:#fff;--ink:#14213d;--mute:#64748b;--g:#16a34a;--r:#e11d48;
+--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:"Nunito","Segoe UI Rounded","SF Pro Rounded",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+/* login */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 600px at 20% -10%,#1d3b7a 0,transparent 60%),radial-gradient(900px 500px at 110% 110%,#0f7a80 0,transparent 55%),var(--navy);color:#fff}
+.gbox{width:100%;max-width:380px;text-align:center;animation:rise .6s var(--ease) both}
+.logo{width:86px;height:86px;border-radius:26px;background:linear-gradient(145deg,var(--teal2),var(--teal));display:grid;place-items:center;margin:0 auto 18px;font-size:46px;box-shadow:0 0 0 0 rgba(20,163,168,.6),0 18px 40px rgba(0,0,0,.35);animation:glow 2.4s ease-in-out infinite}
+.gbox h1{font-size:30px;font-weight:900;letter-spacing:-.5px}.gbox h1 span{color:var(--amber)}
+.gbox p{opacity:.8;margin:6px 0 22px;font-weight:600}
+.codein{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.codein input{width:100%;font:inherit;font-size:26px;font-weight:900;letter-spacing:8px;text-align:center;text-transform:uppercase;padding:14px 10px;border-radius:18px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;outline:none;transition:border-color .2s,background .2s}
+.codein input:focus{border-color:var(--amber);background:rgba(255,255,255,.13)}
+.big{display:block;width:100%;padding:15px;border-radius:18px;background:linear-gradient(135deg,var(--amber),#ff8a00);color:#1c1300;font-weight:900;font-size:18px;box-shadow:0 10px 24px rgba(245,179,1,.35);transition:transform .18s var(--spring),box-shadow .2s}
+.big:hover{transform:translateY(-2px) scale(1.02)}.big:active{transform:scale(.96)}
+.err{min-height:22px;margin-top:12px;color:#fecdd3;font-weight:700}
+/* header */
+.top{background:linear-gradient(135deg,var(--navy),#1b2f63 60%,var(--teal));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 54px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,179,1,.35),transparent 70%);right:-70px;top:-90px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hi small{display:block;opacity:.75;font-weight:700}.hi b{font-size:26px;font-weight:900}
+.out{font-size:13px;font-weight:800;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);transition:background .2s}.out:hover{background:rgba(255,255,255,.22)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-36px;position:relative;z-index:2}
+.st{background:var(--card);border-radius:20px;padding:12px;text-align:center;box-shadow:0 10px 26px rgba(15,30,70,.1);animation:pop .5s var(--spring) both}
+.st:nth-child(2){animation-delay:.06s}.st:nth-child(3){animation-delay:.12s}
+.st b{display:block;font-size:24px;font-weight:900}.st span{font-size:12px;color:var(--mute);font-weight:800}
+.tabs{display:flex;gap:6px;background:#e6ecf4;padding:5px;border-radius:16px;margin:18px 0 14px;position:sticky;top:8px;z-index:5}
+.tab{flex:1;padding:10px 4px;border-radius:12px;font-weight:800;font-size:14px;color:var(--mute);transition:all .25s var(--ease)}
+.tab.on{background:#fff;color:var(--teal);box-shadow:0 4px 12px rgba(15,30,70,.1)}
+.pane>*{animation:rise .35s var(--ease) both}
+.pane>*:nth-child(2){animation-delay:.05s}.pane>*:nth-child(3){animation-delay:.1s}.pane>*:nth-child(4){animation-delay:.15s}.pane>*:nth-child(n+5){animation-delay:.2s}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(15,30,70,.06);transition:transform .2s var(--ease),box-shadow .2s}
+.qcard{display:flex;align-items:center;gap:14px;cursor:pointer}
+.qcard:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,30,70,.12)}.qcard:active{transform:scale(.98)}
+.qi{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(145deg,#e0f2f1,#cdeceb);transition:transform .3s var(--spring)}
+.qcard:hover .qi{transform:rotate(-8deg) scale(1.08)}
+.qt{flex:1;min-width:0}.qt b{display:block;font-weight:900}.qt small{color:var(--mute);font-weight:700}
+.pill{font-size:13px;font-weight:900;padding:6px 10px;border-radius:999px;background:#eef2f7;color:var(--mute);white-space:nowrap}
+.pg{background:#dcfce7;color:#15803d}.pa{background:#fef3c7;color:#b45309}.pr{background:#ffe4e6;color:#be123c}.pt{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff}
+.hw{display:flex;gap:12px;align-items:flex-start}
+.tick{width:30px;height:30px;flex:none;border-radius:10px;border:2.5px solid #cbd5e1;display:grid;place-items:center;transition:all .25s var(--spring);font-weight:900;color:#fff}
+.tick.on{background:var(--g);border-color:var(--g);transform:scale(1.08)}
+.hw b{display:block;font-weight:900}.hw small{color:var(--mute);font-weight:700}.hw p{margin-top:6px;white-space:pre-wrap}
+.note b{display:block;font-weight:900}.note small{color:var(--mute);font-weight:700}.note p{margin-top:6px;white-space:pre-wrap}
+.note a{display:inline-block;margin-top:8px;color:var(--teal);font-weight:900;text-decoration:none}
+.msg{border-left:5px solid var(--amber)}
+.empty{text-align:center;color:var(--mute);font-weight:700;padding:30px 10px}.empty i{font-size:40px;display:block;font-style:normal;margin-bottom:6px}
+.foot{text-align:center;font-size:11.5px;color:var(--mute);opacity:.75;margin-top:22px;font-weight:600}
+/* quiz player */
+.play{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--navy),#1b2f63 55%,#0d5e63);color:#fff;display:flex;flex-direction:column;animation:expand .4s var(--ease) both;overflow:auto}
+.pbar{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
+.x{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.12);font-size:20px;font-weight:900;transition:transform .2s var(--spring)}.x:active{transform:scale(.9)}
+.prog{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--amber),#ffd54a);transition:width .5s var(--ease)}
+.sc{font-weight:900;min-width:46px;text-align:right}.sc.bump{animation:bump .45s var(--spring)}
+.qbox{flex:1;width:100%;max-width:640px;margin:0 auto;padding:10px 16px 24px;display:flex;flex-direction:column}
+.qn{opacity:.7;font-weight:800;font-size:14px}
+.qq{font-size:24px;font-weight:900;margin:8px 0 18px;line-height:1.3;animation:rise .45s var(--ease) both}
+.ans{display:grid;gap:10px}
+.a{position:relative;text-align:left;padding:16px 16px 16px 58px;border-radius:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.14);font-weight:800;font-size:19px;transition:transform .18s var(--spring),background .2s,border-color .2s,box-shadow .25s;animation:rise .4s var(--ease) both}
+.a:nth-child(2){animation-delay:.05s}.a:nth-child(3){animation-delay:.1s}.a:nth-child(4){animation-delay:.15s}
+.a:hover{transform:translateY(-2px) scale(1.01);background:rgba(255,255,255,.16)}.a:active{transform:scale(.97)}
+.a em{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff}
+.a:nth-child(1) em{background:#e21b3c}.a:nth-child(2) em{background:#1368ce}.a:nth-child(3) em{background:#d89e00}.a:nth-child(4) em{background:#26890c}
+.a.right{background:rgba(22,163,74,.3);border-color:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25),0 0 30px rgba(74,222,128,.45);animation:bounce .5s var(--spring)}
+.a.wrong{background:rgba(225,29,72,.28);border-color:#fb7185;animation:shake .45s}
+.a.dim{opacity:.45}
+.a[disabled]{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:16px;font-weight:700;animation:rise .35s var(--ease) both}
+.fb.ok{background:rgba(74,222,128,.18)}.fb.no{background:rgba(251,113,133,.18)}
+.fb b{display:block;font-size:18px;font-weight:900}
+.next{margin-top:auto;padding-top:16px}
+.cd{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(8,14,34,.55);backdrop-filter:blur(4px)}
+.cd b{font-size:120px;font-weight:900;color:#fff;text-shadow:0 0 40px rgba(245,179,1,.8);animation:cd .8s var(--ease) both}
+.res{text-align:center;padding-top:10px}
+.ring{width:170px;height:170px;margin:10px auto 6px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--amber) calc(var(--p)*1%),rgba(255,255,255,.12) 0);animation:pop .6s var(--spring) both}
+.ring div{width:136px;height:136px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.ring b{font-size:44px;font-weight:900}.ring small{display:block;font-size:14px;opacity:.7;font-weight:800;margin-top:-8px}
+.res h2{font-size:26px;font-weight:900;margin-top:8px}.res p{opacity:.8;font-weight:700}
+.rv{text-align:left;margin-top:18px;display:grid;gap:10px}
+.rvi{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;border-left:5px solid #4ade80;animation:rise .4s var(--ease) both}
+.rvi.no{border-left-color:#fb7185}.rvi b{display:block}.rvi small{display:block;opacity:.85;font-weight:700;margin-top:4px}
+.spk{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:70;animation:spk .8s var(--ease) forwards}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:90;animation:rise .3s var(--ease) both;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.load{display:grid;place-items:center;min-height:60vh}.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--teal);animation:dot 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes expand{from{opacity:0;transform:scale(.92);border-radius:30px}to{opacity:1;transform:none;border-radius:0}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(20,163,168,.5),0 18px 40px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 14px rgba(20,163,168,0),0 18px 40px rgba(0,0,0,.35)}}
+@keyframes bounce{0%{transform:scale(1)}40%{transform:scale(1.05)}70%{transform:scale(.98)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes bump{50%{transform:scale(1.35);color:var(--amber)}}
+@keyframes cd{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="load"><div class="dots"><i></i><i></i><i></i></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+'use strict';
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var app=document.getElementById('app');
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function dec(v){if(Array.isArray(v))return v.map(dec);if(v&&typeof v==='object'){var k=Object.keys(v);if(k.length===1&&k[0]==='__arr'&&Array.isArray(v.__arr))return v.__arr.map(dec);var o={};for(var x in v)o[x]=dec(v[x]);return o}return v}
+var fs=null;try{firebase.initializeApp(window.CLASSBUZZ_FIREBASE);fs=firebase.firestore()}catch(e){}
+var KEY='cb_my_code';
+var S={code:null,d:null,tab:'quiz',unsub:null,local:{}};
+try{S.local=JSON.parse(localStorage.getItem('cb_my_local')||'{}')}catch(e){}
+function saveLocal(){try{localStorage.setItem('cb_my_local',JSON.stringify(S.local))}catch(e){}}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2400)}
+/* sound */
+var AC=null;function tone(f,d,type,v,delay){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.15,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function good(){tone(660,.15,'triangle',.16);tone(880,.18,'triangle',.16,.1);tone(1320,.25,'triangle',.12,.2)}
+function bad(){tone(220,.25,'sawtooth',.07);tone(165,.3,'sawtooth',.06,.12)}
+function sparkle(el){if(RM)return;var r=el.getBoundingClientRect(),C=['#f5b301','#4ade80','#38bdf8','#f472b6','#fff'];for(var i=0;i<18;i++){var s=document.createElement('i');s.className='spk';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.background=C[i%C.length];var a=Math.random()*Math.PI*2,d=60+Math.random()*90;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),900)}}
+/* gate */
+function gate(msg){
+  app.innerHTML='<div class="gate"><div class="gbox"><div class="logo">🐝</div><h1>Class<span>Buzz</span></h1><p>Type the code your teacher gave you</p>'+
+  '<div class="codein"><input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••" aria-label="Your code"></div>'+
+  '<button class="big" id="go">Let\'s go! 🚀</button><div class="err" id="err">'+esc(msg||'')+'</div></div></div>';
+  var inp=document.getElementById('code');inp.focus();
+  var go=function(){var c=inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){document.getElementById('err').textContent='Type your full code.';return}open(c,true)};
+  document.getElementById('go').onclick=go;inp.onkeydown=function(e){if(e.key==='Enter')go()};
+}
+function open(code,fresh){
+  if(!fs){gate('Could not connect. Check your internet and try again.');return}
+  app.innerHTML='<div class="load"><div class="dots"><i></i><i></i><i></i></div></div>';
+  if(S.unsub)try{S.unsub()}catch(e){}
+  var first=true;
+  S.unsub=fs.doc('pv/'+code).onSnapshot(function(s){
+    if(!s.exists){if(first){try{localStorage.removeItem(KEY)}catch(e){}gate('That code did not work. Check it with your teacher.')}return}
+    first=false;S.code=code;S.d=dec(s.data());try{localStorage.setItem(KEY,code)}catch(e){}
+    if(!document.querySelector('.play'))home();
+  },function(){if(first)gate('Could not open your page. Check your internet and try again.')});
+}
+function done(qid){var g=(S.d.got||[]).filter(function(x){return x.k==='quiz'&&x.q===qid}).sort(function(a,b){return a.t-b.t})[0];if(g)return g.a;var l=S.local[S.code+'|'+qid];return l||null}
+function score(q,a){var s=0;(q.qs||[]).forEach(function(x,i){if(String(a||'')[i]===String(x.a))s++});return s}
+function ticked(id){var L=(S.d.got||[]).filter(function(g){return g.k==='done'&&g.h===id}).sort(function(a,b){return a.t-b.t});var last=L[L.length-1];if(last)return !!last.v;return !!S.local[S.code+'|h|'+id]}
+function emo(t){var m=String(t).match(/(\p{Extended_Pictographic})/u);return m?m[1]:'⚡'}
+function fmtD(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}}
+function home(){
+  var d=S.d,qz=d.qz||[],tasks=(d.tasks||[]).slice().sort(function(a,b){return a.due<b.due?1:-1});
+  var dn=qz.filter(function(q){return done(q.id)}),avg=dn.length?Math.round(dn.reduce(function(m,q){return m+score(q,done(q.id))/Math.max(1,q.qs.length)*100},0)/dn.length):null;
+  var todo=tasks.filter(function(t){return !ticked(t.id)}).length;
+  var first=String(d.name||'').split(' ')[0];
+  var h='<div class="top"><div class="wrap"><div class="toprow"><div class="hi"><small>Welcome back 👋</small><b>'+esc(first)+'</b></div><button class="out" id="out">Sign out</button></div><div style="opacity:.8;font-weight:700;margin-top:4px">Teacher: '+esc(d.teacher||'')+'</div></div></div>'+
+  '<div class="wrap"><div class="stats"><div class="st"><b>'+dn.length+'<small style="font-size:14px;color:var(--mute)">/'+qz.length+'</small></b><span>Quizzes done</span></div><div class="st"><b>'+(avg==null?'–':avg+'%')+'</b><span>Average</span></div><div class="st"><b>'+todo+'</b><span>Homework to do</span></div></div>'+
+  '<div class="tabs">'+[['quiz','⚡ Quizzes'],['hw','📚 Homework'],['notes','📝 Notes'],['msg','💬 Messages']].map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="pane">'+pane()+'</div>'+
+  '<div class="foot">ClassBuzz · Webmaster Amr Elshawa</div></div>';
+  app.innerHTML=h;
+  document.getElementById('out').onclick=function(){if(!confirm('Sign out of your page?'))return;try{localStorage.removeItem(KEY)}catch(e){}if(S.unsub)S.unsub();S.d=null;gate()};
+  [].forEach.call(document.querySelectorAll('[data-tab]'),function(b){b.onclick=function(){S.tab=b.getAttribute('data-tab');home()}});
+  [].forEach.call(document.querySelectorAll('[data-q]'),function(b){b.onclick=function(){startQuiz(b.getAttribute('data-q'))}});
+  [].forEach.call(document.querySelectorAll('[data-h]'),function(b){b.onclick=function(){tick(b.getAttribute('data-h'))}});
+}
+function pane(){
+  var d=S.d;
+  if(S.tab==='quiz'){var qz=d.qz||[];if(!qz.length)return '<div class="card empty"><i>🎯</i>No quizzes yet. Your teacher will add some soon!</div>';
+    return qz.map(function(q){var a=done(q.id),s=a!=null?score(q,a):null,N=q.qs.length,p=s!=null?s/N:0;
+      return '<div class="card qcard" data-q="'+esc(q.id)+'" role="button" tabindex="0"><div class="qi">'+emo(q.title)+'</div><div class="qt"><b>'+esc(String(q.title).replace(/\s*\p{Extended_Pictographic}\s*$/u,''))+'</b><small>'+N+' questions · '+(a!=null?'Tap to see your answers':'Tap to start')+'</small></div>'+(a!=null?'<span class="pill '+(p>=.8?'pg':p>=.5?'pa':'pr')+'">'+s+'/'+N+'</span>':'<span class="pill pt">Start</span>')+'</div>'}).join('')}
+  if(S.tab==='hw'){var T=(d.tasks||[]).slice().sort(function(a,b){return a.due<b.due?1:-1});if(!T.length)return '<div class="card empty"><i>📚</i>No homework right now. Enjoy! 🎉</div>';
+    return T.map(function(t){var on=ticked(t.id);return '<div class="card hw"><button class="tick'+(on?' on':'')+'" data-h="'+esc(t.id)+'" aria-label="Mark done">'+(on?'✓':'')+'</button><div><b>'+esc(t.title)+'</b><small>Due '+esc(fmtD(t.due))+(on?' · Done ✅':'')+'</small>'+(t.body?'<p>'+esc(t.body)+'</p>':'')+'</div></div>'}).join('')}
+  if(S.tab==='notes'){var N=(d.notes||[]).slice().reverse();if(!N.length)return '<div class="card empty"><i>📝</i>No notes yet.</div>';
+    return N.map(function(n){var l=/^https?:\/\//i.test(n.link||'')?n.link:'';return '<div class="card note"><b>'+esc(n.title)+'</b><small>'+new Date(n.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</small>'+(n.body?'<p>'+esc(n.body)+'</p>':'')+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener">Open link →</a>':'')+'</div>'}).join('')}
+  var M=(d.cm||[]).slice().reverse();if(!M.length)return '<div class="card empty"><i>💬</i>No messages yet.</div>';
+  return M.map(function(c){return '<div class="card note msg"><p style="margin:0;font-weight:700">'+esc(c.text)+'</p><small>'+new Date(c.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</small></div>'}).join('');
+}
+function send(o){o.t=Date.now();return fs.collection('pv/'+S.code+'/subs').add(o)}
+function tick(id){var on=!ticked(id);S.local[S.code+'|h|'+id]=on;saveLocal();
+  (S.d.got=S.d.got||[]).push({k:'done',h:id,v:on,t:Date.now()});if(on){good();toast('Great job! Homework done ✅')}home();
+  send({k:'done',h:id,v:on}).catch(function(){toast('Saved on this phone. It will send when you are online.')})}
+/* quiz */
+var Q=null;
+function startQuiz(id){var q=(S.d.qz||[]).filter(function(x){return x.id===id})[0];if(!q)return;var a=done(id);
+  Q={q:q,i:0,ans:[],sc:0,review:a!=null?a:null};
+  var p=document.createElement('div');p.className='play';document.body.appendChild(p);document.body.style.overflow='hidden';
+  if(Q.review!=null){Q.ans=String(Q.review).split('').map(Number);Q.sc=score(q,Q.review);result(true);return}
+  countdown(function(){draw()});
+}
+function close(){var p=document.querySelector('.play');if(p)p.remove();document.body.style.overflow='';Q=null;home()}
+function countdown(cb){if(RM){cb();return}var steps=['3','2','1','GO!'],i=0;var c=document.createElement('div');c.className='cd';document.body.appendChild(c);
+  (function nx(){if(i>=steps.length){c.remove();cb();return}c.innerHTML='<b>'+steps[i]+'</b>';tone(i<3?520:880,i<3?.15:.35,'triangle',.18);i++;setTimeout(nx,700)})()}
+function draw(){var p=document.querySelector('.play'),q=Q.q,x=q.qs[Q.i],N=q.qs.length;
+  var opts=(x.o||[]).map(function(o,k){return o?'<button class="a" data-k="'+k+'"><em>'+'ABCD'[k]+'</em>'+esc(o)+'</button>':''}).join('');
+  p.innerHTML='<div class="pbar"><button class="x" id="qx" aria-label="Close">✕</button><div class="prog"><i id="pw" style="width:'+(Q.i/N*100)+'%"></i></div><div class="sc" id="sc">⭐ '+Q.sc+'</div></div>'+
+  '<div class="qbox"><div class="qn">Question '+(Q.i+1)+' of '+N+'</div><div class="qq">'+esc(x.q)+'</div><div class="ans">'+opts+'</div><div id="fb"></div></div>';
+  document.getElementById('qx').onclick=function(){if(Q.ans.length&&!confirm('Stop this quiz? Your answers will not be sent.'))return;close()};
+  [].forEach.call(p.querySelectorAll('.a'),function(b){b.onclick=function(){pick(+b.getAttribute('data-k'),b)}});
+}
+function pick(k,btn){var x=Q.q.qs[Q.i],ok=k===+x.a,p=document.querySelector('.play');if(Q.ans.length>Q.i)return;Q.ans.push(k);
+  [].forEach.call(p.querySelectorAll('.a'),function(b){b.disabled=true;var kk=+b.getAttribute('data-k');if(kk===+x.a)b.classList.add('right');else if(kk===k)b.classList.add('wrong');else b.classList.add('dim')});
+  if(ok){Q.sc++;good();sparkle(btn);var s=document.getElementById('sc');s.textContent='⭐ '+Q.sc;s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump')}else{bad();try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+  document.getElementById('pw').style.width=((Q.i+1)/Q.q.qs.length*100)+'%';
+  var last=Q.i===Q.q.qs.length-1;
+  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?['Awesome! 🎉','Great job! ⭐','You got it! 💪','Super! 🌟'][Q.i%4]:'Not quite… 🤔')+'</b>'+(ok?'':'The answer is <u>'+esc(x.o[x.a])+'</u>. ')+esc(x.e||'')+'</div><div class="next"><button class="big" id="nx">'+(last?'See my score 🏆':'Next ➜')+'</button></div>';
+  document.getElementById('nx').onclick=function(){if(last)finish();else{Q.i++;draw()}};
+}
+function finish(){var a=Q.ans.join(''),q=Q.q;S.local[S.code+'|'+q.id]=a;saveLocal();
+  send({k:'quiz',q:q.id,a:a}).then(function(){toast('Sent to your teacher ✅')},function(){toast('Saved. It will send when you are online.')});
+  result(false)}
+function result(rev){var p=document.querySelector('.play'),q=Q.q,N=q.qs.length,pc=Math.round(Q.sc/N*100);
+  var msg=pc>=90?['Superstar! 🌟','Amazing work!']:pc>=70?['Great job! 🎉','Keep it up!']:pc>=50?['Good try! 👍','Practice a little more.']:['Keep going! 💪','Look at your answers below.'];
+  p.innerHTML='<div class="pbar"><button class="x" id="qx" aria-label="Close">✕</button><div class="prog"><i style="width:100%"></i></div><div class="sc">⭐ '+Q.sc+'</div></div><div class="qbox"><div class="res">'+
+  '<div class="ring" style="--p:'+pc+'"><div><span><b data-c="'+Q.sc+'">'+(RM||rev?Q.sc:0)+'</b><small>out of '+N+'</small></span></div></div><h2>'+msg[0]+'</h2><p>'+(rev?'Your first try. Here are your answers.':msg[1])+'</p></div>'+
+  '<div class="rv">'+q.qs.map(function(x,i){var y=Q.ans[i],ok=y===+x.a;return '<div class="rvi'+(ok?'':' no')+'" style="animation-delay:'+(i*.04)+'s"><b>'+(ok?'✅ ':'❌ ')+esc(x.q)+'</b><small>'+(ok?'Your answer: '+esc(x.o[y]):'You chose: '+esc(y!=null&&x.o[y]?x.o[y]:'—')+' · Correct: '+esc(x.o[x.a]))+'</small>'+(x.e?'<small style="opacity:.7">'+esc(x.e)+'</small>':'')+'</div>'}).join('')+'</div>'+
+  '<div class="next"><button class="big" id="bk">Back to my page</button></div></div>';
+  document.getElementById('qx').onclick=close;document.getElementById('bk').onclick=close;
+  if(!rev&&!RM){var b=p.querySelector('[data-c]'),n=0,t=+b.getAttribute('data-c');var iv=setInterval(function(){if(n>=t){clearInterval(iv);if(pc>=70){good();sparkle(b)}return}n++;b.textContent=n;tone(500+n*40,.06,'square',.04)},90)}
+}
+var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+var u=new URLSearchParams(location.search).get('c');
+if(u)open(u.toUpperCase(),true);else if(saved)open(saved,false);else gate();
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+})();
+</script>
+</body>
+</html>
