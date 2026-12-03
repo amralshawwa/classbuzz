@@ -2820,7 +2820,7 @@ function homeView(){
   const ids=S.order.filter(id=>S.classes[id]),school=ids.filter(id=>!isPriv(S.classes[id])),priv=ids.filter(id=>isPriv(S.classes[id]));
   const card=id=>{const c=S.classes[id],n=studsOf(id).length,d=S.days[dayKey(id,today())],p=d&&started(d)?studsOf(id).filter(s=>(d.att||{})[s.id]!=='A').length:null,pv=isPriv(c);
     return `<button class="hcard${pv?' pv':''}" style="--hc:${pv?'#e0a000':classColor(id)}" data-act="homeCls" data-v="${esc(id)}"><span class="hcn">${pv?ic('star',26):''}${esc(pv?'Private':c.name.replace(/^grade\s*/i,''))}</span><span class="hcs"><b>${n} student${n===1?'':'s'}</b><small>${pv?'Private lessons':p!=null?`${p} present today`:'Tap to open the class'}</small></span></button>`};
-  const add=!priv.length&&!S.readOnly?`<button class="hcard add" data-act="homePriv"><span class="hcn">${ic('plus',26)}Private</span><span class="hcs"><b>Add private students</b><small>A separate group for private lessons</small></span></button>`:'';
+  const add=priv.length?'':`<button class="hcard pv" style="--hc:#e0a000" data-act="view" data-v="priv"><span class="hcn">${ic('star',26)}Private</span><span class="hcs"><b>Private students</b><small>Open your private lessons</small></span></button>`;
   const tools=[['quiz','bolt','Quiz Arena','Make, run and share quizzes'],['reports','file','Reports','Weekly parent and class reports'],['dash','pie','Dashboard','Marks and progress at a glance'],['roster','cog','Setup','Classes, students and settings']];
   return `<section class="home">
   <div class="hhero"><div class="hbee">${BEE}</div><h1>${greet}${who?', '+esc(who):''}</h1><p>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} · Where would you like to go today?</p></div>
