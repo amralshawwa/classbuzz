@@ -911,6 +911,35 @@ input,select,textarea{font-size:16px}
 .pindots.shake{animation:pinShake .4s}
 @keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 @media(prefers-reduced-motion:reduce){.pindots.shake{animation:none}}
+
+/* Quiz Arena tabs */
+.qhero .qsub{margin-top:6px;opacity:.9;font-weight:600;max-width:52ch}
+.qtabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:6px;border-radius:18px;margin:16px 0 4px;box-shadow:var(--sh);overflow-x:auto;scrollbar-width:none;position:sticky;top:6px;z-index:6}
+.qtabs::-webkit-scrollbar{display:none}
+.qtab{flex:1;min-width:max-content;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 14px;border-radius:13px;font-weight:800;color:var(--mute);background:none;border:0;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.qtab:active{transform:scale(.96)}
+.qtab.on{background:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(15,122,128,.28)}
+.qtab em{font-style:normal;font-size:12px;font-weight:900;min-width:22px;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.08)}
+.qtab.on em{background:rgba(255,255,255,.25)}
+.qgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.qc2 .qtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qc2 .qtools{margin-left:auto;display:flex;gap:4px}
+.qc2 .qtools .iconbtn{width:34px;height:34px}
+.qc2 h3{margin:2px 0 0;line-height:1.25}
+.qstat{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:var(--mute)}
+.qstat b{color:var(--ink,inherit);font-size:18px}
+.qpb{display:block;height:7px;border-radius:99px;background:var(--soft,#eef2f7);overflow:hidden}
+.qpb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pri),#22c55e);transition:width .6s var(--ease)}
+.qacts{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+.qacts .btn{justify-content:center;padding-left:8px;padding-right:8px}
+.qbadge{font-style:normal;font-size:12px;font-weight:900;background:var(--pri);color:#fff;border-radius:99px;padding:1px 7px;margin-left:2px}
+.reslist{display:grid;gap:10px}
+.rescard{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--sh);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
+.rescard:hover{transform:translateY(-2px)}
+.rescard .rct{flex:1;min-width:0;display:grid;gap:6px}.rescard .rct small{color:var(--mute);font-weight:700}
+.rescard .rcn{text-align:center;line-height:1.1}.rescard .rcn b{display:block;font-size:22px}.rescard .rcn small{color:var(--mute);font-weight:700;font-size:12px}
+.feed .subrow small{white-space:normal}
+@media(max-width:560px){.qtab span{display:none}.qtab.on span{display:inline}.qacts{grid-template-columns:1fr 1fr 1fr}.rescard .rcn{display:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -2310,14 +2339,34 @@ const SAMPLES=[
 const qList=()=>Object.entries(S.quizzes||{}).map(([id,q])=>({id,...q})).sort((a,b)=>(b.updated||0)-(a.updated||0));
 function quizView(){
   if(S.qe)return quizEditor();
-  const ALL=qList(),g=gradeNum(cls()&&cls().name),L=g&&!S.qAllG?ALL.filter(q=>!q.grade||+q.grade===g):ALL;
-  let h=`<section class="hero"><div><p>${esc(cls().name)} · live class quiz</p><h1>Quiz Arena</h1><p style="margin-top:6px;opacity:.9;font-weight:600;max-width:52ch">Show questions on the board with a countdown. Tap who got it right, watch the leaderboard move, and save the points to today’s record.</p></div>
-  <div class="row ed"><button class="btn big" style="background:#ffc23c;color:#2a1d00;border:0" data-act="qNew">${ic('plus',20)}New quiz</button></div></section>`;
-  if(!L.length&&ALL.length)h+=`<div class="note" style="margin-top:16px"><h3>No Grade ${g} quizzes yet</h3><p style="margin:0 0 14px">Your other quizzes are for other grades. Create a new one for ${esc(cls().name)}.</p><div class="row" style="justify-content:center"><button class="btn pri big ed" data-act="qNew">${ic('plus',20)}New quiz</button><button class="btn big" data-act="qAllGrades">Show all grades</button></div></div>`;
-  else if(!L.length)h+=`<div class="note" style="margin-top:16px"><h3>No quizzes yet</h3><p style="margin:0 0 14px">Create your own, or start with two ready-made quizzes (sentence types for Grade 7, pronouns for Grade 9).</p><button class="btn pri big ed" data-act="qSample">${ic('bolt',20)}Add sample quizzes</button></div>`;
-  else h+=`<div class="sec"><div><h2>Your quizzes</h2><p>${L.length} quiz${L.length===1?'':'zes'}${g?(S.qAllG?' · all grades':` · Grade ${g} only`):''}</p></div>${g&&ALL.length>L.length||S.qAllG?`<button class="btn" data-act="qAllGrades">${S.qAllG?`Show Grade ${g} only`:'Show all grades'}</button>`:''}</div><div class="rgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))">${L.map((q,i)=>`<div class="qcard" style="--qc:${QCOL[i%4][0]}"><div class="qtop"><span class="qn">${ic('bolt',18)}${q.qs.length} question${q.qs.length===1?'':'s'}</span>${q.grade?`<span class="qn">Grade ${esc(q.grade)}</span>`:''}</div><h3>${esc(q.title||'Untitled quiz')}</h3><p class="foot" style="margin:0">${q.last?`Last played ${fmt(q.last.slice(0,10))} · ${esc(q.lastCls||'')}`:'Not played yet'}</p>
-  <div class="row"><button class="btn cc" data-act="qPlay" data-v="${esc(q.id)}" style="flex:1">${ic('play',18)}Play live</button><button class="iconbtn ed" data-act="qEdit" data-v="${esc(q.id)}" aria-label="Edit">${ic('edit',20)}</button>${S.confirm==='q'+q.id?`<button class="btn ed" style="background:var(--neg);color:#fff;border:0" data-act="qDel" data-v="${esc(q.id)}">Delete?</button>`:`<button class="iconbtn ed" data-act="qDel" data-v="${esc(q.id)}" aria-label="Delete">${ic('trash',20)}</button>`}</div><div class="row"><button class="btn" style="flex:1" data-act="qShare" data-v="${esc(q.id)}">${ic('link',18)}Student link</button><button class="btn" style="flex:1" data-act="qRes" data-v="${esc(q.id)}">${ic('chart',18)}Results${qresCount(q.id)?` · ${qresCount(q.id)}`:''}</button></div>${qSubList(q.id)}</div>`).join('')}</div>`;
-  return h+guidesBox(g)+onlineBook();
+  const ALL=qList(),g=gradeNum(cls()&&cls().name),L=g&&!S.qAllG?ALL.filter(q=>!q.grade||+q.grade===g):ALL,tab=S.qTab||'list';
+  const SS={};L.forEach(q=>{const A=[...qresRows(q.id),...qPvSubs(q.id)],n=A.length;SS[q.id]={n,A,avg:n?Math.round(A.reduce((m,r)=>m+r.sc/Math.max(1,r.N)*100,0)/n):null,last:n?Math.max(...A.map(r=>+r.t||0)):0}});
+  const subsN=L.reduce((m,q)=>m+SS[q.id].n,0),pc=p=>p==null?'':p>=80?'p-g':p>=50?'p-a':'p-r';
+  const gradeBtn=g&&(ALL.length>L.length||S.qAllG)?'<button class="btn" data-act="qAllGrades">'+(S.qAllG?'Show Grade '+g+' only':'Show all grades')+'</button>':'';
+  let h='<section class="hero qhero"><div><p>'+esc(cls().name)+' · quizzes</p><h1>Quiz Arena</h1><p class="qsub">Make a quiz, play it live in class or send the link, then check results and marks.</p></div><div class="row ed"><button class="btn big" style="background:#ffc23c;color:#2a1d00;border:0" data-act="qNew">'+ic('plus',20)+'New quiz</button></div></section>';
+  const T=[['list','bolt','My quizzes',L.length],['res','chart','Results',subsN],['marks','note','Marks book',''],['guides','book','Study guides','']];
+  h+='<nav class="qtabs" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(tab===t[0])+'" class="qtab'+(tab===t[0]?' on':'')+'" data-act="qTab" data-v="'+t[0]+'">'+ic(t[1],18)+'<span>'+t[2]+'</span>'+(t[3]!==''?'<em>'+t[3]+'</em>':'')+'</button>').join('')+'</nav>';
+  if(tab==='list'){
+    if(!L.length&&ALL.length)return h+'<div class="note" style="margin-top:16px"><h3>No Grade '+g+' quizzes yet</h3><p style="margin:0 0 14px">Your other quizzes are for other grades.</p><div class="row" style="justify-content:center"><button class="btn pri big ed" data-act="qNew">'+ic('plus',20)+'New quiz</button><button class="btn big" data-act="qAllGrades">Show all grades</button></div></div>';
+    if(!L.length)return h+'<div class="note" style="margin-top:16px"><h3>No quizzes yet</h3><p style="margin:0 0 14px">Create your own, or start with two ready-made quizzes.</p><button class="btn pri big ed" data-act="qSample">'+ic('bolt',20)+'Add sample quizzes</button></div>';
+    h+='<div class="sec"><div><h2>My quizzes</h2><p>'+L.length+' quiz'+(L.length===1?'':'zes')+(g?(S.qAllG?' · all grades':' · Grade '+g+' only'):'')+' · <b>Play live</b> on the board, <b>Send</b> a link, or open <b>Results</b>.</p></div>'+gradeBtn+'</div>';
+    h+='<div class="rgrid qgrid">'+L.map((q,i)=>{const s=SS[q.id];
+      return '<div class="qcard qc2" style="--qc:'+QCOL[i%4][0]+'"><div class="qtop"><span class="qn">'+ic('bolt',16)+q.qs.length+' Qs</span>'+(q.grade?'<span class="qn">Grade '+esc(q.grade)+'</span>':'')+'<span class="qtools ed"><button class="iconbtn" data-act="qEdit" data-v="'+esc(q.id)+'" aria-label="Edit" title="Edit">'+ic('edit',18)+'</button>'+(S.confirm==='q'+q.id?'<button class="btn" style="background:var(--neg);color:#fff;border:0;padding:6px 10px" data-act="qDel" data-v="'+esc(q.id)+'">Delete?</button>':'<button class="iconbtn" data-act="qDel" data-v="'+esc(q.id)+'" aria-label="Delete" title="Delete">'+ic('trash',18)+'</button>')+'</span></div>'+
+      '<h3>'+esc(q.title||'Untitled quiz')+'</h3>'+
+      (s.n?'<div class="qstat"><span><b>'+s.n+'</b> submitted</span><span class="pill '+pc(s.avg)+'">Avg '+s.avg+'%</span></div><div class="qpb"><i style="width:'+s.avg+'%"></i></div>':'<p class="foot" style="margin:0">'+(q.last?'Played live '+fmt(q.last.slice(0,10))+' · ':'')+'No online answers yet</p>')+
+      '<div class="qacts"><button class="btn cc" data-act="qPlay" data-v="'+esc(q.id)+'">'+ic('play',18)+'Play live</button><button class="btn" data-act="qShare" data-v="'+esc(q.id)+'">'+ic('link',18)+'Send</button><button class="btn" data-act="qRes" data-v="'+esc(q.id)+'">'+ic('chart',18)+'Results'+(s.n?' <em class="qbadge">'+s.n+'</em>':'')+'</button></div></div>'}).join('')+'</div>';
+    return h}
+  if(tab==='res'){
+    const R=L.filter(q=>SS[q.id].n).sort((a,b)=>SS[b.id].last-SS[a.id].last);
+    if(!R.length)return h+'<div class="note" style="margin-top:16px"><h3>No results yet</h3><p style="margin:0">Open <b>My quizzes</b>, tap <b>Send</b> on a quiz and share the link. Every answer appears here by itself.</p></div>';
+    h+='<div class="sec"><div><h2>Results by quiz</h2><p>Tap a quiz to see who finished, the marks report, the hardest questions and to add marks to points.</p></div>'+gradeBtn+'</div>';
+    h+='<div class="reslist">'+R.map(q=>{const s=SS[q.id];return '<button class="rescard" data-act="qRes" data-v="'+esc(q.id)+'"><span class="rct"><b>'+esc(q.title||'Quiz')+'</b><small>'+(q.grade?'Grade '+esc(q.grade)+' · ':'')+q.qs.length+' questions · last answer '+subTm(s.last)+'</small><span class="qpb"><i style="width:'+s.avg+'%"></i></span></span><span class="rcn"><b>'+s.n+'</b><small>submitted</small></span><span class="pill '+pc(s.avg)+'">'+s.avg+'%</span>'+ic('right',18)+'</button>'}).join('')+'</div>';
+    const F=[];L.forEach(q=>SS[q.id].A.forEach(r=>F.push({r,q})));F.sort((a,b)=>(+b.r.t||0)-(+a.r.t||0));
+    h+='<div class="sec"><div><h2>Latest answers</h2><p>The newest submissions from all quizzes. Tap one to see the student’s answers.</p></div></div><div class="sublist feed">'+F.slice(0,15).map(({r,q})=>{const pv=r.pv!==undefined&&r.gid!==undefined,nm=pv?r.n:((r.cid&&r.sid&&(studsOf(r.cid).find(x=>x.id===r.sid)||{}).name)||r.n),where=pv?'Private':(r.cid&&S.classes[r.cid]?S.classes[r.cid].name:(r.c||'Class not known'));
+      return '<button class="subrow" data-act="'+(pv?'pvRev2':'qRevOpen')+'" data-v="'+esc(q.id)+'|'+esc(pv?r.pv+'|'+r.gid:String(r.i))+'"><span><b>'+esc(nm)+'</b><small>'+esc(q.title||'Quiz')+' · '+esc(where)+' · '+subTm(r.t)+'</small></span><span class="pill '+subCol(r.sc,r.N)+'">'+r.sc+' / '+r.N+'</span></button>'}).join('')+'</div>';
+    return h}
+  if(tab==='marks')return h+'<p class="foot" style="margin:14px 2px 0">Showing <b>'+esc(cls().name)+'</b>. Switch class at the top to see another class.</p>'+onlineBook();
+  const gb=guidesBox(g);return h+(gb||'<div class="note" style="margin-top:16px"><h3>No study guides yet</h3><p style="margin:0">Study guides for your units will appear here.</p></div>');
 }
 function quizEditor(){
   const q=S.qe;
@@ -2444,6 +2493,7 @@ Object.assign(A,{
   sort(v){const so=S.sort||{k:'pts',d:-1};S.sort=so.k===v?{k:v,d:-so.d}:{k:v,d:['rec','attP','L','A','matP','hwP','pts','avg','lv','b','v'].includes(v)&&!['L','A'].includes(v)?-1:1};render()},
   csvDash(){csvDash()},
   prof(v,sid){S.modal={t:'prof',sid:v||sid};render()},
+  qTab(v){S.qTab=v;render();try{scrollTo({top:0,behavior:'smooth'})}catch(e){}},
   qAllGrades(){S.qAllG=!S.qAllG;render()},
   qNew(){S.qe={title:'',grade:gradeNum(cls()&&cls().name)||'',qs:[{q:'',o:['','','',''],a:0,t:20}]};S.lastKey=null;render()},
   qEdit(v){const q=S.quizzes[v];if(!q)return;S.qe=Object.assign(clone(q),{id:v});S.qe.qs.forEach(x=>{while(x.o.length<4)x.o.push('')});S.lastKey=null;render()},
