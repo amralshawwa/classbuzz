@@ -240,4 +240,19 @@ window.cbImport = function(input){
   CB.importFiles(files).then(function(n){ alert('Done: ' + n + ' items imported. ClassBuzz will now reload.'); location.reload(); },
     function(e){ alert('Could not import: ' + ((e && e.message) || e)); input.value = ''; });
 };
+/* ---------- phone app: add a password to this account so the iPhone app can sign in with email ---------- */
+window.cbSetPw = function(){
+  var i = document.getElementById('cb-newpw'), m = document.getElementById('cb-pwmsg'), pw = i ? i.value : '';
+  var say = function(x){ if (m) m.textContent = x; };
+  var u = auth.currentUser;
+  if (!u || !u.email) { say('Sign in first.'); return; }
+  if (pw.length < 6) { say('Choose a password with at least 6 characters.'); return; }
+  say('Saving…');
+  var has = (u.providerData || []).some(function(p){ return p && p.providerId === 'password'; });
+  var p = has ? u.updatePassword(pw) : u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pw));
+  p.then(function(){ if (i) i.value = ''; say('Done ✅ In the phone app, sign in with ' + u.email + ' and this password. It will keep you signed in.'); },
+    function(e){ var c = String((e && e.code) || '');
+      if (/requires-recent-login/.test(c)) say('For safety: sign out, sign in again, then set the password.');
+      else say(niceAuthError(e)); });
+};
 })();
