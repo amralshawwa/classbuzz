@@ -840,6 +840,28 @@ body.onhome #classes{visibility:hidden}
 
 @media(max-width:600px){body.onhome #classes{display:none}}
 @media(max-width:440px){.nav button{font-size:9.5px!important;letter-spacing:-.2px;padding:0 1px!important}.nav button svg{width:20px!important;height:20px!important}}
+
+/* ===== clean class banner (essentials only) ===== */
+.banner.b2{background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 88%,#0b1530),color-mix(in srgb,var(--cc) 55%,#0b1530))!important;background-image:linear-gradient(135deg,color-mix(in srgb,var(--cc) 88%,#0b1530),color-mix(in srgb,var(--cc) 55%,#0b1530))!important;padding:22px 26px!important;border-radius:24px!important;gap:12px 24px!important;box-shadow:0 10px 28px color-mix(in srgb,var(--cc) 20%,transparent)!important;position:relative;overflow:hidden}
+.banner.b2::before,.banner.b2::after{display:none!important}
+.banner.b2>div:first-child>p:first-child{font-size:13.5px;font-weight:700;opacity:.78;letter-spacing:.01em}
+.banner.b2 h1{font-size:clamp(30px,4vw,40px)!important;letter-spacing:-.5px;margin:4px 0 0!important}
+.banner.b2 .unitline{display:inline-flex!important;align-items:center;gap:6px;margin:10px 0 0!important;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-size:13.5px!important;max-width:100%}
+.banner.b2 .unitline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.banner.b2 .unitline svg{margin:0!important}
+.banner.b2 .wchip{font-size:12px}
+.bact{margin-top:12px}
+.dchg{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.95);color:#16204f;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.dchg span{opacity:.6;font-size:12px}
+.dchg.on{background:#ffc23c;color:#2a1d00}
+.banner.b2 .rings{gap:14px!important;align-self:center}
+.banner.b2 .ring{font-size:12px!important;opacity:.95}
+.banner.b2 .ring svg{width:64px!important;height:64px!important}
+.dpanel{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-top:12px;margin-top:2px;animation:dpin .25s ease}
+.dpanel .wtabs,.dpanel .daynav{margin-top:6px!important}
+.dpanel .ttnote{margin:10px 0 0!important;font-size:13px;opacity:.85}
+@keyframes dpin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(max-width:780px){.banner.b2{padding:18px!important}.banner.b2 .rings{justify-content:space-between}.banner.b2 .ring svg{width:56px!important;height:56px!important}}
 </style>
 </head>
 <body>
@@ -1285,9 +1307,9 @@ function classView(){
   const c=cls(),d=getDay(S.cid,S.date),st=studs(),g=parse(S.date).getDay();
   const pres=st.filter(s=>d.att[s.id]==='P'||d.att[s.id]==='L');
   const on=started(d);
-  let h=`<section class="banner"><div><p>${DN[g]} · ${fmt(S.date,{day:'numeric',month:'long',year:'numeric'})}${weekLabel(weekStart(S.date))?` · ${weekLabel(weekStart(S.date))}`:''}${(weekInfo(weekStart(S.date))||[])[3]?` <span class="wchip">${esc(weekInfo(weekStart(S.date))[3])}</span>`:''}</p><h1>${esc(c.name)}</h1>${(p=>p?`<p class="unitline">${unitLine(p.text)}</p>`:'')(planFor(S.cid,weekStart(S.date)))}${dayNav()}</div>
+  let h=`<section class="banner"><div><p>${DN[g]} · ${fmt(S.date,{day:'numeric',month:'long',year:'numeric'})}${weekLabel(weekStart(S.date))?` · ${weekLabel(weekStart(S.date))}`:''}${(weekInfo(weekStart(S.date))||[])[3]?` <span class="wchip">${esc(weekInfo(weekStart(S.date))[3])}</span>`:''}</p><h1>${esc(c.name)}</h1>${(p=>p?`<p class="unitline">${unitLine(p.text)}</p>`:'')(planFor(S.cid,weekStart(S.date)))}<div class="bact"><button class="dchg${S.dayOpen?' on':''}" data-act="dayTog" aria-expanded="${!!S.dayOpen}">${ic('clock',16)}${S.date===today()?'Today':'Change day'}<span>${S.dayOpen?'▴':'▾'}</span></button></div></div>
   <div class="rings">${on?ring('Present',pres.length,st.length)+ring('Copybook',pres.filter(s=>d.cb[s.id]===1).length,pres.length)+ring('Book',pres.filter(s=>d.bk[s.id]===1).length,pres.length)+ring(d.hwSet?'Homework':'No homework',d.hwSet?pres.filter(s=>d.hw[s.id]==='D'||d.hw[s.id]==='L').length:null,pres.length):''}</div></section>`;
-  h=h.replace('</section>',`${ttNote()}</section>`);h+=ttBar();
+  h=h.replace('</section>',`${S.dayOpen?`<div class="dpanel">${dayNav()}${ttNote()}</div>`:''}</section>`).replace('<section class="banner">','<section class="banner b2">');
   if(!st.length)return h+`<div class="note"><h3>No students in this class yet</h3>Add names in Setup.</div>`;
   const off=offInfo(S.date);
   if(!off&&!on&&S.date>today())return h+`<section class="start"><div class="offic">${ic('clock',44)}</div><div><h2>Upcoming lesson · ${DN[g]} ${fmt(S.date,{day:'numeric',month:'long'})}</h2><p>${S.date===openDate()?'This is the next school day. You can start recording on the day of the lesson.':'This lesson hasn’t happened yet. You can record it on the day.'}</p></div></section>`;
@@ -1882,6 +1904,7 @@ const fname=(s,ws,ext)=>`${safe(cls().name)}_${safe(s.name)}_Week_${ws}.${ext}`;
 const nid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const presentIds=()=>{const d=getDay(S.cid,S.date);return studs().filter(s=>d.att[s.id]!=='A').map(s=>s.id)};
 const A={
+  dayTog(){S.dayOpen=!S.dayOpen;render()},
   cls(v){if(v===S.cid)return;vt(()=>{S.cid=v;LS.set('ch.cid',v);S.sel.clear();S.selMode=false;S.confirm=null;S.modal=null;S.wpop=null;subClass(v);render()})},
   view(v){if(v===S.view)return;vt(()=>{S.view=v;LS.set('ch.view',v);S.modal=null;S.selMode=false;S.wpop=null;const hs=HASH[v];if(hs&&location.hash!=='#'+hs)history.pushState(null,'','#'+hs);if(v==='roster'&&S.owner&&!S.teachers)loadTeachers();render()})},
   date(v){S.date=v;render()},
