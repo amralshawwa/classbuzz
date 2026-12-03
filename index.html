@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>ClassBuzz</title>
 <meta name="theme-color" content="#3b5bdb">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -898,7 +898,20 @@ main.anim .kid:nth-child(n+5){animation-delay:.13s}main.anim .kid:nth-child(n+9)
 .kid{transition:transform .2s var(--ease-out),box-shadow .2s}
 .nav button.on svg,.hcard .hcn svg{animation:cbBob 2.6s ease-in-out infinite}
 @keyframes cbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style>
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* phone app: no double-tap zoom, steady PIN pad */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,a,[data-act]{touch-action:manipulation}
+input,select,textarea{font-size:16px}
+.pad button{transition:background .15s,transform .12s!important;-webkit-user-select:none;user-select:none}
+.pad button:hover{transform:none!important}
+.pad button:active{transform:scale(.92)!important;background:var(--soft)}
+.pindots i{transition:background .15s,transform .15s}
+.pindots i.f{transform:scale(1.12)}
+.pindots.shake{animation:pinShake .4s}
+@keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){.pindots.shake{animation:none}}
+</style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </head>
@@ -1650,6 +1663,8 @@ function signInCard(){
   <p class="perr" id="cb-msg" role="alert">${e?esc(CB.lastError):''}</p>
   <a class="stulink" href="my.html">${ic('users',18)} I am a student with a code</a>`;
 }
+/* PIN: update only the dots, so the lock screen does not rebuild (no flicker or shake) */
+function pinPaint(){const d=document.querySelector('.pindots');if(!d){render();return}d.classList.toggle('err',!!S.pinErr);[].forEach.call(d.children,(x,i)=>{x.className=(S.pinIn||'').length>i?'f':''});const p=document.querySelector('.perr');if(p)p.innerHTML=S.pinErr?'Wrong PIN. Try again.':'&nbsp;';if(S.pinErr){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake')}}
 function gateView(){
   const me=S.me,name=me&&me.name?me.name:'';
   const who=me&&S.db?`<div class="who2"><img alt="" src="${esc(me.avatarUrl)}"><div><b>${esc(name||'Signed in')}</b><span>${S.readOnly?'View only':(S.owner?'Admin · ':'Teacher · ')+esc(S.settings.school)}</span></div></div>`:'';
@@ -1969,8 +1984,8 @@ const A={
   nearest(){S.date=schoolDay(S.date);render()},
   enter(){leaveGate()},
   lock(){S.gate=true;S.pinIn='';S.pinErr=false;render()},
-  async pinKey(v){if(v==='del'){S.pinIn=S.pinIn.slice(0,-1);S.pinErr=false;render();return}if(S.pinIn.length>=4)return;S.pinIn+=v;S.pinErr=false;render();
-    if(S.pinIn.length===4){const ok=(await hashPin(S.pinIn))===S.settings.pin;if(ok){S.pinIn='';leaveGate();return}else{S.pinErr=true;S.pinIn='';ding(.5)}render()}},
+  async pinKey(v){if(v==='del'){S.pinIn=S.pinIn.slice(0,-1);S.pinErr=false;pinPaint();return}if(S.pinIn.length>=4)return;S.pinIn+=v;S.pinErr=false;pinPaint();
+    if(S.pinIn.length===4){const ok=(await hashPin(S.pinIn))===S.settings.pin;if(ok){S.pinIn='';leaveGate();return}else{S.pinErr=true;S.pinIn='';ding(.5)}pinPaint()}},
   async pinSet(){const v=($('#newpin')||{}).value||'';if(!/^\d{4}$/.test(v))return toast('The PIN must be exactly 4 digits');S.settings.pin=await hashPin(v);queue('settings/main',()=>S.settings);render();toast('PIN saved. ClassBuzz will ask for it when it opens.')},
   pinOff(){delete S.settings.pin;queue('settings/main',()=>S.settings);render();toast('PIN removed')},
   async copyLink(){try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('Link copied')}catch(e){toast('Select the link and copy it')}},
