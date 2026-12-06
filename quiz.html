@@ -8,7 +8,7 @@
 <meta name="author" content="Amr Elshawa">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
@@ -314,6 +314,7 @@ body.nafs .foot2{color:#5b6478}body.nafs .foot2 b{color:#1e2a4a}
 .ans .a:not(.right):not(.wrong):nth-child(4){background:#df5f6e;box-shadow:0 5px 0 #a83e4b}
 .ans .a .lt{background:rgba(255,255,255,.25)!important;color:#fff!important;font-size:22px}
 .ans .a.dim{opacity:.35}
+body.cb-ar,body.cb-ar button,body.cb-ar input{font-family:Cairo,Nunito,system-ui,sans-serif}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -515,6 +516,84 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
 app.addEventListener('input',e=>{if(e.target.id==='nm'||e.target.id==='cl')save()});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')ACT.go()});
 addEventListener('hashchange',load);
+window.__AR={"All answered!":"أجبت عن كل الأسئلة!","Almost done!":"أوشكت على الانتهاء!","Check answer":"تحقق من الإجابة","Check each question. Learn from the ones you missed.":"راجع كل سؤال، وتعلّم من الأسئلة التي أخطأت فيها.","Check your internet and try again.":"تحقق من الإنترنت وحاول مرة أخرى.","Choose…":"اختر…","Class":"الفصل","Copy my result to send to my teacher":"انسخ نتيجتي لأرسلها إلى معلمي","Could not send your answers.":"تعذّر إرسال إجاباتك.","Fill in the gap":"املأ الفراغ","First and family name":"الاسم الأول واسم العائلة","If it still does not send, copy your result and send it to your teacher on WhatsApp.":"إذا لم تُرسل بعد، انسخ نتيجتك وأرسلها إلى معلمك عبر واتساب.","Keep practising! 💪":"واصل التدريب! 💪","Learn · Play · Shine":"تعلّم · العب · تألّق","Lock in answer":"ثبّت الإجابة","Match each word with its meaning":"صِل كل كلمة بمعناها","Matching":"توصيل","Multiple choice":"اختيار من متعدد","Next question ▶":"السؤال التالي ◀","Next ▶":"التالي ◀","No connection":"لا يوجد اتصال","No questions here.":"لا توجد أسئلة هنا.","Not quite. Keep going!":"ليست صحيحة. واصل!","Nothing to review. Perfect! 🌟":"لا يوجد ما يُراجع. ممتاز! 🌟","Open the quiz link your teacher sent you in the class group.":"افتح رابط الاختبار الذي أرسله معلمك في مجموعة الفصل.","Opening your quiz…":"جارٍ فتح اختبارك…","Pick the match for each one":"اختر ما يناسب كل واحدة","Please wait a moment.":"انتظر لحظة من فضلك.","Press and hold to copy":"اضغط مطولًا للنسخ","Quiz":"اختبار","Quiz not found":"لم يُعثر على الاختبار","Quizzes":"الاختبارات","Sending to your teacher…":"جارٍ الإرسال إلى معلمك…","Sound on or off":"تشغيل الصوت أو إيقافه","Start the quiz ▶":"ابدأ الاختبار ◀","Submit":"إرسال","Submit and see my score ✔":"أرسل واعرض درجتي ✔","Submit my answers ✔":"أرسل إجاباتي ✔","Tap to skip":"اضغط للتخطي","This quiz may have been closed by your teacher. Ask your teacher for a new link.":"ربما أغلق معلمك هذا الاختبار. اطلب منه رابطًا جديدًا.","This quiz page is not set up yet.":"صفحة الاختبار غير جاهزة بعد.","True or false":"صح أم خطأ","Try again":"حاول مرة أخرى","Try again to find the right answer.":"حاول مرة أخرى لتجد الإجابة الصحيحة.","Why:":"السبب:","Write your first and family name, choose your class and start. Your mark goes to your teacher by itself.":"اكتب اسمك الأول واسم عائلتك، واختر فصلك وابدأ. تصل درجتك إلى معلمك تلقائيًا.","Write your name.":"اكتب اسمك.","Your answers":"إجاباتك","Your class":"فصلك","Your name":"اسمك","Your teacher can see your mark now. You do not need to send anything else.":"يستطيع معلمك رؤية درجتك الآن. لا تحتاج إلى إرسال أي شيء آخر.","◀ Back":"رجوع ▶","✔ Sent to your teacher":"✔ أُرسلت إلى معلمك","✘ Not quite.":"✘ ليست صحيحة.","Correct!":"إجابة صحيحة!","Great job!":"عمل رائع!","Well done!":"أحسنت!","Your score":"درجتك","Your best mark counts.":"تُحتسب أفضل درجة لك.","Choose your class":"اختر فصلك","You have":"لديك",". Your best mark counts.":". تُحتسب أفضل درجة لك.","Correct! Well done!":"إجابة صحيحة! أحسنت!","⏰ Time is up!":"⏰ انتهى الوقت!","All matched! Well done!":"وصّلت الكل! أحسنت!","Excellent! 🌟":"ممتاز! 🌟","Great job! 👏":"عمل رائع! 👏","Good try! 👍":"محاولة جيدة! 👍","To review":"للمراجعة","Correct":"صحيح","All":"الكل","(skipped)":"(تم التخطي)","Tap a number to change an answer, or submit now.":"اضغط على رقم لتغيير إجابة، أو أرسل الآن.","Write your first and family name (or father’s name), so your teacher knows it is you.":"اكتب اسمك الأول واسم عائلتك (أو اسم والدك) ليعرف معلمك أنه أنت.","GO!":"انطلق!","Copied":"تم النسخ","· Webmaster: Amr Elshawa · © 2026 All rights reserved":"· مدير الموقع: عمرو الشوا · © 2026 جميع الحقوق محفوظة"};
+/* ---------- Arabic interface (per teacher). Translates what is on screen; data (names, quiz text) is never changed ---------- */
+var CBI=(function(){
+  var D=window.__AR||{},on=false,cache=new Map(),orig=new WeakMap(),attrOrig=new WeakMap(),mo=null;
+  var MON={January:'يناير',February:'فبراير',March:'مارس',April:'أبريل',May:'مايو',June:'يونيو',July:'يوليو',August:'أغسطس',September:'سبتمبر',October:'أكتوبر',November:'نوفمبر',December:'ديسمبر',Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Sept:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
+  var DAY={Sunday:'الأحد',Monday:'الاثنين',Tuesday:'الثلاثاء',Wednesday:'الأربعاء',Thursday:'الخميس',Friday:'الجمعة',Saturday:'السبت',Sun:'الأحد',Mon:'الاثنين',Tue:'الثلاثاء',Wed:'الأربعاء',Thu:'الخميس',Fri:'الجمعة',Sat:'السبت'};
+  var TOK=Object.assign({},MON,DAY);
+  var stu=function(n){n=+n;return n===1?'طالب واحد':n===2?'طالبان':n<=10?n+' طلاب':n+' طالبًا'};
+  var P=[
+    [/^(\d+) students?$/,function(m){return stu(m[1])}],
+    [/^(Students|All|Class|Absent|Late|Present) \((\d+)\)$/,function(m){return tr(m[1])+' ('+m[2]+')'}],
+    [/^Week (\d+)$/,'الأسبوع $1'],[/^Week (\d+) of (\d+)$/,'الأسبوع $1 من $2'],[/^\(Week (\d+) of (\d+)\)$/,'(الأسبوع $1 من $2)'],
+    [/^Term (\d+)$/,'الفصل الدراسي $1'],[/^Unit (\d+)$/,'الوحدة $1'],[/^Curriculum week (\d+)$/,'أسبوع المنهج $1'],
+    [/^Period (\d+)$/,'الحصة $1'],[/^Period (\d+) starts$/,'بداية الحصة $1'],[/^Period (\d+) ends$/,'نهاية الحصة $1'],
+    [/^(Sunday|Monday|Tuesday|Wednesday|Thursday) period (\d+)$/,function(m){return DAY[m[1]]+' الحصة '+m[2]}],
+    [/^Question (\d+)$/,'السؤال $1'],[/^(\d+) tries$/,'$1 محاولات'],[/^(\d+) seconds$/,'$1 ثانية'],[/^(\d+) present$/,'$1 حاضر'],
+    [/^(\d+) Qs$/,'$1 أسئلة'],[/^(\d+) questions$/,'$1 أسئلة'],[/^(\d+) exits$/,'$1 خروج'],[/^(\d+) times forgotten$/,'نسي $1 مرات'],
+    [/^(Present|Book|Copybook) (\d+) of (\d+)$/,function(m){return tr(m[1])+' '+m[2]+' من '+m[3]}],
+    [/^(\d+) of (\d+)$/,'$1 من $2'],[/^(\d+) of (\d+) student-lessons$/,'$1 من $2 حصة طالب'],
+    [/^(\d+) students? get the point$/,function(m){return stu(m[1])+' يحصلون على النقطة'}],
+    [/^(Next week|This week) \((.*)\)$/,function(m){return tr(m[1])+' ('+tr(m[2])+')'}],
+    [/^Good (morning|afternoon|evening), (.*)$/,function(m){return (m[1]==='morning'?'صباح الخير':'مساء الخير')+'، '+m[2]}],
+    [/^Behaviour note for (.*)$/,'ملاحظة سلوك لـ $1'],[/^Report for (.*)$/,'تقرير $1'],[/^Signed in as (.*)$/,'مسجّل باسم $1'],
+    [/^One tap marks all (\d+) students present, with their book and copybook\. After that, you only tap the few students who are different\.$/,'ضغطة واحدة تسجل حضور جميع الطلاب ($1) مع الكتاب والدفتر. بعدها تضغط فقط على الطلاب المختلفين.'],
+    [/^(\d+) teachers? joined with your invite\.$/,'انضم $1 من المعلمين عبر دعوتك.'],
+    [/^(\d+) class(?:es)? · joined (.*) · last used (.*)$/,function(m){return m[1]+' فصول · انضم '+tr(m[2])+' · آخر استخدام '+tr(m[3])}],
+    [/^No school: (.*)$/,function(m){return 'لا دراسة: '+tr(m[1])}],
+    [/^(Get ready|Revision|Prepare): (.*)$/,function(m){return ({'Get ready':'استعد','Revision':'مراجعة','Prepare':'التحضير'})[m[1]]+': '+m[2]}],
+    [/^Semester (\d) Exams: no lessons recorded$/,'اختبارات الفصل الدراسي $1: لا حصص مسجلة'],
+    [/^Semester (\d) Review & Benchmark Assessment \(covers Units (.*)\)(.*)$/,function(m){return 'مراجعة الفصل الدراسي '+m[1]+' والتقييم المرحلي (يغطي الوحدات '+m[2]+')'+m[3].replace('(continued)','(تابع)')}],
+    [/^Automatic \((fun|mature) for this grade\)$/,function(m){return 'تلقائي ('+(m[1]==='fun'?'مرح':'ناضج')+' لهذا الصف)'}],
+    [/^Quiz (\d+)$/,'اختبار $1'],[/^Lv (\d+)$/,'م $1'],[/^Avg (.*)$/,'المتوسط $1'],[/^Grade (\d+\w*)$/,'الصف $1'],
+    [/^Week of (.*)$/,function(m){return 'أسبوع '+tr(m[1])}],
+    [/^Score (\d+)$/,'الدرجة $1'],[/^(.+), you finished!$/,'$1، أنهيت الاختبار!'],
+    [/^↻ Try again \((\d+) tr(?:y|ies) left · best mark counts\)$/,'↻ حاول مرة أخرى (متبقٍ $1 · تُحتسب أفضل درجة)'],
+    [/^✔ (\d+) correct$/,'✔ $1 صحيحة'],[/^✘ (\d+) wrong$/,'✘ $1 خاطئة'],[/^– (\d+) skipped$/,'– $1 متروكة'],
+    [/^(✔|✘) Your answer: (.*)$/,'$1 إجابتك: $2'],[/^✔ Correct answer: (.*)$/,'✔ الإجابة الصحيحة: $1'],[/^💡 Why: (.*)$/,'💡 السبب: $1'],
+    [/^(\d+) tries$/,'$1 محاولات'],[/^(\d+) left$/,'متبقٍ $1'],[/^(\d+) matched\. Keep going!$/,'وصّلت $1. واصل!'],
+    [/^You skipped (\d+) questions? \(red\)\. Tap a number to answer it\.$/,'تركت $1 من الأسئلة (باللون الأحمر). اضغط على رقم للإجابة عنه.'],
+    [/^You skipped (\d+)\. Tap Submit again to send anyway\.$/,'تركت $1. اضغط إرسال مرة أخرى للإرسال على أي حال.'],
+    [/^Choose your class: (.*)\.$/,'اختر فصلك: $1.'],
+    [/^Book (\d+) of (\d+)$/,'الكتاب $1 من $2'],[/^Homework set, due (.*)$/,function(m){return 'تمت إضافة الواجب، التسليم '+tr(m[1])}],[/^Code copied: (.*)$/,'تم نسخ الرمز: $1'],[/^New code: (.*)$/,'رمز جديد: $1'],[/^Saved (.*)$/,'تم حفظ $1'],[/^Mark must be 0 to (.*)$/,'يجب أن تكون الدرجة من 0 إلى $1'],[/^Record a lesson for (.*)$/,'سجّل حصة لـ $1']
+  ];
+  var DATE=new RegExp('^[\\d\\s–\\-,.:/()]*(?:(?:'+Object.keys(TOK).sort(function(a,b){return b.length-a.length}).join('|')+')\\b[\\d\\s–\\-,.:/()]*)+$');
+  function one(s){
+    if(D.hasOwnProperty(s))return D[s];
+    for(var i=0;i<P.length;i++){var m=s.match(P[i][0]);if(m)return typeof P[i][1]==='function'?P[i][1](m):s.replace(P[i][0],P[i][1])}
+    if(DATE.test(s))return s.replace(/[A-Za-z]+/g,function(w){return TOK[w]||w});
+    return null}
+  function tr(s){
+    if(s==null)return s;s=String(s);var k=s.trim();if(!k||!/[A-Za-z]/.test(k))return s;
+    if(cache.has(k)){var c=cache.get(k);return c==null?s:s.replace(k,c)}
+    var r=one(k);
+    if(r==null&&k.indexOf(' · ')>=0){var lead=/^· /.test(k),body=lead?k.slice(2):k,parts=body.split(' · '),hit=false;
+      var out=parts.map(function(p){var q=p.trim(),tail=/\s*·$/.test(q)?' ·':'';q=q.replace(/\s*·$/,'');var t=one(q);if(t!=null){hit=true;return t+tail}return p});
+      if(hit)r=(lead?'· ':'')+out.join(' · ')}
+    if(r==null&&/^· /.test(k)){var t2=one(k.slice(2));if(t2!=null)r='· '+t2}
+    cache.set(k,r);return r==null?s:s.replace(k,r)}
+  function skip(n){var e=n.nodeType===1?n:n.parentElement;return !e||e.closest('script,style,textarea,input,[translate=no],.notr')}
+  function walk(root){
+    if(!on||!root)return;
+    if(root.nodeType===3){if(!skip(root)){var v=root.nodeValue,t=tr(v);if(t!==v){orig.set(root,v);root.nodeValue=t}}return}
+    if(root.nodeType!==1||skip(root))return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);
+    L.forEach(function(x){if(skip(x))return;var v=x.nodeValue,t=tr(v);if(t!==v){orig.set(x,v);x.nodeValue=t}});
+    var els=[root].concat([].slice.call(root.querySelectorAll('[placeholder],[title],[aria-label]')));
+    els.forEach(function(e){['placeholder','title','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(!v)return;var t=tr(v);if(t!==v){var o=attrOrig.get(e)||{};o[a]=v;attrOrig.set(e,o);e.setAttribute(a,t)}})})}
+  function apply(v){
+    on=v==='ar';var h=document.documentElement;h.lang=on?'ar':'en';h.dir=on?'rtl':'ltr';document.body&&document.body.classList.toggle('cb-ar',on);
+    if(on){if(!mo){mo=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')walk(m.target);else if(m.type==='attributes')walk(m.target);else m.addedNodes.forEach(walk)})})}
+      mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});walk(document.body)}
+    else if(mo){mo.disconnect()}}
+  ['alert','confirm','prompt'].forEach(function(f){var o=window[f];window[f]=function(m){var a=[].slice.call(arguments);if(on)a[0]=tr(m);return o.apply(window,a)}});
+  return {tr:tr,apply:apply,get on(){return on}};
+})();
+
+var __arSet=false;const __draw0=draw;draw=function(){if(!__arSet&&Q){__arSet=true;const s=[Q.title].concat((Q.qs||[]).map(x=>[x.q].concat(x.o||[]).join(' '))).join(' ');const a=(s.match(/[\u0600-\u06ff]/g)||[]).length,l=(s.match(/[A-Za-z]/g)||[]).length;if(a>l)CBI.apply('ar')}return __draw0.apply(this,arguments)};
+
 load();
 }
 </script>
