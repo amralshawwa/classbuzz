@@ -287,6 +287,33 @@ body.nafs .foot2{color:#5b6478}body.nafs .foot2 b{color:#1e2a4a}
 .nx-sk{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:10px}
 .nx-sk .bar{grid-column:1/-1;height:10px;background:#e3e8f2}
 .nx-sk .bar i{background:#2f4b9a}
+
+.cbl{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(60% 50% at 50% 45%,rgba(255,255,255,.7),rgba(226,232,255,.8));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.cbl-ic{position:relative;width:156px;height:156px;display:grid;place-items:center}
+.cbl-halo{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(15,122,128,.2);box-shadow:0 0 60px rgba(15,122,128,.2);animation:cblHalo 1.6s ease-in-out infinite}
+.cbl-disc{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#1d9aa0,#0b5c62);box-shadow:0 18px 40px rgba(11,92,98,.4),inset 0 2px 0 rgba(255,255,255,.25);animation:pop .5s var(--spring) both}
+.cbl-disc svg{width:78px;height:78px;border-radius:20px}
+.cbl b{font:900 32px var(--disp);color:#18213d;letter-spacing:-.5px}.cbl small{font-weight:700;color:#5b6478}
+.cbl-bar{width:180px;height:6px;border-radius:99px;background:rgba(24,33,61,.12);overflow:hidden}
+.cbl-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#0f7a80,#ffc23c);animation:cblBar .9s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes cblHalo{50%{transform:scale(1.06);opacity:.6}}@keyframes cblBar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+.tring{position:relative;width:96px;height:96px;margin:0 auto;display:grid;place-items:center}
+.tring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.tring b{width:74px;height:74px;border-radius:50%;background:#1e2a5a;color:#fff;display:grid;place-items:center;font:900 34px var(--disp)}
+.tring.low b{background:#c81e4a;animation:pop .5s var(--spring) infinite alternate}
+.mlist{display:grid;gap:10px}
+.mw{background:rgba(255,255,255,.14);border-radius:16px;padding:14px 18px;color:#fff;font:800 20px var(--body)}
+.msel{width:100%;min-height:58px;border-radius:16px;border:0;background:#fff;color:var(--navy);font:800 18px var(--body);padding:0 16px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.mrow.ok .mw{background:#16a34a}.mrow.no .mw{background:#e0335e}
+.mres{background:#fff;border-radius:14px;padding:12px 16px;font-weight:700;color:var(--navy)}.mres small{display:block;color:#15803d;font-weight:800;margin-top:2px}
+.mhint{text-align:center;color:#d8f3f4;font-weight:800;margin:0}
+.btn.lock{width:auto;min-width:220px;align-self:flex-start}
+.ans .a:not(.right):not(.wrong):nth-child(1){background:#3341c4;box-shadow:0 5px 0 #222c8f}
+.ans .a:not(.right):not(.wrong):nth-child(2){background:#3fae9c;box-shadow:0 5px 0 #2c7f72}
+.ans .a:not(.right):not(.wrong):nth-child(3){background:#e9a23b;box-shadow:0 5px 0 #b8781f}
+.ans .a:not(.right):not(.wrong):nth-child(4){background:#df5f6e;box-shadow:0 5px 0 #a83e4b}
+.ans .a .lt{background:rgba(255,255,255,.25)!important;color:#fff!important;font-size:22px}
+.ans .a.dim{opacity:.35}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -354,7 +381,7 @@ async function load(){
   V={scr:'load'};draw();
   try{const s=await fs.doc('pub/'+key()).get();
     if(!s.exists){V={scr:'gone'};return draw()}
-    const d=s.data()||{};Q={title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||'')}))};
+    const d=s.data()||{};Q={title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),lt:!!d.lt,qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||''),t:+x.t||20,ty:String(x.ty||''),pr:(x.pr||[]).map(p=>({w:String(p.w),m:String(p.m)})).slice(0,8)}))};
   }catch(e){V={scr:'neterr'};return draw()}
   const done=LS.get(LK()+'-done');
   if(done&&done.ans&&done.ans.length===Q.qs.length){V={scr:'done',...done,sent:LS.get(LK()+'-sent')?'ok':null};draw();return sendDb()}
@@ -374,7 +401,7 @@ function countdown(cb){const card=app.querySelector('.card.start');if(card)card.
 function sparkle(j){if(RMQ)return;const b=app.querySelector('.a[data-v="'+j+'"]');if(!b)return;const r=b.getBoundingClientRect();for(let k=0;k<10;k++){const e=document.createElement('i');e.className='spk';const a=Math.random()*6.28,d=40+Math.random()*70;e.style.cssText=`left:${r.left+r.width*Math.random()}px;top:${r.top+r.height/2}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-30}px;background:${['#ffd54a','#7cf0a8','#fff'][k%3]}`;document.body.appendChild(e);setTimeout(()=>e.remove(),800)}}
 function draw(){const f={load:loading,nolink,gone,neterr,start,q:qv,check,done,nl:nafsV}[V.scr]||nolink;document.body.classList.toggle('nafs',V.scr==='nl'||(Q&&Q.nafs&&V.scr==='done'));app.innerHTML=f();afterDraw();const a=app.querySelector('[autofocus]');if(a&&V.scr==='start'&&!V.name)a.focus()}
 
-function loading(){return brand+`<div class="card center"><div class="spin"></div><p class="note">Opening your quiz…</p></div>`}
+function loading(){return `<div class="cbl"><div class="cbl-ic"><span class="cbl-halo"></span><span class="cbl-disc">${LOGO('L',78)}</span></div><b>ClassBuzz</b><small>Opening your quiz…</small><span class="cbl-bar"><i></i></span></div>`}
 function nolink(){return brand+`<div class="card"><h1>Quizzes</h1><p class="note" style="margin:8px 0 0">${fs?'Open the quiz link your teacher sent you in the class group.':'This quiz page is not set up yet.'}</p></div>`}
 function gone(){return brand+`<div class="card"><h1>Quiz not found</h1><p class="note" style="margin:8px 0 0">This quiz may have been closed by your teacher. Ask your teacher for a new link.</p></div>`}
 function neterr(){return brand+`<div class="card"><h1>No connection</h1><p class="note" style="margin:8px 0 14px">Check your internet and try again.</p><button class="btn" data-a="reload">Try again</button></div>`}
@@ -384,20 +411,20 @@ function start(){
   <div class="clsl">Your class</div><div class="clsg" role="radiogroup" aria-label="Your class">${CLS().map(c=>`<button type="button" role="radio" aria-checked="${V.cls===c}" class="clb ${V.cls===c?'on':''}" data-a="cls" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>${Q.tries>1?`<p class="note center" style="margin:-6px 0 14px">You have <b>${Q.tries} tries</b>${TRY()?` · ${Math.max(0,Q.tries-TRY())} left`:''}. Your best mark counts.</p>`:''}
   ${V.err?`<p class="err">${esc(V.err)}</p>`:''}<button class="btn" data-a="go">Start the quiz ▶</button>
   <p class="note center" style="margin:12px 0 0">Write your first and family name, choose your class and start. Your mark goes to your teacher by itself.</p></div>`}
-function qv(){const x=Q.qs[V.i],N=Q.qs.length,pk=V.ans[V.i],done=pk!=null,sc=Q.qs.reduce((m,y,i)=>m+(V.ans[i]===y.a?1:0),0);
+function qv(){if(Q.qs[V.i].ty==='match')return matchV();const x=Q.qs[V.i],N=Q.qs.length,pk=V.ans[V.i],done=pk!=null,sc=Q.qs.reduce((m,y,i)=>m+(V.ans[i]===y.a?1:0),0);
   const tf=x.o.filter(Boolean).length===2&&/^true$/i.test(String(x.o[0]).trim())&&/^false$/i.test(String(x.o[1]).trim()),gap=/_{3,}/.test(x.q),type=gap?'Fill in the gap':tf?'True or false':'Multiple choice';
   const ok0=pk!=null&&pk===x.a,body=gap?esc(x.q).replace(/_{3,}/g,()=>done&&!(HIDEP()&&!ok0)?`<span class="gapw">${esc(x.o[x.a])}</span>`:'<span class="gapw e">&nbsp;</span>'):esc(x.q),ok=done&&pk===x.a;
   return `<div class="qhead">${LOGO('h',36)}<span>ClassBuzz</span><span class="qn">${V.i+1} / ${N}</span><span class="qs">Score ${sc}</span><button class="snd" data-a="snd" aria-label="Sound on or off">${SND?'🔊':'🔇'}</button></div>
   <div class="bar" style="flex:none"><i data-w="${(V.i+(done?1:0))/N*100}" style="width:${V.pw||0}%"></i></div>
-  <div class="card qq"><span class="qtype">${type}</span><div class="qtext">${body}</div>${done&&x.e&&!(HIDEP()&&!ok)?`<p class="qexp"><b>Why:</b> ${esc(x.e)}</p>`:''}</div>
+  ${ringH()}<div class="card qq"><span class="qtype">${type}</span><div class="qtext">${body}</div>${done&&x.e&&!(HIDEP()&&!ok)?`<p class="qexp"><b>Why:</b> ${esc(x.e)}</p>`:''}</div>
   <div class="ans">${x.o.map((o,j)=>o?`<button class="a ${done?(j===x.a&&(ok||!HIDEP())?'right':j===pk?'wrong':'dim'):''}" style="animation-delay:${j*60}ms" data-a="pick" data-v="${j}" ${done?'disabled':''}><span class="lt">${'ABCD'[j]}</span><span>${esc(o)}</span>${done&&j===x.a&&(ok||!HIDEP())?'<i class="tk">✔</i>':done&&j===pk?'<i class="tk">✘</i>':''}</button>`:'').join('')}</div>
-  ${done?`<div class="fb ${ok?'ok':'no'}">${ok?'Correct! Well done!':'Not quite. Keep going!'}</div><div class="nav" style="justify-content:flex-end"><button class="btn nx" data-a="next">${V.i+1<N?'Next question ▶':'Submit and see my score ✔'}</button></div>`:''}`}
+  ${done?`<div class="fb ${ok?'ok':'no'}">${ok?'Correct! Well done!':pk<0?'⏰ Time is up!':'Not quite. Keep going!'}</div><div class="nav" style="justify-content:flex-end"><button class="btn nx" data-a="next">${V.i+1<N?'Next question ▶':'Submit and see my score ✔'}</button></div>`:''}`}
 function check(){const miss=Q.qs.map((_,i)=>V.ans[i]==null?i:-1).filter(i=>i>=0);
   return brand+`<div class="card"><h1>${miss.length?'Almost done!':'All answered!'}</h1><p class="note" style="margin:8px 0 0">${miss.length?`You skipped ${miss.length} question${miss.length>1?'s':''} (red). Tap a number to answer it.`:'Tap a number to change an answer, or submit now.'}</p>
   <div class="grid">${Q.qs.map((_,i)=>`<button class="${V.ans[i]==null?'no':''}" data-a="jump" data-v="${i}">${i+1}</button>`).join('')}</div>
   <button class="btn" data-a="submit">Submit my answers ✔</button></div>`}
 function result(){const sc=Q.qs.reduce((m,x,i)=>m+(V.ans[i]===x.a?1:0),0);
-  const a=Q.qs.map((_,i)=>V.ans[i]==null?'-':String(V.ans[i])).join('');
+  const a=Q.qs.map((_,i)=>V.ans[i]==null||V.ans[i]<0?'-':String(V.ans[i])).join('');
   const pay=b64(JSON.stringify({v:1,q:QID,n:V.name,c:V.cls||'',a,t:V.t}));
   const msg=`ClassBuzz quiz ✅\nName: ${V.name}\nClass: ${V.cls||'-'}\nQuiz: ${Q.title}\nScore: ${sc}/${Q.qs.length}\nCB1~${pay}~${hash(pay+'|cbz')}`;
   return {sc,N:Q.qs.length,a,msg}}
@@ -407,7 +434,7 @@ function done(){const r=result(),p=Math.round(r.sc/r.N*100),ok=V.sent==='ok';
   <div class="stack">${st}${Q.tries>1&&TRY()<Q.tries&&ok?`<button class="btn lite" data-a="again">↻ Try again (${Q.tries-TRY()} ${Q.tries-TRY()===1?'try':'tries'} left · best mark counts)</button>`:''}${V.sent==='err'?`<button class="btn lite" data-a="copyres">Copy my result to send to my teacher</button>`:''}</div>
   <p class="note" style="margin:14px 0 0">${ok?'Your teacher can see your mark now. You do not need to send anything else.':V.sent==='err'?'If it still does not send, copy your result and send it to your teacher on WhatsApp.':'Please wait a moment.'}</p></div>`+wrap()}
 /* wrap-up: every question with the student's answer, the right answer and why */
-function wrap(){const L=Q.qs.map((x,i)=>{const a=V.ans[i],sk=a==null,ok=!sk&&a===x.a;return{x,i,a,sk,ok}}),nR=L.filter(l=>l.ok).length,nS=L.filter(l=>l.sk).length,nW=L.length-nR-nS,f=V.flt||(nW+nS?'wrong':'all');
+function wrap(){const L=Q.qs.map((x,i)=>{const a=V.ans[i],sk=a==null||a<0,ok=!sk&&a===x.a;return{x,i,a,sk,ok}}),nR=L.filter(l=>l.ok).length,nS=L.filter(l=>l.sk).length,nW=L.length-nR-nS,f=V.flt||(nW+nS?'wrong':'all');
   const vis=L.filter(l=>f==='all'||(f==='wrong'?!l.ok:l.ok));
   return `<div class="card wrap"><h2>Your answers</h2><p class="note" style="margin:4px 0 12px">Check each question. Learn from the ones you missed.</p>
   <div class="wsum"><span class="ws g">✔ ${nR} correct</span><span class="ws r">✘ ${nW} wrong</span>${nS?`<span class="ws s">– ${nS} skipped</span>`:''}</div>
@@ -462,6 +489,26 @@ Object.assign(ACT,{ntab(v){if(v==='test'&&!V.started){V.started=1;V.t0=Date.now(
   nmark(){V.mk[V.i]=!V.mk[V.i];draw()},nchk(){if(V.ans[V.i]==null)return;V.chk[V.i]=1;draw();if(V.ans[V.i]===Q.qs[V.i].a)chime();else tone([[220,0,.25,.12]],'square')},
   nsub(){const miss=Q.qs.filter((_,i)=>V.ans[i]==null).length,mk=Object.values(V.mk).filter(Boolean).length;if((miss||mk)&&!V.sure){V.sure=true;toast(`${miss?miss+' not answered':''}${miss&&mk?' · ':''}${mk?mk+' marked for review':''}. Tap Submit again to finish.`);return}ACT.submit()}});
 setInterval(()=>{if(V.scr==='nl'&&V.tab==='test'&&Q&&Q.tm){const left=Q.tm*60-Math.floor((Date.now()-V.t0)/1000),el=document.getElementById('nxtm');if(left<=0){V.sure=true;ACT.submit();return}if(el)el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}},1000);
+
+/* ===== countdown ring (when the teacher switches it on) ===== */
+function ringH(){if(!Q||!Q.lt||V.scr!=='q'||V.ans[V.i]!=null)return '';const x=Q.qs[V.i],T=+x.t||20;if(V.ri!==V.i){V.ri=V.i;V.rt0=Date.now()}
+  const left=Math.max(0,Math.ceil(T-(Date.now()-V.rt0)/1000)),C=276.5;return `<div class="tring${left<=5?' low':''}" id="tring" data-t="${T}"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/><circle id="tarc" cx="48" cy="48" r="44" fill="none" stroke="#ffc23c" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-left/T)}"/></svg><b id="tnum">${left}</b></div>`}
+setInterval(()=>{if(!Q||!Q.lt||V.scr!=='q'||V.ans[V.i]!=null)return;const x=Q.qs[V.i],T=+x.t||20,left=Math.max(0,T-(Date.now()-V.rt0)/1000),n=document.getElementById('tnum'),a=document.getElementById('tarc'),r=document.getElementById('tring');
+  if(n)n.textContent=Math.ceil(left);if(a)a.setAttribute('stroke-dashoffset',276.5*(1-left/T));if(r)r.classList.toggle('low',left<=5);if(left<=0){V.ans[V.i]=-1;tone([[220,0,.3,.12]],'square');draw()}},250);
+/* ===== matching question ===== */
+function shuf(a,seed){const r=a.slice();let s=seed||1;for(let i=r.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function matchV(){const x=Q.qs[V.i],N=Q.qs.length,pk=V.ans[V.i],done=pk!=null,sc=Q.qs.reduce((m,y,i)=>m+(V.ans[i]===y.a?1:0),0),P=x.pr||[];
+  V.mt=V.mt||{};const sel=V.mt[V.i]=V.mt[V.i]||P.map(()=>'');const M=shuf(P.map(p=>p.m),V.i*7+P.length),ok=done&&pk===0,all=sel.every(Boolean),nOk=P.filter((p,k)=>sel[k]===p.m).length;
+  const rows=P.map((p,k)=>{const r=sel[k]===p.m;return done?`<div class="mrow ${r?'ok':'no'}"><div class="mw">${r?'✔':'✘'} ${esc(p.w)}</div><div class="mres">${sel[k]?esc(sel[k]):'(no answer)'}${!r&&!HIDEP()?`<small>✔ ${esc(p.m)}</small>`:''}</div></div>`
+    :`<div class="mrow"><div class="mw">${esc(p.w)}</div><select class="msel" data-mk="${k}" aria-label="Meaning of ${esc(p.w)}"><option value="">Choose…</option>${M.map(m=>`<option ${sel[k]===m?'selected':''}>${esc(m)}</option>`).join('')}</select></div>`}).join('');
+  return `<div class="qhead">${LOGO('h',36)}<span>ClassBuzz</span><span class="qn">${V.i+1} / ${N}</span><span class="qs">Score ${sc}</span><button class="snd" data-a="snd" aria-label="Sound on or off">${SND?'🔊':'🔇'}</button></div>
+  <div class="bar" style="flex:none"><i data-w="${(V.i+(done?1:0))/N*100}" style="width:${V.pw||0}%"></i></div>${ringH()}
+  <div class="card qq"><span class="qtype">Matching</span><div class="qtext">${esc(x.q||'Match each word with its meaning')}</div></div>
+  ${done?'':'<p class="mhint">Pick the match for each one</p>'}<div class="mlist">${rows}</div>
+  ${done?`<div class="fb ${ok?'ok':'no'}">${ok?'All matched! Well done!':pk<0?'⏰ Time is up! '+nOk+'/'+P.length+' matched':nOk+' of '+P.length+' matched. Keep going!'}</div><div class="nav" style="justify-content:flex-end"><button class="btn nx" data-a="next">${V.i+1<N?'Next question ▶':'Submit and see my score ✔'}</button></div>`
+    :`<button class="btn lock" data-a="mlock" ${all?'':'disabled'}>Lock in answer</button>`}`}
+ACT.mlock=function(){const x=Q.qs[V.i],sel=(V.mt||{})[V.i]||[];if(V.ans[V.i]!=null||!sel.every(Boolean))return;const ok=(x.pr||[]).every((p,k)=>sel[k]===p.m);V.ans[V.i]=ok?0:1;V.pop=ok;draw();V.pop=0;if(ok){chime();confetti()}else tone([[220,0,.25,.12]],'square')};
+app.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.mk==null||!Q)return;V.mt=V.mt||{};const sel=V.mt[V.i];if(!sel)return;sel[+t.dataset.mk]=t.value;const y=scrollY;draw();scrollTo(0,y)});
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f)f(b.dataset.v)});
 app.addEventListener('input',e=>{if(e.target.id==='nm'||e.target.id==='cl')save()});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')ACT.go()});

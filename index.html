@@ -1015,6 +1015,22 @@ body.sz-ramadan .top,body.sz-eid .top,body.sz-national .top,body.sz-founding .to
 body.sz-ramadan .hhero,body.sz-eid .hhero,body.sz-founding .hhero,body.sz-national .hhero,body.sz-winter .hhero{border-radius:26px;padding-bottom:22px}
 .cbxmis>span{display:grid;gap:2px}
 @media(max-width:560px){.cbxbar .seg{flex:1 1 100%}.cbxbar .seg button{flex:1;font-size:13px;padding:8px 6px}.cbxsort{max-width:none;flex:1}.cbxqa .iconbtn{width:34px;height:34px}}
+/* premium loader */
+#cbLoad{position:fixed;inset:0;z-index:9000;display:none;place-items:center;background:radial-gradient(60% 50% at 50% 45%,rgba(255,255,255,.55),rgba(226,232,255,.62));-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25)}
+#cbLoad.on{display:grid;animation:cblIn .22s ease both}#cbLoad.out{animation:cblOut .3s ease both}
+.cbl-in{display:grid;justify-items:center;gap:14px}
+.cbl-ic{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.cbl-halo{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(15,122,128,.18);box-shadow:0 0 60px rgba(15,122,128,.18);animation:cblHalo 1.6s ease-in-out infinite}
+.cbl-disc{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#1d9aa0,#0b5c62);box-shadow:0 18px 40px rgba(11,92,98,.38),inset 0 2px 0 rgba(255,255,255,.25);animation:cblPop .5s cubic-bezier(.34,1.56,.64,1) both}
+.cbl-disc svg{width:74px;height:74px;border-radius:20px}
+.cbl-in b{font:900 30px Nunito,system-ui,sans-serif;color:#18213d;letter-spacing:-.5px}
+.cbl-bar{width:170px;height:6px;border-radius:99px;background:rgba(24,33,61,.12);overflow:hidden}
+.cbl-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#0f7a80,#ffc23c);animation:cblBar .9s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes cblIn{from{opacity:0}to{opacity:1}}@keyframes cblOut{to{opacity:0}}
+@keyframes cblHalo{50%{transform:scale(1.06);opacity:.6}}
+@keyframes cblPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes cblBar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+.cbxmatch textarea{font-size:16px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -2576,10 +2592,10 @@ Object.assign(A,{
   qAddQ(){S.qe.qs.push({q:'',o:['','','',''],a:0,t:+(S.qe.qs[S.qe.qs.length-1]||{}).t||20});render();setTimeout(()=>{const e=document.getElementById('qe-q'+(S.qe.qs.length-1));e&&e.focus()},60)},
   qRmQ(v){S.qe.qs.splice(+v,1);render()},
   qMark(v){const[i,j]=v.split('-').map(Number);S.qe.qs[i].a=j;render()},
-  qSave(){const q=S.qe;const qs=q.qs.map(x=>({q:x.q.trim(),o:x.o.map(o=>o.trim()),a:x.a,t:+x.t||20,e:String(x.e||'').trim()})).filter(x=>x.q&&x.o.filter(Boolean).length>=2);
+  qSave(){const q=S.qe;const qs=q.qs.map(x=>x.ty==='match'?{q:String(x.q||'').trim()||'Match each word with its meaning',ty:'match',pr:(x.pr||[]).filter(p=>p&&p.w&&p.m),o:['All matched','Not all matched','',''],a:0,t:+x.t||60,e:String(x.e||'').trim()}:({q:x.q.trim(),o:x.o.map(o=>o.trim()),a:x.a,t:+x.t||20,e:String(x.e||'').trim()})).filter(x=>x.q&&(x.ty==='match'?x.pr.length>=2:x.o.filter(Boolean).length>=2));
     for(const x of qs){if(!x.o[x.a]){toast('Each question needs its correct answer filled in');return}}
     if(!qs.length){toast('Add at least one question with two answers');return}
-    const id=q.id||('q'+Date.now().toString(36));const rec={title:q.title.trim()||'Untitled quiz',grade:String(q.grade||'').trim(),qs,updated:Date.now()};if(Array.isArray(q.cls)&&q.cls.length)rec.cls=q.cls.slice();if(+q.tries>1)rec.tries=+q.tries;['wk','sent','hw'].forEach(k=>{if(q[k]!=null)rec[k]=q[k]});if(q.nafs){rec.nafs=true;['sk','learn','ex'].forEach(k=>{if(q[k])rec[k]=String(q[k])});if(+q.tm)rec.tm=+q.tm}
+    const id=q.id||('q'+Date.now().toString(36));const rec={title:q.title.trim()||'Untitled quiz',grade:String(q.grade||'').trim(),qs,updated:Date.now()};if(Array.isArray(q.cls)&&q.cls.length)rec.cls=q.cls.slice();if(+q.tries>1)rec.tries=+q.tries;['wk','sent','hw','lt'].forEach(k=>{if(q[k]!=null)rec[k]=q[k]});if(q.nafs){rec.nafs=true;['sk','learn','ex'].forEach(k=>{if(q[k])rec[k]=String(q[k])});if(+q.tm)rec.tm=+q.tm}
     const old=S.quizzes[id];if(old&&old.last){rec.last=old.last;rec.lastCls=old.lastCls}
     S.quizzes[id]=rec;queue('quizzes/'+id,()=>S.quizzes[id]);S.qe=null;S.lastKey=null;render();toast('Quiz saved')},
   qDel(v){if(S.confirm!=='q'+v){S.confirm='q'+v;render();return}S.confirm=null;delete S.quizzes[v];dirty.delete('quizzes/'+v);S.db.doc('quizzes/'+v).delete().catch(()=>{});if(S.raw&&S.uid)S.raw.doc('pub/'+S.uid+'_'+v).delete().catch(()=>{});render();toast('Quiz deleted')},
@@ -3369,6 +3385,43 @@ setInterval(cbxSubscribe,700);
 A.view=(f=>function(v){if(v==='hub'){if(S.view==='hub')return;vt(()=>{S.view='hub';LS.set('ch.view','hub');S.modal=null;if(location.hash!=='#teach')history.pushState(null,'','#teach');render()});return}return f(v)})(A.view);
 /* classroom: today's homework banner */
 classView=(f=>function(){const h=f(),L=hwkList(S.cid).filter(x=>x.due===S.date);if(!L.length)return h;const b=`<div class="cbxhwb">${ic('book',18)}<span><b>Homework due today:</b> ${L.map(x=>esc(x.t)).join(' · ')}</span></div>`;const i=h.indexOf('</section>');return i<0?b+h:h.slice(0,i+10)+b+h.slice(i+10)})(classView);
+/* ================= matching questions, link timer, premium loader ================= */
+/* live play: a matching question becomes one "what does X mean?" question per word (temporary copy, never saved) */
+queue=(f=>function(path,get){if(/^(quizzes|qres)\/~/.test(path))return;return f(path,get)})(queue);
+setInterval(()=>{if(!S.qp)for(const k in S.quizzes)if(k.startsWith('~'))delete S.quizzes[k]},1500);
+A.qPlay=(f=>function(v){const q=S.quizzes[v];if(!q||!(q.qs||[]).some(x=>x.ty==='match'))return f(v);
+  const qs=[];q.qs.forEach(x=>{if(x.ty!=='match'){qs.push(x);return}const P=x.pr||[];P.forEach((p,k)=>{const others=P.filter((_,j)=>j!==k).map(z=>z.m).sort(()=>Math.random()-.5).slice(0,3),o=[p.m,...others].sort(()=>Math.random()-.5);while(o.length<4)o.push('');qs.push({q:`"${p.w}" means…`,o,a:o.indexOf(p.m),t:+x.t||20,e:''})})});
+  const id='~'+v;S.quizzes[id]=Object.assign(clone(q),{qs});return f(id)})(A.qPlay);
+/* quiz editor: matching question block + timer switch */
+function cbxMatchEd(x,i,n){const pr=(x.pr||[]).map(p=>p.w+' = '+p.m).join('\n');
+  return `<div class="panel qedit cbxmatch" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h3><span class="qnum">${i+1}</span>Matching · question ${i+1}</h3><div class="row"><select class="in" style="width:auto" data-qf="t" data-qi="${i}" aria-label="Time limit">${[20,30,45,60,90,120].map(t=>`<option value="${t}" ${+x.t===t?'selected':''}>${t} seconds</option>`).join('')}</select>${n>1?`<button class="iconbtn" data-act="qRmQ" data-v="${i}" aria-label="Remove question">${ic('trash',20)}</button>`:''}</div></div>
+  <input class="in" data-qf="q" data-qi="${i}" value="${esc(x.q)}" placeholder="Instruction, e.g. Match each word with its meaning" style="font-weight:700">
+  <label class="f" style="margin-top:8px">Pairs · one per line: <b>word = meaning</b> (2 to 8 pairs)<textarea class="in" data-qmatch="${i}" rows="5" placeholder="lava = Magma that flows onto the Earth's surface&#10;erupt = When magma bursts through the opening of a volcano">${esc(pr)}</textarea></label>
+  <span class="foot">Students choose the meaning for each word from a list, then lock in. All pairs right = 1 mark. In live play each word becomes its own question.</span></div>`}
+quizEditor=(f=>function(){let h=f();const q=S.qe;if(!q)return h;
+  const tail='<div class="row" style="margin-top:12px"><button class="btn" data-act="qAddQ">',parts=h.split('<div class="panel qedit"'),rep={};
+  for(let k=1;k<parts.length;k++){const x=q.qs[k-1];if(!x||x.ty!=='match')continue;const cut=parts[k].indexOf(tail);parts[k]=cbxMatchEd(x,k-1,q.qs.length)+(cut>=0?parts[k].slice(cut):'');rep[k]=1}
+  h=parts[0]+parts.slice(1).map((p,j)=>rep[j+1]?p:'<div class="panel qedit"'+p).join('');
+  h=h.replace(`<button class="btn" data-act="qAddQ">${ic('plus',18)}Add a question</button>`,`<button class="btn" data-act="qAddQ">${ic('plus',18)}Add a question</button><button class="btn" data-act="cbxAddMatch">${ic('link',18)}Add a matching question</button>`);
+  const tm=`<div class="panel cbxset" style="margin-top:12px"><label class="cbxsw"><input type="checkbox" data-qlt="1" ${q.lt?'checked':''}> <b>Countdown timer on the student link</b> <span class="foot">· a ring counts down each question's time; when it ends the question is locked</span></label></div>`;
+  const i=h.indexOf('<details class="panel qbulk"');return i<0?h+tm:h.slice(0,i)+tm+h.slice(i)})(quizEditor);
+A.cbxAddMatch=function(){if(!S.qe)return;S.qe.qs.push({q:'Match each word with its meaning',ty:'match',pr:[],o:['All matched','Not all matched','',''],a:0,t:60});render()};
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.qmatch==null||!S.qe)return;const x=S.qe.qs[+t.dataset.qmatch];if(!x)return;
+  x.pr=t.value.split('\n').map(l=>{const m=l.split(/\s*(?:=|:|–|—|\t)\s*/);return m.length>=2&&m[0].trim()&&m.slice(1).join(' ').trim()?{w:m[0].trim().slice(0,80),m:m.slice(1).join(' ').trim().slice(0,160)}:null}).filter(Boolean).slice(0,8)});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.qlt&&S.qe){S.qe.lt=t.checked;render()}});
+/* publish: matching pairs, time limits and the timer switch go to the student page */
+qPub=(f=>function(id){const q=S.quizzes&&S.quizzes[id];if(!q||String(id).startsWith('~')||!S.raw||!S.uid||S.readOnly)return Promise.resolve();
+  const p=f(id);const extra=(q.qs||[]).some(x=>x.ty==='match')||q.lt;if(!extra)return p;
+  return Promise.resolve(p).then(()=>S.raw.doc('pub/'+S.uid+'_'+id).set({owner:S.uid,id,title:String(q.title||'Quiz'),grade:String(q.grade||''),cl:qClsOf(q).map(c=>S.classes[c].name),tries:qTries(q),lt:!!q.lt,
+    ...(q.nafs?{nafs:true,sk:String(q.sk||''),skl:String((NAFS_SK.find(s=>s[0]===q.sk)||[,''])[1]),tm:+q.tm||0,learn:String(q.learn||''),ex:String(q.ex||'')}:{}),
+    qs:(q.qs||[]).map(x=>Object.assign({q:x.q,o:x.o,a:x.a,e:x.e||'',t:+x.t||20},x.ty==='match'?{ty:'match',pr:(x.pr||[]).map(z=>({w:String(z.w),m:String(z.m)}))}:{})),t:Date.now()}).catch(()=>{}))})(qPub);
+/* premium loader between sections */
+function cbLoader(ms){if(reduced())return;let el=document.getElementById('cbLoad');
+  if(!el){el=document.createElement('div');el.id='cbLoad';el.setAttribute('aria-hidden','true');el.innerHTML=`<div class="cbl-in"><div class="cbl-ic"><span class="cbl-halo"></span><span class="cbl-disc">${BEE.replace('width="96" height="96"','width="74" height="74"')}</span></div><b>ClassBuzz</b><span class="cbl-bar"><i></i></span></div>`;document.body.appendChild(el)}
+  el.classList.remove('out');el.classList.add('on');const b=el.querySelector('.cbl-bar i');b.style.animation='none';void b.offsetWidth;b.style.animation='';
+  clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.classList.remove('on','out'),320)},ms||560)}
+A.view=(f=>function(v){if(v!==S.view&&S.status==='ready')cbLoader();return f(v)})(A.view);
+A.homeCls=(f=>function(v){if(S.status==='ready')cbLoader();return f(v)})(A.homeCls);
 
 }
 </script>
