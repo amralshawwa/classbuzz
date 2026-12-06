@@ -1031,6 +1031,42 @@ body.sz-ramadan .hhero,body.sz-eid .hhero,body.sz-founding .hhero,body.sz-nation
 @keyframes cblPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes cblBar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 .cbxmatch textarea{font-size:16px}
+/* ===== navigation: 5 sections, grouped sub-tabs, More sheet ===== */
+.nav button span{white-space:nowrap}
+.cbxsub{display:flex;gap:4px;padding:5px;margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.cbxsub::-webkit-scrollbar{display:none}
+.cbxsub button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 16px;border-radius:12px;font-weight:800;color:var(--mute);white-space:nowrap}
+.cbxsub button.on{background:var(--pri);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--pri) 30%,transparent)}
+.cbxmore{position:fixed;inset:0;z-index:60;background:rgba(12,22,49,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:flex-end;padding:70px 18px 18px;animation:cblIn .18s ease both}
+.cbxsheet{width:min(380px,100%);background:var(--card);border-radius:22px;padding:14px;box-shadow:0 24px 60px rgba(12,22,49,.3);display:grid;gap:6px;animation:cbPop .25s var(--ease-out,ease) both}
+.cbxsheet h3{margin:4px 8px 6px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.cbxsheet button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:16px;width:100%}
+.cbxsheet button:hover,.cbxsheet button.on{background:var(--soft,#eef2f7)}
+.cbxsheet button>span:nth-child(2){flex:1;display:grid}.cbxsheet small{color:var(--mute);font-weight:600}
+.cbxsheet .hti{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri);flex:none}
+.cbxgrab{display:none}
+@media(max-width:700px){
+  .nav{justify-content:space-around}
+  .nav button{flex:1 1 0;max-width:86px;font-size:11.5px!important;min-height:56px}
+  .nav button.on{background:none!important;box-shadow:none!important;color:var(--pri)!important}
+  .nav button.on svg{background:color-mix(in srgb,var(--pri) 14%,transparent);border-radius:12px;padding:4px 14px;width:52px!important;height:30px!important;box-sizing:border-box}
+  .cbxmore{align-items:flex-end;justify-content:center;padding:0}
+  .cbxsheet{width:100%;border-radius:24px 24px 0 0;padding:10px 16px calc(96px + env(safe-area-inset-bottom))}
+  .cbxgrab{display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 6px}
+  .cbxsub{width:100%;margin-bottom:14px}.cbxsub button{flex:1;justify-content:center;padding:0 10px}
+  .cbxhero{padding:18px!important}.cbxhero h1{font-size:28px!important}.cbxhero .qsub{display:none}
+}
+.cbxtry{display:grid;gap:10px}
+.cbxtg{background:var(--soft,#f4f6fa);border-radius:18px;padding:12px;display:grid;gap:8px}
+.cbxth{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cbxth b{font-size:17px}.cbxth small{color:var(--mute);font-weight:700;flex:1}
+.cbxtr{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;width:100%;font-weight:700;color:var(--mute)}
+.cbxtr em{margin-left:auto;font-style:normal;font-weight:900;font-size:13px;padding:4px 10px;border-radius:99px;background:#dcf5e6;color:#15803d}.cbxtr em.re{background:#fff1cc;color:#9a6200}
+.cbxhh{background:linear-gradient(135deg,#3b3fc9,#2f6fe0)!important;color:#fff}
+.cbxhh h1,.cbxhh p{color:#fff}
+.cbxhl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.cbxhc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh);display:grid;gap:10px}
+.cbxhc h3{margin:0;font-size:20px}.cbxhc small{color:var(--mute);font-weight:700}
+.cbxhc a.btn{text-decoration:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -1413,7 +1449,7 @@ function render(){
   const keep={};document.querySelectorAll('[data-keep]').forEach(e=>{keep[e.dataset.keep]=e.scrollTop});
   document.body.style.setProperty('--cc',classColor(S.cid));
   setH($('#classes'),S.order.map(id=>`<button data-act="cls" data-v="${esc(id)}" class="${id===S.cid?'on':''}" aria-pressed="${id===S.cid}"><i style="background:${classColor(id)}"></i>${esc(S.classes[id].name)}</button>`).join(''));
-  setH($('#nav'),[['home','Home','home'],['class','Classroom','grid'],['dash','Dashboard','pie'],['quiz','Quiz','bolt'],['hub','Teach','star'],['priv','Private','users'],['reports','Reports','file'],['plan','Year plan','book'],['roster','Setup','cog']].map(([v,l,i])=>`<button data-act="view" data-v="${v}" class="${S.view===v?'on':''}">${ic(i,18)}${l}</button>`).join(''));
+  setH($('#nav'),navHTML());
   document.body.classList.toggle('onhome',S.view==='home');
   setH($('#snd'),ic(S.sound?'snd':'mute',20));
   const key=[S.view,S.cid,S.view==='class'?S.date:weekStart(S.date),S.status,S.filter,S.dr,S.qe?1:0].join('|'),fresh=key!==S.lastKey,viewChanged=S.view!==S.lastView;
@@ -3111,7 +3147,7 @@ render();
     soon();
   },dbErr);
 })();
-Object.assign(IC,{search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>'});
+Object.assign(IC,{search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>',dots:'<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>'});
 /* ===================== ClassBuzz extras (Dec 2026): quiz targeting & tries, tidy quiz list, picture reports,
    duty alerts, seasonal themes, Star of the Week, homework, final exams, weekly missions, NAFS tracker ===================== */
 window.__cb={S,A,get render(){return render}};
@@ -3422,6 +3458,119 @@ function cbLoader(ms){if(reduced())return;let el=document.getElementById('cbLoad
   clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.classList.remove('on','out'),320)},ms||560)}
 A.view=(f=>function(v){if(v!==S.view&&S.status==='ready')cbLoader();return f(v)})(A.view);
 A.homeCls=(f=>function(v){if(S.status==='ready')cbLoader();return f(v)})(A.homeCls);
+/* ================= Navigation: 5 main sections + grouped sub-tabs + "More" sheet ================= */
+var NAVG=[
+  {k:'home',l:'Home',i:'home',v:['home']},
+  {k:'class',l:'Class',i:'grid',v:['class','dash','reports'],sub:[['class','Classroom','grid'],['dash','Dashboard','pie'],['reports','Reports','file']]},
+  {k:'quiz',l:'Quiz',i:'bolt',v:['quiz']},
+  {k:'teach',l:'Teach',i:'star',v:['hub','plan'],sub:[['hub','Teach hub','star'],['plan','Year plan','book']]},
+  {k:'more',l:'More',i:'dots',v:['priv','roster']}];
+function navGroup(){return NAVG.find(g=>g.v.includes(S.view))||NAVG[0]}
+function navHTML(){if(!NAVG)return '';const g=navGroup();return NAVG.map(x=>x.k==='more'
+  ?`<button data-act="moreTog" class="${g.k==='more'||S.moreOpen?'on':''}" aria-haspopup="menu" aria-expanded="${!!S.moreOpen}">${ic('dots',18)}<span>${x.l}</span></button>`
+  :`<button data-act="view" data-v="${x.k==='class'?(x.v.includes(S.view)?S.view:(S.lastClassV||'class')):x.k==='teach'?(x.v.includes(S.view)?S.view:'hub'):x.v[0]}" class="${g.k===x.k?'on':''}" aria-current="${g.k===x.k?'page':'false'}">${ic(x.i,18)}<span>${x.l}</span></button>`).join('')}
+function subNav(){if(!NAVG)return '';const g=navGroup();if(!g.sub)return '';return `<nav class="cbxsub" aria-label="${g.l}">${g.sub.map(([v,l,i])=>`<button data-act="view" data-v="${v}" class="${S.view===v?'on':''}" aria-current="${S.view===v?'page':'false'}">${ic(i,16)}<span>${l}</span></button>`).join('')}</nav>`}
+function moreSheet(){if(!S.moreOpen)return '';const it=[['priv','star','Private students','Lessons, codes and quizzes for your private students'],['roster','cog','Setup','Classes, students, timetable, bells, theme and sign-in'],['alerts','bell','My alerts','Duty days and broadcast reminders']];
+  return `<div class="cbxmore" data-act="moreTog"><div class="cbxsheet" role="menu" onclick="event.stopPropagation()"><span class="cbxgrab"></span><h3>More</h3>${it.map(([v,i,l,s])=>`<button role="menuitem" data-act="moreGo" data-v="${v}" class="${S.view===v?'on':''}"><span class="hti">${ic(i,20)}</span><span><b>${l}</b><small>${s}</small></span>${ic('right',18)}</button>`).join('')}</div></div>`}
+Object.assign(A,{moreTog(){S.moreOpen=!S.moreOpen;paintNav()},moreGo(v){S.moreOpen=false;if(v==='alerts'){S.hubT='duty';A.view('hub');return}A.view(v)}});
+function paintNav(){const n=$('#nav');if(n)n.innerHTML=navHTML();let m=document.getElementById('cbxMoreWrap');if(!m){m=document.createElement('div');m.id='cbxMoreWrap';document.body.appendChild(m)}m.innerHTML=moreSheet()}
+render=(f=>function(){if(['class','dash','reports'].includes(S.view))S.lastClassV=S.view;f();paintNav()})(render);
+mainView=(f=>function(){const h=f();return (S.status==='ready'&&S.order.length&&!S.gate?subNav():'')+h})(mainView);
+A.view=(f=>function(v){S.moreOpen=false;return f(v)})(A.view);
+/* Teach hub: keep the hero short; alerts live under More too */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.moreOpen){S.moreOpen=false;paintNav()}});
+/* ================= Quiz progress picture (premium report card) ================= */
+
+async function cbxReportCanvas(qid,cid){const D=qResData(qid,cid),q=D.q,c=S.classes[cid],done=D.rows.slice().sort((a,b)=>b.sc-a.sc),miss=D.miss,W=1080;
+  const rowH=104,colW=488,rowsD=Math.ceil(done.length/2),rowsM=Math.ceil(miss.length/2),H=470+64+Math.max(1,rowsD)*rowH+70+Math.max(1,rowsM)*rowH+220;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const rr=(X,Y,w,h,r,f,st)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=3;x.stroke()}};
+  const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+  x.fillStyle='#f4f6fb';x.fillRect(0,0,W,H);const g=x.createLinearGradient(0,0,W,300);g.addColorStop(0,'#0f7a80');g.addColorStop(1,'#0b3d63');x.fillStyle=g;x.fillRect(0,0,W,300);
+  x.globalAlpha=.08;x.fillStyle='#fff';x.beginPath();x.arc(W-90,40,170,0,7);x.fill();x.beginPath();x.arc(W-280,280,70,0,7);x.fill();x.globalAlpha=1;
+  const bee=await img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BEE.replace('width="96" height="96"','width="200" height="200" xmlns="http://www.w3.org/2000/svg"')));if(bee)x.drawImage(bee,48,42,124,124);
+  x.fillStyle='#ffc23c';x.font='900 56px Nunito, Arial';x.fillText('ClassBuzz',196,104);x.fillStyle='rgba(255,255,255,.85)';x.font='700 30px Nunito, Arial';x.fillText('Quiz progress report',198,148);
+  rr(44,216,W-88,226,30,'#fff','#dfe4f0');const pct=D.st.length?done.length/D.st.length:0,cx=168,cy=329;
+  x.lineWidth=20;x.strokeStyle='#e8ecf4';x.beginPath();x.arc(cx,cy,74,0,7);x.stroke();x.strokeStyle='#16a34a';x.lineCap='round';x.beginPath();x.arc(cx,cy,74,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);x.stroke();
+  x.fillStyle='#18213d';x.textAlign='center';x.font='900 42px Nunito, Arial';x.fillText(Math.round(pct*100)+'%',cx,cy+15);x.textAlign='left';
+  let t=String(q.title||'Quiz');x.font='900 40px Nunito, Arial';while(x.measureText(t).width>720&&t.length>5)t=t.slice(0,-2);x.fillStyle='#1e2a6e';x.fillText(t===String(q.title||'Quiz')?t:t+'…',276,300);
+  x.fillStyle='#5b6478';x.font='700 28px Nunito, Arial';x.fillText(`${c?c.name:''} · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`,278,348);
+  x.fillStyle='#18213d';x.font='900 34px Nunito, Arial';const fs=`${done.length} of ${D.st.length} finished `;x.fillText(fs,278,400);x.fillStyle='#16a34a';x.fillText(`(${Math.round(pct*100)}%)`,278+x.measureText(fs).width,400);
+  let y=500;const head=(lab,n,col,bg)=>{x.fillStyle=col;x.font='900 34px Nunito, Arial';x.fillText(lab,44,y);rr(W-104,y-34,60,46,23,bg);x.fillStyle=col;x.textAlign='center';x.font='900 26px Nunito, Arial';x.fillText(n,W-74,y-2);x.textAlign='left';y+=26};
+  const cell=async(X,Y,name,score,bg,col)=>{rr(X,Y,colW-10,rowH-14,22,bg);const a=await img(avURL(name));if(a)x.drawImage(a,X+16,Y+12,64,64);
+    x.fillStyle='#18213d';x.font='800 27px Nunito, Arial';const maxW=score?colW-230:colW-130;const words=String(name).split(' ');let l1='',l2='';for(const w of words){if(x.measureText((l1?l1+' ':'')+w).width<=maxW&&!l2)l1=(l1?l1+' ':'')+w;else l2=(l2?l2+' ':'')+w}while(l2&&x.measureText(l2).width>maxW)l2=l2.slice(0,-2);
+    if(l2){x.fillText(l1,X+96,Y+40);x.fillText(l2,X+96,Y+72)}else x.fillText(l1,X+96,Y+56);
+    if(score){x.font='900 26px Nunito, Arial';const w=x.measureText(score).width+30;rr(X+colW-30-w,Y+24,w,42,21,'rgba(22,163,74,.12)');x.fillStyle=col;x.fillText(score,X+colW-15-w,Y+54)}};
+  head('✓ Finished',done.length,'#15803d','#dcf5e6');for(let i=0;i<done.length;i++){const r=done[i];await cell(44+(i%2)*colW,y+Math.floor(i/2)*rowH,r.s.name,r.sc+'/'+r.N,'#eaf8ef','#15803d')}
+  if(!done.length){x.fillStyle='#8a92a6';x.font='700 28px Nunito, Arial';x.fillText('Nobody yet',60,y+50)}y+=Math.max(1,rowsD)*rowH+56;
+  head('Not finished yet',miss.length,'#c2334a','#fde6ea');for(let i=0;i<miss.length;i++)await cell(44+(i%2)*colW,y+Math.floor(i/2)*rowH,miss[i].name,'','#fdf0f2','#c2334a');
+  if(!miss.length){x.fillStyle='#15803d';x.font='800 28px Nunito, Arial';x.fillText('Everyone finished! 🎉',60,y+50)}
+  const fy=H-190;const g2=x.createLinearGradient(0,fy,W,H);g2.addColorStop(0,'#0f7a80');g2.addColorStop(1,'#0b3d63');x.fillStyle=g2;x.fillRect(0,fy,W,190);
+  rr(W/2-260,fy+40,520,112,30,null,'#ffc23c');x.textAlign='center';x.fillStyle='rgba(255,255,255,.85)';x.font='800 22px Nunito, Arial';x.fillText('ClassBuzz · Webmaster',W/2,fy+78);
+  x.fillStyle='#ffc23c';x.font='900 46px Nunito, Arial';x.fillText('Mr. Amr Elshawa',W/2,fy+130);x.textAlign='left';return cv}
+A.cbxPic=async function(){const qid=S.modal&&S.modal.qid,cid=S.modal.cid||S.cid;if(!S.quizzes[qid])return;toast('Making the picture…');try{await fontsReady()}catch(e){}
+  const cv=await cbxReportCanvas(qid,cid);cbxShareCanvas(cv,`${safe(S.classes[cid].name)}_${safe(S.quizzes[qid].title||'Quiz')}_progress.png`,S.quizzes[qid].title)};
+/* ================= Results: every try per student + "Second chance" ================= */
+const nkey=(n,c)=>String(n||'').toLowerCase().replace(/[^a-z؀-ۿ]+/g,' ').trim()+'|'+String(c||'').toLowerCase().trim();
+qresRows=(f=>function(qid){const q=S.quizzes[qid],R=f(qid);if(!q||!q.ex)return R;return R})(qresRows);
+function triesBox(qid,cid){const q=S.quizzes[qid],raw=(S.qres[qid]&&S.qres[qid].rows)||[];const G={};
+  raw.forEach((r,i)=>{const k=nkey(r.n,r.c);(G[k]=G[k]||[]).push({...r,i})});
+  const L=Object.values(G).filter(a=>!cid||a.some(r=>(cidByName(r.c)||cid)===cid)).map(a=>a.sort((x,y)=>x.t-y.t));if(!L.some(a=>a.length>1)&&!Object.keys(q.ex||{}).length)return '';
+  const sc=r=>q.qs.reduce((m,x,k)=>m+(String(r.a||'')[k]===String(x.a)?1:0),0),ord=n=>['1st','2nd','3rd','4th','5th','6th'][n]||(n+1)+'th';
+  return `<h4 class="qrh">Every try · ${L.reduce((m,a)=>m+a.length,0)} answers</h4><div class="cbxtry">${L.map(a=>{const k=nkey(a[0].n,a[0].c),extra=(q.ex||{})[k]||0,best=Math.max(...a.map(sc));
+    return `<div class="cbxtg"><div class="cbxth"><b>${esc(a[0].n)}</b><small>${esc(a[0].c||'')} · ${a.length} ${a.length>1?'tries':'try'} · best ${best}/${q.qs.length}${extra?` · +${extra} extra`:''}</small><button class="btn sm ed" data-act="qChance" data-v="${esc(qid)}|${esc(k)}">↻ Second chance</button></div>
+    ${a.slice().reverse().map((r,j)=>{const s=sc(r),n=a.length-1-j;return `<button class="cbxtr" data-act="qRevOpen" data-v="${esc(qid)}|${r.i}"><span class="pill ${subCol(s,q.qs.length)}">${s} / ${q.qs.length}</span><span>${subTm(r.t)}</span><em class="${n?'re':''}">${ord(n)} try</em></button>`}).join('')}</div>`}).join('')}</div>`}
+qResModal=(f=>function(){let h=f();const qid=S.modal&&S.modal.qid;if(!qid||S.modal.rev!=null||!S.quizzes[qid])return h;const b=triesBox(qid,S.modal.cid||S.cid);if(!b)return h;
+  const i=h.lastIndexOf('</div></div>');return i<0?h+b:h.slice(0,i)+b+h.slice(i)})(qResModal);
+A.qChance=function(v){const [qid,k]=pvSplit(v),q=S.quizzes[qid];if(!q||S.readOnly)return;q.ex=q.ex||{};q.ex[k]=(q.ex[k]||0)+1;queue('quizzes/'+qid,()=>S.quizzes[qid]);qPub(qid);render();toast('Second chance given. He can take the quiz once more on the same link.')};EDIT.add('qChance');
+/* allowed tries per student = quiz tries + any second chances */
+qresRows=(f=>function(qid){const q=S.quizzes[qid];if(!q||!q.ex)return f(qid);const t0=q.tries;const raw=(S.qres[qid]&&S.qres[qid].rows)||[];
+  const R=f(qid);return R.map(r=>{const e=(q.ex||{})[nkey(r.n,raw[r.i]&&raw[r.i].c)]||0;if(!e||!r.att||r.att<=qTries(q))return r;
+    const L=raw.map((x,i)=>({...x,i})).filter(x=>nkey(x.n,x.c)===nkey(r.n,raw[r.i].c)).sort((a,b)=>a.t-b.t).slice(0,qTries(q)+e);const sc=x=>q.qs.reduce((m,y,k)=>m+(String(x.a||'')[k]===String(y.a)?1:0),0);
+    const b=L.reduce((m,x)=>sc(x)>sc(m)?x:m,L[0]);return Object.assign({},r,{i:b.i,a:b.a,t:b.t,sc:sc(b),allowed:qTries(q)+e})})})(qresRows);
+qPub=(f=>function(id){const q=S.quizzes&&S.quizzes[id];return Promise.resolve(f(id)).then(()=>{if(q&&q.ex&&S.raw&&S.uid&&!S.readOnly&&!String(id).startsWith('~'))return S.raw.doc('pub/'+S.uid+'_'+id).update({ex:q.ex}).catch(()=>{})})})(qPub);
+/* ================= HTML pages: share any HTML file by link, see who opened, how long, who submitted ================= */
+S.hub.html=S.hub.html||{};S.hsubs=S.hsubs||{};
+const pageLink=id=>new URL('page.html?t='+encodeURIComponent(S.uid)+'#'+encodeURIComponent(id),location.href).href;
+function hStats(id){const L=S.hsubs[id]||[],P={};L.forEach(x=>{const m=String(x.a||'').split('|'),sid=String(x.id).replace(/^[a-z0-9]+_/,''),p=P[sid]=P[sid]||{n:x.n,c:x.c,open:0,secs:0,sub:0,ans:''};
+  if(m[0]==='open')p.open=x.t;else if(m[0]==='stay')p.secs=Math.max(p.secs,+m[1]||0);else if(m[0]==='submit'){p.sub=x.t;p.secs=Math.max(p.secs,+m[1]||0);p.ans=m.slice(2).join('|')}});return Object.values(P).sort((a,b)=>(b.sub||b.open)-(a.sub||a.open))}
+function hLoad(id){if(!S.raw||!S.uid)return;S.raw.collection('pub/'+S.uid+'_'+id+'/subs').get().then(sn=>{S.hsubs[id]=sn.docs.map(d=>({id:d.id,...(d.data()||{})}));render()}).catch(()=>{})}
+const dur=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+s%60+' s':'');
+function htmlTab(){const L=Object.entries(S.hub.html||{}).map(([id,x])=>({id,...x})).sort((a,b)=>(b.added||0)-(a.added||0));
+  return `<section class="hero qhero cbxhh" style="margin-top:16px"><div><h1 style="font-size:32px">HTML pages</h1><p class="qsub">Share any HTML page exactly as it is. The student writes his name and class, reads it, answers inside it and presses Submit at the end. You see who opened it, how long they stayed and who submitted.</p></div><div class="row ed"><label class="btn big" style="background:#ffc23c;color:#2a1d00;border:0;cursor:pointer">${ic('plus',20)}Add an HTML file<input type="file" accept=".html,.htm,text/html" id="cbx-hf" hidden></label></div></section>
+  ${L.length?`<div class="sec"><div><h2>Your pages</h2><p>${L.length} page${L.length>1?'s':''} · tap Results to see who opened and submitted</p></div><button class="btn" data-act="hRefresh">${ic('refresh',18)}Refresh</button></div>
+  <div class="cbxhl">${L.map(x=>{const st=hStats(x.id),sub=st.filter(p=>p.sub).length;return `<div class="cbxhc"><small>${Math.round((x.size||0)/1024)} KB · added ${fmt(iso(new Date(x.added||Date.now())),{day:'numeric',month:'short'})}${(x.cls||[]).length?' · '+x.cls.filter(c=>S.classes[c]).map(c=>esc(S.classes[c].name)).join(', '):''}</small><h3>${esc(x.title)}</h3>
+    ${S.hsubs[x.id]?`<div class="row" style="gap:6px"><span class="pill p-g">${sub} submitted</span><span class="pill">${st.length} opened</span></div>`:''}
+    <div class="row" style="gap:8px"><button class="btn cc" data-act="hShare" data-v="${esc(x.id)}">${ic('link',18)}Share</button><button class="btn" data-act="hRes" data-v="${esc(x.id)}">${ic('chart',18)}Results</button><a class="btn" href="${esc(pageLink(x.id))}&preview=1" target="_blank" rel="noopener">Preview</a>${S.confirm==='h'+x.id?`<button class="btn ed" style="background:var(--neg);color:#fff;border:0" data-act="hDel" data-v="${esc(x.id)}">Delete?</button>`:`<button class="iconbtn ed" data-act="hDel" data-v="${esc(x.id)}" aria-label="Delete">${ic('trash',18)}</button>`}</div></div>`}).join('')}</div>`
+  :`<div class="note" style="margin-top:16px"><h3>No HTML pages yet</h3><p style="margin:0">Tap <b>Add an HTML file</b> and choose any .html page from your phone or computer, for example a reading page or a broadcast.</p></div>`}`}
+quizView=(f=>function(){const tab=S.qTab||'list';let h=f();h=h.replace('</nav>',`<button role="tab" aria-selected="${tab==='html'}" class="qtab${tab==='html'?' on':''}" data-act="qArena" data-v="html">${ic('file',18)}<span>HTML pages</span></button></nav>`);
+  if(tab!=='html')return h;const i=h.indexOf('</nav>');return h.slice(0,i+6)+htmlTab()})(quizView);
+A.qArena=(f=>function(v){f(v);if(v==='html')Object.keys(S.hub.html||{}).forEach(id=>{if(!S.hsubs[id])hLoad(id)})})(A.qArena);
+document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='cbx-hf'||!t.files||!t.files[0])return;const fl=t.files[0];
+  if(fl.size>850*1024){toast('This file is too big (max about 850 KB). Remove large pictures from it and try again.');return}
+  const rd=new FileReader();rd.onload=async()=>{const html=String(rd.result||'');const m=html.match(/<title>([^<]{1,120})<\/title>/i),title=(m?m[1]:fl.name.replace(/\.html?$/i,'')).trim()||'HTML page';
+    const id='h'+Date.now().toString(36),cl=S.order.filter(c=>S.classes[c]&&!isPriv(S.classes[c]));
+    try{await S.raw.doc('pub/'+S.uid+'_'+id).set({owner:S.uid,id,kind:'html',title,html,cl:[cls()].filter(Boolean).map(c=>c.name).concat(cl.map(c=>S.classes[c].name)).filter((v,i,a)=>a.indexOf(v)===i),t:Date.now()})}catch(err){toast('Could not upload the page. Check your internet and try again.');return}
+    S.hub.html[id]={title,size:fl.size,added:Date.now(),cls:cl};queue('html/'+id,()=>S.hub.html[id]);S.hsubs[id]=[];render();toast('Page added. Tap Share to send it.')};rd.readAsText(fl)});
+Object.assign(A,{hRefresh(){Object.keys(S.hub.html||{}).forEach(hLoad);toast('Refreshing…')},
+  hShare(v){const x=S.hub.html[v];if(!x)return;S.modal={t:'hshare',id:v};render()},
+  hRes(v){if(!S.hub.html[v])return;hLoad(v);S.modal={t:'hres',id:v};render()},
+  hDel(v){if(S.confirm!=='h'+v){S.confirm='h'+v;render();return}S.confirm=null;delete S.hub.html[v];dirty.delete('html/'+v);S.db.doc('html/'+v).delete().catch(()=>{});S.raw.doc('pub/'+S.uid+'_'+v).delete().catch(()=>{});render();toast('Page deleted')},
+  hCopy(){const x=S.hub.html[S.modal.id];cbCopy(`📄 ${x.title}\n${pageLink(S.modal.id)}\nOpen the link, write your name and class, read to the end and press Submit.`,'Link copied. Paste it in WhatsApp.')},
+  hWa(){const x=S.hub.html[S.modal.id];window.open('https://wa.me/?text='+encodeURIComponent(`📄 ${x.title}\n${pageLink(S.modal.id)}`),'_blank')}});
+['hDel'].forEach(k=>EDIT.add(k));
+modalView=(f=>function(){const m=S.modal;if(!m||(m.t!=='hshare'&&m.t!=='hres'))return f();const x=S.hub.html[m.id];if(!x)return '';
+  if(m.t==='hshare')return `<div class="dlg" role="dialog" aria-modal="true" aria-label="Share an HTML page"><div class="dhead"><span class="gi">${ic('link',30)}</span><div><h3>Share an HTML page</h3><span class="foot">${esc(x.title)}</span></div><button class="iconbtn x" data-act="close" aria-label="Close">${ic('x',22)}</button></div>
+    <p>Share “${esc(x.title)}” by link. Nobody needs to log in. Students write their name and class first, and Submit appears after they scroll to the end.</p>
+    <div class="panel"><b>Your link</b><p style="word-break:break-all;margin:6px 0 12px;color:var(--pri);font-weight:800">${esc(pageLink(m.id))}</p><div class="row"><button class="btn pri" data-act="hCopy">${ic('copy',18)}Copy link</button><button class="btn" data-act="hWa">Send on WhatsApp</button></div></div></div>`;
+  const st=hStats(m.id),sub=st.filter(p=>p.sub);
+  return `<div class="dlg wide" role="dialog" aria-modal="true" aria-label="Page results"><div class="dhead"><span class="gi">${ic('chart',30)}</span><div><h3>${esc(x.title)}</h3><span class="foot">Who opened, how long, who submitted</span></div><button class="iconbtn x" data-act="close" aria-label="Close">${ic('x',22)}</button></div>
+    <div class="kpis"><div class="kpi" style="--kc:#3b5bdb"><span class="kh">Opened</span><b>${st.length}</b></div><div class="kpi" style="--kc:#0fa89b"><span class="kh">Submitted</span><b>${sub.length}</b></div><div class="kpi" style="--kc:#7048e8"><span class="kh">Average time</span><b>${st.length?dur(Math.round(st.reduce((a,p)=>a+p.secs,0)/st.length)):'–'}</b></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="hRes" data-v="${esc(m.id)}">${ic('refresh',18)}Refresh</button></div>
+    ${st.length?`<div class="sublist" style="margin-top:12px">${st.map(p=>`<div class="subrow"><span><b>${esc(p.n)}</b><small>${esc(p.c||'')} · opened ${subTm(p.open||p.sub)} · stayed ${dur(p.secs)}${p.ans?' · '+esc(p.ans.slice(0,140)):''}</small></span><span class="pill ${p.sub?'p-g':'p-a'}">${p.sub?'Submitted':'Opened only'}</span></div>`).join('')}</div>`:'<p class="foot" style="margin-top:12px">Nobody has opened it yet.</p>'}</div>`})(modalView);
+/* keep page list in sync */
+setInterval(()=>{if(S.cbxHSub||!S.db||S.status!=='ready')return;S.cbxHSub=true;try{S.db.collection('html').onSnapshot(sn=>{let ch=false;sn.docs.forEach(d=>{if(dirty.has('html/'+d.id))return;const v=d.data();if(JSON.stringify(v)!==JSON.stringify(S.hub.html[d.id])){S.hub.html[d.id]=clone(v);ch=true}});if(ch&&S.view==='quiz')soon()},()=>{})}catch(e){}},900);
+window.__cbx={cbxReportCanvas,certCanvas};
 
 }
 </script>

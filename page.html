@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ClassBuzz</title>
+<meta name="theme-color" content="#0f7a80">
+<meta name="author" content="Amr Elshawa">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<style>
+:root{--brand:#0f7a80;--brand2:#0b5c62;--honey:#ffc23c;--navy:#18213d;--mute:#5b6478;--line:#e3e7ef}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:600 17px/1.45 Nunito,system-ui,sans-serif;color:var(--navy);background:#eef2f8}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#14214a,#0c1631 55%,#0b3d4a)}
+.card{width:min(480px,100%);background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.logo{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#1d9aa0,#0b5c62);box-shadow:0 14px 30px rgba(11,92,98,.35)}
+.logo svg{width:64px;height:64px;border-radius:16px}
+.tag{display:table;margin:0 auto 8px;background:#e6f6f6;color:#0b6a70;border-radius:99px;padding:4px 14px;font:800 13px Nunito;letter-spacing:.06em;text-transform:uppercase}
+h1{margin:0 0 16px;text-align:center;font:900 28px/1.15 Nunito;letter-spacing:-.3px}
+label{display:grid;gap:6px;font-weight:800;font-size:15px;color:#3d4660;margin-bottom:14px}
+.in{width:100%;min-height:54px;border:2px solid #d8dde8;border-radius:14px;padding:10px 16px;font-size:18px;font-weight:700}
+.in:focus{border-color:var(--brand);outline:none}
+.clsl{font-weight:800;font-size:15px;color:#3d4660;margin:0 0 6px}
+.clsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-bottom:16px}
+.clb{min-height:56px;border-radius:14px;border:2px solid #d8dde8;background:#fff;font:900 20px Nunito}
+.clb.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 0 var(--brand2)}
+.btn{min-height:56px;width:100%;border-radius:14px;background:var(--honey);color:#2a1d00;font:900 19px Nunito;box-shadow:0 5px 0 #e0a000}
+.btn[disabled]{opacity:.45}
+.err{color:#d6204e;font-weight:800;font-size:15px;margin:-4px 0 12px}
+.note{font-size:14px;color:var(--mute);text-align:center;margin:12px 0 0}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top svg{width:34px;height:34px;border-radius:10px;flex:none}
+.top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top small{font-weight:800;color:var(--mute);white-space:nowrap}
+iframe{display:block;width:100%;border:0;background:#fff;min-height:60vh}
+.subbar{position:sticky;bottom:0;z-index:5;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.subbar span{flex:1;font-weight:800;color:var(--mute);font-size:14px}
+.subbar .btn{width:auto;min-width:180px;padding:0 22px}
+.done{text-align:center}.done .big{font-size:56px}
+.cbl{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(60% 50% at 50% 45%,rgba(255,255,255,.7),rgba(226,232,255,.85));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.cbl .logo{width:110px;height:110px;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.cbl b{font:900 32px Nunito;color:#18213d}
+.bar{width:180px;height:6px;border-radius:99px;background:rgba(24,33,61,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#0f7a80,#ffc23c);animation:bar .9s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes bar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.foot{text-align:center;font-size:12px;color:var(--mute);padding:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+var BEE='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26aeb2"/><stop offset=".55" stop-color="#10808a"/><stop offset="1" stop-color="#0a525c"/></linearGradient><linearGradient id="pY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdb55"/><stop offset="1" stop-color="#ffb21f"/></linearGradient><clipPath id="pC"><ellipse cx="34" cy="39" rx="17.5" ry="14"/></clipPath></defs><rect width="64" height="64" rx="16" fill="url(#pT)"/><ellipse cx="26.5" cy="21" rx="8.6" ry="6.8" transform="rotate(-24 26.5 21)" fill="#fff" fill-opacity=".96"/><ellipse cx="38.5" cy="19.2" rx="8.4" ry="6.6" transform="rotate(18 38.5 19.2)" fill="#dff7f7"/><path d="M41.5 27c.6-3.6 2.4-6 5.2-7.2M45.2 28.6c1.6-2.8 3.9-4.4 6.8-4.7" stroke="#16203b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="47.4" cy="19.2" r="2" fill="#16203b"/><circle cx="52.6" cy="23.6" r="2" fill="#16203b"/><ellipse cx="34" cy="39" rx="17.5" ry="14" fill="url(#pY)"/><g clip-path="url(#pC)" fill="#16203b"><path d="M22.6 23c3 9.5 3 22.5 0 32h5.8c2.8-9.5 2.8-22.5 0-32z"/><path d="M31.4 23c3 9.5 3 22.5 0 32h5.8c2.8-9.5 2.8-22.5 0-32z"/></g><ellipse cx="34" cy="39" rx="17.5" ry="14" fill="none" stroke="#16203b" stroke-width="2.2"/><circle cx="44.4" cy="36.4" r="3.1" fill="#16203b"/><circle cx="45.5" cy="35.2" r="1.15" fill="#fff"/><path d="M41.8 42.4q3.1 2.9 6.2 0" stroke="#16203b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+var app=document.getElementById('app');
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var qs=new URLSearchParams(location.search),T=qs.get('t')||'',ID=decodeURIComponent((location.hash||'').slice(1)),PREVIEW=qs.get('preview')==='1';
+var fs=null;try{var cfg=window.CLASSBUZZ_FIREBASE||{};if(window.firebase&&cfg.apiKey){firebase.initializeApp(cfg);fs=firebase.firestore()}}catch(e){}
+var D=null,V={name:'',cls:'',err:''},KEY='cbp-'+T+'_'+ID,t0=0,sid='',pings=[30,60,120,300,600,1200],pinged={},reachedEnd=false;
+function loader(){app.innerHTML='<div class="cbl"><div class="logo">'+BEE+'</div><b>ClassBuzz</b><span class="bar"><i></i></span></div>'}
+function msg(h,t){app.innerHTML='<div class="gate"><div class="card"><div class="logo">'+BEE+'</div><h1>'+esc(h)+'</h1><p class="note" style="font-size:16px">'+esc(t)+'</p></div></div>'}
+function rid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function send(prefix,a){if(PREVIEW||!fs)return Promise.resolve();return fs.doc('pub/'+T+'_'+ID+'/subs/'+prefix+'_'+sid).set({n:V.name.slice(0,80),c:String(V.cls||'').slice(0,40),a:String(a).slice(0,300),t:Date.now()}).catch(function(){})}
+function start(){
+  var me=LS.get('cbq-me')||{},cl=(D.cl&&D.cl.length)?D.cl:['7A','7B','9A'];V.name=V.name||me.name||'';if(!V.cls)V.cls=cl.length===1?cl[0]:(cl.indexOf(me.cls)>=0?me.cls:'');
+  app.innerHTML='<div class="gate"><div class="card"><div class="logo">'+BEE+'</div><span class="tag">Reading page</span><h1>'+esc(D.title)+'</h1>'+
+  '<label>Your name<input class="in" id="nm" value="'+esc(V.name)+'" placeholder="First and family name" autocomplete="name"></label>'+
+  '<div class="clsl">Your class</div><div class="clsg">'+cl.map(function(c){return '<button class="clb'+(V.cls===c?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
+  (V.err?'<p class="err">'+esc(V.err)+'</p>':'')+'<button class="btn" id="go">Open the page ▶</button><p class="note">Read to the end, answer inside the page, then press Submit.</p></div></div>';
+  var nm=document.getElementById('nm');nm.oninput=function(){V.name=nm.value};
+  [].forEach.call(document.querySelectorAll('[data-c]'),function(b){b.onclick=function(){V.name=nm.value;V.cls=b.getAttribute('data-c');V.err='';start()}});
+  document.getElementById('go').onclick=function(){V.name=nm.value.trim().replace(/\s+/g,' ');if(V.name.split(' ').length<2){V.err='Write your first and family name.';return start()}if(cl.indexOf(V.cls)<0){V.err='Choose your class.';return start()}
+    LS.set('cbq-me',{name:V.name,cls:V.cls});open()}}
+function answers(doc){var out=[],seen={};try{[].forEach.call(doc.querySelectorAll('input,select,textarea'),function(el){var t=(el.type||'').toLowerCase();if(t==='button'||t==='submit'||t==='hidden')return;
+  if(t==='radio'||t==='checkbox'){if(!el.checked)return;var lab=el.closest('label');out.push((lab?lab.textContent:el.value).trim().slice(0,40));return}if(el.value&&String(el.value).trim())out.push(String(el.value).trim().slice(0,60))})}catch(e){}
+  var sc='';try{var s=doc.querySelector('[data-score],.score,#score');if(s)sc='score '+s.textContent.trim().slice(0,30)+' · '}catch(e){}return sc+out.join('; ')}
+function open(){
+  var done=LS.get(KEY+'-sub');sid=(LS.get(KEY+'-sid')||rid());LS.set(KEY+'-sid',sid);t0=Date.now();
+  app.innerHTML='<div class="top">'+BEE+'<b>'+esc(D.title)+'</b><small id="tm">0:00</small></div><iframe id="fr" title="'+esc(D.title)+'" sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-modals"></iframe>'+
+  '<div class="subbar"><span id="hint">'+(done?'You already submitted. You can read it again.':PREVIEW?'Preview · nothing is recorded':'Scroll to the end of the page to submit.')+'</span><button class="btn" id="sub" disabled>Submit ✔</button></div><div class="foot">ClassBuzz · Webmaster: Amr Elshawa</div>';
+  var fr=document.getElementById('fr');fr.srcdoc=D.html;
+  var fit=function(){try{var d=fr.contentDocument;if(!d||!d.body)return;var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);fr.style.height=h+'px'}catch(e){}};
+  fr.onload=function(){fit();try{new ResizeObserver(fit).observe(fr.contentDocument.body)}catch(e){setInterval(fit,1500)}check()};
+  var sub=document.getElementById('sub'),hint=document.getElementById('hint');
+  var check=function(){if(reachedEnd)return;var y=window.scrollY+window.innerHeight,H=document.documentElement.scrollHeight;if(y>=H-140){reachedEnd=true;if(!PREVIEW){sub.disabled=false;hint.textContent='Finished reading? Check your answers, then submit.'}}};
+  addEventListener('scroll',check,{passive:true});
+  if(!done)send('open','open');
+  setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);document.getElementById('tm')&&(document.getElementById('tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'));
+    pings.forEach(function(p){if(s>=p&&!pinged[p]){pinged[p]=1;send('s'+p,'stay|'+s)}})},1000);
+  sub.onclick=function(){if(sub.disabled)return;sub.disabled=true;var s=Math.floor((Date.now()-t0)/1000),a='';try{a=answers(fr.contentDocument)}catch(e){}
+    send('sub'+Date.now().toString(36).slice(-4),'submit|'+s+'|'+a).then(function(){LS.set(KEY+'-sub',Date.now());
+      app.innerHTML='<div class="gate"><div class="card done"><div class="logo">'+BEE+'</div><div class="big">🎉</div><h1>Well done, '+esc(V.name.split(' ')[0])+'!</h1><p class="note" style="font-size:16px">Your teacher can see that you finished “'+esc(D.title)+'”.</p></div></div>'})}}
+function load(){if(!T||!ID||!fs){msg('ClassBuzz','Open the link your teacher sent you.');return}loader();
+  fs.doc('pub/'+T+'_'+ID).get().then(function(s){if(!s.exists||(s.data()||{}).kind!=='html'){msg('Page not found','This page may have been removed. Ask your teacher for a new link.');return}
+    D=s.data();document.title=D.title+' · ClassBuzz';setTimeout(PREVIEW?function(){V.name='Preview';open()}:start,500)},function(){msg('No connection','Check your internet and try again.')})}
+load();
+})();
+</script>
+</body>
+</html>

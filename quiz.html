@@ -372,7 +372,9 @@ try{const cfg=window.CLASSBUZZ_FIREBASE||{};if(window.firebase&&cfg.apiKey&&!/PA
 let Q=null,QID='',V={scr:'load'};
 const CLS=()=>Q&&Q.cl&&Q.cl.length?Q.cl:['7A','7B','9A'];
 const TRY=()=>+LS.get(LK()+'-n')||0;
-const HIDEP=()=>Q&&Q.tries>1&&TRY()<Q.tries-1,HIDEW=()=>Q&&Q.tries>1&&TRY()<Q.tries;
+const nkey=(n,c)=>String(n||'').toLowerCase().replace(/[^a-z\u0600-\u06ff]+/g,' ').trim()+'|'+String(c||'').toLowerCase().trim();
+const MAXT=()=>Q?Q.tries+(+(Q.ex||{})[nkey(V.name,V.cls)]||0):1;
+const HIDEP=()=>Q&&MAXT()>1&&TRY()<MAXT()-1,HIDEW=()=>Q&&MAXT()>1&&TRY()<MAXT();
 const key=()=>T+'_'+QID,LK=()=>'cbq-'+key();
 
 async function load(){
@@ -381,7 +383,7 @@ async function load(){
   V={scr:'load'};draw();
   try{const s=await fs.doc('pub/'+key()).get();
     if(!s.exists){V={scr:'gone'};return draw()}
-    const d=s.data()||{};Q={title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),lt:!!d.lt,qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||''),t:+x.t||20,ty:String(x.ty||''),pr:(x.pr||[]).map(p=>({w:String(p.w),m:String(p.m)})).slice(0,8)}))};
+    const d=s.data()||{};Q={title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),lt:!!d.lt,ex:(d.ex&&typeof d.ex==='object')?d.ex:{},qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||''),t:+x.t||20,ty:String(x.ty||''),pr:(x.pr||[]).map(p=>({w:String(p.w),m:String(p.m)})).slice(0,8)}))};
   }catch(e){V={scr:'neterr'};return draw()}
   const done=LS.get(LK()+'-done');
   if(done&&done.ans&&done.ans.length===Q.qs.length){V={scr:'done',...done,sent:LS.get(LK()+'-sent')?'ok':null};draw();return sendDb()}
@@ -408,7 +410,7 @@ function neterr(){return brand+`<div class="card"><h1>No connection</h1><p class
 function start(){
   return brand+`<div class="card start"><div class="crest">${LOGO('c',104)}</div><span class="tag">Quiz</span><h1>${esc(Q.title)}</h1><div class="chips"><span class="chip">${Q.qs.length} questions</span>${Q.grade?`<span class="chip">Grade ${esc(Q.grade)}</span>`:''}</div>
   <label>Your name<input class="in" id="nm" autocomplete="name" value="${esc(V.name)}" placeholder="First and family name" autofocus></label>
-  <div class="clsl">Your class</div><div class="clsg" role="radiogroup" aria-label="Your class">${CLS().map(c=>`<button type="button" role="radio" aria-checked="${V.cls===c}" class="clb ${V.cls===c?'on':''}" data-a="cls" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>${Q.tries>1?`<p class="note center" style="margin:-6px 0 14px">You have <b>${Q.tries} tries</b>${TRY()?` · ${Math.max(0,Q.tries-TRY())} left`:''}. Your best mark counts.</p>`:''}
+  <div class="clsl">Your class</div><div class="clsg" role="radiogroup" aria-label="Your class">${CLS().map(c=>`<button type="button" role="radio" aria-checked="${V.cls===c}" class="clb ${V.cls===c?'on':''}" data-a="cls" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>${Q.tries>1?`<p class="note center" style="margin:-6px 0 14px">You have <b>${Q.tries} tries</b>${TRY()?` · ${Math.max(0,MAXT()-TRY())} left`:''}. Your best mark counts.</p>`:''}
   ${V.err?`<p class="err">${esc(V.err)}</p>`:''}<button class="btn" data-a="go">Start the quiz ▶</button>
   <p class="note center" style="margin:12px 0 0">Write your first and family name, choose your class and start. Your mark goes to your teacher by itself.</p></div>`}
 function qv(){if(Q.qs[V.i].ty==='match')return matchV();const x=Q.qs[V.i],N=Q.qs.length,pk=V.ans[V.i],done=pk!=null,sc=Q.qs.reduce((m,y,i)=>m+(V.ans[i]===y.a?1:0),0);
@@ -431,7 +433,7 @@ function result(){const sc=Q.qs.reduce((m,x,i)=>m+(V.ans[i]===x.a?1:0),0);
 function done(){const r=result(),p=Math.round(r.sc/r.N*100),ok=V.sent==='ok';
   const st=ok?`<div class="sent ok">✔ Sent to your teacher</div>`:V.sent==='err'?`<div class="sent err">Could not send your answers. <button class="btn sm lite" data-a="resend">Try again</button></div>`:`<div class="sent">Sending to your teacher…</div>`;
   return brand+`<div class="card center"><div class="medal">${MEDAL}</div><h2>${esc(V.name.split(/\s+/)[0])}, you finished!</h2>${Q.nafs?`<p class="note" style="margin:4px 0 0">NAFS skill: <b>${esc(Q.skl||'Reading')}</b></p>`:''}<div class="big"><span data-count="${r.sc}">0</span><small> / ${r.N}</small></div><span class="rank">${p>=90?'Excellent! 🌟':p>=70?'Great job! 👏':p>=50?'Good try! 👍':'Keep practising! 💪'} · ${p}%</span>
-  <div class="stack">${st}${Q.tries>1&&TRY()<Q.tries&&ok?`<button class="btn lite" data-a="again">↻ Try again (${Q.tries-TRY()} ${Q.tries-TRY()===1?'try':'tries'} left · best mark counts)</button>`:''}${V.sent==='err'?`<button class="btn lite" data-a="copyres">Copy my result to send to my teacher</button>`:''}</div>
+  <div class="stack">${st}${MAXT()>1&&TRY()<MAXT()&&ok?`<button class="btn lite" data-a="again">↻ Try again (${MAXT()-TRY()} ${MAXT()-TRY()===1?'try':'tries'} left · best mark counts)</button>`:''}${V.sent==='err'?`<button class="btn lite" data-a="copyres">Copy my result to send to my teacher</button>`:''}</div>
   <p class="note" style="margin:14px 0 0">${ok?'Your teacher can see your mark now. You do not need to send anything else.':V.sent==='err'?'If it still does not send, copy your result and send it to your teacher on WhatsApp.':'Please wait a moment.'}</p></div>`+wrap()}
 /* wrap-up: every question with the student's answer, the right answer and why */
 function wrap(){const L=Q.qs.map((x,i)=>{const a=V.ans[i],sk=a==null||a<0,ok=!sk&&a===x.a;return{x,i,a,sk,ok}}),nR=L.filter(l=>l.ok).length,nS=L.filter(l=>l.sk).length,nW=L.length-nR-nS,f=V.flt||(nW+nS?'wrong':'all');
@@ -454,7 +456,7 @@ function save(){const n=($('#nm')||{}).value,c=($('#cl')||{}).value;if(n!=null)V
 const ACT={
   reload(){load()},
   cls(v){save();V.cls=v;if(/class/i.test(V.err))V.err='';draw()},
-  again(){if(TRY()>=Q.tries)return;LS.set(LK()+'-done',null);LS.set(LK()+'-sent',null);LS.set(LK()+'-tried',null);const me=LS.get('cbq-me')||{};V={scr:'start',name:V.name||me.name||'',cls:V.cls||me.cls||'',ans:[],i:0,err:''};draw();scrollTo(0,0)},
+  again(){if(TRY()>=MAXT())return;LS.set(LK()+'-done',null);LS.set(LK()+'-sent',null);LS.set(LK()+'-tried',null);const me=LS.get('cbq-me')||{};V={scr:'start',name:V.name||me.name||'',cls:V.cls||me.cls||'',ans:[],i:0,err:''};draw();scrollTo(0,0)},
   go(){save();if(V.name.length<2){V.err='Write your name.';return draw()}if(V.name.split(' ').length<2){V.err='Write your first and family name (or father’s name), so your teacher knows it is you.';return draw()}if(!CLS().includes(V.cls)){V.err='Choose your class: '+CLS().join(', ')+'.';return draw()}
     LS.set('cbq-me',{name:V.name,cls:V.cls});V.err='';if(Q.nafs){V.scr='nl';V.tab='how';V.mk={};V.chk={};V.t0=Date.now();draw();scrollTo(0,0);return}countdown(()=>{V.scr='q';V.i=0;V.lock=false;V.review=false;V.fresh=1;draw();scrollTo(0,0)})},
   pick(v){if(V.ans[V.i]!=null)return;V.ans[V.i]=+v;const ok=+v===Q.qs[V.i].a;V.pop=ok;draw();V.pop=0;if(ok){chime();burst(v);sparkle(v)}else{tone([[220,0,.25,.12]],'square');navigator.vibrate&&navigator.vibrate(60)}},
