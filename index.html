@@ -1067,6 +1067,11 @@ body.sz-ramadan .hhero,body.sz-eid .hhero,body.sz-founding .hhero,body.sz-nation
 .cbxhc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh);display:grid;gap:10px}
 .cbxhc h3{margin:0;font-size:20px}.cbxhc small{color:var(--mute);font-weight:700}
 .cbxhc a.btn{text-decoration:none}
+.cbxinv{display:flex;flex-direction:column;gap:6px;padding:14px 16px;margin:0 0 14px;border-radius:16px;background:linear-gradient(135deg,#e6f7f6,#fff6df);border:1px solid #bfe6e3;text-align:left;font-size:14px;line-height:1.45;color:#0a3d44}
+.cbxinv b{font-size:15px}.cbxinv code,.cbxcode b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.cbxinv code{background:#fff;padding:1px 7px;border-radius:7px;border:1px solid #cfe9e6}
+.cbxcode{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#10808a,#0a525c);color:#fff}
+.cbxcode span{opacity:.85;font-size:13px}.cbxcode b{font-size:22px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -1650,8 +1655,8 @@ function teachersPanel(){
   let body;if(!t)body=`<button class="btn" data-act="teachers">${ic('right',18)}Show teachers</button>`;
   else if(t==='loading')body=`<div class="sk" style="height:60px;border-radius:12px"></div>`;
   else if(t==='err')body=`<p class="foot">Couldn’t load the list. <button class="btn" data-act="teachers">Try again</button></p>`;
-  else body=`<ol class="roster">${t.map(x=>`<li style="grid-template-columns:40px 1fr auto">${avImg(x.name,'')}<span><b>${esc(x.name)}</b>${x.owner?' <span class="pill p-g">Admin</span>':''}<br><span class="foot">${x.n} class${x.n===1?'':'es'} · joined ${fd(x.joined)} · last used ${fd(x.last)}</span></span></li>`).join('')}</ol><button class="btn" data-act="teachers">Refresh</button>`;
-  return `<div class="panel"><h3>Teachers</h3>${body}<span class="foot">Teachers appear here after they open ClassBuzz for the first time. To remove one, remove them in the Share menu.</span></div>`}
+  else body=`<ol class="roster">${t.map(x=>`<li style="grid-template-columns:40px 1fr auto">${avImg(x.name,'')}<span><b>${esc(x.name)}</b>${x.owner?' <span class="pill p-g">Admin</span>':''}${x.inv?' <span class="pill">Invited</span>':''}<br><span class="foot">${x.n} class${x.n===1?'':'es'} · joined ${fd(x.joined)} · last used ${fd(x.last)}</span></span></li>`).join('')}</ol><button class="btn" data-act="teachers">Refresh</button>`;
+  return invitePanel()+`<div class="panel"><h3>Teachers</h3>${body}<span class="foot">Teachers appear here after they open ClassBuzz for the first time. To remove one, remove them in the Share menu.</span></div>`}
 function setupView(){
   const c=cls(),st=c?c.students||[]:[];
   return `<section class="banner"><div><p>Setup</p><h1>${c?esc(c.name)+' · students':'Set up your classes'}</h1>${c?'':'<p style="margin:6px 0 0;opacity:.9">Welcome to ClassBuzz. Create your first class below, then paste your students’ names.</p>'}</div></section>
@@ -1805,10 +1810,11 @@ async function portfolio(kind){
 /* ================= welcome / sign-in gate ================= */
 async function hashPin(p){const s='classbuzz:'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'h'+hashS(s)}}
 const BEE=`<svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><defs><linearGradient id="cbTG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26aeb2"/><stop offset=".55" stop-color="#10808a"/><stop offset="1" stop-color="#0a525c"/></linearGradient><linearGradient id="cbSG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="cbYG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdb55"/><stop offset="1" stop-color="#ffb21f"/></linearGradient><clipPath id="cbCG"><ellipse cx="34" cy="39" rx="17.5" ry="14"/></clipPath></defs><rect width="64" height="64" rx="16" fill="url(#cbTG)"/><rect width="64" height="64" rx="16" fill="url(#cbSG)"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".5"><path d="M6.5 34h6M4.5 40h8M7 46h5"/></g><g class="wg"><ellipse cx="26.5" cy="21" rx="8.6" ry="6.8" transform="rotate(-24 26.5 21)" fill="#fff" fill-opacity=".96" stroke="#16203b" stroke-opacity=".22" stroke-width="1.2"/><ellipse cx="38.5" cy="19.2" rx="8.4" ry="6.6" transform="rotate(18 38.5 19.2)" fill="#dff7f7" stroke="#16203b" stroke-opacity=".22" stroke-width="1.2"/></g><path d="M41.5 27c.6-3.6 2.4-6 5.2-7.2M45.2 28.6c1.6-2.8 3.9-4.4 6.8-4.7" stroke="#16203b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="47.4" cy="19.2" r="2" fill="#16203b"/><circle cx="52.6" cy="23.6" r="2" fill="#16203b"/><path d="M17.2 37.4L12 39.2l5.3 1.9z" fill="#16203b" stroke="#16203b" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="34" cy="39" rx="17.5" ry="14" fill="url(#cbYG)"/><g clip-path="url(#cbCG)" fill="#16203b"><path d="M22.6 23c3 9.5 3 22.5 0 32h5.8c2.8-9.5 2.8-22.5 0-32z"/><path d="M31.4 23c3 9.5 3 22.5 0 32h5.8c2.8-9.5 2.8-22.5 0-32z"/><ellipse cx="35" cy="52.5" rx="20" ry="6.5" fill="#b85a00" fill-opacity=".2"/></g><ellipse cx="34" cy="39" rx="17.5" ry="14" fill="none" stroke="#16203b" stroke-width="2.2"/><ellipse cx="42.5" cy="31.2" rx="4.2" ry="1.6" transform="rotate(12 42.5 31.2)" fill="#fff" opacity=".45"/><circle cx="44.4" cy="36.4" r="3.1" fill="#16203b"/><circle cx="45.5" cy="35.2" r="1.15" fill="#fff"/><path d="M41.8 42.4q3.1 2.9 6.2 0" stroke="#16203b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="48.9" cy="40.6" r="1.9" fill="#ff8f8f" opacity=".8"/></svg>`;
+function invCode(){try{const u=new URLSearchParams(location.search).get('invite');if(u)localStorage.setItem('cb.inv',u.trim().toUpperCase().slice(0,20));return localStorage.getItem('cb.inv')||''}catch(e){return ''}}
 function signInCard(){
   if(!window.CB||!CB.configured)return `<h2>Almost ready</h2><p>ClassBuzz is not connected to Firebase yet. Open <b>firebase-config.js</b> and paste your Firebase settings (see the setup guide).</p>`;
   const e=window.CB&&CB.lastError?`<p class="perr" role="alert">${esc(CB.lastError)}</p>`:'';
-  return `<h2>Sign in to ClassBuzz</h2><p>Use your Google account, or your email and a password.</p>
+  return `${invCode()?`<div class="cbxinv"><b>🎉 You are invited to ClassBuzz</b><span>Invite code <code>${esc(invCode())}</code>. New here? Press <b>Continue with Google</b>, or type your email and a password and press <b>Create account</b>. You get your own private space for your classes.</span></div>`:''}<h2>${invCode()?'Join ClassBuzz':'Sign in to ClassBuzz'}</h2><p>Use your Google account, or your email and a password.</p>
   <button class="btn big cc" style="width:100%" onclick="cbAuth('google')"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#fff" fill-opacity=".85" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#fff" fill-opacity=".7" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#fff" fill-opacity=".55" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>Continue with Google</button>
   <div class="gor"><span>or</span></div>
   <div class="gform"><label class="f">Email<input class="in" id="cb-email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com"></label>
@@ -3094,7 +3100,7 @@ async function migrateOld(RAW,base){
 async function loadTeachers(){
   if(!S.owner||!S.raw)return;S.teachers='loading';render();
   try{const sn=await S.raw.collection('t').get();const list=[];
-    for(const d of sn.docs){const v=d.data();let n=0;try{n=(await S.raw.collection('t/'+d.id+'/classes').get()).docs.length}catch(e){}list.push({id:d.id,joined:v.joined,last:v.last,owner:!!v.owner,n})}
+    for(const d of sn.docs){const v=d.data();let n=0;try{n=(await S.raw.collection('t/'+d.id+'/classes').get()).docs.length}catch(e){}list.push({id:d.id,joined:v.joined,last:v.last,owner:!!v.owner,n,inv:v.inv||''})}
     let ps={};try{ps=await S.U.profiles(list.map(x=>x.id))}catch(e){}
     for(const x of list)x.name=(ps[x.id]&&ps[x.id].name)||(x.owner?'You':'Teacher');
     list.sort((a,b)=>b.owner-a.owner||(b.last||0)-(a.last||0));S.teachers=list}catch(e){S.teachers='err'}
@@ -3127,7 +3133,7 @@ render();
   S.db={doc:p=>RAW.doc(base+p),collection:p=>RAW.collection(base+p)};
   if(!owner){S.settings.teacher=me&&me.name||'';}
   if(cw){try{const md=RAW.doc('t/'+uid),ms=await md.get(),old=ms.exists?ms.data():null;
-    const prof={joined:old&&old.joined||Date.now(),last:Date.now(),owner,migrated:!!(old&&old.migrated)};
+    const prof={joined:old&&old.joined||Date.now(),last:Date.now(),owner,migrated:!!(old&&old.migrated)};if(!owner){const iv=(old&&old.inv)||invCode();if(iv)prof.inv=iv}
     if(owner&&!prof.migrated){try{await migrateOld(RAW,base)}catch(e){}prof.migrated=true}
     await md.set(prof)}catch(e){}}
   S.db.doc('settings/main').onSnapshot(d=>{S.setLoaded=true;let ch=false;if(d.exists&&!dirty.has('settings/main')){const v=d.data();if(JSON.stringify(v)!==JSON.stringify(S.lastSet)){S.lastSet=clone(v);Object.assign(S.settings,clone(v));S.settings.lang='en';ch=true}if(S.settings.langV!==2&&!S.readOnly){S.settings.lang='en';S.settings.langV=2;queue('settings/main',()=>S.settings)}}
@@ -3572,6 +3578,23 @@ modalView=(f=>function(){const m=S.modal;if(!m||(m.t!=='hshare'&&m.t!=='hres'))r
 /* keep page list in sync */
 setInterval(()=>{if(S.cbxHSub||!S.db||S.status!=='ready')return;S.cbxHSub=true;try{S.db.collection('html').onSnapshot(sn=>{let ch=false;sn.docs.forEach(d=>{if(dirty.has('html/'+d.id))return;const v=d.data();if(JSON.stringify(v)!==JSON.stringify(S.hub.html[d.id])){S.hub.html[d.id]=clone(v);ch=true}});if(ch&&S.view==='quiz')soon()},()=>{})}catch(e){}},900);
 window.__cbx={cbxReportCanvas,certCanvas};
+
+/* ---------- invite teachers (admin) ---------- */
+function myInvCode(){if(S.owner)return 'CB-AMR26';return 'CB-'+String(S.uid||'AMR').replace(/[^a-z0-9]/gi,'').slice(0,6).toUpperCase()}
+function invLink(){return new URL('./',location.href).href.split('#')[0].split('?')[0]+'?invite='+myInvCode()}
+function invMsg(){return `Hello 👋 I'd like to invite you to ClassBuzz, the classroom app I use for points, quizzes and reports.\n\n1) Open this link: ${invLink()}\n2) Press "Continue with Google" (or type your email + a password and press "Create account").\n3) Create your classes and paste your students' names.\n\nInvite code: ${myInvCode()}\nYour space is private: only you see your classes and results.`}
+function invitePanel(){
+  const n=Array.isArray(S.teachers)?S.teachers.filter(x=>x.inv).length:null;
+  return `<div class="panel cbxinvp"><h3>Invite teachers</h3>
+  <p class="foot" style="margin:0 0 10px">Send this to a teacher. They open the link, sign in with Google or email, and get their own private ClassBuzz.</p>
+  <div class="cbxcode"><span>Invite code</span><b>${esc(myInvCode())}</b></div>
+  <input class="in" readonly value="${esc(invLink())}" onclick="this.select()" style="margin:10px 0">
+  <div class="row"><button class="btn pri" data-act="invWa">Send on WhatsApp</button><button class="btn" data-act="invCopy">Copy message</button><button class="btn" data-act="invLinkCopy">Copy link</button></div>
+  ${n!=null?`<span class="foot">${n} teacher${n===1?'':'s'} joined with your invite.</span>`:''}</div>`}
+Object.assign(A,{
+  invWa(){window.open('https://wa.me/?text='+encodeURIComponent(invMsg()),'_blank')},
+  invCopy(){cbCopy(invMsg(),'Invite message copied. Paste it in WhatsApp or email.')},
+  invLinkCopy(){cbCopy(invLink(),'Invite link copied')}});
 
 }
 </script>
