@@ -2,9 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=3c91f486-43d4-41bc-8df7-a3b7f86e002d
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClassBuzz Quiz</title>
 <meta name="theme-color" content="#0c1631">
@@ -240,7 +237,57 @@ body{background:#0c1631;background-image:radial-gradient(60% 55% at 90% 6%,rgba(
 .btn{transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .15s,filter .15s}
 @media(hover:hover){.btn:hover{transform:translateY(-1px) scale(1.02)}.ans .a:not([disabled]):hover{transform:translateY(-2px)}}
 .fb{animation:pop .4s cubic-bezier(.34,1.56,.64,1) both}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style>
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.clsl{font-weight:800;font-size:15px;color:#3d4660;margin:0 0 6px}
+.clsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-bottom:18px}
+.clb{min-height:60px;border-radius:14px;border:2px solid #d8dde8;background:#fff;color:var(--navy);font:900 24px var(--disp);transition:transform .12s,background .15s,border-color .15s,box-shadow .15s}
+.clb:hover{border-color:var(--brand)}
+.clb.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 0 var(--brand2);transform:translateY(-2px)}
+/* ===== NAFS exam-style page (professional, SAT-like) ===== */
+body.nafs{background:#eef1f7!important;background-image:none!important}
+body.nafs::before{display:none}
+body.nafs #app{max-width:1080px}
+body.nafs .brand{color:#1e2a4a}
+body.nafs .brand .snd{background:#e3e8f2;color:#1e2a4a}
+body.nafs .foot2{color:#5b6478}body.nafs .foot2 b{color:#1e2a4a}
+.nx-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#1e2a4a;color:#fff;border-radius:16px;padding:14px 18px}
+.nx-top b{font-size:18px}.nx-top small{opacity:.75;font-weight:700}
+.nx-tm{margin-left:auto;font:800 18px ui-monospace,Consolas,monospace;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:10px}
+.nx-tabs{display:flex;gap:4px;background:#fff;border:1px solid #dbe1ec;border-radius:14px;padding:5px}
+.nx-tabs button{flex:1;padding:11px;border-radius:10px;font-weight:800;color:#5b6478}
+.nx-tabs button.on{background:#2f4b9a;color:#fff}
+.nx-tabs button:disabled{opacity:.4}
+.nx-card{background:#fff;border:1px solid #dbe1ec;border-radius:16px;padding:22px;color:#1e2a4a}
+.nx-card h2{margin:0 0 8px;color:#1e2a4a}
+.nx-card p{font-weight:600;line-height:1.6}
+.nx-ex{display:grid;gap:10px;margin-top:12px}
+.nx-ex div{border-left:4px solid #2f4b9a;background:#f5f7fc;border-radius:10px;padding:12px 14px}
+.nx-ex b{display:block;color:#1e2a4a}.nx-ex small{color:#2f6b3a;font-weight:700;font-size:15px}
+.nx-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;align-items:start}
+@media(max-width:820px){.nx-grid{grid-template-columns:minmax(0,1fr)}}
+.nx-q{font:700 19px/1.5 var(--body)}
+.nx-opts{display:grid;gap:10px;margin-top:14px}
+.nx-o{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border:2px solid #dbe1ec;border-radius:12px;background:#fff;font:700 17px var(--body);color:#1e2a4a}
+.nx-o i{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #9aa5bd;display:grid;place-items:center;font-style:normal;font-weight:900}
+.nx-o.on{border-color:#2f4b9a;background:#eef2fd}.nx-o.on i{background:#2f4b9a;border-color:#2f4b9a;color:#fff}
+.nx-o.ok{border-color:#16a34a;background:#ecfdf3}.nx-o.ok i{background:#16a34a;border-color:#16a34a;color:#fff}
+.nx-o.no{border-color:#dc2626;background:#fef2f2}.nx-o.no i{background:#dc2626;border-color:#dc2626;color:#fff}
+.nx-exp{margin-top:12px;padding:12px 14px;border-radius:12px;background:#f5f7fc;font-weight:600}
+.nx-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.nx-act button{min-height:44px;padding:0 16px;border-radius:10px;font-weight:800;border:1px solid #cfd6e4;background:#fff;color:#1e2a4a}
+.nx-act .pri{background:#2f4b9a;border-color:#2f4b9a;color:#fff}
+.nx-act .mk.on{background:#fff4d6;border-color:#e0a000;color:#7a5200}
+.nx-side h3{margin:0 0 10px;font-size:15px;color:#1e2a4a}
+.nx-bub{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.nx-bub button{aspect-ratio:1;border-radius:50%;border:2px solid #9aa5bd;font-weight:900;color:#1e2a4a;background:#fff;position:relative}
+.nx-bub button.a{background:#2f4b9a;border-color:#2f4b9a;color:#fff}
+.nx-bub button.cur{box-shadow:0 0 0 3px #93a8e8}
+.nx-bub button.m::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#e0a000;border:2px solid #fff}
+.nx-leg{display:grid;gap:4px;margin-top:12px;font-size:13px;color:#5b6478;font-weight:700}
+.nx-sk{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:10px}
+.nx-sk .bar{grid-column:1/-1;height:10px;background:#e3e8f2}
+.nx-sk .bar i{background:#2f4b9a}
+</style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </head>
@@ -296,6 +343,9 @@ const T=new URLSearchParams(location.search).get('t')||'';
 let fs=null;
 try{const cfg=window.CLASSBUZZ_FIREBASE||{};if(window.firebase&&cfg.apiKey&&!/PASTE/.test(cfg.apiKey)){firebase.initializeApp(cfg);fs=firebase.firestore()}}catch(e){}
 let Q=null,QID='',V={scr:'load'};
+const CLS=()=>Q&&Q.cl&&Q.cl.length?Q.cl:['7A','7B','9A'];
+const TRY=()=>+LS.get(LK()+'-n')||0;
+const HIDEP=()=>Q&&Q.tries>1&&TRY()<Q.tries-1,HIDEW=()=>Q&&Q.tries>1&&TRY()<Q.tries;
 const key=()=>T+'_'+QID,LK=()=>'cbq-'+key();
 
 async function load(){
@@ -304,12 +354,12 @@ async function load(){
   V={scr:'load'};draw();
   try{const s=await fs.doc('pub/'+key()).get();
     if(!s.exists){V={scr:'gone'};return draw()}
-    const d=s.data()||{};Q={title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||'')}))};
+    const d=s.data()||{};Q={title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||'')}))};
   }catch(e){V={scr:'neterr'};return draw()}
   const done=LS.get(LK()+'-done');
   if(done&&done.ans&&done.ans.length===Q.qs.length){V={scr:'done',...done,sent:LS.get(LK()+'-sent')?'ok':null};draw();return sendDb()}
   const me=LS.get('cbq-me')||{};
-  V={scr:'start',name:me.name||'',cls:'',ans:[],i:0,err:''};draw();
+  V={scr:'start',name:me.name||'',cls:CLS().length===1?CLS()[0]:(CLS().includes(me.cls)?me.cls:''),ans:[],i:0,err:''};draw();
 }
 /* ---- motion helpers ---- */
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -322,7 +372,7 @@ function countdown(cb){const card=app.querySelector('.card.start');if(card)card.
   const show=()=>{if(i>=seq.length){o.classList.add('out');setTimeout(()=>o.remove(),300);cb();return}o.innerHTML=`<b class="${i===3?'go':''}">${seq[i]}</b>`;tone(i===3?[[784,0,.12],[1047,.08,.35,.2]]:[[523,0,.14,.12]]);i++;setTimeout(show,i===4?520:600)};
   setTimeout(show,card?260:0)}
 function sparkle(j){if(RMQ)return;const b=app.querySelector('.a[data-v="'+j+'"]');if(!b)return;const r=b.getBoundingClientRect();for(let k=0;k<10;k++){const e=document.createElement('i');e.className='spk';const a=Math.random()*6.28,d=40+Math.random()*70;e.style.cssText=`left:${r.left+r.width*Math.random()}px;top:${r.top+r.height/2}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-30}px;background:${['#ffd54a','#7cf0a8','#fff'][k%3]}`;document.body.appendChild(e);setTimeout(()=>e.remove(),800)}}
-function draw(){const f={load:loading,nolink,gone,neterr,start,q:qv,check,done}[V.scr]||nolink;app.innerHTML=f();afterDraw();const a=app.querySelector('[autofocus]');if(a&&V.scr==='start'&&!V.name)a.focus()}
+function draw(){const f={load:loading,nolink,gone,neterr,start,q:qv,check,done,nl:nafsV}[V.scr]||nolink;document.body.classList.toggle('nafs',V.scr==='nl'||(Q&&Q.nafs&&V.scr==='done'));app.innerHTML=f();afterDraw();const a=app.querySelector('[autofocus]');if(a&&V.scr==='start'&&!V.name)a.focus()}
 
 function loading(){return brand+`<div class="card center"><div class="spin"></div><p class="note">Opening your quiz…</p></div>`}
 function nolink(){return brand+`<div class="card"><h1>Quizzes</h1><p class="note" style="margin:8px 0 0">${fs?'Open the quiz link your teacher sent you in the class group.':'This quiz page is not set up yet.'}</p></div>`}
@@ -331,15 +381,16 @@ function neterr(){return brand+`<div class="card"><h1>No connection</h1><p class
 function start(){
   return brand+`<div class="card start"><div class="crest">${LOGO('c',104)}</div><span class="tag">Quiz</span><h1>${esc(Q.title)}</h1><div class="chips"><span class="chip">${Q.qs.length} questions</span>${Q.grade?`<span class="chip">Grade ${esc(Q.grade)}</span>`:''}</div>
   <label>Your name<input class="in" id="nm" autocomplete="name" value="${esc(V.name)}" placeholder="First and family name" autofocus></label>
+  <div class="clsl">Your class</div><div class="clsg" role="radiogroup" aria-label="Your class">${CLS().map(c=>`<button type="button" role="radio" aria-checked="${V.cls===c}" class="clb ${V.cls===c?'on':''}" data-a="cls" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>${Q.tries>1?`<p class="note center" style="margin:-6px 0 14px">You have <b>${Q.tries} tries</b>${TRY()?` · ${Math.max(0,Q.tries-TRY())} left`:''}. Your best mark counts.</p>`:''}
   ${V.err?`<p class="err">${esc(V.err)}</p>`:''}<button class="btn" data-a="go">Start the quiz ▶</button>
-  <p class="note center" style="margin:12px 0 0">Just write your name and start. Your mark goes to your teacher by itself.</p></div>`}
+  <p class="note center" style="margin:12px 0 0">Write your first and family name, choose your class and start. Your mark goes to your teacher by itself.</p></div>`}
 function qv(){const x=Q.qs[V.i],N=Q.qs.length,pk=V.ans[V.i],done=pk!=null,sc=Q.qs.reduce((m,y,i)=>m+(V.ans[i]===y.a?1:0),0);
   const tf=x.o.filter(Boolean).length===2&&/^true$/i.test(String(x.o[0]).trim())&&/^false$/i.test(String(x.o[1]).trim()),gap=/_{3,}/.test(x.q),type=gap?'Fill in the gap':tf?'True or false':'Multiple choice';
-  const body=gap?esc(x.q).replace(/_{3,}/g,()=>done?`<span class="gapw">${esc(x.o[x.a])}</span>`:'<span class="gapw e">&nbsp;</span>'):esc(x.q),ok=done&&pk===x.a;
+  const ok0=pk!=null&&pk===x.a,body=gap?esc(x.q).replace(/_{3,}/g,()=>done&&!(HIDEP()&&!ok0)?`<span class="gapw">${esc(x.o[x.a])}</span>`:'<span class="gapw e">&nbsp;</span>'):esc(x.q),ok=done&&pk===x.a;
   return `<div class="qhead">${LOGO('h',36)}<span>ClassBuzz</span><span class="qn">${V.i+1} / ${N}</span><span class="qs">Score ${sc}</span><button class="snd" data-a="snd" aria-label="Sound on or off">${SND?'🔊':'🔇'}</button></div>
   <div class="bar" style="flex:none"><i data-w="${(V.i+(done?1:0))/N*100}" style="width:${V.pw||0}%"></i></div>
-  <div class="card qq"><span class="qtype">${type}</span><div class="qtext">${body}</div>${done&&x.e?`<p class="qexp"><b>Why:</b> ${esc(x.e)}</p>`:''}</div>
-  <div class="ans">${x.o.map((o,j)=>o?`<button class="a ${done?(j===x.a?'right':j===pk?'wrong':'dim'):''}" style="animation-delay:${j*60}ms" data-a="pick" data-v="${j}" ${done?'disabled':''}><span class="lt">${'ABCD'[j]}</span><span>${esc(o)}</span>${done&&j===x.a?'<i class="tk">✔</i>':done&&j===pk?'<i class="tk">✘</i>':''}</button>`:'').join('')}</div>
+  <div class="card qq"><span class="qtype">${type}</span><div class="qtext">${body}</div>${done&&x.e&&!(HIDEP()&&!ok)?`<p class="qexp"><b>Why:</b> ${esc(x.e)}</p>`:''}</div>
+  <div class="ans">${x.o.map((o,j)=>o?`<button class="a ${done?(j===x.a&&(ok||!HIDEP())?'right':j===pk?'wrong':'dim'):''}" style="animation-delay:${j*60}ms" data-a="pick" data-v="${j}" ${done?'disabled':''}><span class="lt">${'ABCD'[j]}</span><span>${esc(o)}</span>${done&&j===x.a&&(ok||!HIDEP())?'<i class="tk">✔</i>':done&&j===pk?'<i class="tk">✘</i>':''}</button>`:'').join('')}</div>
   ${done?`<div class="fb ${ok?'ok':'no'}">${ok?'Correct! Well done!':'Not quite. Keep going!'}</div><div class="nav" style="justify-content:flex-end"><button class="btn nx" data-a="next">${V.i+1<N?'Next question ▶':'Submit and see my score ✔'}</button></div>`:''}`}
 function check(){const miss=Q.qs.map((_,i)=>V.ans[i]==null?i:-1).filter(i=>i>=0);
   return brand+`<div class="card"><h1>${miss.length?'Almost done!':'All answered!'}</h1><p class="note" style="margin:8px 0 0">${miss.length?`You skipped ${miss.length} question${miss.length>1?'s':''} (red). Tap a number to answer it.`:'Tap a number to change an answer, or submit now.'}</p>
@@ -352,8 +403,8 @@ function result(){const sc=Q.qs.reduce((m,x,i)=>m+(V.ans[i]===x.a?1:0),0);
   return {sc,N:Q.qs.length,a,msg}}
 function done(){const r=result(),p=Math.round(r.sc/r.N*100),ok=V.sent==='ok';
   const st=ok?`<div class="sent ok">✔ Sent to your teacher</div>`:V.sent==='err'?`<div class="sent err">Could not send your answers. <button class="btn sm lite" data-a="resend">Try again</button></div>`:`<div class="sent">Sending to your teacher…</div>`;
-  return brand+`<div class="card center"><div class="medal">${MEDAL}</div><h2>${esc(V.name.split(/\s+/)[0])}, you finished!</h2><div class="big"><span data-count="${r.sc}">0</span><small> / ${r.N}</small></div><span class="rank">${p>=90?'Excellent! 🌟':p>=70?'Great job! 👏':p>=50?'Good try! 👍':'Keep practising! 💪'} · ${p}%</span>
-  <div class="stack">${st}${V.sent==='err'?`<button class="btn lite" data-a="copyres">Copy my result to send to my teacher</button>`:''}</div>
+  return brand+`<div class="card center"><div class="medal">${MEDAL}</div><h2>${esc(V.name.split(/\s+/)[0])}, you finished!</h2>${Q.nafs?`<p class="note" style="margin:4px 0 0">NAFS skill: <b>${esc(Q.skl||'Reading')}</b></p>`:''}<div class="big"><span data-count="${r.sc}">0</span><small> / ${r.N}</small></div><span class="rank">${p>=90?'Excellent! 🌟':p>=70?'Great job! 👏':p>=50?'Good try! 👍':'Keep practising! 💪'} · ${p}%</span>
+  <div class="stack">${st}${Q.tries>1&&TRY()<Q.tries&&ok?`<button class="btn lite" data-a="again">↻ Try again (${Q.tries-TRY()} ${Q.tries-TRY()===1?'try':'tries'} left · best mark counts)</button>`:''}${V.sent==='err'?`<button class="btn lite" data-a="copyres">Copy my result to send to my teacher</button>`:''}</div>
   <p class="note" style="margin:14px 0 0">${ok?'Your teacher can see your mark now. You do not need to send anything else.':V.sent==='err'?'If it still does not send, copy your result and send it to your teacher on WhatsApp.':'Please wait a moment.'}</p></div>`+wrap()}
 /* wrap-up: every question with the student's answer, the right answer and why */
 function wrap(){const L=Q.qs.map((x,i)=>{const a=V.ans[i],sk=a==null,ok=!sk&&a===x.a;return{x,i,a,sk,ok}}),nR=L.filter(l=>l.ok).length,nS=L.filter(l=>l.sk).length,nW=L.length-nR-nS,f=V.flt||(nW+nS?'wrong':'all');
@@ -362,7 +413,7 @@ function wrap(){const L=Q.qs.map((x,i)=>{const a=V.ans[i],sk=a==null,ok=!sk&&a==
   <div class="wsum"><span class="ws g">✔ ${nR} correct</span><span class="ws r">✘ ${nW} wrong</span>${nS?`<span class="ws s">– ${nS} skipped</span>`:''}</div>
   <div class="wtabs">${[['wrong','To review',nW+nS],['right','Correct',nR],['all','All',L.length]].map(([k,l,n])=>`<button class="chip ${f===k?'on':''}" data-a="flt" data-v="${k}">${l} · ${n}</button>`).join('')}</div>
   <div class="rv">${vis.length?vis.map(({x,i,a,sk,ok})=>`<div class="rvi ${ok?'ok':'bad'}"><b><span class="wn">${i+1}</span>${esc(x.q).replace(/_{3,}/g,'<u>&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</b>
-    <span>${ok?'✔':'✘'} Your answer: ${sk?'(skipped)':esc(x.o[a])}</span>${ok?'':`<small>✔ Correct answer: ${esc(x.o[x.a])}</small>`}${x.e?`<small class="why">💡 ${ok?'':'Why: '}${esc(x.e)}</small>`:''}</div>`).join(''):`<p class="note center">${f==='wrong'?'Nothing to review. Perfect! 🌟':'No questions here.'}</p>`}</div></div>`}
+    <span>${ok?'✔':'✘'} Your answer: ${sk?'(skipped)':esc(x.o[a])}</span>${ok?'':HIDEW()?`<small>Try again to find the right answer.</small>`:`<small>✔ Correct answer: ${esc(x.o[x.a])}</small>`}${x.e&&(ok||!HIDEW())?`<small class="why">💡 ${ok?'':'Why: '}${esc(x.e)}</small>`:''}</div>`).join(''):`<p class="note center">${f==='wrong'?'Nothing to review. Perfect! 🌟':'No questions here.'}</p>`}</div></div>`}
 
 
 
@@ -375,19 +426,42 @@ async function sendDb(){if(V.scr!=='done'||V.sent==='ok'||V.sent==='sending')ret
 function save(){const n=($('#nm')||{}).value,c=($('#cl')||{}).value;if(n!=null)V.name=n.trim().replace(/\s+/g,' ');if(c!=null)V.cls=c}
 const ACT={
   reload(){load()},
-  go(){save();if(V.name.length<2){V.err='Write your name.';return draw()}if(V.name.split(' ').length<2){V.err='Write your first and family name, so your teacher knows it is you.';return draw()}
-    LS.set('cbq-me',{name:V.name,cls:V.cls});V.err='';countdown(()=>{V.scr='q';V.i=0;V.lock=false;V.review=false;V.fresh=1;draw();scrollTo(0,0)})},
+  cls(v){save();V.cls=v;if(/class/i.test(V.err))V.err='';draw()},
+  again(){if(TRY()>=Q.tries)return;LS.set(LK()+'-done',null);LS.set(LK()+'-sent',null);LS.set(LK()+'-tried',null);const me=LS.get('cbq-me')||{};V={scr:'start',name:V.name||me.name||'',cls:V.cls||me.cls||'',ans:[],i:0,err:''};draw();scrollTo(0,0)},
+  go(){save();if(V.name.length<2){V.err='Write your name.';return draw()}if(V.name.split(' ').length<2){V.err='Write your first and family name (or father’s name), so your teacher knows it is you.';return draw()}if(!CLS().includes(V.cls)){V.err='Choose your class: '+CLS().join(', ')+'.';return draw()}
+    LS.set('cbq-me',{name:V.name,cls:V.cls});V.err='';if(Q.nafs){V.scr='nl';V.tab='how';V.mk={};V.chk={};V.t0=Date.now();draw();scrollTo(0,0);return}countdown(()=>{V.scr='q';V.i=0;V.lock=false;V.review=false;V.fresh=1;draw();scrollTo(0,0)})},
   pick(v){if(V.ans[V.i]!=null)return;V.ans[V.i]=+v;const ok=+v===Q.qs[V.i].a;V.pop=ok;draw();V.pop=0;if(ok){chime();burst(v);sparkle(v)}else{tone([[220,0,.25,.12]],'square');navigator.vibrate&&navigator.vibrate(60)}},
   snd(){SND=!SND;LS.set('cbq-snd',SND?1:0);draw();if(SND)chime()},
   next(){if(V.ans[V.i]==null)return;if(V.i+1<Q.qs.length){V.i++;draw()}else{ACT.submit();return}scrollTo(0,0)},
   back(){if(V.i>0){V.i--;draw()}},
   jump(v){V.i=+v;V.review=true;V.scr='q';draw()},
   submit(){const miss=Q.qs.filter((_,i)=>V.ans[i]==null).length;if(miss&&!V.sure){V.sure=true;toast(`You skipped ${miss}. Tap Submit again to send anyway.`);return}
-    V.t=Date.now();V.sid=rid();LS.set(LK()+'-done',{name:V.name,cls:V.cls,ans:V.ans,t:V.t,sid:V.sid});V.sent=null;V.scr='done';draw();scrollTo(0,0);confetti();fanfare();sendDb()},
+    V.t=Date.now();V.sid=rid();LS.set(LK()+'-n',TRY()+1);LS.set(LK()+'-done',{name:V.name,cls:V.cls,ans:V.ans,t:V.t,sid:V.sid});V.sent=null;V.scr='done';draw();scrollTo(0,0);confetti();fanfare();sendDb()},
   resend(){V.sent=null;sendDb()},
   copyres(){copy(result().msg)},
   flt(v){V.flt=v;const y=scrollY;draw();scrollTo(0,y)}
 };
+
+/* ===== NAFS: learn the skill with examples, then an exam-style test ===== */
+function nafsV(){const N=Q.qs.length,tab=V.tab||'how',ans=V.ans.filter(a=>a!=null).length;
+  const tm=Q.tm?Math.max(0,Q.tm*60-Math.floor((Date.now()-V.t0)/1000)):null,tms=tm==null?'':String(Math.floor(tm/60)).padStart(2,'0')+':'+String(tm%60).padStart(2,'0');
+  const top=`<div class="nx-top"><div><b>${esc(Q.title)}</b><br><small>NAFS · ${esc(Q.skl||'Reading')} · ${esc(V.name)} · ${esc(V.cls)}</small></div>${tm!=null&&tab==='test'?`<span class="nx-tm" id="nxtm">${tms}</span>`:''}</div>
+  <div class="nx-tabs">${[['how','How it works'],['learn','Learn'],['test','Test']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="ntab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if(tab==='how')return top+`<div class="nx-card"><h2>How this works</h2><p>1. <b>Learn</b> the skill: read the short explanation and the examples in context.<br>2. Start the <b>Test</b>: ${N} questions. Use the answer sheet on the right to move between questions.<br>3. Tap <b>Mark for review</b> to come back to a question. <b>Check answer</b> shows if you are right and why, and then that answer is locked.<br>4. <b>Submit</b> when you finish. Your score for the skill goes to your teacher.${Q.tm?`<br>5. You have <b>${Q.tm} minutes</b>. The timer starts when you open the test.`:''}</p><div class="nx-act"><button class="pri" data-a="ntab" data-v="learn">Start learning ▶</button></div></div>`;
+  if(tab==='learn'){const ex=String(Q.ex||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [a,b]=l.split('|');return `<div><b>${esc(a||'')}</b>${b?`<small>✔ ${esc(b.trim())}</small>`:''}</div>`}).join('');
+    return top+`<div class="nx-card"><h2>Skill: ${esc(Q.skl||'Reading')}</h2><p>${esc(Q.learn||'Read each question carefully and look for clues in the text.')}</p>${ex?`<h3 style="margin:16px 0 0">Examples in context</h3><div class="nx-ex">${ex}</div>`:''}<div class="nx-act"><button class="pri" data-a="ntest">I am ready · start the test ▶</button></div></div>`}
+  const i=V.i,x=Q.qs[i],pk=V.ans[i],ck=V.chk[i];
+  const opts=x.o.map((o,j)=>o?`<button class="nx-o ${ck?(j===x.a?'ok':j===pk?'no':''):(pk===j?'on':'')}" data-a="npick" data-v="${j}" ${ck?'disabled':''}><i>${'ABCD'[j]}</i><span>${esc(o)}</span></button>`:'').join('');
+  return top+`<div class="nx-grid"><div class="nx-card"><small style="font-weight:800;color:#5b6478">Question ${i+1} of ${N}</small><div class="nx-q">${esc(x.q).replace(/_{3,}/g,'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</div><div class="nx-opts">${opts}</div>
+  ${ck?`<div class="nx-exp"><b>${pk===x.a?'✔ Correct.':'✘ Not quite.'}</b> Correct answer: ${esc(x.o[x.a])}${x.e?' · '+esc(x.e):''}</div>`:''}
+  <div class="nx-act"><button data-a="nmove" data-v="-1" ${i?'':'disabled'}>◀ Back</button><button class="mk ${V.mk[i]?'on':''}" data-a="nmark">⚑ ${V.mk[i]?'Marked':'Mark for review'}</button><button data-a="nchk" ${pk==null||ck?'disabled':''}>Check answer</button>${i+1<N?`<button class="pri" data-a="nmove" data-v="1">Next ▶</button>`:`<button class="pri" data-a="nsub">Submit test ✔</button>`}</div></div>
+  <div class="nx-card nx-side"><h3>Answer sheet · ${ans}/${N}</h3><div class="nx-bub">${Q.qs.map((_,k)=>`<button class="${V.ans[k]!=null?'a':''} ${k===i?'cur':''} ${V.mk[k]?'m':''}" data-a="ngo" data-v="${k}">${k+1}</button>`).join('')}</div>
+  <div class="nx-leg"><span>● Blue = answered</span><span>● Orange dot = marked for review</span></div><div class="nx-act"><button class="pri" data-a="nsub" style="width:100%">Submit test</button></div></div></div>`}
+Object.assign(ACT,{ntab(v){if(v==='test'&&!V.started){V.started=1;V.t0=Date.now()}V.tab=v;draw();scrollTo(0,0)},ntest(){V.started=1;V.t0=Date.now();V.tab='test';draw();scrollTo(0,0)},
+  npick(v){if(V.chk[V.i])return;V.ans[V.i]=+v;draw()},nmove(v){V.i=Math.max(0,Math.min(Q.qs.length-1,V.i+ +v));draw()},ngo(v){V.i=+v;draw()},
+  nmark(){V.mk[V.i]=!V.mk[V.i];draw()},nchk(){if(V.ans[V.i]==null)return;V.chk[V.i]=1;draw();if(V.ans[V.i]===Q.qs[V.i].a)chime();else tone([[220,0,.25,.12]],'square')},
+  nsub(){const miss=Q.qs.filter((_,i)=>V.ans[i]==null).length,mk=Object.values(V.mk).filter(Boolean).length;if((miss||mk)&&!V.sure){V.sure=true;toast(`${miss?miss+' not answered':''}${miss&&mk?' · ':''}${mk?mk+' marked for review':''}. Tap Submit again to finish.`);return}ACT.submit()}});
+setInterval(()=>{if(V.scr==='nl'&&V.tab==='test'&&Q&&Q.tm){const left=Q.tm*60-Math.floor((Date.now()-V.t0)/1000),el=document.getElementById('nxtm');if(left<=0){V.sure=true;ACT.submit();return}if(el)el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}},1000);
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f)f(b.dataset.v)});
 app.addEventListener('input',e=>{if(e.target.id==='nm'||e.target.id==='cl')save()});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')ACT.go()});
@@ -397,4 +471,3 @@ load();
 </script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="3c91f486-43d4-41bc-8df7-a3b7f86e002d" data-app-host="app.netlify.com" data-account-tier="free"></script>

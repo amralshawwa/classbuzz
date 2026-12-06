@@ -940,6 +940,81 @@ input,select,textarea{font-size:16px}
 .rescard .rcn{text-align:center;line-height:1.1}.rescard .rcn b{display:block;font-size:22px}.rescard .rcn small{color:var(--mute);font-weight:700;font-size:12px}
 .feed .subrow small{white-space:normal}
 @media(max-width:560px){.qtab span{display:none}.qtab.on span{display:inline}.qacts{grid-template-columns:1fr 1fr 1fr}.rescard .rcn{display:none}}
+
+/* ===== ClassBuzz extras ===== */
+.cbxchips{display:flex;flex-wrap:wrap;gap:8px}
+.cbxchip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;user-select:none;transition:border-color .2s,background .2s}
+.cbxchip input{position:absolute;opacity:0;pointer-events:none}
+.cbxchip i{width:12px;height:12px;border-radius:50%}
+.cbxchip.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--card))}
+.cbxchip.on::after{content:"✓";color:var(--pri);font-weight:900}
+.cbxsw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer}
+.cbxsw input{width:20px;height:20px;accent-color:var(--pri)}
+.cbxbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 14px}
+.cbxsearch{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;box-shadow:var(--sh)}
+.cbxsearch .in{border:0;box-shadow:none;background:none;padding-left:0;min-height:46px}
+.cbxsearch svg{color:var(--mute);flex:none}
+.cbxsort{max-width:180px}
+.cbxfold{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:10px 0;box-shadow:var(--sh);overflow:hidden}
+.cbxfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;font-size:17px}
+.cbxfold>summary::-webkit-details-marker{display:none}
+.cbxfold>summary::before{content:"›";font-size:22px;font-weight:900;color:var(--pri);transition:transform .2s;display:inline-block;width:12px}
+.cbxfold[open]>summary::before{transform:rotate(90deg)}
+.cbxfold>summary em{font-style:normal;margin-left:auto;font-size:13px;font-weight:900;color:var(--mute);background:var(--soft,#eef2f7);border-radius:99px;padding:2px 10px}
+.cbxql{display:grid;gap:8px;padding:0 12px 12px}
+.cbxq{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft,#f4f6fa);flex-wrap:wrap}
+.cbxqm{flex:1 1 220px;min-width:0;display:grid;gap:2px}
+.cbxqm b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbxqm small{color:var(--mute);font-weight:700}
+.cbxqa{display:flex;gap:4px}
+.cbxqa .iconbtn{width:38px;height:38px}
+.cbxwk{display:grid;gap:8px;background:var(--soft,#f4f6fa);border-radius:16px;padding:14px;margin:14px 0 4px}
+.cbxwk b{display:flex;align-items:center;gap:6px}
+.cbxwk .seg{flex-wrap:wrap}
+.cbxal{display:grid;gap:10px;margin:4px 0 18px}
+.cbxa{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-left:6px solid #3b82f6}
+.cbxa.warn{border-left-color:#f59e0b}
+.cbxa.now{border-left-color:#ef4444;animation:cbxPulse 2s ease-in-out infinite}
+.cbxa b{display:block;font-size:16px}.cbxa small{color:var(--mute);font-weight:700}
+.cbxai{font-size:26px;flex:none}
+@keyframes cbxPulse{50%{box-shadow:0 0 0 6px rgba(239,68,68,.12)}}
+.cbxdt{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:99px;background:var(--soft,#eef2f7);font-weight:800}
+.cbxstar{display:flex;gap:20px;align-items:center;padding:22px;border-radius:24px;background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid #f5d27a;box-shadow:0 14px 34px rgba(212,161,42,.18);flex-wrap:wrap}
+.cbxstar h3{font-size:28px;margin:4px 0}
+.cbxstarav img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 5px #f5d27a,0 10px 24px rgba(0,0,0,.12)}
+.cbxk{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#b8860b}
+.cbxins{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cbxins>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:4px;box-shadow:var(--sh)}
+.cbxins small{color:var(--mute);font-weight:700}
+.cbxmis{cursor:pointer;align-items:flex-start}
+.cbxmis input{width:22px;height:22px;margin-top:2px;accent-color:var(--pri);flex:none}
+.cbxmis.done b{text-decoration:line-through;opacity:.6}
+.cbxtag{font-style:normal;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:99px;margin-right:4px;background:#e0e7ff;color:#3730a3}
+.cbxtag.rem{background:#fde6ea;color:#be123c}.cbxtag.pre{background:#dcf5e6;color:#15803d}.cbxtag.own{background:#fff4d6;color:#9a6200}
+.cbxmark{max-width:110px;min-height:40px}
+.cbxsk{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.cbxsk>div{display:grid;grid-template-columns:minmax(120px,190px) 1fr 52px;gap:10px;align-items:center;font-weight:800}
+.cbxsk .bar{height:12px;border-radius:99px;background:var(--soft,#eef2f7);overflow:hidden;display:block}
+.cbxsk .bar i{display:block;height:100%;border-radius:99px}
+.cbxnf{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;padding:0 14px 14px}
+.cbxnf label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
+.cbxhwb{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:12px 16px;border-radius:16px;background:#fff7e0;border:1px solid #f5d27a;color:#6b4a00}
+.cbxhw .row{flex:none}
+/* seasonal themes: keep the bee and identity, change the mood */
+#cbxSeason{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#cbxSeason i{position:absolute;top:-40px;left:var(--x);font-style:normal;font-size:20px;opacity:.55;animation:szFall var(--t) linear var(--d) infinite}
+@keyframes szFall{to{transform:translateY(110vh) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){#cbxSeason{display:none}}
+.cbxszb{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px;padding:12px 18px;border-radius:18px;font-weight:900;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--sz1,#0f7a80),color-mix(in srgb,var(--sz1,#0f7a80) 60%,#000));box-shadow:0 10px 26px color-mix(in srgb,var(--sz1,#0f7a80) 30%,transparent)}
+.cbxszb b{letter-spacing:.02em}
+body.sz-ramadan .hhero,body.sz-eid .hhero,body.sz-founding .hhero,body.sz-national .hhero,body.sz-winter .hhero{background:linear-gradient(135deg,color-mix(in srgb,var(--sz1) 92%,#000),color-mix(in srgb,var(--sz1) 60%,#0b1530))!important;color:#fff}
+body.sz-ramadan .hhero h1,body.sz-eid .hhero h1,body.sz-founding .hhero h1,body.sz-national .hhero h1,body.sz-winter .hhero h1{color:#fff}
+body.sz-ramadan .hhero p,body.sz-eid .hhero p,body.sz-founding .hhero p,body.sz-national .hhero p,body.sz-winter .hhero p{color:rgba(255,255,255,.85)}
+body.sz-ramadan .top,body.sz-eid .top,body.sz-national .top,body.sz-founding .top{box-shadow:inset 0 -3px 0 var(--sz2)}
+.cbxbar .seg button{white-space:nowrap}
+body.sz-ramadan .hhero,body.sz-eid .hhero,body.sz-founding .hhero,body.sz-national .hhero,body.sz-winter .hhero{border-radius:26px;padding-bottom:22px}
+.cbxmis>span{display:grid;gap:2px}
+@media(max-width:560px){.cbxbar .seg{flex:1 1 100%}.cbxbar .seg button{flex:1;font-size:13px;padding:8px 6px}.cbxsort{max-width:none;flex:1}.cbxqa .iconbtn{width:34px;height:34px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -1054,7 +1129,7 @@ const behOf=(d,sid)=>{const b=(d.beh||{})[sid]||{};return BK.reduce((m,k)=>m+(b[
 const ATT_L={P:'Present',L:'Late',A:'Absent'};
 const CC=['#3b5bdb','#0f9488','#7048e8','#1c7ed6','#d9480f','#2b8a3e'];
 
-const S={db:null,dl:null,status:'loading',classes:{},order:[],cid:LS.get('ch.cid'),view:({classroom:'class',reports:'reports','year-plan':'plan',setup:'roster'})[location.hash.slice(1)]||LS.get('ch.view')||'class',date:openDate(),wpop:null,lastToday:today(),
+const S={db:null,dl:null,status:'loading',classes:{},order:[],cid:LS.get('ch.cid'),view:({teach:'hub',classroom:'class',reports:'reports','year-plan':'plan',setup:'roster'})[location.hash.slice(1)]||LS.get('ch.view')||'class',date:openDate(),wpop:null,lastToday:today(),
   days:{},notes:{},quizzes:{},dr:LS.get('ch.dr')||'week',settings:{school:'Al-Ekhaa International School',teacher:'Amr Elshawa',subject:'English',year:'2026/2027',outAlert:5,goal:2,lang:'en',langV:2},
   gate:true,pinIn:'',pinErr:false,me:null,meChecked:false,desk:null,install:'unavailable',mode:'pts',selMode:false,sel:new Set(),modal:null,readOnly:false,confirm:null,sound:LS.get('ch.snd')!=='0',bump:null,burst:null,filter:'all',hwPending:false};
 
@@ -1322,7 +1397,7 @@ function render(){
   const keep={};document.querySelectorAll('[data-keep]').forEach(e=>{keep[e.dataset.keep]=e.scrollTop});
   document.body.style.setProperty('--cc',classColor(S.cid));
   setH($('#classes'),S.order.map(id=>`<button data-act="cls" data-v="${esc(id)}" class="${id===S.cid?'on':''}" aria-pressed="${id===S.cid}"><i style="background:${classColor(id)}"></i>${esc(S.classes[id].name)}</button>`).join(''));
-  setH($('#nav'),[['home','Home','home'],['class','Classroom','grid'],['dash','Dashboard','pie'],['quiz','Quiz','bolt'],['priv','Private','users'],['reports','Reports','file'],['plan','Year plan','book'],['roster','Setup','cog']].map(([v,l,i])=>`<button data-act="view" data-v="${v}" class="${S.view===v?'on':''}">${ic(i,18)}${l}</button>`).join(''));
+  setH($('#nav'),[['home','Home','home'],['class','Classroom','grid'],['dash','Dashboard','pie'],['quiz','Quiz','bolt'],['hub','Teach','star'],['priv','Private','users'],['reports','Reports','file'],['plan','Year plan','book'],['roster','Setup','cog']].map(([v,l,i])=>`<button data-act="view" data-v="${v}" class="${S.view===v?'on':''}">${ic(i,18)}${l}</button>`).join(''));
   document.body.classList.toggle('onhome',S.view==='home');
   setH($('#snd'),ic(S.sound?'snd':'mute',20));
   const key=[S.view,S.cid,S.view==='class'?S.date:weekStart(S.date),S.status,S.filter,S.dr,S.qe?1:0].join('|'),fresh=key!==S.lastKey,viewChanged=S.view!==S.lastView;
@@ -2504,7 +2579,7 @@ Object.assign(A,{
   qSave(){const q=S.qe;const qs=q.qs.map(x=>({q:x.q.trim(),o:x.o.map(o=>o.trim()),a:x.a,t:+x.t||20,e:String(x.e||'').trim()})).filter(x=>x.q&&x.o.filter(Boolean).length>=2);
     for(const x of qs){if(!x.o[x.a]){toast('Each question needs its correct answer filled in');return}}
     if(!qs.length){toast('Add at least one question with two answers');return}
-    const id=q.id||('q'+Date.now().toString(36));const rec={title:q.title.trim()||'Untitled quiz',grade:String(q.grade||'').trim(),qs,updated:Date.now()};
+    const id=q.id||('q'+Date.now().toString(36));const rec={title:q.title.trim()||'Untitled quiz',grade:String(q.grade||'').trim(),qs,updated:Date.now()};if(Array.isArray(q.cls)&&q.cls.length)rec.cls=q.cls.slice();if(+q.tries>1)rec.tries=+q.tries;['wk','sent','hw'].forEach(k=>{if(q[k]!=null)rec[k]=q[k]});if(q.nafs){rec.nafs=true;['sk','learn','ex'].forEach(k=>{if(q[k])rec[k]=String(q[k])});if(+q.tm)rec.tm=+q.tm}
     const old=S.quizzes[id];if(old&&old.last){rec.last=old.last;rec.lastCls=old.lastCls}
     S.quizzes[id]=rec;queue('quizzes/'+id,()=>S.quizzes[id]);S.qe=null;S.lastKey=null;render();toast('Quiz saved')},
   qDel(v){if(S.confirm!=='q'+v){S.confirm='q'+v;render();return}S.confirm=null;delete S.quizzes[v];dirty.delete('quizzes/'+v);S.db.doc('quizzes/'+v).delete().catch(()=>{});if(S.raw&&S.uid)S.raw.doc('pub/'+S.uid+'_'+v).delete().catch(()=>{});render();toast('Quiz deleted')},
@@ -2627,7 +2702,7 @@ function qResModal(){const qid=S.modal.qid,q=S.quizzes[qid];if(!q)return '';if(S
     body=`<div class="cksum">${qRing(rows.length,st.length)}<div class="cktxt"><b>${rows.length} of ${st.length} finished</b><span class="foot">${miss.length?`${miss.length} student${miss.length>1?'s have':' has'} not finished yet`:st.length?'Everyone has finished 🎉':'Add students to this class in Setup'}</span>
       <div class="row" style="margin-top:8px">${miss.length?`<button class="btn cc" data-act="qRemind">${ic('copy',18)}Copy reminder for WhatsApp</button>`:''}<button class="btn" data-act="qShare" data-v="${esc(qid)}">${ic('link',18)}Student link</button></div></div></div>
     ${hwNote}
-    <div class="ckcols"><section class="ckcol ok"><h4>${ic('check',18)} Finished <span>${rows.length}</span></h4>${rows.length?rows.map(r=>`<button class="ckrow" data-act="qRev" data-v="${r.i}">${avImg(r.s.name,'')}<span class="ckn"><b>${esc(r.s.name)}</b><small>${qTm(r.t)}${r.tries>1?` · ${r.tries} tries, first counted`:''}</small></span><span class="pill" style="background:${qBand(r.p)[3]};color:${qBand(r.p)[2]}">${r.sc}/${N}</span></button>`).join(''):'<p class="foot ckempty">Nobody has finished yet.</p>'}</section>
+    <div class="ckcols"><section class="ckcol ok"><h4>${ic('check',18)} Finished <span>${rows.length}</span></h4>${rows.length?rows.map(r=>`<button class="ckrow" data-act="qRev" data-v="${r.i}">${avImg(r.s.name,'')}<span class="ckn"><b>${esc(r.s.name)}</b><small>${qTm(r.t)}${r.tries>1?` · ${r.tries} tries, ${r.allowed>1?'best of '+Math.min(r.tries,r.allowed)+' counted':'first counted'}`:''}</small></span><span class="pill" style="background:${qBand(r.p)[3]};color:${qBand(r.p)[2]}">${r.sc}/${N}</span></button>`).join(''):'<p class="foot ckempty">Nobody has finished yet.</p>'}</section>
       <section class="ckcol no"><h4>${ic('clock',18)} Not finished <span>${miss.length}</span></h4>${miss.length?miss.map(s=>`<div class="ckrow">${avImg(s.name,'')}<span class="ckn"><b>${esc(s.name)}</b><small>Missing</small></span><span class="ckmiss">–</span></div>`).join(''):'<p class="foot ckempty">Everyone has finished.</p>'}</section></div>
     ${all.length?`<h4 class="qrh">Every submission (${all.length}) · tap one to see the answers</h4>${qSubRows(qid,all.slice().sort((a,b)=>b.t-a.t),[])}`:''}
     ${un.length?`<div class="qrwarn"><b>${ic('alert',18)} ${un.length} name${un.length>1?'s':''} to check</b><span class="foot">ClassBuzz could not be sure who this is. Choose the student.</span>${un.map(r=>`<div class="qrun"><span><b>${esc(r.n)}</b><small>${esc(r.c||'no class')} · ${r.sc}/${N}</small></span><select class="in ed" data-qlink="${r.i}"><option value="">Choose student…</option>${st.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select><button class="ib del ed" data-act="qResRm" data-v="${r.i}" aria-label="Remove">${ic('x',18)}</button></div>`).join('')}</div>`:''}
@@ -2768,13 +2843,13 @@ const pvList=()=>Object.values(S.priv).filter(p=>p&&p.id).sort((a,b)=>String(a.n
 const pvSave=pid=>{const p=S.priv[pid];if(!p)return;p.updated=Date.now();queue('priv/'+pid,()=>S.priv[pid])};
 /* what the student did: finished quizzes and homework ticks, sent from his page */
 function pvQuizRes(p,qid){const q=S.quizzes[qid],L=(p.got||[]).filter(g=>g.k==='quiz'&&g.q===qid).sort((a,b)=>a.t-b.t);if(!L.length)return null;
-  const r=L[0],N=q?q.qs.length:String(r.a||'').length,sc=q?q.qs.reduce((m,x,k)=>m+(String(r.a||'')[k]===String(x.a)?1:0),0):0;return {sc,N,t:r.t,a:r.a,tries:L.length}}
+  const K=Math.min(3,Math.max(1,+(q&&q.tries)||1)),scOf=g=>q?q.qs.reduce((m,x,k)=>m+(String(g.a||'')[k]===String(x.a)?1:0),0):0;let r=L[0];L.slice(0,K).forEach(g=>{if(scOf(g)>scOf(r))r=g});const N=q?q.qs.length:String(r.a||'').length,sc=scOf(r);return {sc,N,t:r.t,a:r.a,tries:L.length,allowed:K}}
 function pvTaskSt(p,t){const L=(p.got||[]).filter(g=>g.k==='done'&&g.h===t.id).sort((a,b)=>a.t-b.t),last=L[L.length-1];
   if(last&&last.v){const on=L.filter(g=>g.v).pop();return iso(new Date(on.t))<=t.due?['D','On time',on.t]:['L','Late',on.t]}
   return today()>t.due?['M','Missing']:['W','To do']}
 const PVC={D:'p-g',L:'p-a',M:'p-r',W:''};
 function pvPub(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw||!S.uid||S.readOnly)return Promise.resolve();
-  const qz=(p.qz||[]).filter(id=>S.quizzes[id]).map(id=>{const q=S.quizzes[id];return {id,title:String(q.title||'Quiz'),qs:(q.qs||[]).map(x=>({q:x.q,o:x.o,a:x.a,e:x.e||''}))}});
+  const qz=(p.qz||[]).filter(id=>S.quizzes[id]).map(id=>{const q=S.quizzes[id];return {id,title:String(q.title||'Quiz'),tries:Math.min(3,Math.max(1,+q.tries||1)),qs:(q.qs||[]).map(x=>({q:x.q,o:x.o,a:x.a,e:x.e||''}))}});
   return S.raw.doc('pv/'+p.code).set({owner:S.uid,teacher:String(S.settings.teacher||(S.me&&S.me.name)||'Your teacher'),name:p.name,tasks:p.tasks||[],notes:p.notes||[],cm:p.cm||[],qz,
     got:(p.got||[]).map(g=>({id:g.id,k:g.k,q:g.q||'',h:g.h||'',v:!!g.v,a:g.a||'',t:g.t})),t:Date.now()}).catch(()=>{})}
 function pvWatch(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw)return;const w=S.pvW[pid];if(w&&w.code===p.code)return;if(w)try{w.u()}catch(e){}
@@ -2801,7 +2876,7 @@ function pvDetail(p){const x=pvStats(p),D=t=>fmt(t,{weekday:'short',day:'numeric
     ${tasks.length?`<ul class="pvlist">${tasks.map(t=>{const st=pvTaskSt(p,t);return `<li><span><b>${esc(t.title)}</b><small>Due ${D(t.due)}${st[2]?` · ticked ${tm(st[2])}`:''}${t.body?` · ${esc(t.body.slice(0,80))}`:''}</small></span><span class="pill ${PVC[st[0]]}">${st[1]}</span><button class="ib del ed" data-act="pvTaskRm" data-v="${esc(p.id)}|${esc(t.id)}" aria-label="Delete ${esc(t.title)}">${ic('x',16)}</button></li>`}).join('')}</ul>`:'<p class="foot">No homework set yet. He ticks each task on his page when it is done; it counts as on time if he ticks it by the end of the due day.</p>'}</div>
   <div class="panel"><h3>${ic('bolt',20)} Quizzes</h3>
     ${free.length?`<div class="row ed"><select class="in" id="pvqs" aria-label="Quiz">${free.map(q=>`<option value="${esc(q.id)}">${esc(q.title||'Untitled quiz')} (${(q.qs||[]).length} questions)</option>`).join('')}</select><button class="btn pri" data-act="pvQzAdd" data-v="${esc(p.id)}">${ic('plus',18)}Give him this quiz</button></div>`:`<p class="foot">${qList().length?'He already has all your quizzes.':'Make a quiz in the Quiz tab first, then give it to him here.'}</p>`}
-    ${qz.length?`<ul class="pvlist">${qz.map(id=>{const q=S.quizzes[id],r=pvQuizRes(p,id);return `<li><span><b>${esc(q.title||'Quiz')}</b><small>${r?`Done ${tm(r.t)}${r.tries>1?` · ${r.tries} tries, first one counted`:''}`:'Not done yet'}</small></span>${r?`<button class="pill ${r.sc/r.N>=.8?'p-g':r.sc/r.N>=.5?'p-a':'p-r'}" style="border:0;cursor:pointer" data-act="pvRev" data-v="${esc(p.id)}|${esc(id)}" title="See his answers">${r.sc}/${r.N} · Answers</button>`:'<span class="pill">–</span>'}<button class="ib" data-act="pvQzLink" data-v="${esc(p.id)}|${esc(id)}" aria-label="Copy quiz link" title="Copy a link to this quiz for WhatsApp">${ic('link',16)}</button><button class="ib del ed" data-act="pvQzRm" data-v="${esc(p.id)}|${esc(id)}" aria-label="Take ${esc(q.title)} away">${ic('x',16)}</button></li>`}).join('')}</ul>`:''}</div>
+    ${qz.length?`<ul class="pvlist">${qz.map(id=>{const q=S.quizzes[id],r=pvQuizRes(p,id);return `<li><span><b>${esc(q.title||'Quiz')}</b><small>${r?`Done ${tm(r.t)}${r.tries>1?` · ${r.tries} tries, ${r.allowed>1?'best one counted':'first one counted'}`:''}`:'Not done yet'}</small></span>${r?`<button class="pill ${r.sc/r.N>=.8?'p-g':r.sc/r.N>=.5?'p-a':'p-r'}" style="border:0;cursor:pointer" data-act="pvRev" data-v="${esc(p.id)}|${esc(id)}" title="See his answers">${r.sc}/${r.N} · Answers</button>`:'<span class="pill">–</span>'}<button class="ib" data-act="pvQzLink" data-v="${esc(p.id)}|${esc(id)}" aria-label="Copy quiz link" title="Copy a link to this quiz for WhatsApp">${ic('link',16)}</button><button class="ib del ed" data-act="pvQzRm" data-v="${esc(p.id)}|${esc(id)}" aria-label="Take ${esc(q.title)} away">${ic('x',16)}</button></li>`}).join('')}</ul>`:''}</div>
   <div class="panel"><h3>${ic('note',20)} Notes and materials</h3>
     <div class="pvform ed"><input class="in" id="pvnt" placeholder="Title, e.g. Lesson 3: Past simple"><textarea class="in" id="pvnb" placeholder="Notes for him"></textarea><div class="row"><input class="in" id="pvnl" type="url" placeholder="Link (optional): a file, video or document"><button class="btn pri" data-act="pvNoteAdd" data-v="${esc(p.id)}">${ic('plus',18)}Add</button></div></div>
     ${(p.notes||[]).length?`<ul class="pvlist">${p.notes.slice().reverse().map(n=>`<li><span><b>${esc(n.title)}</b><small>${fmt(iso(new Date(n.t)))}${n.link?` · <a href="${esc(n.link)}" target="_blank" rel="noopener">open link</a>`:''}${n.body?` · ${esc(n.body.slice(0,90))}`:''}</small></span><button class="ib del ed" data-act="pvNoteRm" data-v="${esc(p.id)}|${esc(n.id)}" aria-label="Delete ${esc(n.title)}">${ic('x',16)}</button></li>`).join('')}</ul>`:''}</div>
@@ -3020,8 +3095,282 @@ render();
     soon();
   },dbErr);
 })();
+Object.assign(IC,{search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>'});
+/* ===================== ClassBuzz extras (Dec 2026): quiz targeting & tries, tidy quiz list, picture reports,
+   duty alerts, seasonal themes, Star of the Week, homework, final exams, weekly missions, NAFS tracker ===================== */
+window.__cb={S,A,get render(){return render}};
+S.hub=S.hub||{finals:{},hwk:{},mis:{},nafs:{}};
+const CBX_MON=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const qClsOf=q=>{if(!q)return [];if(Array.isArray(q.cls)&&q.cls.some(c=>S.classes[c]))return q.cls.filter(c=>S.classes[c]);
+  const g=+q.grade||0;return S.order.filter(c=>S.classes[c]&&!isPriv(S.classes[c])&&(!g||gradeNum(S.classes[c].name)===g))};
+const qTries=q=>Math.min(3,Math.max(1,+(q&&q.tries)||1));
+/* ---------- results: strict class + tries (best of the allowed tries) + which week the marks count for ---------- */
+const _qresRows=qresRows;
+S.qOff={};
+qresRows=function(qid){const q=S.quizzes[qid];const R=_qresRows(qid);if(!q)return R;
+  const T=qClsOf(q),strict=Array.isArray(q.cls)&&q.cls.length>0,raw=(S.qres[qid]&&S.qres[qid].rows)||[],off=[];
+  const fix=R.map(r=>{const src=raw[r.i]||{};if(!strict||src.cid)return r;
+    if(r.cid&&!T.includes(r.cid)){if(cidByName(r.c)){off.push(r);return null}
+      const hits=T.map(id=>[id,matchStu(r.n,id)]).filter(x=>x[1]);return hits.length===1?Object.assign({},r,{cid:hits[0][0],sid:hits[0][1]}):Object.assign({},r,{cid:null,sid:null})}
+    return r}).filter(Boolean);
+  S.qOff[qid]=off;
+  const k=qTries(q),by={},out=[];fix.forEach(r=>{if(r.cid&&r.sid)(by[r.cid+'/'+r.sid]=by[r.cid+'/'+r.sid]||[]).push(r);else out.push(r)});
+  for(const key in by){const L=by[key].sort((a,b)=>a.t-b.t),use=L.slice(0,k);let best=use[0];if(k>1)use.forEach(r=>{if(r.sc>best.sc)best=r});out.push(Object.assign({},best,{att:L.length,allowed:k}))}
+  const ws=q.sent&&q.wk?addDays(weekStart(q.sent),q.wk==='next'?7:0):null;
+  return out.map(r=>Object.assign(r,{wk:ws||weekStart(iso(new Date(+r.t||Date.now())))})).sort((a,b)=>a.i-b.i)};
+qResData=(f=>function(qid,cid){const D=f(qid,cid);D.rows.forEach(r=>{if(r.att)r.tries=r.att});D.off=(S.qOff[qid]||[]);return D})(qResData);
+/* ---------- quiz settings inside the quiz editor ---------- */
+function cbxQSet(q){const C=S.order.filter(c=>S.classes[c]&&!isPriv(S.classes[c])),g=+q.grade||0;
+  const sel=Array.isArray(q.cls)&&q.cls.length?q.cls:C.filter(c=>!g||gradeNum(S.classes[c].name)===g);
+  return `<div class="panel cbxset" style="margin-top:12px"><h3 style="margin:0 0 4px">Who can take this quiz</h3><p class="foot" style="margin:0 0 10px">Students choose only from these classes on the quiz link. Answers from other classes are not counted.</p>
+  <div class="cbxchips">${C.map(c=>`<label class="cbxchip${sel.includes(c)?' on':''}"><input type="checkbox" data-qcls="${esc(c)}" ${sel.includes(c)?'checked':''}><i style="background:${classColor(c)}"></i>${esc(S.classes[c].name)}</label>`).join('')}</div>
+  <div class="row" style="margin-top:14px;align-items:center;gap:10px"><b>Tries for each student</b><div class="seg">${[1,2,3].map(n=>`<button class="${qTries(q)===n?'on p':''}" data-act="cbxTries" data-v="${n}">${n===1?'1 try':n+' tries'}</button>`).join('')}</div><span class="foot">${qTries(q)>1?'The best mark counts.':'Only the first try counts.'}</span></div></div>`}
+const _qEditor=quizEditor;
+quizEditor=function(){const h=_qEditor(),q=S.qe;if(!q)return h;const i=h.indexOf('<details class="panel qbulk"');return i<0?h+cbxQSet(q):h.slice(0,i)+cbxQSet(q)+h.slice(i)};
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.qcls==null||!S.qe)return;
+  const C=S.order.filter(c=>S.classes[c]&&!isPriv(S.classes[c])),g=+S.qe.grade||0;let cur=Array.isArray(S.qe.cls)&&S.qe.cls.length?S.qe.cls.slice():C.filter(c=>!g||gradeNum(S.classes[c].name)===g);
+  cur=cur.filter(c=>c!==t.dataset.qcls);if(t.checked)cur.push(t.dataset.qcls);if(!cur.length){toast('Choose at least one class');render();return}S.qe.cls=cur;render()});
+/* ---------- tidy quiz list: search, class filter, sort, units as folders ---------- */
+const cbxUnit=q=>{const m=String(q.title||'').match(/\bunit\s*(\d+)/i);return m?'Unit '+m[1]:/nafs|نافس/i.test(q.title||'')?'NAFS':/final/i.test(q.title||'')?'Final exam':'Other quizzes'};
+const _quizView=quizView;
+quizView=function(){const h=_quizView(),tab=S.qTab||'list',mark='<div class="sec"><div><h2>My quizzes</h2>',i=h.indexOf(mark);if(tab!=='list'||i<0)return h;
+  const F=S.qf||(S.qf={s:'',c:'this',o:'new',open:{}}),ALL=qList(),g=gradeNum(cls()&&cls().name);
+  let L=ALL.filter(q=>F.c==='all'?true:F.c==='grade'?(!q.grade||+q.grade===g):qClsOf(q).includes(S.cid)||(!q.cls&&(!q.grade||+q.grade===g)));
+  const s=F.s.trim().toLowerCase();if(s)L=L.filter(q=>(q.title||'').toLowerCase().includes(s));
+  const SS={};L.forEach(q=>{const A=qresRows(q.id),n=A.length;SS[q.id]={n,avg:n?Math.round(A.reduce((m,r)=>m+r.sc/Math.max(1,r.N)*100,0)/n):null}});
+  L.sort(F.o==='az'?(a,b)=>String(a.title).localeCompare(String(b.title),undefined,{numeric:true}):F.o==='most'?(a,b)=>SS[b.id].n-SS[a.id].n:(a,b)=>(b.updated||0)-(a.updated||0));
+  const G={};L.forEach(q=>{(G[cbxUnit(q)]=G[cbxUnit(q)]||[]).push(q)});const keys=Object.keys(G).sort((a,b)=>{const n=x=>{const m=x.match(/\d+/);return m?+m[0]:x==='NAFS'?900:x==='Final exam'?950:999};return n(b)-n(a)});
+  const pc=p=>p==null?'':p>=80?'p-g':p>=50?'p-a':'p-r';
+  const card=q=>{const st=SS[q.id],T=qClsOf(q);return `<div class="cbxq"><div class="cbxqm"><b>${esc(q.title||'Untitled quiz')}</b><small>${q.qs.length} Qs · ${T.map(c=>esc(S.classes[c].name)).join(', ')||'No class'}${qTries(q)>1?` · ${qTries(q)} tries`:''}${st.n?` · <b>${st.n}</b> done`:''}</small></div>${st.n?`<span class="pill ${pc(st.avg)}">${st.avg}%</span>`:''}
+    <div class="cbxqa"><button class="iconbtn" data-act="qPlay" data-v="${esc(q.id)}" title="Play live" aria-label="Play live">${ic('play',18)}</button><button class="iconbtn" data-act="qShare" data-v="${esc(q.id)}" title="Send link" aria-label="Send link">${ic('link',18)}</button><button class="iconbtn" data-act="qRes" data-v="${esc(q.id)}" title="Results" aria-label="Results">${ic('chart',18)}</button><button class="iconbtn ed" data-act="qEdit" data-v="${esc(q.id)}" title="Edit" aria-label="Edit">${ic('edit',18)}</button>${S.confirm==='q'+q.id?`<button class="btn ed" style="background:var(--neg);color:#fff;border:0;padding:6px 10px" data-act="qDel" data-v="${esc(q.id)}">Delete?</button>`:`<button class="iconbtn ed" data-act="qDel" data-v="${esc(q.id)}" title="Delete" aria-label="Delete">${ic('trash',18)}</button>`}</div></div>`};
+  const tools=`<div class="cbxbar"><label class="cbxsearch">${ic('search',18)}<input class="in" id="cbx-qs" placeholder="Search quizzes…" value="${esc(F.s)}" autocomplete="off"></label>
+    <div class="seg">${[['this','This class'],['grade','Grade '+(g||'')],['all','All']].map(([k,l])=>`<button class="${F.c===k?'on p':''}" data-act="cbxQF" data-v="c|${k}">${l}</button>`).join('')}</div>
+    <select class="in cbxsort" id="cbx-qo" aria-label="Sort"><option value="new" ${F.o==='new'?'selected':''}>Newest first</option><option value="az" ${F.o==='az'?'selected':''}>A to Z</option><option value="most" ${F.o==='most'?'selected':''}>Most answers</option></select></div>`;
+  const body=L.length?keys.map((k,j)=>{const open=F.open[k]!=null?F.open[k]:(j<2||!!s);return `<details class="cbxfold" ${open?'open':''} data-fold="${esc(k)}"><summary><b>${esc(k)}</b><em>${G[k].length}</em></summary><div class="cbxql">${G[k].map(card).join('')}</div></details>`}).join(''):`<div class="note" style="margin-top:12px"><h3>No quizzes found</h3><p style="margin:0">Try another search or choose <b>All</b>.</p></div>`;
+  return h.slice(0,i)+`<div class="sec"><div><h2>My quizzes</h2><p>${L.length} of ${ALL.length} · grouped by unit · tap a unit to open it</p></div></div>`+tools+body};
+Object.assign(A,{cbxQF(v){const [k,x]=String(v).split('|');S.qf[k]=x;render()},cbxTries(v){if(S.qe){S.qe.tries=+v;render()}}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='cbx-qs'&&S.qf){S.qf.s=t.value;render()}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='cbx-qo'&&S.qf){S.qf.o=t.value;render()}});
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.fold!=null&&S.qf){S.qf.open[t.dataset.fold]=t.open}},true);
+/* ---------- send modal: week choice for Wednesday / Thursday ---------- */
+const _qShareModal=qShareModal;
+qShareModal=function(){const h=_qShareModal(),id=S.modal&&S.modal.qid,q=S.quizzes[id];if(!q)return h;const sent=q.sent||today(),dw=parse(sent).getDay();
+  const ws=weekStart(sent),lab=w=>weekLabel(w)||('week of '+fmt(w));
+  const box=`<div class="cbxwk"><b>${ic('clock',18)} Which week do these marks count for?</b><span class="foot">${dw>=3?'You are sending this on a '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dw]+', so you can count it for this week or the next one.':'Normally the week the student answers.'}</span>
+  <div class="seg">${[['','When answered'],['this','This week ('+esc(lab(ws))+')'],['next','Next week ('+esc(lab(addDays(ws,7)))+')']].map(([k,l])=>`<button class="${(q.wk||'')===k?'on p':''}" data-act="cbxWk" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+  return h.replace('<ol class="qsteps">',box+'<ol class="qsteps">')};
+A.cbxWk=function(v){const id=S.modal&&S.modal.qid,q=S.quizzes[id];if(!q||S.readOnly)return;q.sent=q.sent||today();if(v)q.wk=v;else delete q.wk;queue('quizzes/'+id,()=>S.quizzes[id]);render();toast(v?'Marks will count for '+(v==='next'?'next week':'this week'):'Marks count for the week each student answers')};
+EDIT.add('cbxWk');
+const _qShareA=A.qShare;A.qShare=function(v){const q=S.quizzes[v];if(q&&!q.sent&&!S.readOnly){q.sent=today();queue('quizzes/'+v,()=>S.quizzes[v])}_qShareA(v)};
+/* ---------- results modal: wrong-class answers + picture report for WhatsApp ---------- */
+const _qResModal=qResModal;
+qResModal=function(){let h=_qResModal();const qid=S.modal&&S.modal.qid,q=S.quizzes[qid];if(!q||S.modal.rev!=null)return h;
+  const T=qClsOf(q);if(Array.isArray(q.cls)&&q.cls.length)S.order.filter(c=>!T.includes(c)).forEach(c=>{h=h.replace(new RegExp('<button class="[^"]*" data-act="qResCls" data-v="'+esc(c).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'">[^<]*</button>'),'')});
+  const off=S.qOff[qid]||[],btn=`<button class="btn cc" data-act="cbxPic">${ic('dl',18)}Picture for WhatsApp</button>`;
+  h=h.replace(`<button class="btn" data-act="qShare" data-v="${esc(qid)}">`,btn+`<button class="btn" data-act="qShare" data-v="${esc(qid)}">`);
+  if(off.length)h=h.replace('<div class="rbody">',`<div class="qrwarn" style="margin-top:12px"><b>${ic('alert',18)} ${off.length} answer${off.length>1?'s':''} from a class that was not given this quiz</b><span class="foot">Not counted: ${off.map(r=>esc(r.n)+' ('+esc(r.c||'?')+')').join(', ')}</span></div><div class="rbody">`);
+  return h};
+function cbxPicCanvas(qid,cid){const D=qResData(qid,cid),q=D.q,c=S.classes[cid],done=D.rows,miss=D.miss,W=1080,lineH=58,col=Math.max(done.length,miss.length);
+  const H=Math.max(860,430+col*lineH+150),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0f7a80');g.addColorStop(1,'#0b3a4f');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalAlpha=.07;x.strokeStyle='#fff';x.lineWidth=3;for(let yy=0;yy<H;yy+=90)for(let xx=(yy/90%2)*26;xx<W;xx+=52){x.beginPath();for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;x[k?'lineTo':'moveTo'](xx+26*Math.cos(a),yy+26*Math.sin(a))}x.closePath();x.stroke()}x.globalAlpha=1;
+  const rrect=(X,Y,w,h2,r,f)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h2,r):x.rect(X,Y,w,h2);x.fillStyle=f;x.fill()};
+  x.fillStyle='#ffc23c';x.font='900 30px Nunito, Arial';x.fillText('ClassBuzz · Quiz check',60,82);
+  x.fillStyle='#fff';x.font='900 54px Nunito, Arial';const ttl=String(q.title||'Quiz');x.fillText(ttl.length>34?ttl.slice(0,33)+'…':ttl,60,150);
+  x.font='700 30px Nunito, Arial';x.fillStyle='#d8f3f4';x.fillText(`${c?c.name:''} · ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}`,60,200);
+  const pct=D.st.length?done.length/D.st.length:0;x.lineWidth=22;x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(W-150,140,78,0,Math.PI*2);x.stroke();x.strokeStyle='#4ade80';x.lineCap='round';x.beginPath();x.arc(W-150,140,78,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);x.stroke();
+  x.fillStyle='#fff';x.textAlign='center';x.font='900 40px Nunito, Arial';x.fillText(Math.round(pct*100)+'%',W-150,154);x.textAlign='left';
+  const bx=(X,title,list,colr,bg,mark)=>{rrect(X,250,450,H-370,30,'#fff');rrect(X,250,450,84,30,bg);x.fillStyle=colr;x.font='900 34px Nunito, Arial';x.fillText(`${title} (${list.length})`,X+30,304);
+    x.font='700 30px Nunito, Arial';list.forEach((t,k)=>{const y=380+k*lineH;x.fillStyle=colr;x.beginPath();x.arc(X+40,y-10,13,0,Math.PI*2);x.fill();x.fillStyle='#fff';x.font='900 18px Nunito, Arial';x.textAlign='center';x.fillText(mark,X+40,y-4);x.textAlign='left';
+      x.fillStyle='#18213d';x.font='700 29px Nunito, Arial';let n=String(t);while(x.measureText(n).width>370&&n.length>4)n=n.slice(0,-2);x.fillText(n===String(t)?n:n+'…',X+66,y)});
+    if(!list.length){x.fillStyle='#8a92a6';x.font='700 28px Nunito, Arial';x.fillText(mark==='✓'?'Nobody yet':'Everyone finished! 🎉',X+30,384)}};
+  bx(60,'Finished',done.map(r=>r.s.name),'#15803d','#dcf5e6','✓');bx(570,'Still to finish',miss.map(s=>s.name),'#c2334a','#fde6ea','!');
+  x.fillStyle='#d8f3f4';x.font='700 24px Nunito, Arial';x.fillText('Webmaster: Amr Elshawa · ClassBuzz',60,H-48);return cv}
+A.cbxPic=async function(){const qid=S.modal&&S.modal.qid,cid=S.modal.cid||S.cid;if(!S.quizzes[qid])return;try{await fontsReady()}catch(e){}
+  const cv=cbxPicCanvas(qid,cid),b=await blobOf(cv,'image/png'),name=`${safe(S.classes[cid].name)}_${safe(S.quizzes[qid].title||'Quiz')}_check.png`;
+  try{const f=new File([b],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:S.quizzes[qid].title});return}}catch(e){if(e&&e.name==='AbortError')return}
+  if(S.dl)return saveFile(name,b);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Picture saved')};
+/* ---------- publish quiz: only its classes + tries ---------- */
+qPub=function(id){const q=S.quizzes&&S.quizzes[id];if(!q||!S.raw||!S.uid||S.readOnly)return Promise.resolve();
+  const cl=qClsOf(q).map(c=>S.classes[c].name);
+  return S.raw.doc('pub/'+S.uid+'_'+id).set({owner:S.uid,id,title:String(q.title||'Quiz'),grade:String(q.grade||''),cl,tries:qTries(q),qs:(q.qs||[]).map(x=>({q:x.q,o:x.o,a:x.a,e:x.e||''})),t:Date.now()}).catch(()=>{})};
+/* ================= Teach hub ================= */
+const HUBT=[['star','star','Star of the Week'],['hw','book','Homework'],['mis','bolt','Weekly missions'],['fin','file','Final exams'],['nafs','chart','NAFS · Grade 9'],['duty','clock','My alerts']];
+function hubView(){const t=S.hubT||'star';const c=cls();
+  let h=`<section class="hero qhero cbxhero"><div><p>${esc(c?c.name:'')} · teaching tools</p><h1>Teach hub</h1><p class="qsub">Star of the Week, homework, weekly missions, final exams, NAFS progress and your duty alerts.</p></div></section>
+  <nav class="qtabs" role="tablist">${HUBT.map(([k,i,l])=>`<button role="tab" aria-selected="${t===k}" class="qtab${t===k?' on':''}" data-act="hubT" data-v="${k}">${ic(i,18)}<span>${l}</span></button>`).join('')}</nav>`;
+  return h+(t==='star'?starTab():t==='hw'?hwkTab():t==='mis'?misTab():t==='fin'?finTab():t==='nafs'?nafsTab():dutyTab())}
+A.hubT=function(v){S.hubT=v;render()};
+const _mainView=mainView;mainView=function(){if(S.view==='hub'&&S.status==='ready'&&S.order.length&&cls())return (S.readOnly?`<div class="ro">View only.</div>`:'')+hubView();return _mainView()};
+const HASHX={hub:'teach'};
+/* ---------- Star of the Week ---------- */
+function starData(cid,ws){const st=studsOf(cid);const Q=qList().filter(q=>qClsOf(q).includes(cid));
+  return st.map(s=>{const w=stats(cid,ws,s.id);let qs=0,qn=0;Q.forEach(q=>qresRows(q.id).forEach(r=>{if(r.cid===cid&&r.sid===s.id&&r.wk===ws){qs+=r.sc/Math.max(1,r.N);qn++}}));
+    const qz=qn?Math.round(qs/qn*100):null,score=w.pts*10-w.behN*15+(qz!=null?qz/5:0)-(w.A*5)-(w.hwM*5);return{s,w,qz,score}}).filter(x=>x.w.pres>0||x.qz!=null).sort((a,b)=>b.score-a.score||a.w.behN-b.w.behN||a.s.name.localeCompare(b.s.name))}
+function starTab(){const ws=weekStart(S.date),cid=S.cid,L=starData(cid,ws);const top=L[0];
+  const why=x=>[x.w.pts?`${x.w.pts} points`:'',x.w.behN===0&&x.w.pres?'no behaviour notes':'',x.qz!=null?`quiz ${x.qz}%`:'',x.w.A===0&&x.w.pres?'full attendance':''].filter(Boolean).join(' · ');
+  return `<div class="sec"><div><h2>Star of the Week · ${esc(cls().name)}</h2><p>${esc(weekLabel(ws)||'Week of '+fmt(ws))} · chosen from points, behaviour, quizzes, attendance and homework.</p></div></div>
+  ${top?`<div class="cbxstar"><div class="cbxstarav">${avImg(top.s.name,'')}</div><div><span class="cbxk">⭐ This week’s star</span><h3>${esc(top.s.name)}</h3><p class="foot">${why(top)}</p>
+  <div class="row" style="margin-top:10px"><button class="btn big" style="background:#ffc23c;color:#2a1d00;border:0" data-act="starCert" data-v="${esc(top.s.id)}">${ic('star',20)}Certificate picture</button></div></div></div>
+  <h4 class="qrh">Top 5 · tap a name to make his certificate instead</h4><div class="sublist">${L.slice(0,5).map((x,k)=>`<button class="subrow" data-act="starCert" data-v="${esc(x.s.id)}"><span><b>${k+1}. ${esc(x.s.name)}</b><small>${why(x)||'—'}</small></span>${ic('star',18)}</button>`).join('')}</div>`
+  :`<div class="note"><h3>No records this week yet</h3><p style="margin:0">Record attendance and points in the Classroom. The star appears by itself.</p></div>`}`}
+function certCanvas(name,cname,wl,reason){const W=1600,H=1130,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='#fffaf0';x.fillRect(0,0,W,H);const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0f7a80');g.addColorStop(1,'#0a3d48');
+  x.fillStyle=g;x.fillRect(0,0,W,26);x.fillRect(0,H-26,W,26);x.fillRect(0,0,26,H);x.fillRect(W-26,0,26,H);
+  x.strokeStyle='#d4a12a';x.lineWidth=6;x.strokeRect(54,54,W-108,H-108);x.lineWidth=2;x.strokeRect(72,72,W-144,H-144);
+  [[110,110],[W-110,110],[110,H-110],[W-110,H-110]].forEach(([a,b])=>{x.fillStyle='#d4a12a';x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillRect(-16,-16,32,32);x.restore()});
+  const img=new Image();return new Promise(res=>{img.onload=draw;img.onerror=draw;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BEE.replace('width="96" height="96"','width="200" height="200" xmlns="http://www.w3.org/2000/svg"'));
+  function draw(){try{x.drawImage(img,W/2-80,110,160,160)}catch(e){}
+    x.textAlign='center';x.fillStyle='#0f7a80';x.font='900 30px Nunito, Arial';x.fillText('CLASSBUZZ · '+String(cname).toUpperCase(),W/2,320);
+    x.fillStyle='#b8860b';x.font='italic 900 92px Georgia, "Times New Roman", serif';x.fillText('Star of the Week',W/2,430);
+    x.fillStyle='#5b6478';x.font='600 34px Nunito, Arial';x.fillText('This certificate is proudly presented to',W/2,510);
+    x.fillStyle='#18213d';x.font='900 84px Nunito, Arial';let n=String(name);while(x.measureText(n).width>1250&&n.length>6)n=n.slice(0,-1);x.fillText(n,W/2,620);
+    x.strokeStyle='#d4a12a';x.lineWidth=3;x.beginPath();x.moveTo(W/2-420,650);x.lineTo(W/2+420,650);x.stroke();
+    x.fillStyle='#3d4660';x.font='700 34px Nunito, Arial';x.fillText(reason,W/2,720);x.font='600 30px Nunito, Arial';x.fillStyle='#5b6478';x.fillText(wl,W/2,770);
+    const cx=W/2,cy=890;x.fillStyle='#d4a12a';for(let k=0;k<24;k++){const a=k/24*Math.PI*2;x.beginPath();x.moveTo(cx+Math.cos(a)*92,cy+Math.sin(a)*92);x.lineTo(cx+Math.cos(a+.13)*76,cy+Math.sin(a+.13)*76);x.lineTo(cx+Math.cos(a-.13)*76,cy+Math.sin(a-.13)*76);x.fill()}
+    x.beginPath();x.arc(cx,cy,78,0,Math.PI*2);x.fill();x.fillStyle='#fff6d8';x.beginPath();x.arc(cx,cy,64,0,Math.PI*2);x.fill();
+    x.fillStyle='#d4a12a';x.beginPath();for(let k=0;k<10;k++){const r=k%2?22:52,a=-Math.PI/2+k*Math.PI/5;x[k?'lineTo':'moveTo'](cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath();x.fill();
+    x.textAlign='left';x.fillStyle='#18213d';x.font='800 30px Nunito, Arial';x.fillText('Mr. Amr Elshawa'===((S.settings&&S.settings.teacher)||'')?'Mr. Amr Elshawa':((S.settings&&S.settings.teacher)||'Class teacher'),190,960);
+    x.strokeStyle='#8a92a6';x.lineWidth=2;x.beginPath();x.moveTo(190,915);x.lineTo(560,915);x.stroke();x.font='600 24px Nunito, Arial';x.fillStyle='#8a92a6';x.fillText('Teacher',190,995);
+    x.textAlign='right';x.fillStyle='#18213d';x.font='800 30px Nunito, Arial';x.fillText(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),W-190,960);x.beginPath();x.moveTo(W-560,915);x.lineTo(W-190,915);x.stroke();x.font='600 24px Nunito, Arial';x.fillStyle='#8a92a6';x.fillText('Date',W-190,995);
+    res(cv)}})}
+async function cbxShareCanvas(cv,name,title){const b=await blobOf(cv,'image/png');try{const f=new File([b],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return}}catch(e){if(e&&e.name==='AbortError')return}
+  if(S.dl)return saveFile(name,b);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Picture saved')}
+A.starCert=async function(v){const ws=weekStart(S.date),x=starData(S.cid,ws).find(r=>r.s.id===v)||{s:studsOf(S.cid).find(s=>s.id===v),w:{pts:0,behN:0}};if(!x||!x.s)return;try{await fontsReady()}catch(e){}
+  const reason=x.w&&x.w.pts?`For outstanding effort and ${x.w.pts} points earned this week`:'For outstanding effort and great behaviour this week';
+  const cv=await certCanvas(x.s.name,cls().name,weekLabel(ws)||'Week of '+fmt(ws,{day:'numeric',month:'long',year:'numeric'}),reason);cbxShareCanvas(cv,`Star_of_the_Week_${safe(x.s.name)}.png`,'Star of the Week')};
+/* ---------- general homework (not only quizzes) ---------- */
+const hwkList=cid=>Object.entries(S.hub.hwk||{}).map(([id,x])=>({id,...x})).filter(x=>!cid||(x.cls||[]).includes(cid)).sort((a,b)=>String(b.due).localeCompare(String(a.due)));
+function hwkTab(){const L=hwkList(S.cid),C=S.order.filter(c=>S.classes[c]&&!isPriv(S.classes[c])),t=today();
+  return `<div class="sec"><div><h2>Homework · ${esc(cls().name)}</h2><p>Set homework for one class or several. On the due day it shows in the Classroom, ready for the homework check.</p></div></div>
+  <div class="panel ed"><div class="row" style="align-items:end"><label class="f" style="flex:3 1 260px">Homework<input class="in" id="hwk-t" placeholder="e.g. Workbook p. 42, exercises 1–3"></label><label class="f" style="flex:1 1 150px">Due<input class="in" type="date" id="hwk-d" value="${nextSchool()}"></label></div>
+  <label class="f">Details (optional)<input class="in" id="hwk-n" placeholder="Any notes for students"></label>
+  <div class="cbxchips">${C.map(c=>`<label class="cbxchip${c===S.cid?' on':''}"><input type="checkbox" data-hwkc="${esc(c)}" ${c===S.cid?'checked':''}><i style="background:${classColor(c)}"></i>${esc(S.classes[c].name)}</label>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn pri big" data-act="hwkAdd">${ic('plus',20)}Set homework</button></div></div>
+  ${L.length?`<div class="sublist" style="margin-top:14px">${L.map(x=>`<div class="subrow cbxhw"><span><b>${esc(x.t)}</b><small>Due ${fmt(x.due,{weekday:'short',day:'numeric',month:'short'})}${x.due<t?' · finished':x.due===t?' · <b>due today</b>':''} · ${(x.cls||[]).filter(c=>S.classes[c]).map(c=>esc(S.classes[c].name)).join(', ')}${x.n?' · '+esc(x.n):''}</small></span><span class="row" style="gap:6px"><button class="iconbtn" data-act="hwkCopy" data-v="${esc(x.id)}" title="Copy for WhatsApp" aria-label="Copy for WhatsApp">${ic('copy',18)}</button><button class="iconbtn ed" data-act="hwkRm" data-v="${esc(x.id)}" title="Delete" aria-label="Delete">${ic('trash',18)}</button></span></div>`).join('')}</div>`:'<p class="foot" style="margin-top:14px">No homework set for this class yet.</p>'}`}
+Object.assign(A,{hwkAdd(){const t=($('#hwk-t')||{}).value||'',d=($('#hwk-d')||{}).value||'',n=($('#hwk-n')||{}).value||'';const C=[...document.querySelectorAll('[data-hwkc]')].filter(x=>x.checked).map(x=>x.dataset.hwkc);
+    if(!t.trim())return toast('Write the homework first');if(!/^\d{4}-\d\d-\d\d$/.test(d))return toast('Choose the due date');if(!C.length)return toast('Choose at least one class');
+    const id='h'+Date.now().toString(36);S.hub.hwk[id]={t:t.trim().slice(0,300),n:n.trim().slice(0,300),due:d,cls:C,made:Date.now()};queue('hwk/'+id,()=>S.hub.hwk[id]);
+    C.forEach(cid=>{const k=dayKey(cid,d),dd=Object.assign(blankDay(cid,d),clone(S.days[k]||{}));if(!dd.hwSet){dd.hwSet=true;S.days[k]=dd;queue('days/'+k,()=>S.days[k])}});render();toast('Homework set')},
+  hwkRm(v){if(!S.hub.hwk[v])return;delete S.hub.hwk[v];dirty.delete('hwk/'+v);S.db.doc('hwk/'+v).delete().catch(()=>{});render();toast('Homework deleted')},
+  hwkCopy(v){const x=S.hub.hwk[v];if(!x)return;cbCopy(`📚 Homework · ${(x.cls||[]).filter(c=>S.classes[c]).map(c=>S.classes[c].name).join(', ')}\n${x.t}${x.n?'\n'+x.n:''}\nDue: ${fmt(x.due,{weekday:'long',day:'numeric',month:'long'})}`,'Homework copied. Paste it in WhatsApp.')}});
+['hwkAdd','hwkRm'].forEach(k=>EDIT.add(k));
+/* ---------- weekly missions: revision / remedial from the curriculum map + quiz results ---------- */
+function weakSkills(cid,ws){const out=[];qList().filter(q=>qClsOf(q).includes(cid)).forEach(q=>{const D=qResData(q.id,cid);if(!D.rows.length)return;
+  if(D.avg!=null&&D.avg<70)out.push({q,avg:D.avg,low:D.rows.filter(r=>r.p<50).map(r=>r.s)});});return out.sort((a,b)=>a.avg-b.avg)}
+function misTab(){const ws=weekStart(S.date),nx=addDays(ws,7),cid=S.cid,now=planFor(cid,ws),next=planFor(cid,nx),W=weakSkills(cid,ws),key=cid+'_'+ws,M=S.hub.mis[key]||{};
+  const auto=[];if(now)auto.push(['rev',`Revision: ${unitShort(now.text)}`,'Quick recap quiz + vocabulary review of this week’s unit.']);
+  W.slice(0,3).forEach(w=>auto.push(['rem',`Remedial: ${w.q.title}`,`Class average ${w.avg}%. Reteach the hardest questions${w.low.length?` · support group: ${w.low.slice(0,6).map(s=>first(s.name)).join(', ')}`:''}.`]));
+  if(next)auto.push(['pre',`Get ready: ${unitShort(next.text)}`,'Pre-teach key words and the reading focus for next week.']);
+  const items=[...auto.map((a,k)=>({id:'a'+k,kind:a[0],t:a[1],d:a[2]})),...(M.extra||[])];
+  return `<div class="sec"><div><h2>Weekly missions · ${esc(cls().name)}</h2><p>${esc(weekLabel(ws)||'Week of '+fmt(ws))} · built from the curriculum map and your quiz results. Tick each mission when it is done.</p></div></div>
+  <div class="cbxins"><div><span class="cbxk">This week</span><b>${now?esc(now.text):'No curriculum-map entry'}</b>${now?`<small>${esc(now.type)}</small>`:''}</div><div><span class="cbxk">Next week · plan ahead</span><b>${next?esc(next.text):'—'}</b>${next?`<small>${esc(next.type)}</small>`:''}</div>
+  <div><span class="cbxk">Insight</span><b>${W.length?`Weakest: ${esc(W[0].q.title)} (${W[0].avg}%)`:'No weak quiz this term so far'}</b><small>${W.length?'Plan a remedial slot before moving on.':'Keep the pace and use a short revision quiz.'}</small></div></div>
+  <div class="sublist" style="margin-top:14px">${items.map(x=>`<label class="subrow cbxmis ${M[x.id]?'done':''}"><input type="checkbox" class="ed" data-mis="${esc(key)}|${esc(x.id)}" ${M[x.id]?'checked':''}><span><b><em class="cbxtag ${x.kind}">${{rev:'Revision',rem:'Remedial',pre:'Prepare',own:'Mission'}[x.kind]||'Mission'}</em> ${esc(x.t)}</b><small>${esc(x.d||'')}</small></span></label>`).join('')}</div>
+  <div class="panel ed" style="margin-top:12px"><div class="row" style="align-items:end"><label class="f" style="flex:1">Add your own mission<input class="in" id="mis-t" placeholder="e.g. Peer reading for the support group"></label><button class="btn pri" data-act="misAdd">${ic('plus',18)}Add</button></div></div>`}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.mis==null||S.readOnly)return;const [key,id]=pvSplit(t.dataset.mis);const M=S.hub.mis[key]=S.hub.mis[key]||{};if(t.checked)M[id]=Date.now();else delete M[id];queue('missions/'+key,()=>S.hub.mis[key]);render()});
+A.misAdd=function(){const t=(($('#mis-t')||{}).value||'').trim();if(!t)return toast('Write the mission first');const key=S.cid+'_'+weekStart(S.date),M=S.hub.mis[key]=S.hub.mis[key]||{};M.extra=M.extra||[];M.extra.push({id:'o'+Date.now().toString(36),kind:'own',t:t.slice(0,200)});queue('missions/'+key,()=>S.hub.mis[key]);render()};EDIT.add('misAdd');
+/* ---------- final exams record ---------- */
+function finTab(){const cid=S.cid,F=S.hub.finals[cid]||{list:[]},st=studsOf(cid),ex=F.list||[],cur=ex.find(e=>e.id===S.finE)||ex[ex.length-1];
+  return `<div class="sec"><div><h2>Final exams · ${esc(cls().name)}</h2><p>Record each student’s final exam mark. Saved for the class and ready to print or export.</p></div></div>
+  <div class="panel ed"><div class="row" style="align-items:end"><label class="f" style="flex:2 1 220px">Exam name<input class="in" id="fin-n" placeholder="e.g. Term 1 final exam"></label><label class="f" style="flex:1 1 110px">Out of<input class="in" id="fin-m" inputmode="numeric" value="40"></label><button class="btn pri" data-act="finNew">${ic('plus',18)}New exam</button></div></div>
+  ${ex.length?`<div class="seg" style="margin-top:12px">${ex.map(e=>`<button class="${cur&&cur.id===e.id?'on p':''}" data-act="finSel" data-v="${esc(e.id)}">${esc(e.n)}</button>`).join('')}</div>`:''}
+  ${cur?(()=>{const M=cur.m||{},vals=st.map(s=>M[s.id]).filter(v=>v!=null&&v!==''),avg=vals.length?Math.round(vals.reduce((a,b)=>a+ +b,0)/vals.length*10)/10:null;
+    return `<div class="kpis" style="margin-top:12px"><div class="kpi" style="--kc:#3b5bdb"><span class="kh">Recorded</span><b>${vals.length}<small>/${st.length}</small></b></div><div class="kpi" style="--kc:#0fa89b"><span class="kh">Average</span><b>${avg??'–'}<small>/${cur.max}</small></b></div><div class="kpi" style="--kc:#7048e8"><span class="kh">Passed (50%+)</span><b>${vals.filter(v=>+v>=cur.max/2).length}</b></div></div>
+    <div class="scroll" style="margin-top:12px"><table class="qrt rpt"><thead><tr><th>#</th><th>Student</th><th>Mark / ${cur.max}</th><th>%</th></tr></thead><tbody>${st.map((s,k)=>{const v=M[s.id];return `<tr><td>${k+1}</td><td>${esc(s.name)}</td><td><input class="in ed cbxmark" inputmode="decimal" data-fin="${esc(cid)}|${esc(cur.id)}|${esc(s.id)}" value="${v==null?'':esc(v)}" aria-label="Mark for ${esc(s.name)}"></td><td>${v==null||v===''?'–':Math.round(+v/cur.max*100)+'%'}</td></tr>`}).join('')}</tbody></table></div>
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="finCsv">${ic('dl',18)}Excel (CSV)</button>${S.confirm==='fin'+cur.id?`<button class="btn ed" style="background:var(--neg);color:#fff;border:0" data-act="finDel" data-v="${esc(cur.id)}">Delete this exam?</button>`:`<button class="btn ed" data-act="finDel" data-v="${esc(cur.id)}">${ic('trash',18)}Delete exam</button>`}</div>`})():'<p class="foot" style="margin-top:12px">Add an exam to start recording marks.</p>'}`}
+Object.assign(A,{finNew(){const n=(($('#fin-n')||{}).value||'').trim(),m=+(($('#fin-m')||{}).value||0);if(!n)return toast('Write the exam name');if(!(m>0))return toast('Write the full mark');const cid=S.cid,F=S.hub.finals[cid]=S.hub.finals[cid]||{list:[]};const id='e'+Date.now().toString(36);F.list.push({id,n:n.slice(0,80),max:m,m:{}});S.finE=id;queue('finals/'+cid,()=>S.hub.finals[cid]);render()},
+  finSel(v){S.finE=v;render()},
+  finDel(v){if(S.confirm!=='fin'+v){S.confirm='fin'+v;render();return}S.confirm=null;const F=S.hub.finals[S.cid];if(!F)return;F.list=F.list.filter(e=>e.id!==v);queue('finals/'+S.cid,()=>S.hub.finals[S.cid]);render();toast('Exam deleted')},
+  finCsv(){const F=S.hub.finals[S.cid]||{list:[]},st=studsOf(S.cid),qv=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    const lines=[['Student',...F.list.map(e=>e.n+' (/'+e.max+')')].map(qv).join(','),...st.map(s=>[s.name,...F.list.map(e=>(e.m||{})[s.id]??'')].map(qv).join(','))];saveFile(`${safe(cls().name)}_Final_Exams.csv`,new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}))}});
+['finNew','finDel'].forEach(k=>EDIT.add(k));
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.fin==null||S.readOnly)return;const [cid,eid,sid]=t.dataset.fin.split('|');const F=S.hub.finals[cid],E=F&&F.list.find(x=>x.id===eid);if(!E)return;
+  const v=t.value.trim();if(v===''){delete E.m[sid]}else{const n=+v;if(isNaN(n)||n<0||n>E.max){toast('Mark must be 0 to '+E.max);t.value=E.m[sid]??'';return}E.m[sid]=n}queue('finals/'+cid,()=>S.hub.finals[cid]);render()});
+/* ---------- NAFS (Grade 9): skills, learn-first progress quizzes, progress record ---------- */
+const NAFS_SK=[['main','Main idea'],['detail','Key details'],['infer','Inference'],['vocab','Vocabulary in context'],['purpose','Author’s purpose'],['struct','Text structure'],['ref','Pronoun reference'],['gram','Grammar & usage']];
+function nafsTab(){const cid=S.cid,g=gradeNum(cls().name);if(g!==9)return `<div class="note"><h3>NAFS is for Grade 9</h3><p style="margin:0">Choose a Grade 9 class at the top to see the NAFS tracker.</p></div>`;
+  const st=studsOf(cid),N=S.hub.nafs[cid]||{rec:[]},R=N.rec||[];
+  const Q=qList().filter(q=>q.nafs&&qClsOf(q).includes(cid));
+  const sk={};NAFS_SK.forEach(([k])=>sk[k]=[]);Q.forEach(q=>{const D=qResData(q.id,cid);q.qs.forEach((x,i)=>{const k=x.sk||q.sk;if(!k||!sk[k])return;D.rows.forEach(r=>sk[k].push(r.a[i]===String(x.a)?1:0))})});
+  R.forEach(r=>{if(sk[r.sk])Object.values(r.m||{}).forEach(v=>sk[r.sk].push(+v/Math.max(1,r.max)))});
+  const pc=k=>sk[k].length?Math.round(sk[k].reduce((a,b)=>a+b,0)/sk[k].length*100):null;
+  return `<div class="sec"><div><h2>NAFS · ${esc(cls().name)}</h2><p>Progress by skill from NAFS progress quizzes (made with “NAFS” on, learn first, then test) and marks you record.</p></div></div>
+  <div class="cbxsk">${NAFS_SK.map(([k,l])=>{const p=pc(k);return `<div><span>${esc(l)}</span><span class="bar"><i style="--w:${Math.max(2,p||0)}%;width:${Math.max(2,p||0)}%;background:${p==null?'#cbd5e1':p>=80?'#20c997':p>=50?'#ffb627':'#ff6b6b'}"></i></span><b>${p==null?'–':p+'%'}</b></div>`}).join('')}</div>
+  <h4 class="qrh">NAFS progress quizzes</h4>${Q.length?`<div class="sublist">${Q.map(q=>{const D=qResData(q.id,cid);return `<button class="subrow" data-act="qRes" data-v="${esc(q.id)}"><span><b>${esc(q.title)}</b><small>${esc((NAFS_SK.find(s=>s[0]===q.sk)||[,'Mixed skills'])[1])} · ${D.rows.length}/${st.length} done${D.avg!=null?' · average '+D.avg+'%':''}</small></span>${ic('right',18)}</button>`}).join('')}</div>`:`<p class="foot">No NAFS quizzes yet. In Quiz Arena make a quiz and switch on <b>NAFS progress quiz</b> in its settings: students learn the skill with examples first, then answer.</p>`}
+  <h4 class="qrh">Record a paper NAFS test</h4><div class="panel ed"><div class="row" style="align-items:end"><label class="f" style="flex:2 1 200px">Test name<input class="in" id="nf-n" placeholder="e.g. NAFS Reading check 2"></label><label class="f" style="flex:1 1 160px">Skill<select class="in" id="nf-s">${NAFS_SK.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select></label><label class="f" style="flex:0 1 90px">Out of<input class="in" id="nf-m" value="10" inputmode="numeric"></label><button class="btn pri" data-act="nfNew">${ic('plus',18)}Add</button></div></div>
+  ${R.length?R.slice().reverse().map(r=>`<details class="cbxfold"><summary><b>${esc(r.n)}</b><em>${esc((NAFS_SK.find(s=>s[0]===r.sk)||[,''])[1])} · /${r.max}</em></summary><div class="cbxnf">${st.map(s=>`<label><span>${esc(s.name)}</span><input class="in ed cbxmark" inputmode="decimal" data-nf="${esc(cid)}|${esc(r.id)}|${esc(s.id)}" value="${(r.m||{})[s.id]??''}"></label>`).join('')}</div></details>`).join(''):''}`}
+A.nfNew=function(){const n=(($('#nf-n')||{}).value||'').trim(),s=($('#nf-s')||{}).value,m=+(($('#nf-m')||{}).value||0);if(!n)return toast('Write the test name');if(!(m>0))return toast('Write the full mark');const cid=S.cid,N=S.hub.nafs[cid]=S.hub.nafs[cid]||{rec:[]};N.rec.push({id:'n'+Date.now().toString(36),n:n.slice(0,80),sk:s,max:m,m:{},t:Date.now()});queue('nafs/'+cid,()=>S.hub.nafs[cid]);render()};EDIT.add('nfNew');
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.nf==null||S.readOnly)return;const [cid,id,sid]=t.dataset.nf.split('|');const N=S.hub.nafs[cid],r=N&&N.rec.find(x=>x.id===id);if(!r)return;const v=t.value.trim();if(v==='')delete r.m[sid];else{const n=+v;if(isNaN(n)||n<0||n>r.max){toast('Mark must be 0 to '+r.max);return}r.m[sid]=n}queue('nafs/'+cid,()=>S.hub.nafs[cid])});
+/* NAFS settings in the quiz editor: learn-first lesson + skill */
+const _qEditor2=quizEditor;
+quizEditor=function(){const h=_qEditor2(),q=S.qe;if(!q)return h;const box=`<div class="panel cbxset" style="margin-top:12px"><label class="cbxsw"><input type="checkbox" data-qnafs="1" ${q.nafs?'checked':''}> <b>NAFS progress quiz</b> <span class="foot">· students learn the skill with examples first, then answer in the exam-style test page</span></label>
+  ${q.nafs?`<div class="row" style="margin-top:10px;align-items:end"><label class="f" style="flex:1 1 200px">Skill<select class="in" data-qnf="sk">${NAFS_SK.map(([k,l])=>`<option value="${k}" ${q.sk===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label><label class="f" style="flex:0 1 140px">Timer (minutes, optional)<input class="in" data-qnf="tm" inputmode="numeric" value="${esc(q.tm||'')}"></label></div>
+  <label class="f">Learn first: explain the skill (one short paragraph)<textarea class="in" data-qnf="learn" rows="3" placeholder="e.g. The main idea is what the whole text is mostly about. Look at the title, the first and last sentences…">${esc(q.learn||'')}</textarea></label>
+  <label class="f">Examples in context (one per line: Example sentence | why)<textarea class="in" data-qnf="ex" rows="4" placeholder="The desert is arid; it hardly ever rains. | 'Hardly ever rains' tells us arid means very dry.">${esc(q.ex||'')}</textarea></label>`:''}</div>`;
+  const i=h.indexOf('<details class="panel qbulk"');return i<0?h+box:h.slice(0,i)+box+h.slice(i)};
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!S.qe)return;if(t.dataset.qnafs){S.qe.nafs=t.checked;if(t.checked&&!S.qe.sk)S.qe.sk='main';render()}else if(t.dataset.qnf)S.qe[t.dataset.qnf]=t.value});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.qnf&&S.qe)S.qe[t.dataset.qnf]=t.value});
+qPub=(f=>function(id){const q=S.quizzes&&S.quizzes[id];if(!q||!q.nafs||!S.raw||!S.uid||S.readOnly)return f(id);
+  const cl=qClsOf(q).map(c=>S.classes[c].name);return S.raw.doc('pub/'+S.uid+'_'+id).set({owner:S.uid,id,title:String(q.title||'Quiz'),grade:String(q.grade||''),cl,tries:qTries(q),nafs:true,sk:String(q.sk||''),skl:String((NAFS_SK.find(s=>s[0]===q.sk)||[,''])[1]),tm:+q.tm||0,learn:String(q.learn||''),ex:String(q.ex||''),qs:(q.qs||[]).map(x=>({q:x.q,o:x.o,a:x.a,e:x.e||''})),t:Date.now()}).catch(()=>{})})(qPub);
+/* ---------- duty & broadcast alerts (per teacher; Amr's schedule is filled in from the school PDFs) ---------- */
+const DUTY_AMR={morning:['2026-12-06'],home:['2026-11-30'],breakDay:2,broadcast:[{d:'2026-12-27',c:'7A',th:'الإحسان إلى الآخرين'}],lead:'7A'};
+function dutyOf(){const D=S.settings&&S.settings.duty;if(D)return D;const em=String((S.me&&S.me.email)||(window.CLASSBUZZ_ADMIN_EMAIL===((S.me||{}).email)?'':'')).toLowerCase();
+  return S.owner||/amr\.alshawwa@gmail\.com/.test(em)?clone(DUTY_AMR):{morning:[],home:[],breakDay:null,broadcast:[]}}
+function dutyAlerts(){const D=dutyOf(),B=bells(),t=today(),n=new Date(),nm=n.getHours()*60+n.getMinutes(),out=[],tm=addDays(t,1);
+  const p3=hm((B[2]||['','09:45'])[1]),end=hm((B[B.length-1]||['','13:00'])[1]),f=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+  (D.morning||[]).forEach(d=>{if(d===tm)out.push(['🌅','Morning duty tomorrow','Be at the gate before the first bell · '+fmt(d,{weekday:'long',day:'numeric',month:'short'}),'warn']);if(d===t&&nm<hm(B[0][0]))out.push(['🌅','Morning duty today','Before '+B[0][0]+' at your door','now'])});
+  if(D.breakDay!=null&&parse(t).getDay()===+D.breakDay&&isSchool(t)&&nm<=p3+30)out.push(['☕','Break duty today',nm>=p3-15?`Starts at ${f(p3)}, the end of period 3. Time to go!`:`At the end of period 3 (${f(p3)}). Alert 15 minutes before.`,nm>=p3-15?'now':'warn']);
+  (D.home||[]).forEach(d=>{if(d===t&&nm<=end){out.push(['🏠','Home-time duty today',nm>=end-15?`School ends at ${f(end)}. Go to your door now.`:`Alert at ${f(end-15)}, 15 minutes before home time.`,nm>=end-15?'now':'warn'])}if(d===tm)out.push(['🏠','Home-time duty tomorrow',fmt(d,{weekday:'long',day:'numeric',month:'short'}),'info'])});
+  (D.broadcast||[]).forEach(b=>{const days=Math.round((parse(b.d)-parse(t))/864e5);if(days>=0&&days<=4)out.push(['🎙️',days===0?'School broadcast today':`School broadcast in ${days} day${days>1?'s':''}`,`${b.c||''}${b.th?' · '+b.th:''} · ${fmt(b.d,{weekday:'long',day:'numeric',month:'short'})}`,days<=1?'now':'warn'])});
+  return out}
+function alertsHTML(){const L=dutyAlerts();if(!L.length)return '';return `<div class="cbxal">${L.map(([i,t,s,k])=>`<div class="cbxa ${k}"><span class="cbxai">${i}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span></div>`).join('')}</div>`}
+function dutyTab(){const D=dutyOf(),B=bells(),list=(a)=>(a||[]).slice().sort().map(d=>`<span class="cbxdt">${fmt(d,{weekday:'short',day:'numeric',month:'short'})}<button class="ib del ed" data-act="dutyRm" data-v="${d}" aria-label="Remove">${ic('x',14)}</button></span>`).join('');
+  return `<div class="sec"><div><h2>My alerts</h2><p>Your own duty and broadcast reminders. Only you see them. ClassBuzz alerts you the day before morning duty, 15 minutes before break duty (end of period 3) and home time, and 4, 3, 2 and 1 days before your broadcast.</p></div><button class="btn" data-act="dutyNotif">${ic('bell',18)}Phone notifications</button></div>
+  ${alertsHTML()||'<p class="foot">No alerts right now.</p>'}
+  <div class="panel ed" style="margin-top:12px"><h3>Morning duty days</h3><div class="row">${list(D.morning).replace(/dutyRm" data-v="/g,'dutyRm" data-v="morning|')}</div><div class="row" style="margin-top:8px"><input class="in" type="date" id="dm-d" style="max-width:200px"><button class="btn" data-act="dutyAdd" data-v="morning">${ic('plus',18)}Add</button></div>
+  <h3 style="margin-top:16px">Home-time duty days</h3><div class="row">${list(D.home).replace(/dutyRm" data-v="/g,'dutyRm" data-v="home|')}</div><div class="row" style="margin-top:8px"><input class="in" type="date" id="dh-d" style="max-width:200px"><button class="btn" data-act="dutyAdd" data-v="home">${ic('plus',18)}Add</button></div>
+  <h3 style="margin-top:16px">Break duty (every week)</h3><select class="in" id="db-d" style="max-width:220px"><option value="">None</option>${['Sunday','Monday','Tuesday','Wednesday','Thursday'].map((d,k)=>`<option value="${k}" ${+D.breakDay===k&&D.breakDay!=null?'selected':''}>${d}</option>`).join('')}</select><span class="foot"> · ends with period 3 at ${B[2][1]} (change bell times in Setup)</span>
+  <h3 style="margin-top:16px">School broadcast</h3>${(D.broadcast||[]).map((b,k)=>`<div class="subrow"><span><b>${fmt(b.d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(b.c||'')}</b><small>${esc(b.th||'')}</small></span><button class="ib del ed" data-act="dutyBRm" data-v="${k}" aria-label="Remove">${ic('x',16)}</button></div>`).join('')}
+  <div class="row" style="margin-top:8px;align-items:end"><input class="in" type="date" id="dbc-d" style="max-width:200px"><input class="in" id="dbc-c" placeholder="Class" style="max-width:110px"><input class="in" id="dbc-t" placeholder="Theme" style="flex:1"><button class="btn" data-act="dutyBAdd">${ic('plus',18)}Add</button></div></div>`}
+const dutySave=D=>{S.settings.duty=D;queue('settings/main',()=>S.settings);render()};
+Object.assign(A,{dutyAdd(v){const d=(($(v==='morning'?'#dm-d':'#dh-d')||{}).value)||'';if(!d)return toast('Choose a date');const D=dutyOf();D[v]=[...new Set([...(D[v]||[]),d])];dutySave(D)},
+  dutyRm(v){const [k,d]=String(v).split('|');const D=dutyOf();D[k]=(D[k]||[]).filter(x=>x!==d);dutySave(D)},
+  dutyBAdd(){const d=($('#dbc-d')||{}).value,c=(($('#dbc-c')||{}).value||'').trim(),th=(($('#dbc-t')||{}).value||'').trim();if(!d)return toast('Choose the date');const D=dutyOf();D.broadcast=[...(D.broadcast||[]),{d,c,th}];dutySave(D)},
+  dutyBRm(v){const D=dutyOf();D.broadcast=(D.broadcast||[]).filter((_,k)=>k!==+v);dutySave(D)},
+  async dutyNotif(){if(!('Notification' in window))return toast('This browser cannot show notifications. Alerts still show in ClassBuzz.');const p=await Notification.requestPermission();toast(p==='granted'?'Notifications on. ClassBuzz alerts you while it is open.':'Notifications are off. Alerts still show on your home page.');cbxNotify()}});
+['dutyAdd','dutyRm','dutyBAdd','dutyBRm'].forEach(k=>EDIT.add(k));
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='db-d'&&!S.readOnly){const D=dutyOf();D.breakDay=t.value===''?null:+t.value;dutySave(D)}});
+function cbxNotify(){try{if(!('Notification' in window)||Notification.permission!=='granted'||S.readOnly)return;const seen=JSON.parse(LS.get('cbx-notif')||'{}'),t=today();
+  dutyAlerts().forEach(([i,ti,s,k])=>{const key=t+'|'+ti+'|'+k;if(seen[key])return;seen[key]=1;try{new Notification(ti,{body:s,icon:'icon-192.png',tag:key})}catch(e){}});LS.set('cbx-notif',JSON.stringify(seen))}catch(e){}}
+setInterval(()=>{if(S.status==='ready'){cbxNotify();if(S.view==='home')soon()}},60000);
+const _homeView=homeView;homeView=function(){const h=_homeView(),a=alertsHTML(),i=h.indexOf('<h2 class="hsec">Your classes</h2>');let out=a&&i>=0?h.slice(0,i)+a+h.slice(i):h;
+  return out.replace(`<div class="htools">`,`<div class="htools"><button class="htool" data-act="view" data-v="hub"><span class="hti">${ic('star',22)}</span><span><b>Teach hub</b><small>Star of the Week, homework, missions, finals, NAFS</small></span></button>`)};
+/* ---------- seasonal themes (Ramadan, Eid, Founding Day, National Day, winter…) ---------- */
+function hijri(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric'}).formatToParts(d);return{m:+p.find(x=>x.type==='month').value,d:+p.find(x=>x.type==='day').value}}catch(e){return{m:0,d:0}}}
+function seasonNow(){const pick=S.settings&&S.settings.theme;if(pick&&pick!=='auto')return pick==='off'?null:pick;const n=new Date(),H=hijri(n),m=n.getMonth()+1,d=n.getDate();
+  if(H.m===9)return 'ramadan';if((H.m===10&&H.d<=4)||(H.m===12&&H.d>=9&&H.d<=13))return 'eid';if(m===2&&d>=20&&d<=23)return 'founding';if(m===9&&d>=20&&d<=24)return 'national';if(m===3&&d===11)return 'flag';if(m===12||m===1||m===2)return 'winter';return null}
+const SEASONS={ramadan:['🌙','Ramadan Kareem','#6b4fd8','#d4a12a'],eid:['🎉','Eid Mubarak','#0f7a80','#e0a000'],founding:['🏛️','Happy Founding Day','#7a4b1f','#c89b3c'],national:['🇸🇦','Happy Saudi National Day','#006c35','#ffffff'],flag:['🇸🇦','Saudi Flag Day','#006c35','#ffffff'],winter:['❄️','Winter term','#2f6db3','#bfe3ff']};
+function applySeason(){const s=seasonNow(),b=document.body;Object.keys(SEASONS).forEach(k=>b.classList.toggle('sz-'+k,k===s));let el=document.getElementById('cbxSeason');
+  if(!s){if(el)el.remove();return}const Z=SEASONS[s];if(!el){el=document.createElement('div');el.id='cbxSeason';el.setAttribute('aria-hidden','true');document.body.appendChild(el)}
+  if(el.dataset.s!==s){el.dataset.s=s;el.innerHTML=Array.from({length:s==='winter'?14:10},(_,k)=>`<i style="--x:${(k*37)%100}%;--d:${(k%7)*1.3}s;--t:${9+(k%5)*2}s">${s==='winter'?'❄':s==='ramadan'?(k%3?'✦':'🌙'):s==='eid'?(k%2?'✦':'🎈'):'✦'}</i>`).join('')}
+  document.documentElement.style.setProperty('--sz1',Z[2]);document.documentElement.style.setProperty('--sz2',Z[3])}
+homeView=(f=>function(){const h=f(),s=seasonNow();if(!s)return h;const Z=SEASONS[s];return h.replace('<div class="hhero">',`<div class="cbxszb"><span>${Z[0]}</span><b>${Z[1]}</b><span>${Z[0]}</span></div><div class="hhero">`)})(homeView);
+const _render=render;render=function(){_render();applySeason()};
+/* theme picker in Setup */
+setupView=(f=>function(){const h=f(),cur=(S.settings&&S.settings.theme)||'auto';const box=`<div class="panel cbxset"><h3>Theme</h3><p class="foot" style="margin:0 0 10px">ClassBuzz changes its look for Ramadan, Eid, Founding Day, National Day and winter. Your bee and your name always stay.</p><div class="seg">${[['auto','Automatic'],['off','Off'],['ramadan','Ramadan'],['eid','Eid'],['founding','Founding Day'],['national','National Day'],['winter','Winter']].map(([k,l])=>`<button class="${cur===k?'on p':''}" data-act="cbxTheme" data-v="${k}">${l}</button>`).join('')}</div></div>`;return box+h})(setupView);
+A.cbxTheme=function(v){S.settings.theme=v;queue('settings/main',()=>S.settings);render()};EDIT.add('cbxTheme');
+/* ---------- data: homework, missions, finals, NAFS (each teacher's own space) ---------- */
+function cbxSubscribe(){if(S.cbxSub||!S.db||S.status!=='ready')return;S.cbxSub=true;
+  [['hwk','hwk',true],['missions','mis',true],['finals','finals',true],['nafs','nafs',true]].forEach(([col,k])=>{try{S.db.collection(col).onSnapshot(sn=>{let ch=false;const ids=new Set();sn.docs.forEach(d=>{ids.add(d.id);if(dirty.has(col+'/'+d.id))return;const v=d.data();if(JSON.stringify(v)!==JSON.stringify(S.hub[k][d.id])){S.hub[k][d.id]=clone(v);ch=true}});
+    for(const id in S.hub[k])if(!ids.has(id)&&!dirty.has(col+'/'+id)){delete S.hub[k][id];ch=true}if(ch&&(S.view==='hub'||S.view==='class'))soon()},()=>{})}catch(e){}})}
+setInterval(cbxSubscribe,700);
+/* nav: add Teach hub */
+A.view=(f=>function(v){if(v==='hub'){if(S.view==='hub')return;vt(()=>{S.view='hub';LS.set('ch.view','hub');S.modal=null;if(location.hash!=='#teach')history.pushState(null,'','#teach');render()});return}return f(v)})(A.view);
+/* classroom: today's homework banner */
+classView=(f=>function(){const h=f(),L=hwkList(S.cid).filter(x=>x.due===S.date);if(!L.length)return h;const b=`<div class="cbxhwb">${ic('book',18)}<span><b>Homework due today:</b> ${L.map(x=>esc(x.t)).join(' · ')}</span></div>`;const i=h.indexOf('</section>');return i<0?b+h:h.slice(0,i+10)+b+h.slice(i+10)})(classView);
+
 }
 </script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="3c91f486-43d4-41bc-8df7-a3b7f86e002d" data-app-host="app.netlify.com" data-account-tier="free"></script>

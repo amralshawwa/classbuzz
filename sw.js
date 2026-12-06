@@ -1,5 +1,5 @@
 /* ClassBuzz offline helper: always tries the network first, so updates show at once; falls back to the last saved copy when offline */
-const C='classbuzz-v1';
+const C='classbuzz-v2';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/.netlify'))return;

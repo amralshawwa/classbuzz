@@ -156,7 +156,10 @@ function open(code,fresh){
     if(!document.querySelector('.play')){home();if(S.goQ){var gq=S.goQ;S.goQ=null;if((S.d.qz||[]).some(function(x){return x.id===gq}))startQuiz(gq);else toast('This quiz is not on your page yet.')}}
   },function(){if(first)gate('Could not open your page. Check your internet and try again.')});
 }
-function done(qid){var g=(S.d.got||[]).filter(function(x){return x.k==='quiz'&&x.q===qid}).sort(function(a,b){return a.t-b.t})[0];if(g)return g.a;var l=S.local[S.code+'|'+qid];return l||null}
+function qOf(qid){return (S.d.qz||[]).filter(function(x){return x.id===qid})[0]}
+function triesOf(qid){var q=qOf(qid);return Math.min(3,Math.max(1,+(q&&q.tries)||1))}
+function used(qid){var n=(S.d.got||[]).filter(function(x){return x.k==='quiz'&&x.q===qid}).length;return Math.max(n,+S.local[S.code+'|n|'+qid]||0)}
+function done(qid){var q=qOf(qid),k=triesOf(qid),L=(S.d.got||[]).filter(function(x){return x.k==='quiz'&&x.q===qid}).sort(function(a,b){return a.t-b.t}).slice(0,k);if(L.length){var b=L[0];if(q)L.forEach(function(g){if(score(q,g.a)>score(q,b.a))b=g});return b.a}var l=S.local[S.code+'|'+qid];return l||null}
 function score(q,a){var s=0;(q.qs||[]).forEach(function(x,i){if(String(a||'')[i]===String(x.a))s++});return s}
 function ticked(id){var L=(S.d.got||[]).filter(function(g){return g.k==='done'&&g.h===id}).sort(function(a,b){return a.t-b.t});var last=L[L.length-1];if(last)return !!last.v;return !!S.local[S.code+'|h|'+id]}
 function emo(t){var m=String(t).match(/(\p{Extended_Pictographic})/u);return m?m[1]:'⚡'}
@@ -194,8 +197,8 @@ function tick(id){var on=!ticked(id);S.local[S.code+'|h|'+id]=on;saveLocal();
   send({k:'done',h:id,v:on}).catch(function(){toast('Saved on this phone. It will send when you are online.')})}
 /* quiz */
 var Q=null;
-function startQuiz(id){var q=(S.d.qz||[]).filter(function(x){return x.id===id})[0];if(!q)return;var a=done(id);
-  Q={q:q,i:0,ans:[],sc:0,review:a!=null?a:null};
+function startQuiz(id,fresh){var q=(S.d.qz||[]).filter(function(x){return x.id===id})[0];if(!q)return;var a=fresh?null:done(id);
+  Q={q:q,i:0,ans:[],sc:0,review:a!=null?a:null,hide:triesOf(id)>1&&used(id)<triesOf(id)-1};
   var p=document.createElement('div');p.className='play';document.body.appendChild(p);document.body.style.overflow='hidden';
   if(Q.review!=null){Q.ans=String(Q.review).split('').map(Number);Q.sc=score(q,Q.review);result(true);return}
   countdown(function(){draw()});
@@ -211,23 +214,23 @@ function draw(){var p=document.querySelector('.play'),q=Q.q,x=q.qs[Q.i],N=q.qs.l
   [].forEach.call(p.querySelectorAll('.a'),function(b){b.onclick=function(){pick(+b.getAttribute('data-k'),b)}});
 }
 function pick(k,btn){var x=Q.q.qs[Q.i],ok=k===+x.a,p=document.querySelector('.play');if(Q.ans.length>Q.i)return;Q.ans.push(k);
-  [].forEach.call(p.querySelectorAll('.a'),function(b){b.disabled=true;var kk=+b.getAttribute('data-k');if(kk===+x.a)b.classList.add('right');else if(kk===k)b.classList.add('wrong');else b.classList.add('dim')});
+  [].forEach.call(p.querySelectorAll('.a'),function(b){b.disabled=true;var kk=+b.getAttribute('data-k');if(kk===+x.a&&(ok||!Q.hide))b.classList.add('right');else if(kk===k)b.classList.add('wrong');else b.classList.add('dim')});
   if(ok){Q.sc++;good();sparkle(btn);var s=document.getElementById('sc');s.textContent='⭐ '+Q.sc;s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump')}else{bad();try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
   document.getElementById('pw').style.width=((Q.i+1)/Q.q.qs.length*100)+'%';
   var last=Q.i===Q.q.qs.length-1;
-  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?['Awesome! 🎉','Great job! ⭐','You got it! 💪','Super! 🌟'][Q.i%4]:'Not quite… 🤔')+'</b>'+(ok?'':'The answer is <u>'+esc(x.o[x.a])+'</u>. ')+esc(x.e||'')+'</div><div class="next"><button class="big" id="nx">'+(last?'See my score 🏆':'Next ➜')+'</button></div>';
+  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?['Awesome! 🎉','Great job! ⭐','You got it! 💪','Super! 🌟'][Q.i%4]:'Not quite… 🤔')+'</b>'+(ok?'':Q.hide?'You can try again later. ':'The answer is <u>'+esc(x.o[x.a])+'</u>. ')+(ok||!Q.hide?esc(x.e||''):'')+'</div><div class="next"><button class="big" id="nx">'+(last?'See my score 🏆':'Next ➜')+'</button></div>';
   document.getElementById('nx').onclick=function(){if(last)finish();else{Q.i++;draw()}};
 }
-function finish(){var a=Q.ans.join(''),q=Q.q;S.local[S.code+'|'+q.id]=a;saveLocal();
+function finish(){var a=Q.ans.join(''),q=Q.q;S.local[S.code+'|'+q.id]=a;S.local[S.code+'|n|'+q.id]=used(q.id)+1;saveLocal();
   send({k:'quiz',q:q.id,a:a}).then(function(){toast('Sent to your teacher ✅')},function(){toast('Saved. It will send when you are online.')});
   result(false)}
-function result(rev){var p=document.querySelector('.play'),q=Q.q,N=q.qs.length,pc=Math.round(Q.sc/N*100);
+function result(rev){var p=document.querySelector('.play'),q=Q.q,N=q.qs.length,pc=Math.round(Q.sc/N*100),K=triesOf(q.id),U=used(q.id)+(rev?0:0),left=Math.max(0,K-U),hideW=left>0;
   var msg=pc>=90?['Superstar! 🌟','Amazing work!']:pc>=70?['Great job! 🎉','Keep it up!']:pc>=50?['Good try! 👍','Practice a little more.']:['Keep going! 💪','Look at your answers below.'];
   p.innerHTML='<div class="pbar"><button class="x" id="qx" aria-label="Close">✕</button><div class="prog"><i style="width:100%"></i></div><div class="sc">⭐ '+Q.sc+'</div></div><div class="qbox"><div class="res">'+
-  '<div class="ring" style="--p:'+pc+'"><div><span><b data-c="'+Q.sc+'">'+(RM||rev?Q.sc:0)+'</b><small>out of '+N+'</small></span></div></div><h2>'+msg[0]+'</h2><p>'+(rev?'Your first try. Here are your answers.':msg[1])+'</p></div>'+
-  '<div class="rv">'+q.qs.map(function(x,i){var y=Q.ans[i],ok=y===+x.a;return '<div class="rvi'+(ok?'':' no')+'" style="animation-delay:'+(i*.04)+'s"><b>'+(ok?'✅ ':'❌ ')+esc(x.q)+'</b><small>'+(ok?'Your answer: '+esc(x.o[y]):'You chose: '+esc(y!=null&&x.o[y]?x.o[y]:'—')+' · Correct: '+esc(x.o[x.a]))+'</small>'+(x.e?'<small style="opacity:.7">'+esc(x.e)+'</small>':'')+'</div>'}).join('')+'</div>'+
-  '<div class="next"><button class="big" id="bk">Back to my page</button></div></div>';
-  document.getElementById('qx').onclick=close;document.getElementById('bk').onclick=close;
+  '<div class="ring" style="--p:'+pc+'"><div><span><b data-c="'+Q.sc+'">'+(RM||rev?Q.sc:0)+'</b><small>out of '+N+'</small></span></div></div><h2>'+msg[0]+'</h2><p>'+(K>1?(left?'You have '+left+' more '+(left===1?'try':'tries')+'. Your best mark counts.':'Your best mark counts.'):(rev?'Your first try. Here are your answers.':msg[1]))+'</p></div>'+
+  '<div class="rv">'+q.qs.map(function(x,i){var y=Q.ans[i],ok=y===+x.a;return '<div class="rvi'+(ok?'':' no')+'" style="animation-delay:'+(i*.04)+'s"><b>'+(ok?'✅ ':'❌ ')+esc(x.q)+'</b><small>'+(ok?'Your answer: '+esc(x.o[y]):'You chose: '+esc(y!=null&&x.o[y]?x.o[y]:'—')+(hideW?'':' · Correct: '+esc(x.o[x.a])))+'</small>'+(x.e&&(ok||!hideW)?'<small style="opacity:.7">'+esc(x.e)+'</small>':'')+'</div>'}).join('')+'</div>'+
+  '<div class="next">'+(left?'<button class="big" id="again" style="margin-bottom:10px;background:linear-gradient(135deg,#14a3a8,#0f7a80);color:#fff">↻ Try again ('+left+' left)</button>':'')+'<button class="big" id="bk">Back to my page</button></div></div>';
+  document.getElementById('qx').onclick=close;document.getElementById('bk').onclick=close;var ag=document.getElementById('again');if(ag)ag.onclick=function(){var id=q.id;var pp=document.querySelector('.play');if(pp)pp.remove();Q=null;startQuiz(id,true)};
   if(!rev&&!RM){var b=p.querySelector('[data-c]'),n=0,t=+b.getAttribute('data-c');var iv=setInterval(function(){if(n>=t){clearInterval(iv);if(pc>=70){good();sparkle(b)}return}n++;b.textContent=n;tone(500+n*40,.06,'square',.04)},90)}
 }
 S.goQ=new URLSearchParams(location.search).get('q');
