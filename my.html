@@ -72,7 +72,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .sc{font-weight:900;min-width:46px;text-align:right}.sc.bump{animation:bump .45s var(--spring)}
 .qbox{flex:1;width:100%;max-width:640px;margin:0 auto;padding:10px 16px 24px;display:flex;flex-direction:column}
 .qn{opacity:.7;font-weight:800;font-size:14px}
-.qq{font-size:24px;font-weight:900;margin:8px 0 18px;line-height:1.3;animation:rise .45s var(--ease) both}
+.qpic{font-size:96px;line-height:1.1;text-align:center;margin:6px 0 2px;animation:pop .5s var(--spring) both;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.qsay{display:flex;align-items:center;gap:10px;margin:10px auto 4px;padding:14px 26px;border-radius:999px;border:0;background:#ffc23c;color:#3b2a00;font:900 34px/1 inherit;box-shadow:0 8px 0 #c98f00;cursor:pointer}.qsay span{font-size:17px}.qsay:active{transform:translateY(4px);box-shadow:0 4px 0 #c98f00}
+.gapw{display:inline-block;min-width:2.4em;padding:0 .3em;margin:0 .1em;border-bottom:4px solid #ffc23c;color:#ffc23c;text-align:center}.gapw.fill{color:#7cf0a8;border-color:#7cf0a8;animation:pop .4s var(--spring)}
+.qread{margin-left:8px;vertical-align:middle;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.tick.qplay{background:linear-gradient(135deg,#ffc23c,#ff9f1c);border-color:#ff9f1c;color:#3b2a00;font-size:16px}
+.qq{text-align:center;font-size:26px;font-weight:900;margin:8px 0 18px;line-height:1.3;animation:rise .45s var(--ease) both}
 .ans{display:grid;gap:10px}
 .a{position:relative;text-align:left;padding:16px 16px 16px 58px;border-radius:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.14);font-weight:800;font-size:19px;transition:transform .18s var(--spring),background .2s,border-color .2s,box-shadow .25s;animation:rise .4s var(--ease) both}
 .a:nth-child(2){animation-delay:.05s}.a:nth-child(3){animation-delay:.1s}.a:nth-child(4){animation-delay:.15s}
@@ -129,6 +135,15 @@ var fs=null;try{firebase.initializeApp(window.CLASSBUZZ_FIREBASE);fs=firebase.fi
 var KEY='cb_my_code';
 var S={code:null,d:null,tab:'quiz',unsub:null,local:{}};
 try{S.local=JSON.parse(localStorage.getItem('cb_my_local')||'{}')}catch(e){}
+/* question layout: a first line of only pictures is shown big; 🔊{word} becomes a listen button; ___ is a blank */
+var PIC=/^[\p{Extended_Pictographic}\u200d\ufe0f\u20e3#*0-9\s]+$/u;
+function qParts(q){var say='',t=String(q||'').replace(/🔊\{([^}]*)\}/,function(_,w){say=w;return ''}).replace(/^\s*\n/,'');var L=t.split('\n'),pic='';if(L.length>1&&PIC.test(L[0])&&/\p{Extended_Pictographic}/u.test(L[0])){pic=L.shift().trim()}return {say:say,pic:pic,text:L.join('\n').trim()}}
+function qPlain(q){var P=qParts(q);return (P.say?'🔊 ':'')+(P.pic?P.pic+' ':'')+P.text.replace(/\n/g,' ')}
+function speak(w){try{var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+window.speak=speak;
+function qHead(x){var P=qParts(x.q),txt=esc(P.text).replace(/\n/g,'<br>').replace(/_{3,}/g,'<span class="gapw">?</span>');
+  if(P.say)setTimeout(function(){speak(P.say)},450);
+  return (P.pic?'<div class="qpic" aria-hidden="true">'+esc(P.pic)+'</div>':'')+(P.say?'<button class="qsay" type="button" onclick="speak(this.dataset.w)" data-w="'+esc(P.say)+'" aria-label="Listen again">🔊<span>Tap to listen</span></button>':'')+'<div class="qq">'+txt+'<button class="qread" type="button" aria-label="Read the question to me" onclick="speak(this.parentNode.textContent.replace(/[?]/g,\' blank \'))">🔈</button></div>'}
 function saveLocal(){try{localStorage.setItem('cb_my_local',JSON.stringify(S.local))}catch(e){}}
 function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2400)}
 /* sound */
@@ -167,7 +182,7 @@ function fmtD(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{
 function home(){
   var d=S.d,qz=d.qz||[],tasks=(d.tasks||[]).slice().sort(function(a,b){return a.due<b.due?1:-1});
   var dn=qz.filter(function(q){return done(q.id)}),avg=dn.length?Math.round(dn.reduce(function(m,q){return m+score(q,done(q.id))/Math.max(1,q.qs.length)*100},0)/dn.length):null;
-  var todo=tasks.filter(function(t){return !ticked(t.id)}).length;
+  var todo=tasks.filter(function(t){return t.qid?done(t.qid)==null:!ticked(t.id)}).length;
   var first=String(d.name||'').split(' ')[0];
   var h='<div class="top"><div class="wrap"><div class="toprow"><div class="hi"><small>Welcome back 👋</small><b>'+esc(first)+'</b></div><button class="out" id="out">Sign out</button></div><div style="opacity:.8;font-weight:700;margin-top:4px">Teacher: '+esc(d.teacher||'')+'</div></div></div>'+
   '<div class="wrap"><div class="stats"><div class="st"><b>'+dn.length+'<small style="font-size:14px;color:var(--mute)">/'+qz.length+'</small></b><span>Quizzes done</span></div><div class="st"><b>'+(avg==null?'–':avg+'%')+'</b><span>Average</span></div><div class="st"><b>'+todo+'</b><span>Homework to do</span></div></div>'+
@@ -185,7 +200,7 @@ function pane(){
     return qz.map(function(q){var a=done(q.id),s=a!=null?score(q,a):null,N=q.qs.length,p=s!=null?s/N:0;
       return '<div class="card qcard" data-q="'+esc(q.id)+'" role="button" tabindex="0"><div class="qi">'+emo(q.title)+'</div><div class="qt"><b>'+esc(String(q.title).replace(/\s*\p{Extended_Pictographic}\s*$/u,''))+'</b><small>'+N+' questions · '+(a!=null?'Tap to see your answers':'Tap to start')+'</small></div>'+(a!=null?'<span class="pill '+(p>=.8?'pg':p>=.5?'pa':'pr')+'">'+s+'/'+N+'</span>':'<span class="pill pt">Start</span>')+'</div>'}).join('')}
   if(S.tab==='hw'){var T=(d.tasks||[]).slice().sort(function(a,b){return a.due<b.due?1:-1});if(!T.length)return '<div class="card empty"><i>📚</i>No homework right now. Enjoy! 🎉</div>';
-    return T.map(function(t){var on=ticked(t.id);return '<div class="card hw"><button class="tick'+(on?' on':'')+'" data-h="'+esc(t.id)+'" aria-label="Mark done">'+(on?'✓':'')+'</button><div><b>'+esc(t.title)+'</b><small>Due '+esc(fmtD(t.due))+(on?' · Done ✅':'')+'</small>'+(t.body?'<p>'+esc(t.body)+'</p>':'')+'</div></div>'}).join('')}
+    return T.map(function(t){if(t.qid){var qd=done(t.qid)!=null,qq=qOf(t.qid);return '<div class="card hw"><button class="tick'+(qd?' on':' qplay')+'" '+(qq?'data-q="'+esc(t.qid)+'"':'')+' aria-label="Start the quiz">'+(qd?'✓':'▶')+'</button><div><b>'+esc(t.title)+'</b><small>Due '+esc(fmtD(t.due))+(qd?' · Done ✅ · '+score(qq,done(t.qid))+'/'+qq.qs.length:' · Tap ▶ to start the quiz')+'</small>'+(t.body?'<p>'+esc(t.body)+'</p>':'')+'</div></div>'}var on=ticked(t.id);return '<div class="card hw"><button class="tick'+(on?' on':'')+'" data-h="'+esc(t.id)+'" aria-label="Mark done">'+(on?'✓':'')+'</button><div><b>'+esc(t.title)+'</b><small>Due '+esc(fmtD(t.due))+(on?' · Done ✅':'')+'</small>'+(t.body?'<p>'+esc(t.body)+'</p>':'')+'</div></div>'}).join('')}
   if(S.tab==='notes'){var N=(d.notes||[]).slice().reverse();if(!N.length)return '<div class="card empty"><i>📝</i>No notes yet.</div>';
     return N.map(function(n){var l=/^https?:\/\//i.test(n.link||'')?n.link:'';return '<div class="card note"><b>'+esc(n.title)+'</b><small>'+new Date(n.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</small>'+(n.body?'<p>'+esc(n.body)+'</p>':'')+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener">Open link →</a>':'')+'</div>'}).join('')}
   var M=(d.cm||[]).slice().reverse();if(!M.length)return '<div class="card empty"><i>💬</i>No messages yet.</div>';
@@ -209,13 +224,14 @@ function countdown(cb){if(RM){cb();return}var steps=['3','2','1','GO!'],i=0;var 
 function draw(){var p=document.querySelector('.play'),q=Q.q,x=q.qs[Q.i],N=q.qs.length;
   var opts=(x.o||[]).map(function(o,k){return o?'<button class="a" data-k="'+k+'"><em>'+'ABCD'[k]+'</em>'+esc(o)+'</button>':''}).join('');
   p.innerHTML='<div class="pbar"><button class="x" id="qx" aria-label="Close">✕</button><div class="prog"><i id="pw" style="width:'+(Q.i/N*100)+'%"></i></div><div class="sc" id="sc">⭐ '+Q.sc+'</div></div>'+
-  '<div class="qbox"><div class="qn">Question '+(Q.i+1)+' of '+N+'</div><div class="qq">'+esc(x.q)+'</div><div class="ans">'+opts+'</div><div id="fb"></div></div>';
+  '<div class="qbox"><div class="qn">Question '+(Q.i+1)+' of '+N+'</div>'+qHead(x)+'<div class="ans">'+opts+'</div><div id="fb"></div></div>';
   document.getElementById('qx').onclick=function(){if(Q.ans.length&&!confirm('Stop this quiz? Your answers will not be sent.'))return;close()};
   [].forEach.call(p.querySelectorAll('.a'),function(b){b.onclick=function(){pick(+b.getAttribute('data-k'),b)}});
 }
 function pick(k,btn){var x=Q.q.qs[Q.i],ok=k===+x.a,p=document.querySelector('.play');if(Q.ans.length>Q.i)return;Q.ans.push(k);
   [].forEach.call(p.querySelectorAll('.a'),function(b){b.disabled=true;var kk=+b.getAttribute('data-k');if(kk===+x.a&&(ok||!Q.hide))b.classList.add('right');else if(kk===k)b.classList.add('wrong');else b.classList.add('dim')});
   if(ok){Q.sc++;good();sparkle(btn);var s=document.getElementById('sc');s.textContent='⭐ '+Q.sc;s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump')}else{bad();try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+  var gw=document.querySelector('.qq .gapw');if(gw&&(ok||!Q.hide)){gw.textContent=x.o[x.a];gw.classList.add('fill')}
   document.getElementById('pw').style.width=((Q.i+1)/Q.q.qs.length*100)+'%';
   var last=Q.i===Q.q.qs.length-1;
   document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?['Awesome! 🎉','Great job! ⭐','You got it! 💪','Super! 🌟'][Q.i%4]:'Not quite… 🤔')+'</b>'+(ok?'':Q.hide?'You can try again later. ':'The answer is <u>'+esc(x.o[x.a])+'</u>. ')+(ok||!Q.hide?esc(x.e||''):'')+'</div><div class="next"><button class="big" id="nx">'+(last?'See my score 🏆':'Next ➜')+'</button></div>';
@@ -228,7 +244,7 @@ function result(rev){var p=document.querySelector('.play'),q=Q.q,N=q.qs.length,p
   var msg=pc>=90?['Superstar! 🌟','Amazing work!']:pc>=70?['Great job! 🎉','Keep it up!']:pc>=50?['Good try! 👍','Practice a little more.']:['Keep going! 💪','Look at your answers below.'];
   p.innerHTML='<div class="pbar"><button class="x" id="qx" aria-label="Close">✕</button><div class="prog"><i style="width:100%"></i></div><div class="sc">⭐ '+Q.sc+'</div></div><div class="qbox"><div class="res">'+
   '<div class="ring" style="--p:'+pc+'"><div><span><b data-c="'+Q.sc+'">'+(RM||rev?Q.sc:0)+'</b><small>out of '+N+'</small></span></div></div><h2>'+msg[0]+'</h2><p>'+(K>1?(left?'You have '+left+' more '+(left===1?'try':'tries')+'. Your best mark counts.':'Your best mark counts.'):(rev?'Your first try. Here are your answers.':msg[1]))+'</p></div>'+
-  '<div class="rv">'+q.qs.map(function(x,i){var y=Q.ans[i],ok=y===+x.a;return '<div class="rvi'+(ok?'':' no')+'" style="animation-delay:'+(i*.04)+'s"><b>'+(ok?'✅ ':'❌ ')+esc(x.q)+'</b><small>'+(ok?'Your answer: '+esc(x.o[y]):'You chose: '+esc(y!=null&&x.o[y]?x.o[y]:'—')+(hideW?'':' · Correct: '+esc(x.o[x.a])))+'</small>'+(x.e&&(ok||!hideW)?'<small style="opacity:.7">'+esc(x.e)+'</small>':'')+'</div>'}).join('')+'</div>'+
+  '<div class="rv">'+q.qs.map(function(x,i){var y=Q.ans[i],ok=y===+x.a;return '<div class="rvi'+(ok?'':' no')+'" style="animation-delay:'+(i*.04)+'s"><b>'+(ok?'✅ ':'❌ ')+esc(qPlain(x.q))+'</b><small>'+(ok?'Your answer: '+esc(x.o[y]):'You chose: '+esc(y!=null&&x.o[y]?x.o[y]:'—')+(hideW?'':' · Correct: '+esc(x.o[x.a])))+'</small>'+(x.e&&(ok||!hideW)?'<small style="opacity:.7">'+esc(x.e)+'</small>':'')+'</div>'}).join('')+'</div>'+
   '<div class="next">'+(left?'<button class="big" id="again" style="margin-bottom:10px;background:linear-gradient(135deg,#14a3a8,#0f7a80);color:#fff">↻ Try again ('+left+' left)</button>':'')+'<button class="big" id="bk">Back to my page</button></div></div>';
   document.getElementById('qx').onclick=close;document.getElementById('bk').onclick=close;var ag=document.getElementById('again');if(ag)ag.onclick=function(){var id=q.id;var pp=document.querySelector('.play');if(pp)pp.remove();Q=null;startQuiz(id,true)};
   if(!rev&&!RM){var b=p.querySelector('[data-c]'),n=0,t=+b.getAttribute('data-c');var iv=setInterval(function(){if(n>=t){clearInterval(iv);if(pc>=70){good();sparkle(b)}return}n++;b.textContent=n;tone(500+n*40,.06,'square',.04)},90)}
