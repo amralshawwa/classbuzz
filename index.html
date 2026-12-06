@@ -3431,7 +3431,7 @@ Object.assign(A,{finNew(){const n=(($('#fin-n')||{}).value||'').trim(),m=+(($('#
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.fin==null||S.readOnly)return;const [cid,eid,sid]=t.dataset.fin.split('|');const F=S.hub.finals[cid],E=F&&F.list.find(x=>x.id===eid);if(!E)return;
   const v=t.value.trim();if(v===''){delete E.m[sid]}else{const n=+v;if(isNaN(n)||n<0||n>E.max){toast('Mark must be 0 to '+E.max);t.value=E.m[sid]??'';return}E.m[sid]=n}queue('finals/'+cid,()=>S.hub.finals[cid]);render()});
 /* ---------- NAFS (Grade 9): skills, learn-first progress quizzes, progress record ---------- */
-const NAFS_SK=[['main','Main idea'],['detail','Key details'],['infer','Inference'],['vocab','Vocabulary in context'],['purpose','Author’s purpose'],['struct','Text structure'],['ref','Pronoun reference'],['gram','Grammar & usage']];
+const NAFS_SK=[['mix','Vocabulary, comprehension & analysis'],['main','Main idea'],['detail','Key details'],['infer','Inference'],['vocab','Vocabulary in context'],['purpose','Author’s purpose'],['struct','Text structure'],['ref','Pronoun reference'],['gram','Grammar & usage']];
 function nafsTab(){const cid=S.cid,g=gradeNum(cls().name);if(g!==9)return `<div class="note"><h3>NAFS is for Grade 9</h3><p style="margin:0">Choose a Grade 9 class at the top to see the NAFS tracker.</p></div>`;
   const st=studsOf(cid),N=S.hub.nafs[cid]||{rec:[]},R=N.rec||[];
   const Q=qList().filter(q=>q.nafs&&qClsOf(q).includes(cid));
@@ -3725,6 +3725,17 @@ function pvWaLink(p,extra){return `${MYPAGE}?c=${encodeURIComponent(p.code||'')}
 Object.assign(A,{pvTaskWa(v){const [pid,id]=pvSplit(v),p=S.priv[pid];if(!p)return;const t=(p.tasks||[]).find(x=>x.id===id);if(!t)return;
   const msg=`Hello ${first(p.name)} 👋 You have new homework 📚\n${t.title}\nDue: ${fmt(t.due,{weekday:'long',day:'numeric',month:'short'})}\n\nOpen your page and tap “Homework”:\n${pvWaLink(p,'&t=hw')}`;
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}});
+
+/* ---------- ready-made quiz packs: open ClassBuzz with ?pack=name to add them (adds only; never replaces a quiz you have) ---------- */
+(function(){let name='';try{name=(new URLSearchParams(location.search).get('pack')||'').replace(/[^a-z0-9-]/gi,'')}catch(e){}if(!name)return;
+  let tries=0;const go=async()=>{if(!(S.db&&S.qLoaded&&S.uid)){if(++tries<120)return setTimeout(go,500);return}
+    if(S.readOnly)return toast('Sign in with your own account to add these quizzes');
+    try{const r=await fetch('packs/'+name+'.json?'+Date.now());if(!r.ok)throw 0;const P=await r.json();let add=0,have=0;
+      for(const [id,q] of Object.entries(P.quizzes||{})){if(S.quizzes[id]){have++;continue}S.quizzes[id]=Object.assign({},q,{created:Date.now(),updated:Date.now()});queue('quizzes/'+id,()=>S.quizzes[id]);try{qPub(id)}catch(e){}add++}
+      try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+      S.view='quiz';render();toast(add?`✅ ${add} quiz${add>1?'zes':''} added to your Quiz page${have?` (${have} already there)`:''}`:'These quizzes are already on your Quiz page')}
+    catch(e){toast('Could not load the quizzes. Check your internet and open the link again.')}};
+  setTimeout(go,800)})();
 
 }
 </script>

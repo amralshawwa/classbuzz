@@ -1,0 +1,396 @@
+{
+ "quizzes": {
+  "nafs-usher-w1": {
+   "title": "NAFS Week 1 · The Fall of the House of Usher (Set 1)",
+   "grade": "9",
+   "cls": [
+    "9A"
+   ],
+   "tries": 1,
+   "nafs": true,
+   "sk": "mix",
+   "tm": 20,
+   "learn": "This quiz checks three groups of NAFS skills using “The Fall of the House of Usher” by Edgar Allan Poe. Section A (Q1–4) Vocabulary: break a word into prefix, root and suffix, and choose the meaning of a multiple-meaning word from context. Section B (Q5–8) Comprehension and text features: answer who, what, where, when, why and how, and find information in titles, captions and tables. Section C (Q9–15) Analysis: compare and contrast characters, infer traits, feelings and motives, explain how a part adds to the whole, identify the author’s purpose and choose the best text evidence.",
+   "ex": "insufferable = in- (not) + suffer + -able (able to be)|not able to be endured\ncadaverous = cadaver (dead body) + -ous (like)|pale and corpse-like\nThe Fall of the House of Usher: “Fall” in a title|collapse and ruin, not the season\nBest text evidence|choose the detail that proves the idea directly",
+   "qs": [
+    {
+     "q": "The narrator feels an “insufferable gloom” when he first sees the house. Using the prefix in-, the root suffer and the suffix –able, what does “insufferable” most likely mean?",
+     "o": [
+      "not able to be endured",
+      "able to be enjoyed",
+      "suffering once again",
+      "full of past suffering"
+     ],
+     "a": 0,
+     "e": "NAFS skill: Prefixes, suffixes, roots. in- (not) + suffer + -able (able to be) = unbearable.",
+     "t": 0
+    },
+    {
+     "q": "Roderick Usher has a “cadaverous” appearance. The root cadaver means “dead body.” What does “cadaverous” suggest about his looks?",
+     "o": [
+      "cheerful and glowing",
+      "tall and strong",
+      "pale and corpse-like",
+      "quiet and thoughtful"
+     ],
+     "a": 2,
+     "e": "NAFS skill: Prefixes, suffixes, roots. cadaver + -ous = like a corpse.",
+     "t": 0
+    },
+    {
+     "q": "The story is about the “House of Usher,” meaning both the building and the family line. Which sentence uses “house” to mean a family line?",
+     "o": [
+      "She hired a painter to repaint the house.",
+      "The theater was a full house on opening night.",
+      "The House of Tudor ruled England for over a century.",
+      "He will house the visitors in the guest room."
+     ],
+     "a": 2,
+     "e": "NAFS skill: Multiple-meaning words. “House of Tudor” = a royal family; the other uses mean building, audience, and the verb to shelter.",
+     "t": 0
+    },
+    {
+     "q": "Madeline’s coffin is placed in a “vault” beneath the house. In which sentence does “vault” have the same meaning?",
+     "o": [
+      "The family kept its valuables in a stone vault under the church.",
+      "The athlete will vault over the high bar.",
+      "The cathedral’s vault rose above the arches.",
+      "She tried to vault the fence in one leap."
+     ],
+     "a": 0,
+     "e": "NAFS skill: Multiple-meaning words. Here vault = an underground chamber for storing things; the others mean to jump or an arched roof.",
+     "t": 0
+    },
+    {
+     "q": "Why does the narrator travel to the House of Usher?",
+     "o": [
+      "He has inherited the house from his family.",
+      "His boyhood friend Roderick has written, asking for his company because of illness.",
+      "He has been hired to treat Madeline’s illness.",
+      "He wants to study the weather over the tarn."
+     ],
+     "a": 1,
+     "e": "NAFS skill: Who, what, where, when, why, how. Roderick’s letter asks his friend to visit to ease his suffering.",
+     "t": 0
+    },
+    {
+     "q": "How does the narrator arrive, and what is the weather like?",
+     "o": [
+      "He takes a carriage in bright summer sunshine.",
+      "He sails across the tarn on a calm spring morning.",
+      "He walks through the village at midnight in the snow.",
+      "He rides on horseback alone through gloomy country on a dull, dark autumn day."
+     ],
+     "a": 3,
+     "e": "NAFS skill: Who, what, where, when, why, how. He rides alone through dreary country on a dull, dark, soundless autumn day.",
+     "t": 0
+    },
+    {
+     "q": "What does the word “Fall” in the story’s title most strongly predict?",
+     "o": [
+      "A pleasant change of season",
+      "A journey to a new country",
+      "The collapse or destruction of the Usher family and house",
+      "A quiet end to an argument"
+     ],
+     "a": 2,
+     "e": "NAFS skill: Locate information: titles, captions, tables. “Fall” here suggests downfall and ruin.",
+     "t": 0
+    },
+    {
+     "q": "Table 1: Characters at a Glance\nCharacter | Role in the story | Condition or trait\nNarrator | Visitor who tells the story | Observant and rational, but increasingly uneasy\nRoderick Usher | Owner of the house | Extremely sensitive senses; nervous illness; fear of what is coming\nMadeline Usher | Roderick’s twin sister | Wasting illness with trance-like episodes\n\nUse Table 1. Which character is described as having trance-like episodes?",
+     "o": [
+      "The narrator",
+      "Madeline Usher",
+      "Roderick Usher",
+      "None of the characters"
+     ],
+     "a": 1,
+     "e": "NAFS skill: Locate information: titles, captions, tables. Row 3 (Madeline Usher), column “Condition or trait.”",
+     "t": 0
+    },
+    {
+     "q": "How does the narrator differ from Roderick when they first meet?",
+     "o": [
+      "The narrator is outwardly calm and rational, while Roderick is nervous and overly sensitive.",
+      "The narrator is gravely ill, while Roderick is healthy and calm.",
+      "Both are cheerful and full of energy.",
+      "The narrator owns the house, and Roderick is a visitor."
+     ],
+     "a": 0,
+     "e": "NAFS skill: Compare and contrast. The narrator observes steadily; Roderick shows nervous agitation and heightened senses.",
+     "t": 0
+    },
+    {
+     "q": "Roderick tells the narrator he fears the results of future events more than the events themselves. What does this suggest about him?",
+     "o": [
+      "He is confident about the future.",
+      "He is bored with life.",
+      "He is consumed by anxiety and dread.",
+      "He is angry at the narrator."
+     ],
+     "a": 2,
+     "e": "NAFS skill: Infer traits, feelings, motives. Constant fear of what may happen shows deep anxiety.",
+     "t": 0
+    },
+    {
+     "q": "Why does Roderick want to keep Madeline’s body in a vault inside the house for two weeks before burial?",
+     "o": [
+      "He wants to hold a large family celebration.",
+      "He plans to leave the house immediately.",
+      "He hopes to show her to the narrator.",
+      "Her strange illness, the doctors’ curiosity and a distant, exposed family cemetery make him cautious."
+     ],
+     "a": 3,
+     "e": "NAFS skill: Infer traits, feelings, motives. Roderick gives these reasons for the delay.",
+     "t": 0
+    },
+    {
+     "q": "The narrator notices a thin crack running down the front of the house into the tarn. How does this detail contribute to the story as a whole?",
+     "o": [
+      "It foreshadows the collapse of the house at the end.",
+      "It shows the house is newly built.",
+      "It proves the family is very wealthy.",
+      "It explains why Madeline is ill."
+     ],
+     "a": 0,
+     "e": "NAFS skill: How a part contributes to the whole. The crack prepares readers for the house splitting and sinking.",
+     "t": 0
+    },
+    {
+     "q": "Which detail best supports the inference that the narrator feels uneasy about the house even before he goes inside?",
+     "o": [
+      "He rides to the house on horseback.",
+      "He feels a sense of insufferable gloom and depression at his first sight of the building.",
+      "Roderick has written him an urgent letter.",
+      "A storm begins during the night."
+     ],
+     "a": 1,
+     "e": "NAFS skill: Select best text evidence. His reaction on first seeing the house shows unease.",
+     "t": 0
+    },
+    {
+     "q": "What is Edgar Allan Poe’s main purpose in this story?",
+     "o": [
+      "To teach readers how to repair old houses",
+      "To explain the science of weather",
+      "To persuade readers to move to the countryside",
+      "To create an atmosphere of dread and explore fear, madness and decay"
+     ],
+     "a": 3,
+     "e": "NAFS skill: Author’s purpose. Gothic details build terror and explore the mind under fear.",
+     "t": 0
+    },
+    {
+     "q": "Which detail best supports the idea that the house is linked to Roderick’s mind and family?",
+     "o": [
+      "The narrator rides a horse to the house.",
+      "Roderick believes the house’s stones and the tarn affect his spirit, and the house falls when he and Madeline die.",
+      "Roderick plays the guitar and paints.",
+      "A storm begins during the night."
+     ],
+     "a": 1,
+     "e": "NAFS skill: Select best text evidence. It links the house’s fate with the Ushers’ fate.",
+     "t": 0
+    }
+   ],
+   "updated": 1796581171241
+  },
+  "nafs-usher-w2": {
+   "title": "NAFS Week 2 · The Fall of the House of Usher (Set 2)",
+   "grade": "9",
+   "cls": [
+    "9A"
+   ],
+   "tries": 1,
+   "nafs": true,
+   "sk": "mix",
+   "tm": 20,
+   "learn": "This quiz checks three groups of NAFS skills using “The Fall of the House of Usher” by Edgar Allan Poe. Section A (Q1–4) Vocabulary: break a word into prefix, root and suffix, and choose the meaning of a multiple-meaning word from context. Section B (Q5–8) Comprehension and text features: answer who, what, where, when, why and how, and find information in titles, captions and tables. Section C (Q9–15) Analysis: compare and contrast characters, infer traits, feelings and motives, explain how a part adds to the whole, identify the author’s purpose and choose the best text evidence.",
+   "ex": "supernatural = super- (beyond) + natural|beyond what nature can explain\ndreariness = dreary + -ness (state or quality)|the state of being dreary\n“Her heart was sound.”|sound = healthy, not a noise\nA caption about a crack in the house|foreshadows the collapse at the end",
+   "qs": [
+    {
+     "q": "The story includes strange events that seem supernatural. The prefix super- means “above or beyond.” What does “supernatural” mean?",
+     "o": [
+      "below normal nature",
+      "very natural",
+      "beyond what nature can explain",
+      "against nature once more"
+     ],
+     "a": 2,
+     "e": "NAFS skill: Prefixes, suffixes, roots. super- (beyond) + natural.",
+     "t": 0
+    },
+    {
+     "q": "The narrator describes the dreariness of the landscape. What does the suffix –ness mean in “dreariness”?",
+     "o": [
+      "without dreary",
+      "the state or quality of being dreary",
+      "full of dreary",
+      "one who is dreary"
+     ],
+     "a": 1,
+     "e": "NAFS skill: Prefixes, suffixes, roots. -ness turns an adjective into a noun meaning the state or quality.",
+     "t": 0
+    },
+    {
+     "q": "Roderick’s mind is troubled, and the doctors fear it is no longer “sound.” In which sentence does “sound” mean healthy or stable?",
+     "o": [
+      "The sound of the wind rose in the night.",
+      "The ship sailed through the sound at dawn.",
+      "Please sound the alarm if you see a fire.",
+      "The doctor said her heart was sound."
+     ],
+     "a": 3,
+     "e": "NAFS skill: Multiple-meaning words. sound = healthy; the others mean noise, a body of water, and to ring.",
+     "t": 0
+    },
+    {
+     "q": "The title speaks of the “fall” of the House of Usher. In which sentence does “fall” mean the same as in the title?",
+     "o": [
+      "The fall of the empire shocked the world.",
+      "They took a trip in the fall.",
+      "Be careful not to fall on the ice.",
+      "A fall of snow covered the road."
+     ],
+     "a": 0,
+     "e": "NAFS skill: Multiple-meaning words. fall = collapse or ruin; the others mean season, a drop, and snowfall.",
+     "t": 0
+    },
+    {
+     "q": "Who is Madeline Usher?",
+     "o": [
+      "The narrator’s wife",
+      "Roderick’s twin sister, who suffers from a mysterious wasting illness",
+      "A servant who cares for the house",
+      "A doctor who treats Roderick"
+     ],
+     "a": 1,
+     "e": "NAFS skill: Who, what, where, when, why, how. She is Roderick’s twin.",
+     "t": 0
+    },
+    {
+     "q": "What happens to the House of Usher at the end of the story?",
+     "o": [
+      "It splits apart and sinks into the tarn.",
+      "It is sold to the narrator.",
+      "It burns down in a fire.",
+      "It is rebuilt by Roderick."
+     ],
+     "a": 0,
+     "e": "NAFS skill: Who, what, where, when, why, how. The fissure widens and the tarn closes over the ruins.",
+     "t": 0
+    },
+    {
+     "q": "Figure 1 (caption only)\nFigure 1. The House of Usher beside its dark, still tarn, with a thin crack running from the roof down to the water.\n\nUse Figure 1. Which later event does the caption’s detail prepare the reader for?",
+     "o": [
+      "The collapse of the house at the end",
+      "Madeline’s birth",
+      "The narrator’s journey home",
+      "Roderick’s painting"
+     ],
+     "a": 0,
+     "e": "NAFS skill: Locate information: titles, captions, tables. The thin crack foreshadows the collapse.",
+     "t": 0
+    },
+    {
+     "q": "Table 2: Setting Details\nPlace | Detail from the story | Effect on mood\nThe approach | A dull, dark, soundless autumn day with low clouds | Gloom and silence\nThe house | Bleak walls and vacant, eye-like windows | Lifeless and decayed\nThe fissure | A thin crack from the roof toward the tarn | Warns of weakness and coming collapse\nThe tarn | A dark, still pool beside the house | Cold, eerie and doom-laden\n\nUse Table 2. Which column would you read to find how each detail makes the reader feel?",
+     "o": [
+      "Place",
+      "Detail from the story",
+      "Effect on mood",
+      "None of the columns"
+     ],
+     "a": 2,
+     "e": "NAFS skill: Locate information: titles, captions, tables. The third column describes the mood each detail creates.",
+     "t": 0
+    },
+    {
+     "q": "How are Roderick and Madeline alike?",
+     "o": [
+      "Both are cheerful and strong.",
+      "They are twins who both suffer from strange illnesses.",
+      "Both leave the house early in the story.",
+      "Both are friends of the narrator from school."
+     ],
+     "a": 1,
+     "e": "NAFS skill: Compare and contrast. Roderick’s nervous illness and Madeline’s wasting illness both baffle observers.",
+     "t": 0
+    },
+    {
+     "q": "Roderick insists the house itself affects his spirit. What does this reveal about his character?",
+     "o": [
+      "He is practical and cheerful.",
+      "He is bold and adventurous.",
+      "He is angry and violent.",
+      "He is superstitious and deeply troubled."
+     ],
+     "a": 3,
+     "e": "NAFS skill: Infer traits, feelings, motives. His beliefs show a fearful, disturbed mind.",
+     "t": 0
+    },
+    {
+     "q": "Why does the narrator read aloud to Roderick during the storm?",
+     "o": [
+      "To prepare for a school lesson",
+      "To calm his friend’s nerves and distract him",
+      "To test Roderick’s memory",
+      "To wake the servants"
+     ],
+     "a": 1,
+     "e": "NAFS skill: Infer traits, feelings, motives. He hopes the story will soothe Roderick’s agitation.",
+     "t": 0
+    },
+    {
+     "q": "How does the reading of an old tale during the storm contribute to the story’s climax?",
+     "o": [
+      "It calms Roderick and ends the storm.",
+      "It teaches the narrator the history of the family.",
+      "It tells readers where the narrator goes next.",
+      "Sounds in the tale echo real sounds in the house and lead Roderick to reveal what he has heard."
+     ],
+     "a": 3,
+     "e": "NAFS skill: How a part contributes to the whole. The matching sounds build terror and trigger Roderick’s confession.",
+     "t": 0
+    },
+    {
+     "q": "Which detail best supports the inference that Roderick is extremely sensitive to his surroundings?",
+     "o": [
+      "He lives in a very old house.",
+      "He once went to school with the narrator.",
+      "He can bear only certain bland foods, soft fabrics and a few sounds.",
+      "He writes a letter to his friend."
+     ],
+     "a": 2,
+     "e": "NAFS skill: Select best text evidence. These limits show heightened senses.",
+     "t": 0
+    },
+    {
+     "q": "Poe describes the setting with words such as “dreary,” “bleak” and “decayed.” What is his purpose?",
+     "o": [
+      "To give directions to the house",
+      "To make readers want to visit",
+      "To build a mood of dread that prepares readers for the horror to come",
+      "To persuade readers to protect old buildings"
+     ],
+     "a": 2,
+     "e": "NAFS skill: Author’s purpose. Setting details create a gloomy, ominous mood.",
+     "t": 0
+    },
+    {
+     "q": "Which detail best supports the inference that Madeline may have been buried alive?",
+     "o": [
+      "Roderick says he has heard her faint movements for many days, and she later appears at the door.",
+      "Madeline is Roderick’s twin.",
+      "The doctors were curious about her illness.",
+      "The family cemetery is far away."
+     ],
+     "a": 0,
+     "e": "NAFS skill: Select best text evidence. Roderick’s claim and her return suggest she was alive in the vault.",
+     "t": 0
+    }
+   ],
+   "updated": 1796581170241
+  }
+ }
+}
