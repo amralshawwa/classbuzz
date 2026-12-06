@@ -82,6 +82,12 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .nask{display:block;width:100%;margin:12px 0 0;padding:12px;border-radius:14px;border:2px dashed #14a3a8;background:#e9f8f8;color:#0a525c;font:800 14px inherit;cursor:pointer}
 .lkq{display:inline-block;margin:6px 0;padding:10px 16px;border:0;border-radius:12px;background:#ffc23c;color:#3b2a00;font:900 15px inherit;cursor:pointer;box-shadow:0 4px 0 #c98f00}
 .card a{color:#0f7a80;word-break:break-all}
+.ghead{display:flex;flex-direction:column;gap:4px}.ghead b{font-size:19px}.ghead small{color:#5b6478;font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.gu{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:22px;color:#fff;text-decoration:none;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.18);animation:pop .4s}
+.gu i{font-style:normal;font-size:44px;line-height:1.1}.gu b{font-size:18px;font-weight:900}.gu small{font-weight:800;opacity:.95}.gu span{margin-top:6px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.3);font-weight:900}
+.gu:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.gu.off{background:#e7ecf1;color:#8a97a6;box-shadow:0 4px 0 #d3dbe3}.gu.off span{background:#d3dbe3}
 .tick.qplay{background:linear-gradient(135deg,#ffc23c,#ff9f1c);border-color:#ff9f1c;color:#3b2a00;font-size:16px}
 .qq{text-align:center;font-size:26px;font-weight:900;margin:8px 0 18px;line-height:1.3;animation:rise .45s var(--ease) both}
 .ans{display:grid;gap:10px}
@@ -139,12 +145,18 @@ function dec(v){if(Array.isArray(v))return v.map(dec);if(v&&typeof v==='object')
 var fs=null;try{firebase.initializeApp(window.CLASSBUZZ_FIREBASE);fs=firebase.firestore()}catch(e){}
 var KEY='cb_my_code';
 var S={code:null,d:null,tab:'quiz',unsub:null,local:{}};
+var GU=[['u1','Unit 1','a · am · an','🐜','#0b7285'],['u2','Unit 2','ad · ag · ap · at','🧢','#a61e4d'],['r1','Review 1','Units 1 & 2','🏅','#f76707'],['u3','Unit 3','e · et · en · ed','🐔','#1864ab'],['u4','Unit 4','i · ip · ib · id','🤐','#5c940d'],['r2','Review 2','Units 3 & 4','🥇','#f76707'],['u5','Unit 5','in · ig · it · ix','🐟','#c92a2a'],['u6','Unit 6','o · ot · op','🦊','#5f3dc4'],['r3','Review 3','Units 5 & 6','🎖️','#f76707'],['u7','Unit 7','u · ug · ud · up','☀️','#2b8a3e'],['u8','Unit 8','ut · ub · um · un','🐻','#e67700'],['r4','Review 4','Units 7 & 8','🏆','#f76707']];
+var G={d:null,un:null,key:''};
+function gOn(){return !!(G.d&&G.d.on)}
+function gOpen(){return gOn()&&Array.isArray(G.d.open)?G.d.open:[]}
+function gWatch(){if(!fs||!S.d||!S.d.owner||!S.code)return;var k='pub/'+S.d.owner+'_pvg-'+S.code;if(G.key===k)return;if(G.un)try{G.un()}catch(e){}G.key=k;G.un=fs.doc(k).onSnapshot(function(s){var was=gOn(),before=gOpen().join();G.d=s.exists?dec(s.data()):null;if(!was&&gOn()&&!S.tabSet){S.tab='games';S.tabSet=1}if(S.d&&!document.querySelector('.play')&&(was!==gOn()||before!==gOpen().join()))home()},function(){})}
+function gamesPane(){var o=gOpen();return '<div class="card ghead"><b>🎮 Phonics World 2 games</b><small>Tap an open unit to play. 🔒 Locked units open when your teacher says.</small></div><div class="ggrid">'+GU.map(function(u){var on=o.indexOf(u[0])>=0;return on?'<a class="gu" style="background:linear-gradient(160deg,'+u[4]+'cc,'+u[4]+')" href="phonics2/?u='+u[0]+'&c='+encodeURIComponent(S.code)+'"><i>'+u[3]+'</i><b>'+u[1]+'</b><small>'+u[2]+'</small><span>▶ Play</span></a>':'<div class="gu off"><i>🔒</i><b>'+u[1]+'</b><small>'+u[2]+'</small><span>Locked</span></div>'}).join('')+'</div>'}
 function lk(x){var h=esc(x);return h.replace(/https?:\/\/[^\s<]+/g,function(u){var raw=u.replace(/&amp;/g,'&'),q=null,tb=null;try{var U=new URL(raw);if(/my\.html$/.test(U.pathname)){q=U.searchParams.get('q');tb=U.searchParams.get('t')}}catch(e){}
   if(q)return '<button class="lkq" data-q="'+esc(q)+'">▶ Start the quiz</button>';if(tb)return '<button class="lkq" data-tab="'+esc(tb)+'">Open</button>';return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'})}
 function seenK(){return S.code+'|seen'}
 function seen(){var o=S.local[seenK()];if(!o){o={tasks:[],qz:[],cm:[],notes:[],init:1};S.local[seenK()]=o}return o}
-function unseen(kind){var d=S.d||{},o=seen(),L=kind==='hw'?(d.tasks||[]).filter(function(t){return t.qid?done(t.qid)==null:!ticked(t.id)}):kind==='quiz'?(d.qz||[]).filter(function(q){return done(q.id)==null}):kind==='msg'?(d.cm||[]):(d.notes||[]);var key=kind==='hw'?'tasks':kind==='quiz'?'qz':kind==='msg'?'cm':'notes';return L.filter(function(x){return o[key].indexOf(x.id||String(x.t))<0})}
-function markSeen(kind){var d=S.d||{},o=seen(),key=kind==='hw'?'tasks':kind==='quiz'?'qz':kind==='msg'?'cm':'notes',L=kind==='hw'?d.tasks:kind==='quiz'?d.qz:kind==='msg'?d.cm:d.notes;(L||[]).forEach(function(x){var id=x.id||String(x.t);if(o[key].indexOf(id)<0)o[key].push(id)});saveLocal()}
+function unseen(kind){if(kind==='games'){var og=seen();og.games=og.games||[];return gOpen().filter(function(id){return og.games.indexOf(id)<0}).map(function(id){return {id:id}})}var d=S.d||{},o=seen(),L=kind==='hw'?(d.tasks||[]).filter(function(t){return t.qid?done(t.qid)==null:!ticked(t.id)}):kind==='quiz'?(d.qz||[]).filter(function(q){return done(q.id)==null}):kind==='msg'?(d.cm||[]):(d.notes||[]);var key=kind==='hw'?'tasks':kind==='quiz'?'qz':kind==='msg'?'cm':'notes';return L.filter(function(x){return o[key].indexOf(x.id||String(x.t))<0})}
+function markSeen(kind){if(kind==='games'){var og=seen();og.games=gOpen().slice();saveLocal();return}var d=S.d||{},o=seen(),key=kind==='hw'?'tasks':kind==='quiz'?'qz':kind==='msg'?'cm':'notes',L=kind==='hw'?d.tasks:kind==='quiz'?d.qz:kind==='msg'?d.cm:d.notes;(L||[]).forEach(function(x){var id=x.id||String(x.t);if(o[key].indexOf(id)<0)o[key].push(id)});saveLocal()}
 function afterHome(){var K={quiz:'quiz',hw:'hw',notes:'notes',msg:'msg'};[].forEach.call(document.querySelectorAll('.tab[data-tab]'),function(b){var k=b.getAttribute('data-tab'),n=k===S.tab?0:unseen(k).length;if(n){var i=document.createElement('i');i.className='nbadge';i.textContent=n;b.appendChild(i)}});
   var nh=unseen('hw'),nq=unseen('quiz');if(S.tab!=='hw'&&nh.length){var bn=document.createElement('button');bn.className='newbar';bn.innerHTML='🔔 <b>New homework!</b> '+esc(nh[0].title.slice(0,60))+' <span>Open ➜</span>';bn.onclick=function(){S.tab='hw';home()};var st=document.querySelector('.stats');if(st)st.parentNode.insertBefore(bn,st.nextSibling)}
   else if(S.tab!=='quiz'&&nq.length){var bq=document.createElement('button');bq.className='newbar';bq.innerHTML='⚡ <b>New quiz!</b> '+esc(String(nq[0].title).slice(0,60))+' <span>Open ➜</span>';bq.onclick=function(){S.tab='quiz';home()};var st2=document.querySelector('.stats');if(st2)st2.parentNode.insertBefore(bq,st2.nextSibling)}
@@ -186,7 +198,7 @@ function open(code,fresh){
   var first=true;
   S.unsub=fs.doc('pv/'+code).onSnapshot(function(s){
     if(!s.exists){if(first){try{localStorage.removeItem(KEY)}catch(e){}gate('That code did not work. Check it with your teacher.')}return}
-    var prev=S.d&&S.code===code?S.d:null;first=false;S.code=code;S.d=dec(s.data());if(prev)newWork(prev,S.d);try{localStorage.setItem(KEY,code)}catch(e){}
+    var prev=S.d&&S.code===code?S.d:null;first=false;S.code=code;S.d=dec(s.data());gWatch();if(prev)newWork(prev,S.d);try{localStorage.setItem(KEY,code)}catch(e){}
     if(!document.querySelector('.play')){home();if(S.goQ){var gq=S.goQ;S.goQ=null;if((S.d.qz||[]).some(function(x){return x.id===gq}))startQuiz(gq);else toast('This quiz is not on your page yet.')}}
   },function(){if(first)gate('Could not open your page. Check your internet and try again.')});
 }
@@ -205,7 +217,7 @@ function home(){
   var first=String(d.name||'').split(' ')[0];
   var h='<div class="top"><div class="wrap"><div class="toprow"><div class="hi"><small>Welcome back 👋</small><b>'+esc(first)+'</b></div><button class="out" id="out">Sign out</button></div><div style="opacity:.8;font-weight:700;margin-top:4px">Teacher: '+esc(d.teacher||'')+'</div></div></div>'+
   '<div class="wrap"><div class="stats"><div class="st"><b>'+dn.length+'<small style="font-size:14px;color:var(--mute)">/'+qz.length+'</small></b><span>Quizzes done</span></div><div class="st"><b>'+(avg==null?'–':avg+'%')+'</b><span>Average</span></div><div class="st"><b>'+todo+'</b><span>Homework to do</span></div></div>'+
-  '<div class="tabs">'+[['quiz','⚡ Quizzes'],['hw','📚 Homework'],['notes','📝 Notes'],['msg','💬 Messages']].map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="pane">'+pane()+'</div>'+
+  '<div class="tabs">'+(gOn()?[['games','🎮 Games']]:[]).concat([['quiz','⚡ Quizzes'],['hw','📚 Homework'],['notes','📝 Notes'],['msg','💬 Messages']]).map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="pane">'+pane()+'</div>'+
   '<div class="foot">ClassBuzz · Webmaster Amr Elshawa</div></div>';
   app.innerHTML=h;afterHome();
   document.getElementById('out').onclick=function(){if(!confirm('Sign out of your page?'))return;try{localStorage.removeItem(KEY)}catch(e){}if(S.unsub)S.unsub();S.d=null;gate()};
@@ -215,6 +227,7 @@ function home(){
 }
 function pane(){
   var d=S.d;
+  if(S.tab==='games')return gamesPane();
   if(S.tab==='quiz'){var qz=d.qz||[];if(!qz.length)return '<div class="card empty"><i>🎯</i>No quizzes yet. Your teacher will add some soon!</div>';
     return qz.map(function(q){var a=done(q.id),s=a!=null?score(q,a):null,N=q.qs.length,p=s!=null?s/N:0;
       return '<div class="card qcard" data-q="'+esc(q.id)+'" role="button" tabindex="0"><div class="qi">'+emo(q.title)+'</div><div class="qt"><b>'+esc(String(q.title).replace(/\s*\p{Extended_Pictographic}\s*$/u,''))+'</b><small>'+N+' questions · '+(a!=null?'Tap to see your answers':'Tap to start')+'</small></div>'+(a!=null?'<span class="pill '+(p>=.8?'pg':p>=.5?'pa':'pr')+'">'+s+'/'+N+'</span>':'<span class="pill pt">Start</span>')+'</div>'}).join('')}
