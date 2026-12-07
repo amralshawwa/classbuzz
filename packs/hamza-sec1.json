@@ -1,0 +1,4817 @@
+{
+ "student": {
+  "name": "Hamza"
+ },
+ "quizzes": {
+  "hz-u3-1": {
+   "title": "Hamza · Unit 3 · Truth vs. Lies · Key Vocabulary",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 3 · Truth vs. Lies (المعاصر, 1st secondary, first term): Key Vocabulary.",
+   "qs": [
+    {
+     "q": "I felt deeply ______ when my best friend shared my secret as a post.",
+     "o": [
+      "retried",
+      "reassured",
+      "retired",
+      "betrayed"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Some companies ______ their workers by paying them too little.",
+     "o": [
+      "own",
+      "explore",
+      "lend",
+      "exploit"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The scammer tried to ______ the elderly woman by pretending to be from the bank.",
+     "o": [
+      "deceive",
+      "trust",
+      "protect",
+      "support"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Language games are usually intended to encourage students' ______.",
+     "o": [
+      "interaction",
+      "interactive",
+      "interactively",
+      "interact"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "He has a very good ______ because he always keeps his promises.",
+     "o": [
+      "robbery",
+      "invisible",
+      "reputation",
+      "population"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The criminal used clever ______ to steal people's money.",
+     "o": [
+      "signs",
+      "tactics",
+      "obligations",
+      "secrets"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Real friends are ______ and always help you when you are in trouble.",
+     "o": [
+      "supportive",
+      "guilty",
+      "harmful",
+      "fake"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The police warned people about a new online ______.",
+     "o": [
+      "apology",
+      "kindness",
+      "scam",
+      "favor"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Spreading false stories can ______ someone's reputation.",
+     "o": [
+      "damage",
+      "guard",
+      "confirm",
+      "support"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "You must be ______ when you receive messages from unknown people.",
+     "o": [
+      "cautious",
+      "limited",
+      "rushed",
+      "face-to-face"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Reem used a/an ______ website to check the facts before sharing the news.",
+     "o": [
+      "reliable",
+      "rushed",
+      "guilty",
+      "innocent"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Some scammers ______ to be bank workers to deceive people.",
+     "o": [
+      "pause",
+      "confront",
+      "pretend",
+      "guard"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If you don't pay him back, you still ______ him money.",
+     "o": [
+      "lend",
+      "take",
+      "owe",
+      "own"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Lujain is a ______ friend who always keeps secrets.",
+     "o": [
+      "trustworthy",
+      "negative",
+      "face-to-face",
+      "limited"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The boy felt ______ after he lied to his parents.",
+     "o": [
+      "generous",
+      "reliable",
+      "supportive",
+      "guilty"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The rain ______ our plans for the picnic.",
+     "o": [
+      "compared",
+      "ruined",
+      "required",
+      "combined"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Protecting ourselves from lies requires ______.",
+     "o": [
+      "misinformation",
+      "rumor",
+      "awareness",
+      "illusion"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The virus is ______ to the eye; you can't see it.",
+     "o": [
+      "invisible",
+      "genuine",
+      "staged",
+      "visible"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "She gave a/an ______ apology because she was truly sorry.",
+     "o": [
+      "staged",
+      "individual",
+      "genuine",
+      "questioning"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The magician created a clever ______ that made the box look empty.",
+     "o": [
+      "imitation",
+      "illusion",
+      "impression",
+      "authenticity"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Salma's polite words left a good ______ on her teachers.",
+     "o": [
+      "impression",
+      "imitation",
+      "authenticity",
+      "illusion"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Your drawing is only a/an ______ of a famous painting, not your own idea.",
+     "o": [
+      "authenticity",
+      "impression",
+      "illusion",
+      "imitation"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Sama has a/an ______ mind; she doesn't believe everything without checking.",
+     "o": [
+      "questioning",
+      "individual",
+      "staged",
+      "genuine"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "False news ______ quickly on social media.",
+     "o": [
+      "spreads",
+      "fights",
+      "combines",
+      "requires"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Rodayna values ______ because she wants people to see her real personality.",
+     "o": [
+      "authenticity",
+      "imitation",
+      "illusion",
+      "impression"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A false story about a famous person can ruin their ______.",
+     "o": [
+      "tank",
+      "career",
+      "weapon",
+      "bullet"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u3-2": {
+   "title": "Hamza · Unit 3 · Truth vs. Lies · Definitions + Synonyms & Antonyms",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 3 · Truth vs. Lies (المعاصر, 1st secondary, first term): Definitions + Synonyms & Antonyms.",
+   "qs": [
+    {
+     "q": "A ______ is a dishonest plan to cheat people and get their money.",
+     "o": [
+      "scam",
+      "reputation",
+      "platform",
+      "lie"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ means plans or methods used to achieve a goal.",
+     "o": [
+      "Interactions",
+      "Scams",
+      "Tactics",
+      "Reputations"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ is the opinion that people have about someone or something.",
+     "o": [
+      "Scam",
+      "Tactic",
+      "Interaction",
+      "Reputation"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ is communication or activity between two or more people.",
+     "o": [
+      "Reputation",
+      "Tactic",
+      "Scam",
+      "Interaction"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "To ______ is to break someone's trust by being disloyal or giving away secrets.",
+     "o": [
+      "receive",
+      "support",
+      "betray",
+      "exploit"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ means in a kind and helpful way.",
+     "o": [
+      "Unfairly",
+      "Angrily",
+      "Supportively",
+      "Rudely"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "To be \"______\" means to tell the truth and not to cheat.",
+     "o": [
+      "honest",
+      "confidential",
+      "cunning",
+      "liar"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ is the state of knowing about or noticing a fact, problem, or situation.",
+     "o": [
+      "Legacy",
+      "Awareness",
+      "Heritage",
+      "Preservation"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ means not able to be seen.",
+     "o": [
+      "Genuine",
+      "Staged",
+      "Questioning",
+      "Invisible"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A ______ is a story that may not be true, passed from person to person.",
+     "o": [
+      "defense",
+      "awareness",
+      "misinformation",
+      "rumor"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ is information meant to make people believe something false.",
+     "o": [
+      "Misinformation",
+      "Awareness",
+      "Rumor",
+      "Defense"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ is the act of protecting someone or something from attack.",
+     "o": [
+      "Rumor",
+      "Misinformation",
+      "Awareness",
+      "Defense"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "To ______ is to spoil or destroy something completely.",
+     "o": [
+      "combine",
+      "ruin",
+      "require",
+      "spread"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Some companies exploit young workers by paying them very little.\" \"exploit\" is near in meaning to …",
+     "o": [
+      "support",
+      "respect",
+      "abuse",
+      "protect"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Good interaction between teachers and students improves learning.\" \"interaction\" is similar to …",
+     "o": [
+      "isolation",
+      "communication",
+      "separation",
+      "silence"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The police warned people about a new online scam.\" \"scam\" can be replaced by …",
+     "o": [
+      "truth",
+      "honesty",
+      "fraud",
+      "fairness"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Some adverts deceive customers.\" A synonym of \"deceive\" is …",
+     "o": [
+      "inform",
+      "mislead",
+      "help",
+      "guide"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A synonym of \"reputation\" is …",
+     "o": [
+      "fear",
+      "silence",
+      "apology",
+      "standing"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Positive interaction between classmates helps them learn.\" An antonym of \"interaction\" is …",
+     "o": [
+      "exchange",
+      "communication",
+      "contact",
+      "isolation"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The coach used clever tactics to win.\" An antonym of \"tactics\" is …",
+     "o": [
+      "methods",
+      "randomness",
+      "strategies",
+      "plans"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The email was part of a scam.\" An antonym of \"scam\" is …",
+     "o": [
+      "fraud",
+      "trick",
+      "swindle",
+      "honesty"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The stars became invisible because of the clouds.\" A synonym of \"invisible\" is …",
+     "o": [
+      "bright",
+      "hidden",
+      "clear",
+      "noticeable"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The country builds a strong defense.\" \"defense\" can be replaced by …",
+     "o": [
+      "protection",
+      "offense",
+      "ignorance",
+      "strike"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "An antonym of the word \"rumor\" is …",
+     "o": [
+      "offence",
+      "fact",
+      "gossip",
+      "hearsay"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The friendship between the two families is lasting.\" A synonym of \"lasting\" is …",
+     "o": [
+      "short-lived",
+      "outdated",
+      "temporary",
+      "permanent"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The friendship between the two families is lasting.\" An antonym of \"lasting\" is …",
+     "o": [
+      "constant",
+      "enduring",
+      "short-lived",
+      "permanent"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u3-3": {
+   "title": "Hamza · Unit 3 · Truth vs. Lies · Idioms, Collocations & Prepositions",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 3 · Truth vs. Lies (المعاصر, 1st secondary, first term): Idioms, Collocations & Prepositions.",
+   "qs": [
+    {
+     "q": "Some online scammers are ______; they act friendly to trick people.",
+     "o": [
+      "close friends",
+      "wolves in sheep's clothing",
+      "role models",
+      "trusted advisors"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The offer was ______, so Ahmed checked it carefully.",
+     "o": [
+      "caught in a trap",
+      "too good to be true",
+      "for free",
+      "face-to-face"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The scammer ______, but I did not trust him.",
+     "o": [
+      "paused before acting",
+      "put on a friendly face",
+      "took control of",
+      "fit in"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "As the old saying goes: \"Trust, but ______.\"",
+     "o": [
+      "verify",
+      "betray",
+      "pretend",
+      "forget"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I didn't know what to do; I was caught in a ______.",
+     "o": [
+      "trap",
+      "scam",
+      "rumor",
+      "platform"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I took ______ of the project after many problems appeared.",
+     "o": [
+      "apology",
+      "pressure",
+      "notice",
+      "control"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "You can rely ______ honest friends.",
+     "o": [
+      "on",
+      "at",
+      "for",
+      "in"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Teenagers may join in risky behavior so they can fit ______.",
+     "o": [
+      "at",
+      "in",
+      "on",
+      "off"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Don't let anyone pressure you ______ doing something wrong.",
+     "o": [
+      "at",
+      "from",
+      "into",
+      "onto"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Some people hide their true intentions ______ a friendly smile.",
+     "o": [
+      "behind",
+      "across",
+      "under",
+      "over"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "You don't owe an explanation ______ someone who is trying to use you.",
+     "o": [
+      "to",
+      "with",
+      "for",
+      "at"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We should protect ourselves ______ fake news.",
+     "o": [
+      "with",
+      "at",
+      "on",
+      "from"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "By choosing truth ______ imitation, we inspire others.",
+     "o": [
+      "from",
+      "with",
+      "at",
+      "over"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A new kind of war is spreading ______ the world.",
+     "o": [
+      "off",
+      "by",
+      "into",
+      "across"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Be aware ______ the warning signs.",
+     "o": [
+      "at",
+      "to",
+      "with",
+      "of"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Many influencers today are turning ______ authenticity.",
+     "o": [
+      "towards",
+      "off",
+      "over",
+      "down"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We shouldn't compare ourselves ______ edited pictures.",
+     "o": [
+      "at",
+      "from",
+      "with",
+      "on"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Real smiles and sincere words create lasting ______.",
+     "o": [
+      "impressions",
+      "illusions",
+      "tactics",
+      "rumors"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Lies and rumors ______ trust between people.",
+     "o": [
+      "build",
+      "value",
+      "verify",
+      "damage"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Honest people ______ honesty more than perfection.",
+     "o": [
+      "damage",
+      "hide",
+      "ruin",
+      "value"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "When we were attacked by lies, we had to fight ______.",
+     "o": [
+      "off",
+      "back",
+      "on",
+      "in"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Talk to a friend before agreeing ______ anything important.",
+     "o": [
+      "with",
+      "on",
+      "at",
+      "to"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u3-4": {
+   "title": "Hamza · Unit 3 · Truth vs. Lies · Derivatives & Confusing Words",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 3 · Truth vs. Lies (المعاصر, 1st secondary, first term): Derivatives & Confusing Words.",
+   "qs": [
+    {
+     "q": "______ by a friend is painful.",
+     "o": [
+      "Betrayer",
+      "Betrayed",
+      "Betray",
+      "Betrayal"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The man used ______ words to trick the customer.",
+     "o": [
+      "deceptive",
+      "deceiver",
+      "deception",
+      "deceive"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ of workers is unfair.",
+     "o": [
+      "Exploited",
+      "Exploitation",
+      "Exploiter",
+      "Exploit"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The teacher used an ______ activity.",
+     "o": [
+      "interactively",
+      "interact",
+      "interaction",
+      "interactive"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "He works in a ______ hospital with a good name.",
+     "o": [
+      "disrepute",
+      "reputation",
+      "reputedly",
+      "reputable"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ was caught by the police.",
+     "o": [
+      "scammed",
+      "scam",
+      "scamming",
+      "scammer"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The coach made a ______ decision.",
+     "o": [
+      "tactic",
+      "tactics",
+      "tactically",
+      "tactical"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "People don't know about the danger; they are ______ of it.",
+     "o": [
+      "awarely",
+      "unaware",
+      "aware",
+      "awareness"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The team played in a ______ way.",
+     "o": [
+      "defend",
+      "defender",
+      "defensive",
+      "defense"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The gas spreads ______; nobody can see it.",
+     "o": [
+      "visible",
+      "invisibility",
+      "invisibly",
+      "invisible"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Bad weather can ______ travel plans.",
+     "o": [
+      "affection",
+      "effective",
+      "affect",
+      "effect"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The new law had a positive ______.",
+     "o": [
+      "effect",
+      "affect",
+      "affected",
+      "effecting"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Can you ______ me your pen?",
+     "o": [
+      "lend",
+      "rent",
+      "owe",
+      "borrow"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Amir ______ to me about the time of the show.",
+     "o": [
+      "lied",
+      "laid",
+      "lay",
+      "lain"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Birds ______ eggs.",
+     "o": [
+      "lied",
+      "lay",
+      "lain",
+      "lie"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Yesterday, Omar ______ in bed for some time before going out.",
+     "o": [
+      "lay",
+      "laid",
+      "lain",
+      "lied"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Winter ______ is important in cold countries.",
+     "o": [
+      "clothing",
+      "cloths",
+      "cloth",
+      "clothes"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "She wiped the table with a clean ______.",
+     "o": [
+      "cloth",
+      "clothing",
+      "clothes",
+      "clothe"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The hunter ______ a trap for the animal.",
+     "o": [
+      "set",
+      "fell",
+      "took",
+      "caught"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "My teacher helped me ______ the lesson.",
+     "o": [
+      "to understanding",
+      "both \"understand\" and \"to understand\"",
+      "understanding",
+      "understood"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I find the exam ______.",
+     "o": [
+      "difficult",
+      "to difficult",
+      "difficultly",
+      "difficulty"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u3-5": {
+   "title": "Hamza · Unit 3 · Truth vs. Lies · Grammar: Conditionals 0 · 1 · 2 · 3",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 3 · Truth vs. Lies (المعاصر, 1st secondary, first term): Grammar: Conditionals 0 · 1 · 2 · 3.",
+   "qs": [
+    {
+     "q": "If we mix red and yellow, we ______ orange.",
+     "o": [
+      "get",
+      "would get",
+      "had got",
+      "got"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If you freeze water, it ______ into ice.",
+     "o": [
+      "would turn",
+      "turned",
+      "had turned",
+      "turns"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If you heat ice, it ______.",
+     "o": [
+      "had melted",
+      "melted",
+      "would melt",
+      "melts"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If you drop this glass, it ______.",
+     "o": [
+      "will break",
+      "broke",
+      "would have broken",
+      "would break"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If Ahmed ______ me, I will tell him the truth.",
+     "o": [
+      "calls",
+      "had called",
+      "called",
+      "will call"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If anyone ______ my mobile, please take it to the manager's office.",
+     "o": [
+      "had found",
+      "found",
+      "finds",
+      "will find"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Don't run away if you ______ a dog in the street.",
+     "o": [
+      "saw",
+      "see",
+      "seen",
+      "will see"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If you'd like to travel by plane, I ______ a ticket for you.",
+     "o": [
+      "had got",
+      "get",
+      "will get",
+      "would have got"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If you're travelling to Aswan next week, I ______ with you.",
+     "o": [
+      "will go",
+      "would have gone",
+      "went",
+      "had gone"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If you have done your homework, I ______ you go out.",
+     "o": [
+      "let",
+      "would have let",
+      "will let",
+      "had let"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "He won't earn a lot of money ______ he works hard.",
+     "o": [
+      "if",
+      "as long as",
+      "unless",
+      "provided"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Unless she sleeps early, she ______ get up early.",
+     "o": [
+      "would",
+      "had",
+      "won't",
+      "will"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I'll buy some sandwiches ______ I feel hungry later. (just to be safe)",
+     "o": [
+      "unless",
+      "without",
+      "in case",
+      "but for"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ he takes the medicine, he will get better.",
+     "o": [
+      "Unless",
+      "As long as",
+      "Without",
+      "But for"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ your help, I'll succeed.",
+     "o": [
+      "Unless",
+      "But for",
+      "Without",
+      "With"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ enough money, he won't buy this flat.",
+     "o": [
+      "Without",
+      "Unless",
+      "With",
+      "Provided"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If he studied more, he ______ better marks.",
+     "o": [
+      "gets",
+      "will get",
+      "would have got",
+      "would get"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If I ______ you, I would study hard.",
+     "o": [
+      "were",
+      "will be",
+      "am",
+      "had been"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If people had wings, they ______ like birds.",
+     "o": [
+      "would fly",
+      "will fly",
+      "fly",
+      "would have flown"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If I had a car, I ______ you to the airport.",
+     "o": [
+      "will drive",
+      "would have driven",
+      "would drive",
+      "drive"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If my son ______ the exam, he would have a present.",
+     "o": [
+      "will pass",
+      "passes",
+      "passed",
+      "had passed"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If Nada ______ late, she would have to take a taxi.",
+     "o": [
+      "had got",
+      "will get",
+      "got",
+      "gets"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If he ______ today's newspaper, he would know the latest news.",
+     "o": [
+      "reads",
+      "read (past)",
+      "had read",
+      "will read"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "What ______ if he studied more?",
+     "o": [
+      "does he get",
+      "will he get",
+      "would he get",
+      "would he have got"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If it ______ for your help, I would fail.",
+     "o": [
+      "weren't",
+      "hadn't",
+      "won't be",
+      "isn't"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "You'd better eat healthy food. = If I were you, I ______ eat healthy food.",
+     "o": [
+      "had",
+      "will",
+      "would",
+      "am"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If he had trained hard, he ______ yesterday's match.",
+     "o": [
+      "would win",
+      "would have won",
+      "won",
+      "will win"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If I had left my car in the parking area, I ______ fined.",
+     "o": [
+      "wouldn't have been",
+      "won't be",
+      "wouldn't be",
+      "am not"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "If I ______ the party time, I would have come.",
+     "o": [
+      "knew",
+      "had known",
+      "know",
+      "would know"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Would he have won the match if he ______ hard?",
+     "o": [
+      "trained",
+      "would train",
+      "had trained",
+      "trains"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I didn't see the warning signs, so I was scammed. = If I ______ the warning signs, I wouldn't have been scammed.",
+     "o": [
+      "saw",
+      "had seen",
+      "see",
+      "would see"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u3-6": {
+   "title": "Hamza · Unit 3 · Truth vs. Lies · Reading & Listening + Essay Writing",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 3 · Truth vs. Lies (المعاصر, 1st secondary, first term): Reading & Listening + Essay Writing.",
+   "qs": [
+    {
+     "q": "(Reading: Trust) \"Wolves in sheep's clothing\" are people who …",
+     "o": [
+      "work on farms",
+      "are always honest with us",
+      "never use social media",
+      "seem kind but are actually dangerous"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Trust) Someone might act supportively just to …",
+     "o": [
+      "help you with your homework",
+      "borrow money with no intention of returning it",
+      "become a psychologist",
+      "build a trustworthy relationship"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Trust) Fake platforms make grand promises such as …",
+     "o": [
+      "free books and clothes",
+      "cheap tanks and planes",
+      "healthy relationships",
+      "free prizes, dream jobs or fast profits"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Trust) Which of these is a warning sign?",
+     "o": [
+      "A story that stays the same",
+      "Time to think carefully",
+      "Pressure to make you act quickly",
+      "Promises that seem normal"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Trust) To protect yourself, you should …",
+     "o": [
+      "believe every friendly smile",
+      "share the news immediately",
+      "pause before acting and check facts from reliable sources",
+      "act quickly before the offer ends"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Trust) The writer's final message is that dishonesty should never stop us …",
+     "o": [
+      "making new promises",
+      "using the internet",
+      "borrowing money",
+      "believing in the goodness of people"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Listening: Life Talks) Dr. Sarah Al-Haddad is a …",
+     "o": [
+      "social psychologist",
+      "teacher",
+      "police officer",
+      "bank worker"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Listening: Life Talks) For teenagers, pressure might come from …",
+     "o": [
+      "their grandparents",
+      "friends who want them to join in risky behavior",
+      "their teachers",
+      "bank workers"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Listening: Life Talks) For older people, someone might pretend to help with paperwork to …",
+     "o": [
+      "take control of their property",
+      "teach them computers",
+      "fit in with them",
+      "give them a free prize"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Listening: Life Talks) Dr. Sarah's three pieces of advice are notice your feelings, get a second opinion and …",
+     "o": [
+      "learn to say \"no\" without apology",
+      "act quickly",
+      "trust everyone",
+      "always explain yourself"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Truth Trap) The \"war of the new generation\" uses …",
+     "o": [
+      "soldiers, tanks and planes",
+      "bullets and bombs",
+      "lies, half-truths and rumors",
+      "only buildings"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Truth Trap) In this new kind of war, the goal is to …",
+     "o": [
+      "win money prizes",
+      "damage trust",
+      "destroy buildings",
+      "build schools"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Truth Trap) The victims of \"information attacks\" can be …",
+     "o": [
+      "only computers",
+      "individuals, companies or whole countries",
+      "only famous people",
+      "only soldiers"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Truth Trap) Once a lie is shared online, it can …",
+     "o": [
+      "disappear immediately",
+      "never be shared again",
+      "become the truth",
+      "travel faster than the truth"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Truth Trap) The most powerful defense is …",
+     "o": [
+      "a fast internet",
+      "a careful and questioning mind",
+      "a famous friend",
+      "a strong army"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Fake Appearance) Many influencers and role models today are turning towards …",
+     "o": [
+      "perfection",
+      "staged lifestyles",
+      "authenticity",
+      "edited pictures"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "An essay has ______ main parts.",
+     "o": [
+      "five",
+      "two",
+      "four",
+      "three"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The three main parts of an essay are …",
+     "o": [
+      "title, hook and signature",
+      "topic, idea and ending",
+      "subject, greeting and body",
+      "introduction, body paragraphs and conclusion"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A ______ is the opening sentence that catches the reader's interest.",
+     "o": [
+      "hook",
+      "transition",
+      "signature",
+      "conclusion"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "You can start the introduction with a strong ______ as a hook.",
+     "o": [
+      "signature",
+      "subject line",
+      "apology",
+      "question"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The introduction ends with a clear ______.",
+     "o": [
+      "topic sentence",
+      "thesis statement",
+      "final thought",
+      "closing phrase"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ presents the essay's main idea or argument.",
+     "o": [
+      "signature",
+      "hook",
+      "transition",
+      "thesis statement"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Each body paragraph starts with a ______.",
+     "o": [
+      "closing phrase",
+      "thesis statement",
+      "call to action",
+      "topic sentence"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Facts, examples or reasons that support the main idea are called ______.",
+     "o": [
+      "hooks",
+      "supporting details",
+      "greetings",
+      "transitions"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ are words or phrases that connect ideas between sentences and paragraphs.",
+     "o": [
+      "Transitions",
+      "Conclusions",
+      "Thesis statements",
+      "Hooks"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "In the conclusion, you ______ the thesis using different words.",
+     "o": [
+      "restate",
+      "ignore",
+      "delete",
+      "hide"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The essay ends with a final thought, a reflection or a ______.",
+     "o": [
+      "call to action",
+      "new topic",
+      "greeting",
+      "subject line"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "One of the main purposes of the introduction is to ______.",
+     "o": [
+      "summarize the main points",
+      "grab the reader's attention",
+      "give detailed evidence",
+      "say goodbye"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A/An ______ is a piece of writing made of a series of paragraphs that share ideas on a specific topic.",
+     "o": [
+      "CV",
+      "paragraph",
+      "essay",
+      "report"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The main purpose of a catchy title is to ______ the reader's attention.",
+     "o": [
+      "refuse",
+      "ignore",
+      "waste",
+      "attract"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u4-1": {
+   "title": "Hamza · Unit 4 · Save and Shine · Key Vocabulary",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 4 · Save and Shine (المعاصر, 1st secondary, first term): Key Vocabulary.",
+   "qs": [
+    {
+     "q": "The school started a/an ______ to clean the playground and the surroundings.",
+     "o": [
+      "initiative",
+      "scam",
+      "rumors",
+      "methods"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Solar and wind power are examples of ______ energy sources.",
+     "o": [
+      "complicated",
+      "generic",
+      "renewable",
+      "harmful"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The project aims to promote ______ development that does not harm the environment.",
+     "o": [
+      "impressive",
+      "fluent",
+      "polished",
+      "sustainable"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The school started a ______ to recycle plastic bottles.",
+     "o": [
+      "campaign",
+      "fight",
+      "game",
+      "rule"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "It's better to buy ______ cups instead of paper cups to save resources.",
+     "o": [
+      "reduced",
+      "reusable",
+      "wasted",
+      "exchanged"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Factories produce large amounts of ______ which can harm the environment.",
+     "o": [
+      "conservation",
+      "waste",
+      "preservatives",
+      "treasures"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I ______ seats with the girl behind me so that she could see better.",
+     "o": [
+      "swapped",
+      "described",
+      "charged",
+      "balanced"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Continued overfishing will lead to the complete ______ of the fish stock.",
+     "o": [
+      "addition",
+      "depletion",
+      "deletion",
+      "increase"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Made in Egypt\" should be our ______ when we buy any product.",
+     "o": [
+      "sense",
+      "slogan",
+      "search",
+      "sight"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We should ______ plastic bottles to reduce the amount of new plastic needed.",
+     "o": [
+      "reuse",
+      "produce",
+      "misuse",
+      "introduce"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Parents should encourage their children to buy ______ products that don't harm nature.",
+     "o": [
+      "plastic",
+      "eco-friendly",
+      "dirty",
+      "expensive"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Some countries burn waste to produce energy instead of sending it to a ______.",
+     "o": [
+      "landfill",
+      "campaign",
+      "platform",
+      "forum"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We must ______ the use of plastic bags.",
+     "o": [
+      "increase",
+      "produce",
+      "reduce",
+      "waste"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Environmental ______ have become a major issue across all industries.",
+     "o": [
+      "landfills",
+      "swaps",
+      "slogans",
+      "concerns"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Planting trees along the roads has a good ______ on the environment.",
+     "o": [
+      "pact",
+      "impact",
+      "fact",
+      "act"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "They will ______ people to know their opinions about the internet service.",
+     "o": [
+      "betray",
+      "survey",
+      "deceive",
+      "weaken"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The Water Team's ______ was to survey the school's water sources.",
+     "o": [
+      "leak",
+      "drip",
+      "assembly",
+      "mission"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The team presented their findings at the school ______.",
+     "o": [
+      "leak",
+      "tap",
+      "assembly",
+      "landfill"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Even a small ______ can waste many liters of water each day.",
+     "o": [
+      "assembly",
+      "leak",
+      "survey",
+      "mission"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The students ______ their observations carefully in a notebook.",
+     "o": [
+      "leaked",
+      "dripped",
+      "recorded",
+      "swapped"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Water began to ______ from the old tap.",
+     "o": [
+      "survey",
+      "record",
+      "assemble",
+      "drip"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Unplug ______ that are not in use to save energy.",
+     "o": [
+      "labs",
+      "sinks",
+      "fountains",
+      "devices"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Green manufacturing helps preserve natural ______ for future generations.",
+     "o": [
+      "landfills",
+      "resources",
+      "slogans",
+      "campaigns"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The process may be costly and require strong ______.",
+     "o": [
+      "depletion",
+      "commitment",
+      "waste",
+      "overuse"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u4-2": {
+   "title": "Hamza · Unit 4 · Save and Shine · Definitions + Synonyms & Antonyms",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 4 · Save and Shine (المعاصر, 1st secondary, first term): Definitions + Synonyms & Antonyms.",
+   "qs": [
+    {
+     "q": "A/An ______ is a planned series of activities to achieve a goal.",
+     "o": [
+      "campaign",
+      "waste",
+      "approach",
+      "commitment"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ means able to be continued without harming the environment.",
+     "o": [
+      "Eco-friendly",
+      "Sustainable",
+      "Initiative",
+      "Campaign"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ means able to be replaced naturally.",
+     "o": [
+      "Environmental",
+      "Negative",
+      "Renewable",
+      "Harmful"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ means can be used again many times.",
+     "o": [
+      "Reusable",
+      "Costly",
+      "Renewable",
+      "Sustainable"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ means not harmful to the environment.",
+     "o": [
+      "Costly",
+      "Eco-friendly",
+      "Campaign",
+      "Reusable"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A/An ______ is a new action or plan intended to solve a problem.",
+     "o": [
+      "forum",
+      "initiative",
+      "effect",
+      "campaign"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ is the reduction in the amount or supply of something.",
+     "o": [
+      "Depletion",
+      "Outcome",
+      "Issue",
+      "Material"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ is unwanted or unused material.",
+     "o": [
+      "Material",
+      "Resource",
+      "Waste",
+      "Issue"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "To ______ is to exchange one thing for another.",
+     "o": [
+      "swap",
+      "slow",
+      "save",
+      "reduce"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "To ______ is to make something smaller or less.",
+     "o": [
+      "swap",
+      "reduce",
+      "recycle",
+      "harm"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ is the act of noticing or watching something carefully.",
+     "o": [
+      "Observation",
+      "Assembly",
+      "Impact",
+      "Mission"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A/An ______ is a group of people gathered together for a common purpose.",
+     "o": [
+      "mission",
+      "assembly",
+      "drip",
+      "impact"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A ______ is a small drop of liquid that falls from something.",
+     "o": [
+      "assembly",
+      "drip",
+      "lock",
+      "observation"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A ______ is a special task or assignment that someone is given to do.",
+     "o": [
+      "leak",
+      "impact",
+      "drip",
+      "mission"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A/An ______ is a strong effect or influence that something has.",
+     "o": [
+      "leak",
+      "mission",
+      "impact",
+      "drip"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A ______ is the act of giving secret information to the public.",
+     "o": [
+      "leak",
+      "mission",
+      "observation",
+      "assembly"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "To ______ is to look closely at or examine all parts.",
+     "o": [
+      "record",
+      "present",
+      "include",
+      "survey"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"We started a new campaign for saving energy.\" \"campaign\" can be replaced by …",
+     "o": [
+      "illness",
+      "passivity",
+      "movement",
+      "exchange"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The team agreed to swap their uniforms.\" A synonym of \"swap\" is …",
+     "o": [
+      "keep",
+      "trade",
+      "drop",
+      "hold"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A synonym of \"eco-friendly\" is …",
+     "o": [
+      "harmful",
+      "green",
+      "dirty",
+      "polluting"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A synonym of \"waste\" (n) is …",
+     "o": [
+      "use",
+      "supply",
+      "trash",
+      "resource"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Nourhan is concerned about climate change.\" \"concerned\" is close in meaning to …",
+     "o": [
+      "worried",
+      "relaxed",
+      "careless",
+      "calm"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A synonym of \"reduce\" is …",
+     "o": [
+      "grow",
+      "decrease",
+      "increase",
+      "expand"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Pollution has a big impact on health.\" \"impact\" is close in meaning to …",
+     "o": [
+      "effect",
+      "cause",
+      "start",
+      "reason"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Their mission was simple but important.\" A synonym of \"mission\" is …",
+     "o": [
+      "task",
+      "break",
+      "rest",
+      "failure"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Just record everything we do.\" \"record\" is closest in meaning to …",
+     "o": [
+      "document",
+      "forget",
+      "erase",
+      "delete"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The depletion of natural resources is a serious problem.\" An antonym of \"depletion\" is …",
+     "o": [
+      "reduction",
+      "decrease",
+      "loss",
+      "increase"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"The government launched a new initiative.\" An antonym of \"initiative\" is …",
+     "o": [
+      "action",
+      "plan",
+      "hesitation",
+      "step"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"We should reduce the use of plastic bags.\" An opposite of \"reduce\" is …",
+     "o": [
+      "lower",
+      "decrease",
+      "increase",
+      "cut"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "An antonym of \"eco-friendly\" is …",
+     "o": [
+      "green",
+      "ecological",
+      "clean",
+      "polluting"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"We will survey energy use in our neighbourhood.\" An antonym of \"survey\" is …",
+     "o": [
+      "inspect",
+      "neglect",
+      "examine",
+      "review"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u4-3": {
+   "title": "Hamza · Unit 4 · Save and Shine · Collocations, Expressions & Prepositions",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 4 · Save and Shine (المعاصر, 1st secondary, first term): Collocations, Expressions & Prepositions.",
+   "qs": [
+    {
+     "q": "Many companies have already ______ the initiative to adopt green practices.",
+     "o": [
+      "taken",
+      "made",
+      "done",
+      "given"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Cutting down trees ______ serious damage to the environment.",
+     "o": [
+      "betrays",
+      "lies",
+      "causes",
+      "reduces"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Many families ______ recycling to reduce waste at home.",
+     "o": [
+      "unplug",
+      "have",
+      "play",
+      "practice"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Students can ______ a part in keeping their school clean.",
+     "o": [
+      "play",
+      "cause",
+      "have",
+      "present"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The team will ______ their findings at the school assembly.",
+     "o": [
+      "cause",
+      "present",
+      "play",
+      "practice"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Many factories have decided to ______ green practices.",
+     "o": [
+      "admit",
+      "adept",
+      "adapt",
+      "adopt"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Small actions can ______ a big difference.",
+     "o": [
+      "do",
+      "take",
+      "give",
+      "make"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Pollution has a big ______ on our health.",
+     "o": [
+      "impact",
+      "mission",
+      "survey",
+      "record"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Manufacturers and consumers play a role in the fight ______ climate change.",
+     "o": [
+      "to",
+      "with",
+      "for",
+      "against"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We need to cut down ______ plastic bags.",
+     "o": [
+      "off",
+      "on",
+      "at",
+      "in"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Ali should apologize ______ breaking the classroom window.",
+     "o": [
+      "to",
+      "from",
+      "for",
+      "out"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Please, write ______ the homework in your notebook.",
+     "o": [
+      "to",
+      "down",
+      "from",
+      "for"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Saving water keeps resources ______ running out quickly.",
+     "o": [
+      "from",
+      "to",
+      "for",
+      "out"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We should turn ______ the taps completely after use.",
+     "o": [
+      "on",
+      "up",
+      "off",
+      "of"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Factories are working to transform their factories ______ eco-friendly plants.",
+     "o": [
+      "to",
+      "at",
+      "from",
+      "into"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Green manufacturing refers ______ producing goods without harming the environment.",
+     "o": [
+      "at",
+      "to",
+      "on",
+      "for"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Plastic bags were often thrown away after just one ______.",
+     "o": [
+      "time out",
+      "use",
+      "campaign",
+      "swap"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I will prepare the family lunch ______ eating out.",
+     "o": [
+      "in addition",
+      "instead of",
+      "as well",
+      "in use"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I will prepare the family lunch. ______, I have to study Unit 4.",
+     "o": [
+      "In use",
+      "Instead of",
+      "Instead",
+      "In addition"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Some taps were left ______ while students washed their hands.",
+     "o": [
+      "to run",
+      "ran",
+      "running",
+      "run"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Animals must ______ to survive in the desert.",
+     "o": [
+      "adore",
+      "adopt",
+      "adept",
+      "adapt"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ of antibiotics (using too much) is a big problem.",
+     "o": [
+      "overuse",
+      "misuse",
+      "reuse",
+      "use"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ medicines (using them the wrong way) can be dangerous.",
+     "o": [
+      "Reusing",
+      "Overusing",
+      "Misusing",
+      "Refusing"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Solar energy is a ______ resource.",
+     "o": [
+      "reduced",
+      "recycled",
+      "renewable",
+      "reusable"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I bought a ______ water bottle.",
+     "o": [
+      "renewal",
+      "renewable",
+      "reduction",
+      "reusable"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "They cut ______ the old tree.",
+     "o": [
+      "down on",
+      "off",
+      "up",
+      "down"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Please, join ______ the class discussion.",
+     "o": [
+      "on",
+      "to",
+      "in",
+      "at"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Our school is going ______ by recycling more.",
+     "o": [
+      "green",
+      "red",
+      "clean",
+      "blue"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u4-4": {
+   "title": "Hamza · Unit 4 · Save and Shine · Derivatives",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 4 · Save and Shine (المعاصر, 1st secondary, first term): Derivatives.",
+   "qs": [
+    {
+     "q": "Amira is a well-known ______ for clean energy.",
+     "o": [
+      "campaign",
+      "campaigned",
+      "campaigner",
+      "campaigning"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The teacher gave us advice ______ the project.",
+     "o": [
+      "concerning",
+      "concerns",
+      "concern",
+      "concerned"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Ziad ______ a new project last week.",
+     "o": [
+      "initiated",
+      "initiator",
+      "initial",
+      "initiative"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Yara was the ______ of the plan.",
+     "o": [
+      "initiate",
+      "initiator",
+      "initiative",
+      "initiated"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ of pollution is important.",
+     "o": [
+      "reduction",
+      "reduce",
+      "reducible",
+      "reduced"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Some costs are ______ with good planning.",
+     "o": [
+      "reducing",
+      "reduce",
+      "reduction",
+      "reducible"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Library cards need ______ every year.",
+     "o": [
+      "renewal",
+      "renewed",
+      "renew",
+      "renewable"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "______ is the focus of our club.",
+     "o": [
+      "Sustainable",
+      "Sustain",
+      "Sustainability",
+      "Sustainably"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We should find a way to save ______ water.",
+     "o": [
+      "wasted",
+      "wasting",
+      "wasteful",
+      "waste"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The movie was truly ______ for many viewers.",
+     "o": [
+      "impacted",
+      "impactful",
+      "impact",
+      "impacting"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Environmental issues can ______ our lives.",
+     "o": [
+      "impact",
+      "impacted",
+      "impacting",
+      "impactful"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Zein is very ______ and always notices details.",
+     "o": [
+      "observe",
+      "observation",
+      "observed",
+      "observant"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Scientists often ______ animal behavior in the wild.",
+     "o": [
+      "observed",
+      "observant",
+      "observation",
+      "observe"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We should fix the ______ tap quickly.",
+     "o": [
+      "leaky",
+      "leak",
+      "leaked",
+      "leakage"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Water ______ can damage the walls.",
+     "o": [
+      "leaked",
+      "leaky",
+      "leakage",
+      "leak (v)"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The students answered a ______ about healthy eating.",
+     "o": [
+      "surveyed",
+      "survey",
+      "surveying",
+      "surveyor"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ examined the building site.",
+     "o": [
+      "surveying",
+      "surveyed",
+      "surveyor",
+      "survey"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The principal asked students to ______ in the playground.",
+     "o": [
+      "assembled",
+      "assembler",
+      "assemble",
+      "assembles"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Hussein will ______ the experiment's results.",
+     "o": [
+      "recording",
+      "recorded",
+      "recorder",
+      "record"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Eco-______ is important nowadays.",
+     "o": [
+      "friendly",
+      "friendliness",
+      "friend",
+      "friendlily"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u4-5": {
+   "title": "Hamza · Unit 4 · Save and Shine · Grammar: Verb + to-inf / -ing",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 4 · Save and Shine (المعاصر, 1st secondary, first term): Grammar: Verb + to-inf / -ing.",
+   "qs": [
+    {
+     "q": "I planned ______ the weekend with my grandparents.",
+     "o": [
+      "to spend",
+      "spending",
+      "to spending",
+      "spend"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Hazem hopes ______ medicine at university.",
+     "o": [
+      "study",
+      "studying",
+      "to studying",
+      "to study"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I promise ______ I will always be helpful to you.",
+     "o": [
+      "with",
+      "to",
+      "on",
+      "that"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "This player intends ______ this year. He can play for two more seasons.",
+     "o": [
+      "retiring",
+      "retire",
+      "to retire",
+      "not to retire"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Do you enjoy ______ a sport?",
+     "o": [
+      "do",
+      "to doing",
+      "doing",
+      "to do"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "You should avoid ______ out late at night.",
+     "o": [
+      "go",
+      "to going",
+      "going",
+      "to go"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "He denied ______ me before. He said it was our first meeting.",
+     "o": [
+      "not seeing",
+      "seeing",
+      "not to see",
+      "to see"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I can't imagine ______ in the city. I enjoy its excitement and noise.",
+     "o": [
+      "to live",
+      "live",
+      "living",
+      "not living"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "She suggested that her mother ______ another doctor.",
+     "o": [
+      "will see",
+      "seeing",
+      "see",
+      "to see"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Would you mind ______ me a hand?",
+     "o": [
+      "being lent",
+      "to lend",
+      "lend",
+      "lending"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "It continued ______ for three hours non-stop.",
+     "o": [
+      "both \"raining\" and \"to rain\"",
+      "to raining",
+      "rain",
+      "rained"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I'd love ______ your birthday party.",
+     "o": [
+      "attending",
+      "to attending",
+      "to attend",
+      "attend"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The weather is starting ______ colder.",
+     "o": [
+      "get",
+      "got",
+      "getting",
+      "to get"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Remember ______ off the gas before you go out.",
+     "o": [
+      "turning",
+      "turn",
+      "to be turned",
+      "to turn"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I remember ______ that man before.",
+     "o": [
+      "to see",
+      "seeing",
+      "see",
+      "to seeing"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "She forgot ______ her grandfather's newspaper, so he was angry.",
+     "o": [
+      "bought",
+      "to buy",
+      "buying",
+      "buy"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "He stopped ______ because it affected his health badly.",
+     "o": [
+      "smoking",
+      "to smoke",
+      "to smoking",
+      "smoke"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "On her way home, Dina stopped ______ to her friend Warda.",
+     "o": [
+      "talking",
+      "to talk",
+      "talk",
+      "talked"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I regret ______ my time.",
+     "o": [
+      "waste",
+      "wasting",
+      "wasted",
+      "to waste"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I regret ______ you that your arm is broken.",
+     "o": [
+      "told",
+      "tell",
+      "telling",
+      "to tell"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Rodayna went on ______ physics for three hours.",
+     "o": [
+      "studying",
+      "to study",
+      "studied",
+      "study"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Rodayna studied physics, then she went on ______ Arabic.",
+     "o": [
+      "study",
+      "to study",
+      "studying",
+      "studied"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Try ______ an aspirin. It might work.",
+     "o": [
+      "taking",
+      "took",
+      "take",
+      "to take"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "You tried ______ the difficult question, didn't you?",
+     "o": [
+      "answering",
+      "to answer",
+      "answered",
+      "answer"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "\"Don't touch the wire,\" Dad said. → Dad warned me ______ the wire.",
+     "o": [
+      "not to touch",
+      "not touching",
+      "not touch",
+      "to not touching"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We don't allow ______ here.",
+     "o": [
+      "to smoke",
+      "smoked",
+      "smoke",
+      "smoking"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The teacher made us ______ the paragraph.",
+     "o": [
+      "rewritten",
+      "rewrite",
+      "to rewrite",
+      "rewriting"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We were made ______ the paragraph again.",
+     "o": [
+      "rewriting",
+      "rewrote",
+      "rewrite",
+      "to rewrite"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "She would rather ______ at home.",
+     "o": [
+      "to stay",
+      "stayed",
+      "stay",
+      "staying"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I look forward ______ you soon.",
+     "o": [
+      "to seeing",
+      "seeing",
+      "to see",
+      "see"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Pollution leads ______ health problems.",
+     "o": [
+      "to having",
+      "to have",
+      "having",
+      "have"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I don't know ______ this mobile.",
+     "o": [
+      "how to use",
+      "how using",
+      "to use",
+      "use"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Mona was the last ______ the film.",
+     "o": [
+      "watching",
+      "to watch",
+      "watched",
+      "watch"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I am eager ______ the medal.",
+     "o": [
+      "win",
+      "winning",
+      "won",
+      "to win"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Ahmed made a decision not to use my tools. → Ahmed decided ______ my tools.",
+     "o": [
+      "not using",
+      "not to use",
+      "didn't use",
+      "to not using"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Ali recommends watching the match. → Ali recommends that he ______ the match.",
+     "o": [
+      "watching",
+      "watches",
+      "to watch",
+      "watch"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "They agreed ______ a time for the wedding.",
+     "o": [
+      "on",
+      "to",
+      "with",
+      "in"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "I agree ______ you completely.",
+     "o": [
+      "with",
+      "on",
+      "to",
+      "at"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-u4-6": {
+   "title": "Hamza · Unit 4 · Save and Shine · Reading & Listening + Formal Email Writing",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Revision for Unit 4 · Save and Shine (المعاصر, 1st secondary, first term): Reading & Listening + Formal Email Writing.",
+   "qs": [
+    {
+     "q": "(Reading: Go Green) The large-scale production of machines and automobiles has caused damage in two ways: pollution and …",
+     "o": [
+      "the reuse of materials",
+      "renewable energy",
+      "the overuse of natural resources",
+      "green manufacturing"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Go Green) \"Going green\" means …",
+     "o": [
+      "making changes so our actions are more environmentally friendly",
+      "planting only green trees",
+      "buying more automobiles",
+      "painting things green"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Go Green) \"Go Green\" has become a widely used ______ in industry.",
+     "o": [
+      "slogan",
+      "forum",
+      "landfill",
+      "campaign bag"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Go Green) Green manufacturing means producing goods in ways that …",
+     "o": [
+      "do not harm the environment",
+      "send more waste to landfills",
+      "cost less money",
+      "use more resources"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Go Green) One way to make the process greener is …",
+     "o": [
+      "producing more waste",
+      "using more machines",
+      "cutting down trees",
+      "recycling and reusing materials"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: Go Green) One negative outcome of the Industrial Revolution is …",
+     "o": [
+      "renewable energy",
+      "green practices",
+      "global warming",
+      "clean technology"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Listening: Ahmed) Ahmed's campaign was called …",
+     "o": [
+      "Go Green",
+      "The Water Team",
+      "Save and Shine",
+      "One Bag at a Time"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Listening: Ahmed) His idea was to encourage shops to offer …",
+     "o": [
+      "paper cups",
+      "reusable cloth bags instead of plastic ones",
+      "more plastic bags",
+      "free water bottles"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Listening: Ahmed) On \"Bag Swap Day\", customers could …",
+     "o": [
+      "throw bags in the landfill",
+      "buy new plastic bags",
+      "exchange old plastic bags for free cloth bags",
+      "sell their bags"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Listening: Ahmed) The result of the campaign was that …",
+     "o": [
+      "shops used more plastic",
+      "more than half of the shops reduced their plastic use",
+      "all shops closed",
+      "nobody joined in"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Small Actions) Saving energy helps reduce pollution and keeps resources from …",
+     "o": [
+      "growing",
+      "being clean",
+      "being recycled",
+      "running out too quickly"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Water Team) The Water Team's first task was to …",
+     "o": [
+      "clean the playground",
+      "check for any drips or leaks",
+      "buy water bottles",
+      "plant trees"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Water Team) The students recorded their observations …",
+     "o": [
+      "on social media",
+      "in a notebook",
+      "on the board",
+      "in a newspaper"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Water Team) After ______ of observation, they presented their findings.",
+     "o": [
+      "two months",
+      "two days",
+      "two weeks",
+      "one year"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Water Team) One of their ideas for saving water was …",
+     "o": [
+      "washing bottles more",
+      "using paper cups",
+      "leaving taps running",
+      "turning off taps completely"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "(Reading: The Water Team) The story proved that even small changes, made by many people, can …",
+     "o": [
+      "cause leaks",
+      "have a big impact",
+      "stop the assembly",
+      "waste water"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A formal email is a written message sent for ______ reasons.",
+     "o": [
+      "official, academic or professional",
+      "only family",
+      "personal and funny",
+      "secret"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "We write formal emails to …",
+     "o": [
+      "ask for information, apply for jobs or make requests",
+      "chat with close friends",
+      "send jokes",
+      "share slang"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Which is a polite formal greeting?",
+     "o": [
+      "Hi buddy,",
+      "Hey there!",
+      "What's up?",
+      "Dear Sir/Madam,"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "In a formal email, you should avoid …",
+     "o": [
+      "a subject line",
+      "complete sentences",
+      "slang and contractions",
+      "polite language"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Which one should you use in a formal email?",
+     "o": [
+      "wanna",
+      "gonna",
+      "I'm",
+      "I am"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ is the main topic of your email, written in one line at the top.",
+     "o": [
+      "greeting",
+      "subject",
+      "signature",
+      "body"
+     ],
+     "a": 1,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ is the person who will receive your email.",
+     "o": [
+      "sender",
+      "subject",
+      "signature",
+      "recipient"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ is the person who is sending the email.",
+     "o": [
+      "sender",
+      "recipient",
+      "addressee",
+      "greeting"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The opening sentence of a formal email …",
+     "o": [
+      "gives your full name",
+      "says goodbye",
+      "explains why you are writing",
+      "is a joke"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ is the main part of the email with details and information.",
+     "o": [
+      "subject",
+      "signature",
+      "body",
+      "closing phrase"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "A suitable closing phrase for a formal email is …",
+     "o": [
+      "Yours sincerely,",
+      "Bye!",
+      "Love,",
+      "See ya!"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The ______ is your full name at the end of the email.",
+     "o": [
+      "subject",
+      "greeting",
+      "signature",
+      "opening sentence"
+     ],
+     "a": 2,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "Which sentence uses formal language?",
+     "o": [
+      "I am writing to request information about the campaign.",
+      "Hey, tell me about the campaign!",
+      "Gimme the info, pls.",
+      "What's the deal with the campaign?"
+     ],
+     "a": 0,
+     "e": "",
+     "t": 0
+    },
+    {
+     "q": "The correct order of a formal email is: Subject → Greeting → Opening sentence → ______ → Closing sentence → Closing phrase → Signature.",
+     "o": [
+      "Hook",
+      "Thesis",
+      "Signature",
+      "Body"
+     ],
+     "a": 3,
+     "e": "",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-future-1": {
+   "title": "Hamza · Future Forms 1 · Will, time clauses & future continuous",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Lesson Three grammar: will + inf. (predictions, decisions, offers, promises), time clauses (when / as soon as / until + present), and the future continuous (will be + v-ing).",
+   "qs": [
+    {
+     "q": "\"Someone's at the door.\" \"I ______ who it is.\"",
+     "o": [
+      "am seeing",
+      "am going to see",
+      "will see",
+      "see"
+     ],
+     "a": 2,
+     "e": "A quick decision made at the moment of speaking takes will + inf.",
+     "t": 0
+    },
+    {
+     "q": "\"This bag is so heavy!\" \"Don't worry. I ______ it for you.\"",
+     "o": [
+      "am carrying",
+      "'ll carry",
+      "am going to carry",
+      "carry"
+     ],
+     "a": 1,
+     "e": "An offer takes will + inf.: I'll carry it.",
+     "t": 0
+    },
+    {
+     "q": "I'm sure Egypt ______ great progress in the future.",
+     "o": [
+      "will achieve",
+      "achieves",
+      "is achieving",
+      "will be achieving"
+     ],
+     "a": 0,
+     "e": "A prediction with no present evidence, after I'm sure / I expect / I think, takes will + inf.",
+     "t": 0
+    },
+    {
+     "q": "This school ______ 50 years old next year.",
+     "o": [
+      "is being",
+      "is going to be",
+      "will be",
+      "will have been"
+     ],
+     "a": 2,
+     "e": "A future fact takes will + inf.",
+     "t": 0
+    },
+    {
+     "q": "\"I'll buy you a computer when you pass the final exam.\" Here, will expresses …",
+     "o": [
+      "a timetable",
+      "a guess about now",
+      "an arrangement",
+      "a promise"
+     ],
+     "a": 3,
+     "e": "Will is used for promises and threats.",
+     "t": 0
+    },
+    {
+     "q": "\"Leave my house now or I'll call the police!\" shouted the lady to the man. This means …",
+     "o": [
+      "The lady threatened to call the police if the man didn't leave her house.",
+      "The lady had already called the police.",
+      "The lady promised to leave the house.",
+      "The man threatened to call the police."
+     ],
+     "a": 0,
+     "e": "\"… or I'll call the police\" is a threat, so it is reported with threatened to.",
+     "t": 0
+    },
+    {
+     "q": "I won't be able to write the report until I ______ the research.",
+     "o": [
+      "did",
+      "will do",
+      "have done",
+      "had done"
+     ],
+     "a": 2,
+     "e": "After until / when / as soon as / before / after, use the present simple or present perfect, not will.",
+     "t": 0
+    },
+    {
+     "q": "Let's eat dinner when John ______ here.",
+     "o": [
+      "will have got",
+      "will get",
+      "gets",
+      "get"
+     ],
+     "a": 2,
+     "e": "After when (time clause about the future), use the present simple: gets.",
+     "t": 0
+    },
+    {
+     "q": "She's going to look for a job as soon as she ______ in London.",
+     "o": [
+      "will arrive",
+      "arrives",
+      "arrive",
+      "have arrived"
+     ],
+     "a": 1,
+     "e": "As soon as + present simple. With she, the verb takes -s: arrives.",
+     "t": 0
+    },
+    {
+     "q": "Which of the following is structurally correct?",
+     "o": [
+      "When I finished work, I will travel to Ismailia.",
+      "When I have finished work, I travelled to Ismailia.",
+      "When I have finished work, I will travel to Ismailia.",
+      "When I had finished work, I will travel to Ismailia."
+     ],
+     "a": 2,
+     "e": "When + present perfect, then will + inf. in the main clause.",
+     "t": 0
+    },
+    {
+     "q": "Which of the following is correct?",
+     "o": [
+      "While you are checking the report, I fixed the printer.",
+      "While you are checking the report I will fixed the printer.",
+      "While you are checking the report, I will fix the printer.",
+      "While you checked the report, I will fix the printer."
+     ],
+     "a": 2,
+     "e": "Two future actions sharing out roles: present (continuous) in the time clause + will + inf.",
+     "t": 0
+    },
+    {
+     "q": "\"Omar will go back to work once he has got better.\" This means …",
+     "o": [
+      "he isn't supposed to get better.",
+      "he has already got better.",
+      "he has gone back to work.",
+      "he is still unwell."
+     ],
+     "a": 3,
+     "e": "Once he has got better refers to a future moment, so he is not better yet.",
+     "t": 0
+    },
+    {
+     "q": "\"It's possible that we won't go camping this weekend.\" This means …",
+     "o": [
+      "We will probably go camping this weekend.",
+      "We may not go camping this weekend.",
+      "We will not go camping this weekend.",
+      "We must not go camping this weekend."
+     ],
+     "a": 1,
+     "e": "It's possible = may. The negative possibility is may not.",
+     "t": 0
+    },
+    {
+     "q": "In the future, every new book will probably be ______ as an e-book.",
+     "o": [
+      "publishing",
+      "published",
+      "publishes",
+      "publish"
+     ],
+     "a": 1,
+     "e": "Future passive: will be + past participle (published).",
+     "t": 0
+    },
+    {
+     "q": "We hope that the road ______ early morning traffic.",
+     "o": [
+      "is reducing",
+      "will be reduced",
+      "will have been reduced",
+      "will reduce"
+     ],
+     "a": 3,
+     "e": "After hope we predict with will. The road does the reducing, so the verb is active: will reduce.",
+     "t": 0
+    },
+    {
+     "q": "I predict that in the future mobile phones ______ much smaller.",
+     "o": [
+      "are",
+      "will be",
+      "are going to be",
+      "were"
+     ],
+     "a": 1,
+     "e": "Predict / expect / think, with no present evidence, take will.",
+     "t": 0
+    },
+    {
+     "q": "I'm going on holiday on Saturday. This time next week I ______ on a beach.",
+     "o": [
+      "am lying",
+      "will lie",
+      "am going to lie",
+      "will be lying"
+     ],
+     "a": 3,
+     "e": "This time next week = an action in progress at a point in the future: will be + v-ing.",
+     "t": 0
+    },
+    {
+     "q": "At one o'clock tomorrow, I ______ lunch with my friends.",
+     "o": [
+      "ate",
+      "eating",
+      "was eating",
+      "will be eating"
+     ],
+     "a": 3,
+     "e": "An action in progress at a specific future time: will be eating.",
+     "t": 0
+    },
+    {
+     "q": "Don't ring at 8 o'clock. I ______ dinner with my family.",
+     "o": [
+      "have had",
+      "'ll be having",
+      "'ll have had",
+      "'ll have"
+     ],
+     "a": 1,
+     "e": "It will be in progress at 8 o'clock, so use the future continuous.",
+     "t": 0
+    },
+    {
+     "q": "I will be waiting for you when your bus ______.",
+     "o": [
+      "arrived",
+      "will arrive",
+      "arrives",
+      "will be arriving"
+     ],
+     "a": 2,
+     "e": "The ongoing action (will be waiting) is interrupted by another event in a time clause: present simple.",
+     "t": 0
+    },
+    {
+     "q": "Don't call him now; he ______ his homework.",
+     "o": [
+      "'ll do",
+      "does",
+      "'ll have done",
+      "'ll be doing"
+     ],
+     "a": 3,
+     "e": "Will be + v-ing is also used to guess what someone is doing right now.",
+     "t": 0
+    },
+    {
+     "q": "At the party tomorrow, Hana will be singing while Etha ______.",
+     "o": [
+      "eats",
+      "is going to eat",
+      "will be eating",
+      "will eat"
+     ],
+     "a": 2,
+     "e": "Two actions in progress at the same future time (parallel): both in the future continuous.",
+     "t": 0
+    },
+    {
+     "q": "Maher ______ at my house when you arrive.",
+     "o": [
+      "will be",
+      "will be being",
+      "will have been",
+      "is being"
+     ],
+     "a": 0,
+     "e": "State verbs such as be, know, understand are not used in the continuous: will be (not will be being).",
+     "t": 0
+    },
+    {
+     "q": "After I study, I ______ all the answers for the test.",
+     "o": [
+      "will know",
+      "will be knowing",
+      "am knowing",
+      "will have been knowing"
+     ],
+     "a": 0,
+     "e": "Know is a state verb, so no continuous form: will know.",
+     "t": 0
+    },
+    {
+     "q": "I can't visit you this evening because I ______ my homework. I'm not completely sure yet.",
+     "o": [
+      "will have done",
+      "am done",
+      "may be doing",
+      "did"
+     ],
+     "a": 2,
+     "e": "May be + v-ing expresses a possible (uncertain) continuing event in the future.",
+     "t": 0
+    },
+    {
+     "q": "Tomorrow we're playing tennis from 3 o'clock until 4.30. So at 5 o'clock, we ______ tennis.",
+     "o": [
+      "played",
+      "are playing",
+      "will have played",
+      "will be playing"
+     ],
+     "a": 2,
+     "e": "At 5 the game has already ended (4.30), so it will be complete: will have played.",
+     "t": 0
+    },
+    {
+     "q": "There won't be anyone in the office. Everyone ______ home.",
+     "o": [
+      "have gone",
+      "will have gone",
+      "go",
+      "will be going"
+     ],
+     "a": 1,
+     "e": "Everyone will already have left before that time: future perfect.",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  },
+  "hz-future-2": {
+   "title": "Hamza · Future Forms 2 · Present for future, future perfect, going to & rewriting",
+   "grade": "10",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Lesson Three grammar: present simple and continuous for the future, the future perfect (will have + p.p.), be going to, future in the past, and error correction.",
+   "qs": [
+    {
+     "q": "My plane ______ at 10 o'clock tomorrow.",
+     "o": [
+      "is leaving",
+      "leave",
+      "shall leave",
+      "leaves"
+     ],
+     "a": 3,
+     "e": "Fixed timetables (planes, trains, cinemas, school) use the present simple.",
+     "t": 0
+    },
+    {
+     "q": "The night programme of the cinema ______ at 12 am.",
+     "o": [
+      "will be starting",
+      "starts",
+      "will have started",
+      "is going to start"
+     ],
+     "a": 1,
+     "e": "A schedule or timetable: present simple.",
+     "t": 0
+    },
+    {
+     "q": "I can't meet you this afternoon. I ______ homework. (I've arranged it.)",
+     "o": [
+      "am doing",
+      "may do",
+      "have done",
+      "do"
+     ],
+     "a": 0,
+     "e": "A personal arrangement already made: present continuous.",
+     "t": 0
+    },
+    {
+     "q": "Menna has arranged everything. She ______ her holiday in Paris.",
+     "o": [
+      "spends",
+      "will have spent",
+      "spent",
+      "is spending"
+     ],
+     "a": 3,
+     "e": "Arranged / booked / reserved signal a fixed arrangement: present continuous.",
+     "t": 0
+    },
+    {
+     "q": "We've booked the hall. We ______ a party tomorrow for Ali's birthday.",
+     "o": [
+      "are giving",
+      "give",
+      "have given",
+      "would give"
+     ],
+     "a": 0,
+     "e": "Booked shows a prior arrangement: present continuous.",
+     "t": 0
+    },
+    {
+     "q": "\"I'm meeting them on Saturday.\" The present continuous here shows …",
+     "o": [
+      "a fixed arrangement",
+      "a prediction with no evidence",
+      "a timetable",
+      "a quick decision"
+     ],
+     "a": 0,
+     "e": "Present continuous for the future = an arrangement already made.",
+     "t": 0
+    },
+    {
+     "q": "By ten o'clock tonight, I ______ all my homework.",
+     "o": [
+      "will have done",
+      "will be doing",
+      "do",
+      "will do"
+     ],
+     "a": 0,
+     "e": "By + a future time = completed before then: will have + p.p.",
+     "t": 0
+    },
+    {
+     "q": "We ______ studying this book by the end of this year.",
+     "o": [
+      "are finishing",
+      "finish",
+      "will be finishing",
+      "will have finished"
+     ],
+     "a": 3,
+     "e": "By the end of this year = completed before a future time: future perfect.",
+     "t": 0
+    },
+    {
+     "q": "By the time you get home, I ______ the house from top to bottom.",
+     "o": [
+      "will be cleaning",
+      "am cleaning",
+      "will clean",
+      "will have cleaned"
+     ],
+     "a": 3,
+     "e": "By the time + present simple, then future perfect in the main clause.",
+     "t": 0
+    },
+    {
+     "q": "This time tomorrow we'll be celebrating because we ______ our exams.",
+     "o": [
+      "will have finished",
+      "will be finishing",
+      "are finishing",
+      "will finish"
+     ],
+     "a": 0,
+     "e": "The exams will be completed before the celebration: will have finished.",
+     "t": 0
+    },
+    {
+     "q": "This new school ______ by 2030.",
+     "o": [
+      "will have built",
+      "will have been built",
+      "is built",
+      "will be building"
+     ],
+     "a": 1,
+     "e": "Future perfect passive: will have been + p.p.",
+     "t": 0
+    },
+    {
+     "q": "Before they come, we ______ the house.",
+     "o": [
+      "are cleaning up",
+      "will have cleaned up",
+      "cleaned up",
+      "clean up"
+     ],
+     "a": 1,
+     "e": "Completed before another future event: will have cleaned up.",
+     "t": 0
+    },
+    {
+     "q": "By 2050, the world's population ______ to about 10 billion.",
+     "o": [
+      "grew",
+      "will have grown",
+      "is growing",
+      "grows"
+     ],
+     "a": 1,
+     "e": "By + year = completed by that time: will have grown.",
+     "t": 0
+    },
+    {
+     "q": "Look at those dark clouds! It ______ rain.",
+     "o": [
+      "will",
+      "is going to",
+      "rains",
+      "is raining"
+     ],
+     "a": 1,
+     "e": "A prediction based on present evidence (dark clouds): be going to.",
+     "t": 0
+    },
+    {
+     "q": "Watch out! The baby ______ fall.",
+     "o": [
+      "falls",
+      "will",
+      "is going to",
+      "will have"
+     ],
+     "a": 2,
+     "e": "Something about to happen, with warning words (Watch out! / Look out!): be going to.",
+     "t": 0
+    },
+    {
+     "q": "\"What are your plans for next weekend?\" \"I ______ computer games.\"",
+     "o": [
+      "'m going to play",
+      "will play",
+      "'ll have played",
+      "play"
+     ],
+     "a": 0,
+     "e": "A plan already decided: be going to.",
+     "t": 0
+    },
+    {
+     "q": "How pale that girl is! I think she ______ faint.",
+     "o": [
+      "faints",
+      "is going to",
+      "will",
+      "would"
+     ],
+     "a": 1,
+     "e": "Evidence you can see (she's pale) + I think: be going to.",
+     "t": 0
+    },
+    {
+     "q": "Ahmed is a clever player. I think he ______ a goal in the next match.",
+     "o": [
+      "scores",
+      "is going to score",
+      "is scoring",
+      "will score"
+     ],
+     "a": 3,
+     "e": "A permanent quality (being clever) is not present evidence, so use will.",
+     "t": 0
+    },
+    {
+     "q": "My brother is revising well. I think he ______ the test.",
+     "o": [
+      "passed",
+      "is going to pass",
+      "passes",
+      "will be passing"
+     ],
+     "a": 1,
+     "e": "Revising well now is present evidence, so use be going to.",
+     "t": 0
+    },
+    {
+     "q": "I am studying medicine. I ______ a doctor.",
+     "o": [
+      "may be",
+      "am being",
+      "am going to be",
+      "be"
+     ],
+     "a": 2,
+     "e": "A decided intention with present evidence (studying medicine): be going to.",
+     "t": 0
+    },
+    {
+     "q": "I've made up my mind. I ______ a new phone.",
+     "o": [
+      "'ll buy",
+      "buy",
+      "am going to buy",
+      "would buy"
+     ],
+     "a": 2,
+     "e": "Made up my mind / intend / decided show an intention: be going to.",
+     "t": 0
+    },
+    {
+     "q": "She said she ______ call me.",
+     "o": [
+      "calls",
+      "will",
+      "would",
+      "is going to"
+     ],
+     "a": 2,
+     "e": "Future in the past: would (the past form of will) for promises.",
+     "t": 0
+    },
+    {
+     "q": "I told you they ______ visit us.",
+     "o": [
+      "have",
+      "were going to",
+      "are going to",
+      "will"
+     ],
+     "a": 1,
+     "e": "Plans seen from the past: was / were going to.",
+     "t": 0
+    },
+    {
+     "q": "Yesterday I thought it ______ rain today.",
+     "o": [
+      "is going to",
+      "will",
+      "rains",
+      "would"
+     ],
+     "a": 3,
+     "e": "A past prediction about the future: would or was going to.",
+     "t": 0
+    },
+    {
+     "q": "Choose the correct form of: \"Are you play tennis after school today?\"",
+     "o": [
+      "Are you playing tennis after school today?",
+      "Are you plays tennis after school today?",
+      "Do you playing tennis after school today?",
+      "Will you playing tennis after school today?"
+     ],
+     "a": 0,
+     "e": "Present continuous for an arrangement needs be + v-ing: Are you playing?",
+     "t": 0
+    },
+    {
+     "q": "Correct this: \"By the age of 25, I expect I am going to finish my studies.\"",
+     "o": [
+      "I expect I will be finish my studies.",
+      "I expect I will have finished my studies.",
+      "I expect I am finishing my studies.",
+      "I expect I finish my studies."
+     ],
+     "a": 1,
+     "e": "By the age of 25 = completed by then: will have finished.",
+     "t": 0
+    },
+    {
+     "q": "Correct this: \"What have you doing at the weekend?\"",
+     "o": [
+      "What will you doing at the weekend?",
+      "What do you doing at the weekend?",
+      "What have you done at the weekend?",
+      "What are you doing at the weekend?"
+     ],
+     "a": 3,
+     "e": "Asking about arrangements: present continuous, What are you doing?",
+     "t": 0
+    },
+    {
+     "q": "Correct this: \"Do you think you are passing the test?\"",
+     "o": [
+      "Do you think you have pass the test?",
+      "Do you think you will pass the test?",
+      "Do you think you pass the test?",
+      "Do you think you passing the test?"
+     ],
+     "a": 1,
+     "e": "After think, a prediction takes will: you will pass.",
+     "t": 0
+    },
+    {
+     "q": "Correct the underlined word: \"The sky is cloudy and dark; I think it WILL rain.\"",
+     "o": [
+      "is raining",
+      "rains",
+      "is going to",
+      "would"
+     ],
+     "a": 2,
+     "e": "There is evidence (cloudy and dark), so use is going to.",
+     "t": 0
+    },
+    {
+     "q": "\"Right now I am attending class.\" (Tomorrow at this time)",
+     "o": [
+      "Tomorrow at this time, I will have attended class.",
+      "Tomorrow at this time, I will be attending class.",
+      "Tomorrow at this time, I will attend class.",
+      "Tomorrow at this time, I attended class."
+     ],
+     "a": 1,
+     "e": "An action in progress at a specific future time: will be attending.",
+     "t": 0
+    },
+    {
+     "q": "\"I will graduate in June. I will see you in July.\" (By the time)",
+     "o": [
+      "By the time I will see you, I will have graduated.",
+      "By the time I saw you, I graduated.",
+      "By the time I see you, I will have graduated.",
+      "By the time I see you, I will graduate."
+     ],
+     "a": 2,
+     "e": "By the time + present simple, then future perfect: I will have graduated.",
+     "t": 0
+    },
+    {
+     "q": "\"After he has watched TV, he will go to bed.\" (until)",
+     "o": [
+      "He didn't go to bed until he watched TV.",
+      "He will go to bed until he has watched TV.",
+      "He won't go to bed until he has watched TV.",
+      "He won't go to bed until he will watch TV."
+     ],
+     "a": 2,
+     "e": "Not … until: the main clause is negative and until takes the present (perfect).",
+     "t": 0
+    },
+    {
+     "q": "\"My wife has an appointment with a doctor next Tuesday.\" (seeing)",
+     "o": [
+      "My wife is seeing a doctor next Tuesday.",
+      "My wife was seeing a doctor next Tuesday.",
+      "My wife sees a doctor next Tuesday.",
+      "My wife will have seen a doctor next Tuesday."
+     ],
+     "a": 0,
+     "e": "An appointment is an arrangement: present continuous, is seeing.",
+     "t": 0
+    },
+    {
+     "q": "\"They only play basketball at the weekend.\" (This time next week)",
+     "o": [
+      "This time next week, they play basketball.",
+      "This time next week, they will be playing basketball.",
+      "This time next week, they will have played basketball.",
+      "This time next week, they are going to playing basketball."
+     ],
+     "a": 1,
+     "e": "This time next week = in progress then: will be playing.",
+     "t": 0
+    }
+   ],
+   "updated": 1796652457811
+  }
+ }
+}
