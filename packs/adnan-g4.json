@@ -1,0 +1,305 @@
+{
+ "student": {
+  "name": "Adnan",
+  "notes": [
+   {
+    "title": "👨‍👩‍👧‍👦 Unit 1 · People in My Family (pages 16–20)",
+    "body": "Words with sound and Arabic meaning, reading with audio (tap a word, a sentence or play the passage), understanding the texts, grammar (mine, yours, his, hers…), writing and a quiz.",
+    "link": "https://amralshawwa.github.io/classbuzz/g4/unit1.html"
+   },
+   {
+    "title": "📚 My English learning hub (start here)",
+    "body": "All your lessons in one place, with your quiz scores.",
+    "link": "https://amralshawwa.github.io/classbuzz/g4/index.html"
+   }
+  ]
+ },
+ "quizzes": {
+  "ad-u1-people": {
+   "title": "Adnan · Unit 1 · People in My Family (pages 16–20)",
+   "grade": "4",
+   "cls": [],
+   "tries": 3,
+   "sk": "mix",
+   "learn": "Unit 1 Family Events, book pages 16–20: describing words, possessive pronouns (mine, yours, his, hers, ours, theirs), home words (daddy, mommy, aunty, granny), and the readings about a family photo, Saud’s family and Diriyah. Tap 🔊 to hear any question or answer.",
+   "qs": [
+    {
+     "q": "Lucy likes to talk a lot. She is ___.",
+     "o": [
+      "weak",
+      "chatty",
+      "shy",
+      "lazy"
+     ],
+     "a": 1,
+     "e": "Talks a lot = chatty.",
+     "t": 60
+    },
+    {
+     "q": "My aunt is not strong. She is ___.",
+     "o": [
+      "weak",
+      "kind",
+      "tired",
+      "strong"
+     ],
+     "a": 0,
+     "e": "Not strong = weak.",
+     "t": 60
+    },
+    {
+     "q": "My mom is very nice and polite. She is ___.",
+     "o": [
+      "weak",
+      "kind",
+      "lazy",
+      "chatty"
+     ],
+     "a": 1,
+     "e": "Nice and polite = kind.",
+     "t": 60
+    },
+    {
+     "q": "My sister loves to help. She is ___.",
+     "o": [
+      "weak",
+      "helpful",
+      "tired",
+      "shy"
+     ],
+     "a": 1,
+     "e": "Loves to help = helpful.",
+     "t": 60
+    },
+    {
+     "q": "My cousin doesn’t talk a lot. He is ___.",
+     "o": [
+      "chatty",
+      "strong",
+      "shy",
+      "lazy"
+     ],
+     "a": 2,
+     "e": "Doesn’t talk a lot = shy.",
+     "t": 60
+    },
+    {
+     "q": "Match each word with its meaning.",
+     "ty": "match",
+     "pr": [
+      {
+       "w": "strong",
+       "m": "can lift heavy things"
+      },
+      {
+       "w": "lazy",
+       "m": "does not want to work"
+      },
+      {
+       "w": "tired",
+       "m": "needs rest or sleep"
+      },
+      {
+       "w": "kind",
+       "m": "nice and good to people"
+      }
+     ],
+     "o": [
+      "All matched",
+      "Not all matched",
+      "",
+      ""
+     ],
+     "a": 0,
+     "t": 60,
+     "e": "Describing people words."
+    },
+    {
+     "q": "Is this your bag? No, it isn’t ___. I don’t know whose it is.",
+     "o": [
+      "his",
+      "hers",
+      "mine",
+      "theirs"
+     ],
+     "a": 2,
+     "e": "Not my bag → not mine.",
+     "t": 60
+    },
+    {
+     "q": "Can I borrow that pen? Ask Saeed. It’s ___.",
+     "o": [
+      "hers",
+      "ours",
+      "mine",
+      "his"
+     ],
+     "a": 3,
+     "e": "Saeed (he) → his.",
+     "t": 60
+    },
+    {
+     "q": "Whose new bike is that? I think it’s Rana’s. Yes, it’s ___.",
+     "o": [
+      "yours",
+      "hers",
+      "his",
+      "theirs"
+     ],
+     "a": 1,
+     "e": "Rana (she) → hers.",
+     "t": 60
+    },
+    {
+     "q": "They are Maha’s and Fatima’s books. The books are ___!",
+     "o": [
+      "mine",
+      "hers",
+      "ours",
+      "theirs"
+     ],
+     "a": 3,
+     "e": "Maha and Fatima (they) → theirs.",
+     "t": 60
+    },
+    {
+     "q": "It’s our house. It’s ___.",
+     "o": [
+      "theirs",
+      "mine",
+      "ours",
+      "yours"
+     ],
+     "a": 2,
+     "e": "we → ours.",
+     "t": 60
+    },
+    {
+     "q": "___ book is this? — I think it’s yours.",
+     "o": [
+      "Who",
+      "What",
+      "Where",
+      "Whose"
+     ],
+     "a": 3,
+     "e": "Ask about the owner with Whose.",
+     "t": 60
+    },
+    {
+     "q": "dad → informal: ___",
+     "o": [
+      "dady",
+      "mommy",
+      "daddy",
+      "father"
+     ],
+     "a": 2,
+     "e": "dad + dy = daddy.",
+     "t": 60
+    },
+    {
+     "q": "Farah is my mom’s mom. She is my ___. (informal)",
+     "o": [
+      "grandma",
+      "aunty",
+      "granny",
+      "mommy"
+     ],
+     "a": 2,
+     "e": "Mom’s mom = grandma → informal granny.",
+     "t": 60
+    },
+    {
+     "q": "Saliha is my dad’s wife. She is my ___. (formal)",
+     "o": [
+      "aunty",
+      "mom",
+      "granny",
+      "mommy"
+     ],
+     "a": 1,
+     "e": "Dad’s wife = mom.",
+     "t": 60
+    },
+    {
+     "q": "In the photo, Mom and Dad are having a picnic.",
+     "o": [
+      "True",
+      "False"
+     ],
+     "a": 0,
+     "e": "“You can see my parents. They’re having a picnic.”",
+     "t": 60
+    },
+    {
+     "q": "There are three cousins playing with a football.",
+     "o": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "e": "There are two cousins.",
+     "t": 60
+    },
+    {
+     "q": "Uncle Jeff’s boat is his.",
+     "o": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "e": "It’s not his. It’s a friend’s boat.",
+     "t": 60
+    },
+    {
+     "q": "Who is shy in Saud’s family?",
+     "o": [
+      "his dad",
+      "his sister",
+      "his uncle",
+      "his brothers"
+     ],
+     "a": 1,
+     "e": "“My sister is seven. She is very shy.”",
+     "t": 60
+    },
+    {
+     "q": "How often does Saud go fishing with his brothers and sister?",
+     "o": [
+      "always",
+      "every day",
+      "never",
+      "sometimes"
+     ],
+     "a": 3,
+     "e": "“On Saturdays, I sometimes go fishing.”",
+     "t": 60
+    },
+    {
+     "q": "You can do a lot of walking at Diriyah.",
+     "o": [
+      "True",
+      "False"
+     ],
+     "a": 0,
+     "e": "“Be ready to walk a long way, as the place is huge!”",
+     "t": 60
+    },
+    {
+     "q": "How many museums is Diriyah going to have?",
+     "o": [
+      "16",
+      "four",
+      "nine",
+      "31"
+     ],
+     "a": 2,
+     "e": "nine different museums to choose from.",
+     "t": 60
+    }
+   ],
+   "updated": 1796658809333
+  }
+ }
+}

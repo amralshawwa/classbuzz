@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unit 1 · Family Events · People · ClassBuzz</title>
+<meta name="theme-color" content="#0d1330">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.DATA={
+key:'u1p',unit:'Unit 1 · Family Events',title:'People in My Family',emoji:'👨‍👩‍👧‍👦',
+blurb:'Book pages 16–20. Learn words that describe people (strong, kind, shy…), say whose things are (mine, yours, his, hers…), read about a family photo, Saud’s family and Diriyah, and write about your own family.',
+secInfo:{vocab:'Describing words, Whose? words, home words and reading words',reading:'Family photo · Saud’s family · Diriyah',analysis:'Main idea, people, places, feelings and clues from the text',grammar:'Possessive pronouns (mine, yours…) and home words (daddy, mommy…)',writing:'Write about your family',quiz:'Book-based test with your score'},
+gloss:[
+{w:'take photos',pos:'phrase',ipa:'teɪk ˈfəʊtəʊz',d:'use a camera or phone to make pictures',ar:'يلتقط صورًا',em:'📸'},
+{w:'a bit',pos:'phrase',ipa:'ə bɪt',d:'a little',ar:'قليلًا',em:'🤏'},
+{w:'polite',pos:'adj',ipa:'pəˈlaɪt',d:'speaking and acting in a nice, respectful way',ar:'مهذب',em:'🙏'},
+{w:'husband',pos:'n',ipa:'ˈhʌzbənd',d:'the man a woman is married to',ar:'زوج',em:'🤵'},
+{w:'wife',pos:'n',ipa:'waɪf',d:'the woman a man is married to',ar:'زوجة',em:'👰'},
+{w:'worship',pos:'v',ipa:'ˈwɜːʃɪp',d:'to pray to God',ar:'يعبد / يصلّي',em:'🤲'},
+{w:'site',pos:'n',ipa:'saɪt',d:'a place where something is or was',ar:'موقع',em:'📍'},
+{w:'culture',pos:'n',ipa:'ˈkʌltʃə',d:'the way of life, customs and art of a group of people',ar:'ثقافة',em:'🎨'},
+{w:'development',pos:'n',ipa:'dɪˈveləpmənt',d:'growing and becoming better or bigger',ar:'تطوّر',em:'📈'},
+{w:'attractive',pos:'adj',ipa:'əˈtræktɪv',d:'nice to look at; makes people want to come',ar:'جذاب',em:'✨'},
+{w:'experiences',pos:'n',ipa:'ɪkˈspɪəriənsɪz',d:'things you do and enjoy',ar:'تجارب',em:'🎡'}],
+vocab:[
+{g:'Describing people',items:[
+{w:'strong',pos:'adj',ipa:'strɒŋ',d:'can lift heavy things; has a powerful body',ex:'a strong man',ar:'قوي',em:'💪'},
+{w:'lazy',pos:'adj',ipa:'ˈleɪzi',d:'does not want to work or move',ex:'a lazy boy',ar:'كسول',em:'🛋️'},
+{w:'helpful',pos:'adj',ipa:'ˈhelpfl',d:'likes to help other people',ex:'a helpful brother',ar:'متعاون / يساعد',em:'🤝'},
+{w:'kind',pos:'adj',ipa:'kaɪnd',d:'nice and good to people and animals',ex:'a kind woman',ar:'لطيف / طيّب',em:'💗'},
+{w:'chatty',pos:'adj',ipa:'ˈtʃæti',d:'likes to talk a lot',ex:'a chatty woman',ar:'كثير الكلام',em:'🗣️'},
+{w:'weak',pos:'adj',ipa:'wiːk',d:'not strong; does not have much power',ex:'a weak grandma',ar:'ضعيف',em:'🦯'},
+{w:'tired',pos:'adj',ipa:'ˈtaɪəd',d:'needs rest or sleep',ex:'a tired dad',ar:'متعب',em:'😴'},
+{w:'shy',pos:'adj',ipa:'ʃaɪ',d:'does not like to talk to people they don’t know',ex:'a shy girl',ar:'خجول',em:'🙈'}]},
+{g:'Whose? words',items:[
+{w:'whose',pos:'question word',ipa:'huːz',d:'we ask “whose” to find out who something belongs to',ex:'Whose bag was it?',ar:'لِمَن',em:'❓'},
+{w:'mine',pos:'pronoun (I)',ipa:'maɪn',d:'belongs to me',ex:'It was mine.',ar:'مِلكي / لي',em:'🙋'},
+{w:'yours',pos:'pronoun (you)',ipa:'jɔːz',d:'belongs to you',ex:'It was yours.',ar:'مِلكك / لك',em:'👉'},
+{w:'his',pos:'pronoun (he)',ipa:'hɪz',d:'belongs to him (a boy or man)',ex:'It was his.',ar:'مِلكه / له',em:'👦'},
+{w:'hers',pos:'pronoun (she)',ipa:'hɜːz',d:'belongs to her (a girl or woman)',ex:'It was hers.',ar:'مِلكها / لها',em:'👧'},
+{w:'ours',pos:'pronoun (we)',ipa:'ˈaʊəz',d:'belongs to us',ex:'It wasn’t ours.',ar:'مِلكنا / لنا',em:'🙋‍♂️🙋'},
+{w:'theirs',pos:'pronoun (they)',ipa:'ðeəz',d:'belongs to them',ex:'It was theirs.',ar:'مِلكهم / لهم',em:'👫'}]},
+{g:'Home words',items:[
+{w:'daddy',pos:'informal',ipa:'ˈdædi',d:'an informal word for dad',ex:'dad → daddy',ar:'بابا',em:'👨'},
+{w:'mommy',pos:'informal',ipa:'ˈmɒmi',d:'an informal word for mom',ex:'mom → mommy',ar:'ماما',em:'👩'},
+{w:'aunty',pos:'informal',ipa:'ˈɑːnti',d:'an informal word for aunt',ex:'My Aunty Maha is very chatty.',ar:'خالتي / عمتي',em:'🧕'},
+{w:'granny',pos:'informal',ipa:'ˈɡræni',d:'an informal word for grandma',ex:'My granny is with my little sister.',ar:'جدّتي (تيتا)',em:'👵'},
+{w:'father',pos:'most formal',ipa:'ˈfɑːðə',d:'the most formal word for dad',ex:'dad → father',ar:'الأب / الوالد',em:'🎩'},
+{w:'mother',pos:'most formal',ipa:'ˈmʌðə',d:'the most formal word for mom',ex:'mom → mother',ar:'الأم / الوالدة',em:'🎩'},
+{w:'grandfather',pos:'most formal',ipa:'ˈɡrænfɑːðə',d:'the most formal word for grandpa',ex:'grandpa → grandfather',ar:'الجد',em:'👴'},
+{w:'grandmother',pos:'most formal',ipa:'ˈɡrænmʌðə',d:'the most formal word for grandma',ex:'grandma → grandmother',ar:'الجدة',em:'👵'}]},
+{g:'Reading words',items:[
+{w:'favorite',pos:'adj',ipa:'ˈfeɪvərɪt',d:'the one you like the most',ex:'My favorite photo is of my family in the park.',ar:'المفضّل',em:'⭐'},
+{w:'special',pos:'adj',ipa:'ˈspeʃl',d:'different and better than usual',ex:'This photo is special.',ar:'مميّز',em:'💎'},
+{w:'picnic',pos:'n',ipa:'ˈpɪknɪk',d:'a meal that you eat outside, in a park or garden',ex:'They’re having a picnic.',ar:'نزهة وأكل في الخارج',em:'🧺'},
+{w:'cousins',pos:'n',ipa:'ˈkʌznz',d:'the children of your aunt or uncle',ex:'My two cousins are in the photo.',ar:'أبناء العم أو الخال',em:'🧒'},
+{w:'fishing',pos:'v',ipa:'ˈfɪʃɪŋ',d:'trying to catch fish',ex:'Uncle Jeff is sitting in a little boat fishing.',ar:'صيد السمك',em:'🎣'},
+{w:'boat',pos:'n',ipa:'bəʊt',d:'a small ship that moves on water',ex:'I think it’s a friend’s boat.',ar:'قارب',em:'🚣'},
+{w:'behind',pos:'prep',ipa:'bɪˈhaɪnd',d:'at the back of',ex:'My sister is sitting behind my grandpa.',ar:'خلف',em:'🔙'},
+{w:'youngest',pos:'adj',ipa:'ˈjʌŋɡɪst',d:'the one who is the least old',ex:'her youngest granddaughter',ar:'الأصغر',em:'👶'},
+{w:'gym',pos:'n',ipa:'dʒɪm',d:'a place where people do sport and exercise',ex:'My brothers go to the gym every day.',ar:'النادي الرياضي',em:'🏋️'},
+{w:'opposite',pos:'prep',ipa:'ˈɒpəzɪt',d:'on the other side, facing',ex:'Theirs is opposite the park.',ar:'مقابل',em:'↔️'},
+{w:'fantastic',pos:'adj',ipa:'fænˈtæstɪk',d:'very, very good',ex:'Ours is a fantastic family!',ar:'رائع',em:'🤩'},
+{w:'history',pos:'n',ipa:'ˈhɪstri',d:'things that happened a long time ago',ex:'Diriyah tells us about the history of our country.',ar:'التاريخ',em:'📜'},
+{w:'trip',pos:'n',ipa:'trɪp',d:'a short visit to a place',ex:'a family trip',ar:'رحلة',em:'🚌'},
+{w:'explore',pos:'v',ipa:'ɪkˈsplɔː',d:'to go around a place to learn about it',ex:'explore the ancient site',ar:'يستكشف',em:'🧭'},
+{w:'ancient',pos:'adj',ipa:'ˈeɪnʃənt',d:'very, very old',ex:'the ancient site',ar:'قديم جدًا / أثري',em:'🏛️'},
+{w:'huge',pos:'adj',ipa:'hjuːdʒ',d:'very big',ex:'The place is huge!',ar:'ضخم',em:'🐘'},
+{w:'projects',pos:'n',ipa:'ˈprɒdʒekts',d:'big pieces of planned work',ex:'A lot of different projects are taking place at Diriyah.',ar:'مشاريع',em:'🏗️'},
+{w:'tourists',pos:'n',ipa:'ˈtʊərɪsts',d:'people who visit a place on holiday',ex:'making the place attractive to tourists',ar:'سيّاح',em:'📸'},
+{w:'museums',pos:'n',ipa:'mjuˈziːəmz',d:'buildings where you can see old and interesting things',ex:'nine different museums to choose from',ar:'متاحف',em:'🏛️'},
+{w:'metro stations',pos:'n',ipa:'ˈmetrəʊ ˈsteɪʃnz',d:'places where you get on the underground train',ex:'four new metro stations to use',ar:'محطات المترو',em:'🚇'},
+{w:'mosques',pos:'n',ipa:'mɒsks',d:'buildings where Muslims pray',ex:'31 new mosques to worship at',ar:'مساجد',em:'🕌'}]}],
+reading:[
+{title:'My Family Photo (page 18)',em:'📷',intro:'Look at the photo in your book. What is the description about? Read, listen, then answer.',paras:[
+'My favorite photo is of my family in the park. We often take photos in the park, but this photo is special. You can see my parents. They’re having a picnic. My two cousins are in the photo with their football. Well, I think it’s theirs; they always play with it in the park. I like them a lot. They’re kind and helpful!',
+'How often do we go to the park? In the summer, we always go to the park! We sometimes think the park is ours, and the footballs are, too!',
+'My aunt and uncle are in the photo, too. My Aunty Maha is very chatty, and she’s talking to a woman. My Uncle Jeff is sitting in a little boat fishing, but it’s not his. I think it’s a friend’s boat. My sister is sitting behind my grandpa. She’s reading a book. She’s not very chatty and a bit shy. My granny is with my little sister, her youngest granddaughter.',
+'You can see me in the photo. I’m eating ice cream. All my family is in the photo, and I love it!'],
+q:[
+{t:'tf',q:'1. In the photo, Mom and Dad are having a picnic.',a:true,e:'“You can see my parents. They’re having a picnic.”'},
+{t:'tf',q:'2. There are three cousins playing with a football.',a:false,e:'Correct sentence: There are two cousins playing with a football.'},
+{t:'tf',q:'3. Uncle Jeff is fishing in a boat.',a:true,e:'“My Uncle Jeff is sitting in a little boat fishing.”'},
+{t:'tf',q:'4. The boat is his.',a:false,e:'Correct sentence: The boat isn’t his. It’s a friend’s boat.'},
+{t:'tf',q:'5. Aunt Maha is talking to a little boy.',a:false,e:'Correct sentence: Aunt Maha is talking to a woman.'},
+{t:'tf',q:'6. Grandma is with her son.',a:false,e:'Correct sentence: Grandma (Granny) is with my little sister, her youngest granddaughter.'},
+{q:'Where is the favorite photo?',o:['in the park','at school','in the house','at the beach'],a:0,e:'“My favorite photo is of my family in the park.”'},
+{q:'How often do they go to the park in the summer?',o:['always','never','rarely','sometimes'],a:0,e:'“In the summer, we always go to the park!”'},
+{q:'Whose football is it? The writer thinks it is …',o:['theirs (the cousins’)','his (Uncle Jeff’s)','hers (Aunty Maha’s)','mine'],a:0,e:'“Well, I think it’s theirs.”'},
+{q:'What is the writer doing in the photo?',o:['eating ice cream','reading a book','fishing','playing football'],a:0,e:'“I’m eating ice cream.”'},
+{q:'Which words describe the sister?',o:['not very chatty and a bit shy','strong and lazy','chatty and tired','weak and kind'],a:0,e:'“She’s not very chatty and a bit shy.”'}]},
+{title:'Saud’s Family (page 19)',em:'👦',intro:'Read about Saud’s family. Answer the questions with your partner.',paras:[
+'My family is big. I have two brothers, a sister, and four grandparents. I also have four uncles and aunts, and a lot of cousins, but I don’t see them often.',
+'My brothers are eleven and fifteen, and my sister is seven. She is very shy. My brothers go to the gym every day and they are very strong. My parents are 47 and they’re helpful and kind.',
+'My grandparents don’t live in our house. Theirs is opposite the park. I think my grandparents are kind. My uncle is chatty because he talks a lot.',
+'On Saturdays, I sometimes go fishing with my brothers and sister. We often go to the park, too, with my dad. He runs every day! I think ours is a fantastic family!'],
+q:[
+{q:'1. Does Saud have any brothers or sisters?',o:['Yes, he has two brothers and a sister.','No, he doesn’t.','Yes, he has one brother.','Yes, he has two sisters.'],a:0,e:'“I have two brothers, a sister, and four grandparents.”'},
+{q:'2. Who is shy in his family?',o:['his sister','his uncle','his dad','his brothers'],a:0,e:'“My sister is seven. She is very shy.”'},
+{q:'3. Are his brothers weak or strong?',o:['They are strong.','They are weak.'],a:0,e:'“My brothers go to the gym every day and they are very strong.”'},
+{q:'4. What does he think about his parents?',o:['They’re helpful and kind.','They’re lazy.','They’re shy.','They’re tired.'],a:0,e:'“My parents are 47 and they’re helpful and kind.”'},
+{q:'5. Who is chatty in his family?',o:['his uncle','his sister','his grandparents','his brothers'],a:0,e:'“My uncle is chatty because he talks a lot.”'},
+{q:'6. How often does he go fishing with his brothers and sister?',o:['sometimes','always','never','every day'],a:0,e:'“On Saturdays, I sometimes go fishing with my brothers and sister.”'},
+{q:'How old is Saud’s sister?',o:['seven','eleven','fifteen','47'],a:0,e:'“My sister is seven.”'},
+{q:'Whose house is opposite the park?',o:['his grandparents’ house','Saud’s house','his uncle’s house','his cousins’ house'],a:0,e:'“My grandparents don’t live in our house. Theirs is opposite the park.”'},
+{t:'fill',q:'Complete: “I think ______ is a fantastic family!” (ours / theirs)',a:['ours'],e:'Saud talks about his own family, so he says ours.'}]},
+{title:'Diriyah (page 20)',em:'🏰',intro:'Ask and answer with a partner: What places do you visit with your family, and what do you see there? What is your favorite place to visit? Why? Then read about Diriyah.',paras:[
+{h:'DIRIYAH',t:'Diriyah, near to Riyadh, is a beautiful place, full of exciting and interesting things to see. Diriyah is very important to us all because it tells us a lot about the amazing history of our country. A visit to Diriyah is the perfect choice for a family trip. You can learn all about the history and development of our modern Kingdom’s culture as you walk around the area and explore the ancient site. But be ready to walk a long way, as the place is huge!'},
+{h:'Projects',t:'A lot of different projects are taking place at Diriyah at the moment. Teams of people are working hard to build new places where people can live and work. Other projects are making the place attractive to tourists by creating many new buildings and experiences.'},
+{h:'Numbers',t:'When the work is finished, these are some of the things Diriyah is going to have:\nnine different museums to choose from.\nfour new metro stations to use.\nmore than eight new parks.\n31 new mosques to worship at.\n16 schools for families living on the site.\nDiriyah is a special place to visit!'}],
+q:[
+{t:'tf',q:'1. People don’t learn about history at Diriyah.',a:false,e:'Diriyah tells us a lot about the amazing history of our country.'},
+{t:'tf',q:'2. You can do a lot of walking at Diriyah.',a:true,e:'“Be ready to walk a long way, as the place is huge!”'},
+{t:'tf',q:'3. They are not building new work places in Diriyah.',a:false,e:'Teams are building new places where people can live and work.'},
+{t:'tf',q:'4. There are projects to attract tourists.',a:true,e:'Other projects are making the place attractive to tourists.'},
+{t:'tf',q:'5. People are working on 16 new parks.',a:false,e:'More than eight new parks. 16 is the number of schools.'},
+{q:'Where is Diriyah?',o:['near Riyadh','near Jeddah','in the sea','near Makkah'],a:0,e:'“Diriyah, near to Riyadh …”'},
+{q:'How many museums is Diriyah going to have?',o:['nine','four','31','16'],a:0,e:'“nine different museums to choose from”'},
+{q:'How many new mosques?',o:['31','16','9','8'],a:0,e:'“31 new mosques to worship at”'},
+{t:'short',q:'What is your favorite place to visit with your family? Why?',m:'My favorite place to visit is Diriyah because I can learn about the history of our country and walk around with my family.'}]}],
+analysis:{cards:[
+{k:'Main idea · My Family Photo',ic:'🎯',c:'#efeaff',t:'The writer describes a favorite family photo in the park and says what each person is doing.',ev:['My favorite photo is of my family in the park.','All my family is in the photo, and I love it!']},
+{k:'Main idea · Saud’s Family',ic:'🏠',c:'#dff8f5',t:'Saud tells us who is in his big family, what they are like, and what they do together.',ev:['My family is big.','I think ours is a fantastic family!']},
+{k:'Main idea · Diriyah',ic:'🏰',c:'#fff1c7',t:'Diriyah, near Riyadh, is a special place to learn about our history, and it is growing with new projects.',ev:['Diriyah is very important to us all because it tells us a lot about the amazing history of our country.','Diriyah is a special place to visit!']},
+{k:'People (characters)',ic:'👪',c:'#ffe0ea',t:'Parents (picnic), two cousins (football), Aunty Maha (chatty), Uncle Jeff (fishing), the sister (shy, reading), Granny and the little sister, and the writer (eating ice cream).',ev:['My Aunty Maha is very chatty.','She’s not very chatty and a bit shy.']},
+{k:'Place and time (setting)',ic:'🌳',c:'#e0ecff',t:'The photo is in the park, in the summer. Saud’s grandparents live opposite the park. Diriyah is near Riyadh.',ev:['In the summer, we always go to the park!','Theirs is opposite the park.']},
+{k:'Feelings (tone)',ic:'😊',c:'#efeaff',t:'The writers are happy and proud. They love their families. The Diriyah text is excited and wants you to visit.',ev:['I like them a lot.','I think ours is a fantastic family!','full of exciting and interesting things to see']},
+{k:'Describing words in the texts',ic:'🔤',c:'#dff8f5',t:'The writers use our new words to describe people: kind, helpful, chatty, shy, strong.',ev:['They’re kind and helpful!','My brothers go to the gym every day and they are very strong.','My uncle is chatty because he talks a lot.']},
+{k:'Whose? words in the texts',ic:'🔑',c:'#fff1c7',t:'The texts use possessive pronouns so they don’t repeat words: theirs, ours, his.',ev:['Well, I think it’s theirs.','We sometimes think the park is ours.','but it’s not his.']},
+{k:'Type of text',ic:'📄',c:'#ffe0ea',t:'“My Family Photo” describes a picture. “Saud’s Family” is a description of a family. “Diriyah” is a web page (www.diriyah.sa) with facts and numbers.',ev:['www.diriyah.sa']}],
+chk:[
+{q:'What is “My Family Photo” mostly about?',o:['a family photo in the park','a football match','a trip to Diriyah','a school day'],a:0,e:'The writer describes the family photo in the park.'},
+{q:'How does Saud feel about his family?',o:['happy and proud','sad','angry','bored'],a:0,e:'“I think ours is a fantastic family!”'},
+{q:'Why does Saud say his uncle is chatty?',o:['because he talks a lot','because he is strong','because he goes fishing','because he is shy'],a:0,e:'“My uncle is chatty because he talks a lot.”'},
+{q:'Why is Diriyah important?',o:['It tells us about the history of our country.','It has a big football stadium.','It is in the sea.','It is very small.'],a:0,e:'“It tells us a lot about the amazing history of our country.”'},
+{q:'The Diriyah text is …',o:['a web page with facts','a poem','a letter to a friend','a story about a boy'],a:0,e:'It looks like the website www.diriyah.sa and gives facts and numbers.'}]},
+grammar:[
+{t:'Possessive pronouns',ic:'🔑',intro:'We use possessive pronouns to say who something belongs to. They stand alone, with no noun after them: It’s my bag → It’s mine. Ask with “Whose …?”',
+parts:[
+{h:'The chart (page 17)',form:'{s|I} → {o|mine} · {s|you} → {o|yours} · {s|she} → {o|hers} · {s|he} → {o|his} · {s|we} → {o|ours} · {s|they} → {o|theirs}',
+rules:['Ask “Whose …?” to find who something belongs to: Whose bag was it?','Answer with a possessive pronoun: It was hers.','No noun after it: It’s mine. (NOT It’s mine bag.)','Name + ’s works too: It was your aunt’s. = It was hers.'],
+ex:['Whose dress was it? It was {o|mine}. (I)','Whose teddy bear was it? It was {o|yours}. (you)','Whose bag was it? It was {o|hers}. (she)','Whose bike was it? It was {o|his}. (he)','Whose car was it? It wasn’t {o|ours}. (we)','Whose house was it? It was {o|theirs}. (they)'],
+mist:[['It’s my.','It’s mine.'],['It’s her’s.','It’s hers.'],['It’s their’s.','It’s theirs.'],['It’s mine bag.','It’s my bag. / It’s mine.']],
+more:'my, your, her, his, our, their come BEFORE a noun (my bag). mine, yours, hers, his, ours, theirs stand ALONE (the bag is mine).'},
+{h:'The conversations (page 17)',
+ex:['Whose dress was that? Was it {o|yours}, Suzie? — Yes, it was {o|mine}!','Was this your bike? — No, I think it was our little brother’s. — Yes, it was {o|his}.','Whose daughter was this? — It was your aunt’s. It was {o|hers}.','Whose house was this? — It wasn’t {o|ours}. Was it our grandparents’ old house? — Yes, it was {o|theirs}.']},
+{h:'Name ’s → pronoun',form:'{s|Saeed’s} → {o|his} · {s|Rana’s} → {o|hers} · {s|Maha’s and Fatima’s} → {o|theirs}',
+ex:['Ask Saeed. It’s {o|his}.','I think it’s Rana’s. Yes, it’s {o|hers}.','They are Maha’s and Fatima’s. The books are {o|theirs}!']}],
+chk:[
+{q:'1. Is this your bag? No, it isn’t ______. I don’t know whose it is.',o:['mine','hers','theirs'],a:0,e:'It isn’t my bag → it isn’t mine.'},
+{q:'2. Can I borrow that pen? Ask Saeed. It’s ______.',o:['his','hers','ours'],a:0,e:'Saeed is a boy → his.'},
+{q:'3. Whose new bike is that? I think it’s Rana’s. Yes, it’s ______.',o:['hers','his','yours'],a:0,e:'Rana is a girl → hers.'},
+{q:'4. I think those are my books! No, they aren’t ______. They are Maha’s and Fatima’s.',o:['yours','mine','ours'],a:0,e:'You say “my books”, so I answer: they aren’t yours.'},
+{q:'5. Are you sure they are Maha’s and Fatima’s? Yes, the books are ______!',o:['theirs','hers','ours'],a:0,e:'Maha and Fatima = they → theirs.'},
+{t:'fill',q:'It’s our car. It’s ______.',a:['ours'],e:'we → ours.'},
+{t:'fill',q:'It’s my dress. It’s ______.',a:['mine'],e:'I → mine.'},
+{q:'______ book is this? — I think it’s yours.',o:['Whose','Who','What'],a:0,e:'Ask about the owner with Whose.'}]},
+{t:'Home words (formal and informal)',ic:'🏠',intro:'At home we often use informal words for family. Add -y to make them. The most formal words are for school and writing.',
+parts:[
+{h:'Add -y (page 19)',form:'{s|dad} + {o|-dy} → {v|daddy} · {s|mom} + {o|-my} → {v|mommy} · {s|aunt} + {o|-y} → {v|aunty} · {s|grandma} → {v|granny}',
+rules:['formal: dad, mom, aunt, grandma','informal (home): daddy, mommy, aunty, granny','most formal: father, mother, grandfather, grandmother'],
+ex:['My {v|Aunty} Maha is very chatty.','My {v|granny} is with my little sister.','{v|father} · {v|mother} · {v|grandfather} · {v|grandmother}'],
+mist:[['dady','daddy (two d’s)'],['momy','mommy (two m’s)']]}],
+chk:[
+{q:'dad → informal:',o:['daddy','father','dady'],a:0,e:'dad + dy = daddy.'},
+{q:'mom → informal:',o:['mommy','mother','momy'],a:0,e:'mom + my = mommy.'},
+{q:'1. Ahmed is my mom’s husband. He is my ______. (formal)',o:['dad','daddy','uncle'],a:0,e:'Mom’s husband = dad. Formal → dad.'},
+{q:'2. Nawal is my cousins’ mom. She is my ______. (informal)',o:['aunty','aunt','granny'],a:0,e:'Cousins’ mom = aunt. Informal → aunty.'},
+{q:'3. Farah is my mom’s mom. She is my ______. (informal)',o:['granny','grandma','mommy'],a:0,e:'Mom’s mom = grandma. Informal → granny.'},
+{q:'4. Saliha is my dad’s wife. She is my ______. (formal)',o:['mom','mommy','aunty'],a:0,e:'Dad’s wife = mom. Formal → mom.'},
+{q:'granny → most formal:',o:['grandmother','grandma','mommy'],a:0,e:'The most formal word is grandmother.'}]}],
+writing:[
+{t:'Write about your family (page 19)',ic:'✍️',intro:'Write 5–7 sentences about your family. Use describing words, how often words and Whose? words.',
+tips:['Start with: My family is big / small.','Say who is in your family: I have … brothers, … sisters …','Describe them: My mom is kind. My brother is strong.','Say what you do together and how often: We sometimes go to the park.','End with a happy sentence: I love my family!'],
+phr:[['Start','My family is big. / My family is small.'],['People','I have two brothers, a sister and four grandparents.'],['Describe','My dad is helpful. My sister is shy.'],['How often','We always / usually / sometimes go to the park.'],['End','I think ours is a fantastic family!']],
+model:{title:'Model: My family',parts:[['Start','My family is big.'],['People','I have three brothers, two sisters and four grandparents.'],['Describe','My mom is kind and my dad is strong. My little sister is a bit shy.'],['Together','We sometimes walk in the park together. On Fridays, we always visit my granny.'],['End','I love my family!']]},
+tasks:[
+{q:'Which sentence is a good start?',o:['My family is big.','is big family my.','Family my big is.'],a:0,e:'Subject + verb: My family is big.'},
+{q:'Choose the correct sentence.',o:['My brothers are strong.','My brothers is strong.','My brothers strong.'],a:0,e:'brothers (plural) → are.'},
+{q:'Choose the best ending.',o:['I love my family!','My family.','Love family I.'],a:0,e:'A happy, complete sentence.'}],
+task:'Now write about YOUR family in your book (page 19). Read it aloud to your teacher.'}],
+quiz:[
+{t:'mcq',s:'Vocabulary',q:'Lucy likes to talk a lot. She is ______.',o:['chatty','shy','weak','lazy'],a:0,e:'Talks a lot = chatty.'},
+{t:'mcq',s:'Vocabulary',q:'My aunt is not strong. She is ______.',o:['weak','strong','helpful','kind'],a:0,e:'Not strong = weak.'},
+{t:'mcq',s:'Vocabulary',q:'My mom is very nice and polite. She is ______.',o:['kind','lazy','tired','chatty'],a:0,e:'Nice and polite = kind.'},
+{t:'mcq',s:'Vocabulary',q:'My sister loves to help. She is ______.',o:['helpful','shy','weak','lazy'],a:0,e:'Loves to help = helpful.'},
+{t:'mcq',s:'Vocabulary',q:'My cousin doesn’t talk a lot. He is ______.',o:['shy','chatty','strong','tired'],a:0,e:'Doesn’t talk a lot = shy.'},
+{t:'match',s:'Vocabulary',q:'Match the word to its meaning.',pairs:[['strong','can lift heavy things'],['lazy','does not want to work'],['tired','needs rest or sleep'],['chatty','likes to talk a lot']],e:'Describing people words.'},
+{t:'mcq',s:'Grammar',q:'Can I borrow that pen? Ask Saeed. It’s ______.',o:['his','hers','mine','ours'],a:0,e:'Saeed → his.'},
+{t:'mcq',s:'Grammar',q:'Whose new bike is that? I think it’s Rana’s. Yes, it’s ______.',o:['hers','his','theirs','yours'],a:0,e:'Rana → hers.'},
+{t:'mcq',s:'Grammar',q:'Whose hat is it? It’s my aunt’s. It’s ______.',o:['hers','his','ours','mine'],a:0,e:'My aunt (she) → hers.'},
+{t:'mcq',s:'Grammar',q:'Is this Aisha’s picture? No, it’s ______ picture.',o:['my','mine','hers'],a:0,e:'Before a noun (picture) we use my.'},
+{t:'fill',s:'Grammar',q:'They are Maha’s and Fatima’s books. The books are ______.',a:['theirs'],e:'they → theirs.'},
+{t:'fill',s:'Grammar',q:'It’s our house. It’s ______.',a:['ours'],e:'we → ours.'},
+{t:'mcq',s:'Word work',q:'daddy, mommy, granny → formal: dad, mom, ______',o:['grandma','grandmother','aunty'],a:0,e:'granny → grandma (formal).'},
+{t:'mcq',s:'Word work',q:'Nawal is my cousins’ mom. She is my ______. (informal)',o:['aunty','aunt','mommy'],a:0,e:'Informal → aunty.'},
+{t:'mcq',s:'Word work',q:'My dad’s brother is my ______, and his children are my ______.',o:['uncle … cousins','cousin … uncles','aunt … sons'],a:0,e:'Dad’s brother = uncle; his children = cousins.'},
+{t:'tf',s:'Reading',q:'In the photo, the writer’s two cousins are playing with their football.',a:true,e:'“My two cousins are in the photo with their football.”'},
+{t:'tf',s:'Reading',q:'Uncle Jeff’s boat is his.',a:false,e:'It’s not his. It’s a friend’s boat.'},
+{t:'mcq',s:'Reading',q:'Who is chatty in Saud’s family?',o:['his uncle','his sister','his brothers','his dad'],a:0,e:'“My uncle is chatty because he talks a lot.”'},
+{t:'mcq',s:'Reading',q:'How many museums are they building in Diriyah?',o:['nine','sixteen','four','31'],a:0,e:'nine different museums.'},
+{t:'mcq',s:'Grammar',q:'Choose the correct question.',o:['How often do you play games in the park?','How often you do play games in the park?','How do often you play games in the park?'],a:0,e:'How often + do + you + verb …?'}]
+};
+</script>
+<script src="learn.js"></script>
+</body>
+</html>

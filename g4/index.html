@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grade 4 English · Adnan · ClassBuzz</title>
+<meta name="theme-color" content="#0d1330">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="learn.css">
+<style>.unit{min-height:220px}.unit .art{font-size:54px;line-height:1;animation:bob 4s ease-in-out infinite}.unit .tags{display:flex;gap:6px;flex-wrap:wrap}.unit .tags span{font:700 11px Inter;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.hub{max-width:1100px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 60px}.top2{display:flex;align-items:center;gap:12px;margin-bottom:20px}.top2 .brand{color:var(--ink)}.top2 .brand small{color:var(--mute)}</style>
+</head>
+<body>
+<div class="hub">
+<div class="top2"><a class="brand" href="../my.html"><i>🐝</i><span>ClassBuzz<small>Grade 4 English · Adnan</small></span></a></div>
+<div class="hero"><div><span class="tag">Grade 4 · Unit 1 · Family Events</span><h1>Hello Adnan! 👋</h1><p>Learn new words, listen and read, understand the texts, practise grammar and take the quiz. Tap a word or a sentence to hear it.</p><p class="ar" style="color:#bfeee9;margin-top:6px">تعلّم الكلمات، استمع واقرأ، افهم النص، تدرّب على القواعد ثم حلّ الاختبار</p></div><div class="ring" id="ring" style="--p:0"><div><span><b id="pc">0%</b><small>overall</small></span></div></div></div>
+<div class="grid" id="units"></div>
+<p class="mute" style="text-align:center;margin-top:30px;font-size:13px">ClassBuzz · Webmaster Amr Elshawa</p>
+</div>
+<script>
+{
+const U=[['unit1.html','u1p','Unit 1 · pages 16–20','People in My Family','👨‍👩‍👧‍👦','#7c5cff',['Describing words','Whose? mine, yours…','Daddy & mommy','Diriyah']]];
+const best=k=>{try{const s=JSON.parse(localStorage.getItem('cbg4-'+k)||'{}');return s.best||0}catch(e){return 0}};
+let sum=0;document.getElementById('units').innerHTML=U.map(u=>{const b=best(u[1]);sum+=b;return `<a class="sec unit" href="${u[0]}" style="--c:${u[5]}"><div class="ic">${u[4]}</div><small style="font-weight:700;color:${u[5]}">${u[2]}</small><h3>${u[3]}</h3><div class="tags">${u[6].map(t=>`<span>${t}</span>`).join('')}</div><small>Best quiz score: ${b}%</small><div class="bar"><i style="width:${b}%"></i></div></a>`}).join('');
+const p=Math.round(sum/U.length);document.getElementById('pc').textContent=p+'%';document.getElementById('ring').style.setProperty('--p',p);
+}
+</script>
+</body>
+</html>
