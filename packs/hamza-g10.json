@@ -1,0 +1,33 @@
+{
+ "student": {
+  "name": "Hamza",
+  "notes": [
+   {
+    "title": "🌹 Poetry · Sonnet 18",
+    "body": "The poem with paraphrases, old words, figures of speech, analysis, and a quiz.",
+    "link": "https://amralshawwa.github.io/classbuzz/g10/poetry.html"
+   },
+   {
+    "title": "🎭 The Play · The Government Inspector, Act 1",
+    "body": "Drama terms, plot, characters, critical questions, 23 quotations to comment on, and a quiz.",
+    "link": "https://amralshawwa.github.io/classbuzz/g10/play.html"
+   },
+   {
+    "title": "💬 Unit 2 · Like Comment Share",
+    "body": "Vocabulary, the blog and Facebook readings, analysis, future forms, essay writing, and a quiz.",
+    "link": "https://amralshawwa.github.io/classbuzz/g10/unit2.html"
+   },
+   {
+    "title": "🏔️ Unit 1 · Scaling the Heights",
+    "body": "Vocabulary, the record-breakers reading, analysis, present & past tenses, writing a reference, and a quiz.",
+    "link": "https://amralshawwa.github.io/classbuzz/g10/unit1.html"
+   },
+   {
+    "title": "📚 Grade 10 English hub (start here)",
+    "body": "All four lessons in one place, with your quiz scores.",
+    "link": "https://amralshawwa.github.io/classbuzz/g10/index.html"
+   }
+  ]
+ },
+ "quizzes": {}
+}

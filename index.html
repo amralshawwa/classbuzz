@@ -3741,9 +3741,10 @@ Object.assign(A,{pvTaskWa(v){const [pid,id]=pvSplit(v),p=S.priv[pid];if(!p)retur
       if(P.student&&P.student.name){for(let w=0;w<40&&!S.pvLoaded;w++)await new Promise(r=>setTimeout(r,250));
         const nm=String(P.student.name).trim(),low=nm.toLowerCase();let p=pvList().find(x=>String(x.name||'').trim().toLowerCase()===low)||pvList().find(x=>first(String(x.name||'')).toLowerCase()===low),made=false;
         if(!p){const id='p'+nid(),code=await pvNewCode();S.priv[id]={id,name:nm.slice(0,80),code,created:Date.now(),tasks:[],notes:[],cm:[],qz:[],got:[]};p=S.priv[id];made=true;pvWatch(id)}
-        const ids=Object.keys(P.quizzes||{}),before=(p.qz||[]).length;p.qz=[...(p.qz||[]).filter(x=>!ids.includes(x)),...ids];pvSave(p.id);
-        S.view='priv';S.pv=p.id;render();
-        toast(`✅ ${ids.length} quizzes are on ${first(p.name)}'s page`+(made?`. He is new on your Private list: his code is ${p.code}`:''));return}
+        const ids=Object.keys(P.quizzes||{});p.qz=[...(p.qz||[]).filter(x=>!ids.includes(x)),...ids];
+        let nn=0;for(const n of (P.student.notes||[])){p.notes=p.notes||[];if(p.notes.some(x=>x.link&&x.link===n.link))continue;p.notes.push({id:'n'+nid(),t:Date.now()+nn,title:String(n.title||'Notes').slice(0,160),body:String(n.body||'').slice(0,4000),link:String(n.link||'').slice(0,500)});nn++}
+        pvSave(p.id);S.view='priv';S.pv=p.id;render();
+        toast(`✅ Added to ${first(p.name)}'s page: `+[ids.length?`${ids.length} quizzes`:'',nn?`${nn} lesson link${nn>1?'s':''} (Notes tab)`:''].filter(Boolean).join(' and ')+(made?`. He is new on your Private list: his code is ${p.code}`:''));return}
       S.view='quiz';render();toast(add?`✅ ${add} quiz${add>1?'zes':''} added to your Quiz page${have?` (${have} already there)`:''}`:'These quizzes are already on your Quiz page')}
     catch(e){toast('Could not load the quizzes. Check your internet and open the link again.')}};
   setTimeout(go,800)})();

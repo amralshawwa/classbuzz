@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Poetry · Sonnet 18 · ClassBuzz</title>
+<meta name="theme-color" content="#0d1330">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.DATA={
+key:'poem',unit:'Poetry · First term',title:'Sonnet 18 — William Shakespeare',emoji:'🌹',
+blurb:'“Shall I compare thee to a summer’s day?” Read the sonnet line by line with its paraphrase, decode the old words, and spot every simile, metaphor, personification and hyperbole.',
+secInfo:{vocab:'Old words, poem words and figures of speech',reading:'The sonnet in four parts, with paraphrases',analysis:'Theme, speaker, tone, form and the turn',lab:'Spot the figure of speech in each line',quiz:'Sonnet 18 practice test'},
+lab:{name:'Figures of Speech',ic:'🪄',intro:'Read each line from the poem, name the figure of speech, then read why.',items:[
+{text:'Shall I compare thee to a summer’s day?',ask:'Which figure of speech does the booklet give for this line?',o:['Simile','Hyperbole','Personification','Metaphor'],a:0,more:'The speaker compares the person to a summer’s day — a comparison like a simile (the booklet calls it a simile: a comparison using “like” or “as”).'},
+{text:'Rough winds do shake the darling buds of May,',ask:'Which figure of speech is this?',o:['Personification','Simile','Hyperbole','Metaphor'],a:0,more:'The winds are given human-like qualities: they are rough and able to shake the buds of May. This adds depth to the imagery.'},
+{text:'Sometime too hot the eye of heaven shines,',ask:'What figure of speech is “the eye of heaven”?',o:['Metaphor','Simile','Hyperbole','Alliteration'],a:0,more:'“The eye of heaven” is a metaphor for the sun, giving it a human quality.'},
+{text:'And often is his gold complexion dimmed;',ask:'“his gold complexion” is …',o:['a metaphor for the sun’s face','a simile','a hyperbole','a rhetorical question'],a:0,more:'The sun’s golden face (complexion) is often hidden by clouds — another metaphor giving the sun human features.'},
+{text:'And every fair from fair sometime declines, / By chance or nature’s changing course untrimmed;',ask:'Which figure of speech does the booklet give here?',o:['Personification','Simile','Hyperbole','Metaphor'],a:0,more:'Beauty is personified as if it has a life cycle that chance or nature can cut short — beauty does not last.'},
+{text:'But thy eternal summer shall not fade',ask:'Which figure of speech is this?',o:['Personification','Hyperbole','Simile','Alliteration'],a:0,more:'Summer is personified as something that can last forever, showing that the person’s beauty is timeless.'},
+{text:'Nor shall Death brag thou wanderest in his shade,',ask:'Which figure of speech is used for Death?',o:['Personification','Simile','Metaphor of the sun','Hyperbole'],a:0,more:'Death is treated like a person who could boast (brag) that the loved one walks in his shadow. The speaker says this will never happen.'},
+{text:'When in eternal lines to time thou grow’st:',ask:'Which figure of speech is this?',o:['Metaphor','Simile','Hyperbole','Personification of the wind'],a:0,more:'The poem itself is described as “eternal lines”: through poetry the person will defy the passing of time.'},
+{text:'So long as men can breathe or eyes can see,',ask:'Which figure of speech is this?',o:['Hyperbole','Simile','Personification','Metaphor'],a:0,more:'An exaggeration: the poem will live as long as there are people on Earth. It stresses that the poem — and the person — will live forever.'},
+{text:'So long lives this, and this gives life to thee.',ask:'Which figure of speech is this?',o:['Personification','Simile','Hyperbole','Metaphor of summer'],a:0,more:'The poem (“this”) is personified as something that lives and can give life to the person, even after death.'}]},
+vocab:[
+{g:'Old words',items:[
+{w:'thee',pos:'pron',ipa:'ðiː',d:'you (object form, old English)',ex:'Shall I compare thee to a summer’s day?',em:'👤'},
+{w:'thou art',pos:'old',ipa:'ðaʊ ɑːt',d:'you are',ex:'Thou art more lovely and more temperate.',em:'💬'},
+{w:'thy',pos:'det',ipa:'ðaɪ',d:'your',ex:'But thy eternal summer shall not fade.',em:'🫵'},
+{w:'hath',pos:'v',ipa:'hæθ',d:'has',ex:'Summer’s lease hath all too short a date.',em:'📜'},
+{w:'ow’st',pos:'v',ipa:'əʊst',d:'(you) own, possess',ex:'Nor lose possession of that fair thou ow’st.',em:'🔑'},
+{w:'wanderest',pos:'v',ipa:'ˈwɒndərɪst',d:'(you) wander, walk without a clear direction',ex:'Nor shall Death brag thou wanderest in his shade.',em:'🚶'},
+{w:'grow’st',pos:'v',ipa:'ɡrəʊst',d:'(you) grow',ex:'When in eternal lines to time thou grow’st.',em:'🌱'}]},
+{g:'Poem words',items:[
+{w:'compare',pos:'v',ipa:'kəmˈpeə',d:'to look at how two things are alike or different',ex:'Shall I compare thee to a summer’s day?',em:'⚖️'},
+{w:'lovely',pos:'adj',ipa:'ˈlʌvli',d:'beautiful; very attractive',ex:'Thou art more lovely.',em:'🌹'},
+{w:'temperate',pos:'adj',ipa:'ˈtempərət',d:'mild, calm and gentle — never too hot or too cold',ex:'Thou art more lovely and more temperate.',em:'🌤️'},
+{w:'darling buds of May',pos:'expr',d:'the sweet, delicate young flowers of spring',ex:'Rough winds do shake the darling buds of May.',em:'🌸'},
+{w:'lease',pos:'n',ipa:'liːs',d:'an agreement to use something for a limited time; here, summer’s short time',ex:'Summer’s lease hath all too short a date.',em:'📅'},
+{w:'eye of heaven',pos:'metaphor',d:'the sun',ex:'Sometime too hot the eye of heaven shines.',em:'☀️'},
+{w:'complexion',pos:'n',ipa:'kəmˈplekʃn',d:'the colour and look of the skin of the face',ex:'Often is his gold complexion dimmed.',em:'🌞'},
+{w:'dimmed',pos:'adj',ipa:'dɪmd',d:'made less bright',ex:'His gold complexion is dimmed by clouds.',em:'🌥️'},
+{w:'fair',pos:'n/adj',ipa:'feə',d:'beauty; a beautiful thing',ex:'Every fair from fair sometime declines.',em:'💐'},
+{w:'decline',pos:'v',ipa:'dɪˈklaɪn',d:'to become weaker or less beautiful',ex:'Every fair from fair sometime declines.',em:'📉'},
+{w:'untrimmed',pos:'adj',ipa:'ʌnˈtrɪmd',d:'stripped of its beauty; spoiled',ex:'By chance or nature’s changing course untrimmed.',em:'🍂'},
+{w:'eternal',pos:'adj',ipa:'ɪˈtɜːnl',d:'lasting forever',ex:'But thy eternal summer shall not fade.',em:'♾️'},
+{w:'fade',pos:'v',ipa:'feɪd',d:'to slowly disappear or lose colour',ex:'Thy eternal summer shall not fade.',em:'🌫️'},
+{w:'possession',pos:'n',ipa:'pəˈzeʃn',d:'owning or having something',ex:'Nor lose possession of that fair thou ow’st.',em:'🤲'},
+{w:'brag',pos:'v',ipa:'bræɡ',d:'to boast; to talk proudly about yourself',ex:'Nor shall Death brag thou wanderest in his shade.',em:'😏'},
+{w:'shade',pos:'n',ipa:'ʃeɪd',d:'shadow; here, the world of death',ex:'Thou wanderest in his shade.',em:'🌑'}]},
+{g:'Poetry terms',items:[
+{w:'sonnet',pos:'n',ipa:'ˈsɒnɪt',d:'a poem of 14 lines with a fixed rhyme scheme',ex:'Sonnet 18 is one of Shakespeare’s 154 sonnets.',em:'📝'},
+{w:'quatrain',pos:'n',ipa:'ˈkwɒtreɪn',d:'a group of four lines in a poem',ex:'A Shakespearean sonnet has three quatrains.',em:'4️⃣'},
+{w:'couplet',pos:'n',ipa:'ˈkʌplət',d:'two lines that rhyme, often at the end of a sonnet',ex:'The final couplet sums up the poem.',em:'2️⃣'},
+{w:'paraphrase',pos:'n',ipa:'ˈpærəfreɪz',d:'saying the same thing in other, simpler words',ex:'Read the paraphrase after each part.',em:'🔁'},
+{w:'simile',pos:'n',ipa:'ˈsɪməli',d:'a comparison using “like” or “as”',ex:'Her eyes shine like stars.',em:'🟰'},
+{w:'metaphor',pos:'n',ipa:'ˈmetəfɔː',d:'describing something as if it were something else, without “like” or “as”',ex:'“The eye of heaven” means the sun.',em:'🔄'},
+{w:'personification',pos:'n',ipa:'pəˌsɒnɪfɪˈkeɪʃn',d:'giving human qualities to things, ideas or nature',ex:'Rough winds do shake the darling buds of May.',em:'🧑‍🎤'},
+{w:'hyperbole',pos:'n',ipa:'haɪˈpɜːbəli',d:'a deliberate exaggeration',ex:'So long as men can breathe or eyes can see.',em:'📢'}]}
+],
+reading:[{title:'Sonnet 18 by William Shakespeare',em:'🌹',poem:true,intro:'Listen to each part, tap the old words for help, then open the paraphrase.',
+paras:[
+{h:'Lines 1–4',t:'Shall I compare thee to a summer’s day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer’s lease hath all too short a date:',x:'Should I liken you to a summer’s day? You are even more beautiful and mild in temperament. Harsh winds can disturb the delicate buds of May, and summer’s duration is too brief.'},
+{h:'Lines 5–8',t:'Sometime too hot the eye of heaven shines,\nAnd often is his gold complexion dimmed;\nAnd every fair from fair sometime declines,\nBy chance or nature’s changing course untrimmed;',x:'At times, the sun shines too intensely from the sky, and frequently its golden face is obscured. And every beautiful thing will sometimes lose its beauty, either by accident or by the natural course of change.'},
+{h:'Lines 9–12',t:'But thy eternal summer shall not fade\nNor lose possession of that fair thou ow’st;\nNor shall Death brag thou wanderest in his shade,\nWhen in eternal lines to time thou grow’st:',x:'But your beauty will not fade like a temporary summer season, nor will you lose the beauty you possess. Death will not boast that you are wandering in his realm, because through these eternal lines of poetry, you will live on in the memory of future generations.'},
+{h:'Lines 13–14',t:'So long as men can breathe or eyes can see,\nSo long lives this, and this gives life to thee.',x:'As long as there are people who can breathe and see with their eyes, this poem will live on, and through it, you will continue to exist.'}],
+q:[
+{t:'mcq',q:'What does the speaker compare the person to?',o:['A summer’s day','A rose','The moon','A river'],a:0,e:'Line 1: “Shall I compare thee to a summer’s day?”'},
+{t:'mcq',q:'According to lines 1–2, how is the person different from a summer’s day?',o:['More lovely and more temperate','Hotter and brighter','Shorter and sadder','Rougher and windier'],a:0,e:'Thou art more lovely and more temperate.'},
+{t:'mcq',q:'What spoils summer in lines 3–4?',o:['Rough winds and its short length','Too much rain and snow','Darkness at night','Long cold days'],a:0,e:'Rough winds shake the buds and summer’s lease is too short.'},
+{t:'mcq',q:'What does “the eye of heaven” refer to?',o:['The sun','The moon','God','A star'],a:0,e:'It is a metaphor for the sun.'},
+{t:'short',q:'What two problems with the sun does the speaker mention in lines 5–6?',m:'Sometimes it shines too hot, and often its golden face is dimmed (hidden by clouds).'},
+{t:'short',q:'Why will the person’s beauty never fade (lines 9–12)?',m:'Because the person lives on in the “eternal lines” of this poem, so Death cannot claim them; future generations will remember them.'},
+{t:'short',q:'What is the meaning of the last two lines?',m:'As long as people are alive to breathe and read, this poem will live, and the poem keeps the person alive.'}]}],
+analysis:{cards:[
+{k:'Poet and speaker',ic:'✒️',c:'#efeaff',t:'Written by William Shakespeare. The speaker is a poet talking directly to someone he loves and admires (“thee”).'},
+{k:'Main idea',ic:'🎯',c:'#dff8f5',t:'The loved one is more beautiful than a summer’s day, and unlike summer, their beauty will never fade because it lives forever in the poem.'},
+{k:'Theme: beauty and time',ic:'⏳',c:'#fff1c7',t:'Everything beautiful in nature declines with time — summer is short, the sun is too hot or hidden.',ev:['And every fair from fair sometime declines']},
+{k:'Theme: the power of poetry',ic:'📜',c:'#ffe0ea',t:'Poetry can defeat time and death: the poem gives eternal life to the person it describes.',ev:['So long lives this, and this gives life to thee.']},
+{k:'Tone',ic:'🎵',c:'#e0ecff',t:'Loving, admiring and confident — especially at the end, where the speaker is sure his poem will last forever.'},
+{k:'Form',ic:'🧱',c:'#efeaff',t:'A sonnet: 14 lines — three quatrains (four lines each) and a final rhyming couplet. Rhyme scheme ABAB CDCD EFEF GG.'},
+{k:'The turn (volta)',ic:'↪️',c:'#dff8f5',t:'Line 9 begins with “But”: after eight lines about summer’s faults, the poem turns to the person’s eternal beauty.',ev:['But thy eternal summer shall not fade']},
+{k:'Imagery',ic:'🖼️',c:'#fff1c7',t:'Summer images: rough winds, buds of May, the hot sun, the gold complexion dimmed by clouds.'}],
+chk:[
+{t:'mcq',q:'Where does the poem “turn” from summer’s faults to the person’s eternal beauty?',o:['Line 9, with “But”','Line 1','Line 5','The last word'],a:0,e:'“But thy eternal summer shall not fade”.'},
+{t:'mcq',q:'How many lines does a sonnet have?',o:['14','12','10','16'],a:0,e:'A sonnet has 14 lines.'},
+{t:'mcq',q:'What is the main message of the final couplet?',o:['The poem will make the person live forever','Summer is the best season','Death always wins','The sun is too hot'],a:0,e:'“this gives life to thee”.'},
+{t:'short',q:'Do you agree that poetry can make someone “live forever”? Explain.',m:'Any reasoned answer, e.g. “Yes — we still read this poem over 400 years later, so the person is still remembered and described as beautiful.”'}]},
+quiz:[
+{t:'mcq',s:'Meaning',q:'Who wrote Sonnet 18?',o:['William Shakespeare','Charles Dickens','Henrik Ibsen','Nikolai Gogol'],a:0,e:'William Shakespeare.'},
+{t:'mcq',s:'Meaning',q:'“Thou art more lovely and more temperate.” “Temperate” means …',o:['mild and gentle','very hot','angry','short'],a:0,e:'temperate = mild, never extreme.'},
+{t:'mcq',s:'Meaning',q:'“And summer’s lease hath all too short a date” means …',o:['summer lasts too short a time','summer costs a lot of money','summer is too hot','summer comes too late'],a:0,e:'Summer’s duration is too brief.'},
+{t:'mcq',s:'Meaning',q:'“And often is his gold complexion dimmed” — what dims the sun’s face?',o:['Clouds','The moon','Rain','Night'],a:0,e:'Its golden face is often obscured (by clouds).'},
+{t:'mcq',s:'Meaning',q:'“Nor shall Death brag thou wanderest in his shade” means …',o:['Death will not be able to boast that he has taken you','Death will brag about you','You will walk in the shade of trees','You are afraid of death'],a:0,e:'The person will not belong to Death because the poem keeps them alive.'},
+{t:'mcq',s:'Meaning',q:'In the final line, “this” refers to …',o:['the poem','summer','the sun','Death'],a:0,e:'“So long lives this (the poem), and this gives life to thee.”'},
+{t:'tf',s:'Meaning',q:'The speaker says the person’s beauty will fade like summer.',a:false,e:'“thy eternal summer shall not fade”.'},
+{t:'tf',s:'Meaning',q:'The speaker says every beautiful thing loses its beauty sometime, by chance or by nature.',a:true,e:'“every fair from fair sometime declines”.'},
+{t:'match',s:'Old words',q:'Match the old word with its modern meaning.',pairs:[['thee','you'],['thou art','you are'],['thy','your'],['hath','has'],['ow’st','own']],e:'Shakespeare’s English.'},
+{t:'mcq',s:'Figures of speech',q:'“Rough winds do shake the darling buds of May” is an example of …',o:['personification','hyperbole','simile','alliteration only'],a:0,e:'The winds are given human-like qualities.'},
+{t:'mcq',s:'Figures of speech',q:'“the eye of heaven” is a …',o:['metaphor','simile','hyperbole','rhyme'],a:0,e:'A metaphor for the sun.'},
+{t:'mcq',s:'Figures of speech',q:'“So long as men can breathe or eyes can see” is an example of …',o:['hyperbole','simile','metaphor','personification'],a:0,e:'An exaggeration about how long the poem will last.'},
+{t:'mcq',s:'Figures of speech',q:'“But thy eternal summer shall not fade” — summer is …',o:['personified as something that lasts forever','compared using “like”','exaggerated','used as a rhyme only'],a:0,e:'Personification.'},
+{t:'match',s:'Figures of speech',q:'Match the figure of speech with its definition.',pairs:[['simile','a comparison using “like” or “as”'],['metaphor','describing something as something else'],['personification','giving human qualities to things'],['hyperbole','a deliberate exaggeration']],e:'Key poetry terms.'},
+{t:'fill',s:'Figures of speech',q:'“When in eternal lines to time thou grow’st” — “eternal lines” is a ______ for the poem.',a:['metaphor'],e:'The poem is likened to eternal lines.'},
+{t:'mcq',s:'Form',q:'A Shakespearean sonnet ends with a rhyming …',o:['couplet','quatrain','stanza of six lines','chorus'],a:0,e:'Two rhyming lines.'},
+{t:'mcq',s:'Form',q:'What is the main theme of the poem?',o:['Poetry can make beauty last forever','Summer holidays are fun','The sun is dangerous','Love always ends sadly'],a:0,e:'Beauty preserved by the eternal lines of the poem.'}
+]};
+</script>
+<script src="learn.js"></script>
+</body>
+</html>
