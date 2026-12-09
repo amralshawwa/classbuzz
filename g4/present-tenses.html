@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Every Day or Right Now? · ClassBuzz</title>
+<meta name="theme-color" content="#2f7bf5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&family=Cairo:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful and warm, very simple English with Arabic help, for Grade 3-4 learners who need support
+   IDEA: a learning game - two characters, Clocky (every day) and Snappy (right now), lead three islands and a boss
+   PICTURE: the welcome scene and the island dashboard, with level cards Easy / Medium / Advanced
+   COLOUR and TYPE: sky blue, coral, violet and sun gold on a soft sky; Baloo 2 headings, Nunito body, Cairo for Arabic
+   LAYOUT: phone and tablet first, one column up to 860px, fixed bottom menu, one question at a time */
+:root{color-scheme:light;--bg:#eef4ff;--ink:#1d2547;--mute:#5d6690;--card:#fff;--blue:#2f7bf5;--blue2:#dce9ff;--coral:#ff6b4a;--vio:#8b5cf6;--vio2:#ece4ff;--gold:#ffc23c;--good:#1fb36b;--bad:#ef4444;--line:#dfe6fb;--c:#2f7bf5;--c2:#dce9ff;--c3:#5aa2ff}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(circle at 8% -8%,#cfe2ff 0,transparent 38%),radial-gradient(circle at 100% 0,#ffe3da 0,transparent 32%),radial-gradient(circle at 50% 110%,#efe6ff 0,transparent 40%),var(--bg);background-attachment:fixed;color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ar{font-family:Cairo,Tahoma,sans-serif;direction:rtl;display:block;color:#0e8f86;font-weight:700;font-size:16px;line-height:1.6}
+h2{font:800 clamp(26px,5.5vw,36px)/1.1 "Baloo 2",sans-serif;margin:4px 0}
+h3{font:800 22px/1.2 "Baloo 2",sans-serif;margin:20px 0 8px}
+.lead{margin:0 0 8px;font-weight:800}
+/* welcome */
+#welcome{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;color:#fff;background:linear-gradient(160deg,#2f7bf5 0%,#8b5cf6 55%,#ff6b4a 110%);transition:opacity .5s,transform .5s}
+#welcome.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#welcome h1{font:800 clamp(34px,8vw,58px)/1 "Baloo 2",sans-serif;margin:12px 0 6px;text-shadow:0 4px 0 rgba(0,0,0,.15)}
+#welcome p{margin:0 auto;max-width:520px;font-weight:800;font-size:19px}
+#welcome .ar{color:#fff;opacity:.95}
+.cast{display:flex;gap:28px;justify-content:center;align-items:flex-end}
+.mas{width:120px;height:120px;border-radius:36px;display:grid;place-items:center;font-size:68px;background:rgba(255,255,255,.2);box-shadow:inset 0 -8px 0 rgba(0,0,0,.08),0 12px 24px rgba(0,0,0,.15);animation:bob 2.2s ease-in-out infinite}
+.mas:nth-child(2){animation-delay:-1.1s}
+.mas small{display:block;font:800 14px Nunito;margin-top:-6px}
+@keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
+.go{margin-top:26px;border:0;border-radius:24px;min-height:64px;padding:12px 40px;font:800 24px "Baloo 2";background:var(--gold);color:#3b2a00;box-shadow:0 7px 0 #d79c10;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.loader{height:12px;width:min(320px,80vw);margin:26px auto 0;background:rgba(255,255,255,.25);border-radius:12px;overflow:hidden;display:none}
+.loader i{display:block;height:100%;width:0;background:var(--gold);border-radius:12px;transition:width .9s ease}
+#welcome.load .loader{display:block}#welcome.load .go{display:none}
+/* app */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#2f7bf5,#8b5cf6);font-size:22px}
+.top h1{margin:0;font:800 19px/1.1 "Baloo 2",sans-serif;flex:1}
+.top h1 small{display:block;font:700 13px Nunito;color:var(--mute)}
+.pill{background:#fff6dc;border:2px solid var(--gold);color:#7a5200;border-radius:30px;padding:4px 12px;font-weight:900;white-space:nowrap}
+.pill.bump{animation:pop .5s}
+main{max-width:860px;margin:auto;padding:14px}
+.view{display:none}.view.on{display:block;animation:in .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:24px;padding:16px;box-shadow:0 6px 0 var(--line),0 14px 30px rgba(40,60,140,.07);margin-bottom:16px}
+/* dashboard */
+.hello{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:linear-gradient(135deg,#2f7bf5,#8b5cf6);color:#fff;box-shadow:0 8px 0 #6a4fd6}
+.hello .ar{color:#fff}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.25) 0)}
+.ring b{width:80px;height:80px;border-radius:50%;background:#5b5ee8;display:grid;place-items:center;font:800 24px "Baloo 2"}
+.cont{margin-top:10px;border:0;border-radius:18px;min-height:52px;padding:8px 18px;font-weight:900;font-size:18px;background:var(--gold);color:#3b2a00;box-shadow:0 5px 0 #d79c10}
+.isles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.isle{text-align:left;border:0;background:var(--card);border-radius:24px;padding:14px;box-shadow:0 6px 0 var(--line);display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;transition:transform .2s}
+.isle:not(.lock):hover{transform:translateY(-3px)}
+.isle .ic{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:40px;background:var(--c2);border:3px solid var(--c);position:relative}
+.isle .ic b{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:14px;border:3px solid #fff}
+.isle h4{margin:0;font:800 21px/1.1 "Baloo 2"}
+.isle p{margin:2px 0 0;color:var(--mute);font-size:14px;font-weight:800}
+.bar{height:10px;background:#eef1fb;border-radius:10px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--c);border-radius:10px;transition:width .7s}
+.lock{filter:grayscale(1);opacity:.55}
+/* topic chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:30px;min-height:46px;padding:0 16px;font-weight:900;color:var(--mute)}
+.chips button.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.chips button.lock{opacity:.5}
+.thead{border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--c),var(--c3));box-shadow:0 7px 0 rgba(0,0,0,.08);display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.thead .big{font-size:52px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.thead h2{color:#fff;margin:0}.thead p{margin:2px 0 0;font-weight:800;opacity:.95}.thead .ar{color:#fff}
+/* learn */
+.lsteps{display:flex;gap:6px;margin-bottom:10px}
+.lsteps i{flex:1;height:8px;border-radius:8px;background:#e3e8f8}.lsteps i.on{background:var(--c)}
+.lcard{border-top:8px solid var(--c)}
+.lcard h4{margin:0 0 8px;font:800 23px "Baloo 2";color:var(--c)}
+.ex{display:flex;gap:10px;align-items:center;background:#f7f9ff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0;font-size:20px;font-weight:800}
+.ex span.t{flex:1}
+.chip{display:inline-block;border-radius:10px;padding:0 6px;margin:1px 0}
+.s{background:#dcebff;color:#1849a8}.v{background:#d9f7e6;color:#0b6b3c}.e{background:#ffe0d6;color:#c23a17}.w{background:#fff1c2;color:#7a5200}
+.key{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800;margin-top:8px;color:var(--mute)}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:6px}
+.rbox{background:var(--c2);border-radius:16px;padding:12px;font-weight:800;font-size:19px;line-height:1.75}
+.rbox small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words button{border:0;background:var(--c2);font-weight:900;border-radius:30px;padding:8px 14px;min-height:44px;font-size:17px}
+.spk{border:0;background:var(--gold);color:#3b2a00;border-radius:50%;width:46px;height:46px;font-size:20px;flex:none;box-shadow:0 3px 0 #d79c10}
+.spk:active{transform:translateY(2px);box-shadow:none}
+.lnav{display:flex;gap:10px;justify-content:space-between;margin-top:10px}
+.btn{border:0;border-radius:18px;min-height:54px;padding:10px 22px;font-weight:900;font-size:19px;background:var(--c);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .1s}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:disabled{opacity:.4}
+.tip{margin-top:12px;background:#fff8e1;border:2px dashed var(--gold);border-radius:16px;padding:10px 12px;font-weight:800;font-size:18px;text-align:left}
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lvl{--l:#22c55e;text-align:left;border:0;border-radius:22px;padding:14px;background:#fff;box-shadow:0 6px 0 var(--line);border-left:10px solid var(--l);transition:transform .2s}
+.lvl:not(.lock):hover{transform:translateY(-3px)}
+.lvl .top2{display:flex;align-items:center;gap:10px}
+.lvl .em{font-size:34px}
+.lvl h4{margin:0;font:800 22px "Baloo 2";color:var(--l)}
+.lvl p{margin:4px 0 0;font-weight:800;color:var(--mute);font-size:15px}
+.lvl .ar{font-size:14px}
+.lvl .bar i{background:var(--l)}
+.stars3{font-size:20px;letter-spacing:2px;margin-top:6px}
+/* runner */
+.acthead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.acthead h3{margin:0;flex:1}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.dot{width:12px;height:12px;border-radius:50%;background:#e3e8f8;transition:transform .2s}.dot.d{background:var(--good)}.dot.c{background:var(--c);transform:scale(1.3)}.dot.r{background:#ffb067}
+.count{text-align:center;font-size:14px;font-weight:800;color:var(--mute)}
+.step{text-align:center;animation:in .35s}
+.pic{font-size:54px;line-height:1.15;margin:4px 0}
+.q{font:800 23px/1.35 Nunito;margin:6px 0;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.blank{display:inline-block;min-width:74px;border-bottom:4px dashed var(--c);color:var(--good)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.opt{position:relative;display:flex;align-items:center;justify-content:center;min-height:62px;padding:8px 54px 8px 14px;border-radius:18px;border:3px solid var(--line);background:#fff;font-weight:900;font-size:21px;box-shadow:0 5px 0 var(--line);transition:transform .12s}
+.opt:hover{transform:translateY(-2px)}
+.opt .say{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff3c4;font-size:17px}
+.opt.right{background:var(--good);border-color:var(--good);color:#fff;box-shadow:0 5px 0 #128a51;animation:pop .45s}
+.opt.wrong{background:#ffe4e4;border-color:var(--bad);color:#b91c1c;opacity:.75}
+.opt.gone{visibility:hidden}
+.opt:disabled{cursor:default}
+.why{margin-top:12px;background:#e8fbf1;border-radius:16px;padding:10px 12px;font-weight:800;color:#0b6b3c;text-align:left}
+.tools{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.help{border:0;background:var(--vio2);color:var(--vio);font-weight:900;border-radius:16px;min-height:46px;padding:0 16px}
+.help:disabled{opacity:.45}
+.slot{min-height:64px;border:3px dashed var(--c);border-radius:18px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0;background:#f7f9ff}
+.slot .lb{display:inline-grid;place-items:end center;width:32px;height:46px;border-bottom:4px solid var(--c);font:900 26px Nunito;color:var(--good)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{border:0;border-radius:14px;min-height:52px;padding:8px 14px;font-weight:900;font-size:20px;background:var(--c);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.tile.used{visibility:hidden}.tile.in{background:var(--good);box-shadow:none;cursor:default}
+.tile.glow{animation:glow 1s 2}@keyframes glow{50%{background:var(--gold);color:#3b2a00;transform:scale(1.12)}}
+.typ{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.typ input{font:800 22px Nunito;min-height:58px;width:min(340px,100%);border-radius:16px;border:3px solid var(--line);padding:0 14px;text-align:center;color:var(--ink)}
+.typ input:focus{border-color:var(--c);outline:none}
+.fin{font:800 24px "Baloo 2";color:var(--good)}
+.shake{animation:sh .45s}@keyframes sh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:none}}
+.medal{font-size:84px;animation:pop .7s}
+.spark{position:fixed;pointer-events:none;font-size:26px;z-index:99;animation:up 1s forwards}
+@keyframes up{to{transform:translateY(-80px) scale(1.4);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:98}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.bdg{background:#fff;border-radius:20px;padding:12px 8px;text-align:center;box-shadow:0 5px 0 var(--line)}
+.bdg .b{font-size:44px;display:block}
+.bdg b{display:block;font:800 16px/1.2 "Baloo 2"}
+.bdg small{color:var(--mute);font-weight:700;font-size:13px}
+.bdg.off{filter:grayscale(1);opacity:.45}
+.bdg.on{animation:pop .5s}
+/* bottom nav */
+.bnav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;gap:4px;background:#1d2547;border-radius:26px;padding:6px;box-shadow:0 10px 30px rgba(20,30,80,.35);width:min(560px,calc(100% - 20px))}
+.bnav button{flex:1;border:0;background:none;color:#aeb8e6;border-radius:20px;min-height:58px;font-weight:800;font-size:12px;display:grid;place-items:center;gap:0;padding:4px 0}
+.bnav button span{font-size:23px;line-height:1.1;transition:transform .2s}
+.bnav button.on{background:linear-gradient(135deg,var(--c),var(--c3));color:#fff}
+.bnav button.on span{transform:translateY(-2px) scale(1.1)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) translateY(-20px);background:#1d2547;color:#fff;font-weight:800;padding:10px 18px;border-radius:16px;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:600px){body{font-size:17px}.q{font-size:21px}.opts{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr 1fr}.opt{font-size:19px;padding-right:50px}.ex{font-size:18px}.mas{width:96px;height:96px;font-size:54px}.hello{grid-template-columns:1fr}.ring{margin:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="welcome" role="dialog" aria-label="Welcome">
+  <div>
+    <div class="cast"><div class="mas">⏰<small>Clocky</small></div><div class="mas">📸<small>Snappy</small></div></div>
+    <h1>Every Day or Right Now?</h1>
+    <p>Hi Adnan! Clocky loves things we do <b>every day</b>. Snappy loves things happening <b>right now</b>. Let’s learn with them!</p>
+    <span class="ar">مرحبًا عدنان! تعلّم المضارع البسيط والمضارع المستمر خطوة بخطوة</span>
+    <button class="go" id="goBtn">Let’s go! 🚀</button>
+    <div class="loader"><i id="ld"></i></div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<div class="top">
+  <div class="logo" aria-hidden="true">🐝</div>
+  <h1>Every Day or Right Now?<small>Adnan · Unit 2 · Grammar (pages 24–25)</small></h1>
+  <span class="pill" id="pill" aria-live="polite">⭐ <span id="pts">0</span></span>
+</div>
+
+<main>
+<section class="view on" id="v-home"></section>
+<section class="view" id="v-learn"></section>
+<section class="view" id="v-practice"></section>
+<section class="view" id="v-act"></section>
+<section class="view" id="v-badges"></section>
+</main>
+
+<nav class="bnav" id="bnav" aria-label="Main menu">
+  <button data-nav="home"><span>🏠</span>Home</button>
+  <button data-nav="learn"><span>📘</span>Learn</button>
+  <button data-nav="practice"><span>🎯</span>Practice</button>
+  <button data-nav="boss"><span>🏆</span>Boss</button>
+  <button data-nav="badges"><span>🎖️</span>Badges</button>
+</nav>
+<script>
+{
+/* ---------- sound, voice, vibration ---------- */
+let ac=null;
+const actx=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac};
+const tone=(f,t,d,type='sine',v=.2)=>{const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05)};
+const good=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.33,'triangle',.17));tone(1568,.38,.4,'sine',.07)};
+const tick=()=>tone(880,0,.1,'triangle',.12);
+const bad=()=>{tone(170,0,.26,'sawtooth',.13);tone(125,.11,.3,'sawtooth',.11)};
+const fanfare=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.13,.3,'triangle',.17));
+let voice=null;
+const pickV=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));voice=v.find(x=>/US/i.test(x.lang)&&/female|samantha|google|aria|jenny/i.test(x.name))||v.find(x=>/US/i.test(x.lang))||v[0]||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+const say=(t,rate=.8)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/___/g,' blank ').replace(/[⏰📸✔✘→➜]/g,' '));u.lang='en-US';u.rate=rate;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const spark=el=>{const r=el.getBoundingClientRect();for(let i=0;i<3;i++){const s=document.createElement('span');s.className='spark';s.textContent=['⭐','✨','🌟'][i];s.style.left=(r.left+r.width/2-24+i*16)+'px';s.style.top=(r.top-6)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}};
+
+
+/* ---------- content: 3 topics x 3 levels + boss ---------- */
+const TF2=['⏰ Every day','📸 Right now'];
+const LV=[['e','Easy','🌱','#22c55e','Pictures, help and 2 choices','سهل: صور ومساعدة واختياران'],['m','Medium','🌟','#f59e0b','More choices and word order','متوسط: اختيارات أكثر وترتيب الكلمات'],['a','Advanced','🚀','#ef4444','Type the answer yourself','متقدّم: اكتب الإجابة بنفسك']];
+const T=[
+{id:'ps',n:1,t:'Every Day',sub:'Simple Present',ar:'المضارع البسيط: الروتين والعادات',em:'⏰',mas:'Clocky',c:'#2f7bf5',c2:'#dce9ff',c3:'#5aa2ff',
+learn:[
+{h:'When do we use it?',body:`<p class="lead">For things we do again and again: <b>routines and habits</b>.</p><span class="ar">نستخدمه للأشياء التي تتكرر: الروتين والعادات</span>`,
+ ex:['[s|She] [v|read][e|s] comic books [w|every day].','[s|I] [w|always] [v|read] comic books.','[s|Majid] [w|always] [v|get][e|s] up at six o’clock.'],
+ words:['every day','every morning','always','usually','sometimes','rarely','never','on weekends']},
+{h:'How do we make it?',body:`<div class="rule"><div class="rbox"><small>I · you · we · they</small>[s|I] [v|play]<br>[s|They] [v|play]</div><div class="rbox"><small>he · she · it → add <b>s</b>!</small>[s|He] [v|play][e|s]<br>[s|She] [v|play][e|s]</div></div><span class="ar">مع he و she و it نضيف s إلى الفعل</span>`,
+ ex:['[s|Fatima] [v|go][e|es] to school by bus [w|every day].','[s|Fahad] [v|drive][e|s] to work [w|every morning].','[s|Grandma] [w|sometimes] [v|make][e|s] chocolate cake!'],
+ more:'Spelling: go → goes · do → does · watch → watches · catch → catches · have → has'},
+{h:'Saying NO',body:`<div class="rule"><div class="rbox"><small>I · you · we · they</small>[s|I] [e|don’t] [v|play]</div><div class="rbox"><small>he · she · it (no s after doesn’t!)</small>[s|He] [e|doesn’t] [v|play]</div></div><span class="ar">للنفي نستخدم don’t أو doesn’t، وبعد doesn’t لا نضيف s</span>`,
+ ex:['[s|He] [e|doesn’t] [v|catch] the bus to school.','[s|Mom] [e|doesn’t] [w|usually] [v|drive] us to their house.']},
+{h:'Asking questions',body:`<div class="rule"><div class="rbox"><small>I · you · we · they</small>[e|Do] [s|they] [v|visit] their grandparents?<br>Yes, they [e|do]. / No, they [e|don’t].</div><div class="rbox"><small>he · she · it</small>[e|Does] [s|she] [v|catch] the bus?<br>Yes, she [e|does]. / No, she [e|doesn’t].</div></div><span class="ar">للسؤال نبدأ بـ Do أو Does</span>`,
+ ex:['[e|Do] [s|you] [v|help] your grandparents on weekends?','What time [e|does] [s|he] [v|wake] up in the morning?']}],
+sets:{
+e:[
+{p:'👦⚽',q:'He ___ football every day.',o:['plays','play'],a:'plays',h:'He → add s: plays.'},
+{p:'🙋📖',q:'I ___ comic books every day.',o:['read','reads'],a:'read',h:'I → no s.'},
+{p:'👧🚌',q:'Fatima ___ to school by bus every day.',o:['goes','go'],a:'goes',h:'Fatima = she → goes.'},
+{p:'👫🏫',q:'They ___ to school every morning.',o:['walk','walks'],a:'walk',h:'They → no s.'},
+{p:'👨🚗',q:'Fahad ___ to work every morning.',o:['drives','drive'],a:'drives',h:'Fahad = he → drives.'},
+{p:'🐱🥛',q:'The cat ___ milk every day.',o:['drinks','drink'],a:'drinks',h:'The cat = it → drinks.'},
+{p:'🙋‍♂️🙋',q:'We ___ our grandparents on weekends.',o:['visit','visits'],a:'visit',h:'We → no s.'},
+{p:'👵🎂',q:'Grandma sometimes ___ chocolate cake.',o:['makes','make'],a:'makes',h:'Grandma = she → makes.'}],
+m:[
+{p:'👦🚌',q:'He ___ catch the bus to school.',o:['doesn’t','don’t','isn’t'],a:'doesn’t',h:'he → doesn’t.'},
+{p:'🙋📺',q:'I ___ watch TV in the morning.',o:['don’t','doesn’t','am not'],a:'don’t',h:'I → don’t.'},
+{p:'👩🚗',q:'Mom ___ usually drive us to their house.',o:['doesn’t','don’t','isn’t'],a:'doesn’t',h:'Mom = she → doesn’t.'},
+{p:'👧🍫',q:'She doesn’t ___ chocolate.',o:['like','likes','liking'],a:'like',h:'After doesn’t → no s: like.'},
+{p:'👫👵',q:'___ they visit their grandparents?',o:['Do','Does','Are'],a:'Do',h:'they → Do.'},
+{p:'👧🚌',q:'___ she catch the bus to school every day?',o:['Does','Do','Is'],a:'Does',h:'she → Does.'},
+{p:'👦⏰',q:'What time ___ he wake up in the morning?',o:['does','do','is'],a:'does',h:'he → does.'},
+{p:'👫👵',q:'Do they visit their grandparents? Yes, they ___.',o:['do','does','are'],a:'do',h:'Short answer: Yes, they do.'},
+{t:'order',p:'⏰👦',w:['Majid','always','gets up','at six o’clock.']},
+{t:'order',p:'❓',w:['What','do','you','do','on weekends?']}],
+a:[
+{t:'type',p:'👦📺',q:'He ___ TV every evening. (watch)',a:['watches'],h:'he + watch → watches (add es).'},
+{t:'type',p:'👧🚌',q:'She ___ to school by bus. (go)',a:['goes'],h:'she + go → goes.'},
+{t:'type',p:'👨🍳',q:'My dad ___ breakfast at seven. (have)',a:['has'],h:'he + have → has.'},
+{t:'type',p:'👫🐟',q:'They ___ fish. (not like)',a:['don’t like','don\'t like','do not like'],h:'they → don’t like.'},
+{t:'type',p:'👦⏰',q:'Majid always ___ up at six o’clock. (get)',a:['gets'],h:'Majid = he → gets.'},
+{t:'type',p:'❓',q:'___ you help your grandparents on weekends?',a:['Do','do'],h:'you → Do.'},
+{t:'order',p:'🚗',w:['Fahad','drives','to work','every morning.']},
+{t:'order',p:'🚌',w:['Does','she','catch','the bus','every day?']}]}},
+{id:'pp',n:2,t:'Right Now',sub:'Present Progressive',ar:'المضارع المستمر: شيء يحدث الآن',em:'📸',mas:'Snappy',c:'#ff6b4a',c2:'#ffe3db',c3:'#ff9a5c',
+learn:[
+{h:'When do we use it?',body:`<p class="lead">For things that are happening <b>now</b>, at this moment. Like a photo! 📸</p><span class="ar">نستخدمه لشيء يحدث الآن، في هذه اللحظة</span>`,
+ ex:['[s|She] [e|is] [v|read][e|ing] a comic book [w|now].','[s|I] [e|am] [v|read][e|ing] a comic book.','What [e|are] [s|you] [v|do][e|ing]?'],
+ words:['now','right now','at the moment','today','Look!','Listen!']},
+{h:'How do we make it?',body:`<div class="rule"><div class="rbox"><small>am / is / are + verb + ing</small>[s|I] [e|am] [v|read][e|ing]<br>[s|He / She / It] [e|is] [v|read][e|ing]<br>[s|You / We / They] [e|are] [v|read][e|ing]</div></div><span class="ar">am / is / are + الفعل + ing</span>`,
+ ex:['[s|My teacher] [e|is] [v|read][e|ing] a book [w|now].','[s|We] [e|are] [v|tak][e|ing] the bus home.'],
+ more:'Spelling: read → reading · make → making (no e) · get → getting · sit → sitting · run → running'},
+{h:'Saying NO',body:`<div class="rule"><div class="rbox">[s|I] [e|am not] [v|play][e|ing]<br>[s|He] [e|is not] ([e|isn’t]) [v|play][e|ing]<br>[s|They] [e|are not] ([e|aren’t]) [v|play][e|ing]</div></div><span class="ar">للنفي نضع not بعد am / is / are</span>`,
+ ex:['[s|He] [e|is not] [v|catch][e|ing] the bus [w|now].','[s|Mr. Badr] [e|isn’t] [v|driv][e|ing] the bus [w|today].']},
+{h:'Asking questions',body:`<div class="rule"><div class="rbox">[e|Are] [s|they] [v|visit][e|ing] their grandparents now?<br>Yes, they [e|are]. / No, they [e|aren’t].</div><div class="rbox">[e|Is] [s|she] [v|read][e|ing]?<br>Yes, she [e|is]. / No, she [e|isn’t].</div></div><span class="ar">للسؤال نبدأ بـ Am أو Is أو Are</span>`,
+ ex:['[e|Are] [s|we] [v|tak][e|ing] the bus home? No, we [e|aren’t].']}],
+sets:{
+e:[
+{p:'🙋📖',q:'I ___ reading a comic book.',o:['am','is'],a:'am',h:'I → am.'},
+{p:'👧📖',q:'She ___ reading a comic book now.',o:['is','are'],a:'is',h:'she → is.'},
+{p:'👫👵',q:'They ___ visiting their grandparents now.',o:['are','is'],a:'are',h:'they → are.'},
+{p:'👦🚌',q:'He ___ catching the bus now.',o:['is','am'],a:'is',h:'he → is.'},
+{p:'🙋‍♂️🙋🚌',q:'We ___ taking the bus home.',o:['are','is'],a:'are',h:'we → are.'},
+{p:'👉❓',q:'What ___ you doing?',o:['are','is'],a:'are',h:'you → are.'},
+{p:'🐶🏃',q:'The dog ___ running in the park.',o:['is','are'],a:'is',h:'the dog = it → is.'}],
+m:[
+{t:'spell',p:'📖 read →',w:'reading'},
+{t:'spell',p:'🎂 make →',w:'making'},
+{t:'spell',p:'🏃 run →',w:'running'},
+{p:'👧📖',q:'Look! Mona ___ a book.',o:['is reading','reading','is read'],a:'is reading',h:'is + read + ing.'},
+{p:'👦🚌❌',q:'He ___ the bus now.',o:['isn’t catching','not catching','don’t catching'],a:'isn’t catching',h:'Not now → isn’t + ing.'},
+{p:'👫👵',q:'___ they visiting their grandparents now?',o:['Are','Do','Is'],a:'Are',h:'they → Are … ing?'},
+{p:'🚌',q:'Are we taking the bus home? No, we ___.',o:['aren’t','don’t','isn’t'],a:'aren’t',h:'Are … ? → No, we aren’t.'},
+{t:'order',p:'🚌',w:['Mona','is','getting on','the bus','now.']},
+{t:'order',p:'📖',w:['My teacher','is','reading','a book','now.']}],
+a:[
+{t:'type',p:'👧📖',q:'She ___ a book now. (read)',a:['is reading','\'s reading','’s reading'],h:'she → is + reading.'},
+{t:'type',p:'🙋🎂',q:'I ___ a cake now. (make)',a:['am making','\'m making','’m making'],h:'I → am + making (no e!).'},
+{t:'type',p:'👫⚽',q:'They ___ football at the moment. (play)',a:['are playing','\'re playing','’re playing'],h:'they → are + playing.'},
+{t:'type',p:'👦🪑',q:'He ___ down now. (not sit)',a:['isn’t sitting','isn\'t sitting','is not sitting'],h:'he → isn’t + sitting (double t).'},
+{t:'type',p:'👧✏️',q:'Asma ___ her homework now. (not do)',a:['isn’t doing','isn\'t doing','is not doing'],h:'Asma = she → isn’t doing.'},
+{t:'order',p:'🚌❌',w:['Mr. Badr','isn’t','driving','the bus','today.']},
+{t:'order',p:'❓',w:['What','are','your parents','doing','right now?']}]}},
+{id:'mx',n:3,t:'Mix Them!',sub:'Every Day or Right Now?',ar:'نخلط الزمنين: روتين أم الآن؟',em:'🔀',mas:'Clocky & Snappy',c:'#8b5cf6',c2:'#ece4ff',c3:'#b18cff',
+learn:[
+{h:'Look for the clue words!',body:`<div class="rule"><div class="rbox" style="background:#dce9ff"><small>⏰ Every day → Simple Present</small>every day · always · usually · sometimes · never · on weekends · every morning</div><div class="rbox" style="background:#ffe3db"><small>📸 Right now → Present Progressive</small>now · right now · at the moment · today · Look! · Listen!</div></div><span class="ar">ابحث عن الكلمات الدالة: every day للروتين، و now للآن</span>`,
+ ex:['[s|Fatima] [v|goes] to school by bus [w|every day]. ⏰','[s|Omar] [e|is] [v|reading] his comic book [w|now]. 📸']},
+{h:'The chart (page 24)',body:`<div class="rule"><div class="rbox" style="background:#dce9ff"><small>⏰ Simple Present</small>She [e|reads] comic books every day.<br>He [e|doesn’t catch] the bus to school.<br>[e|Do] they [e|visit] their grandparents?<br>Yes, they [e|do]. / No, they [e|don’t].</div><div class="rbox" style="background:#ffe3db"><small>📸 Present Progressive</small>She [e|is reading] a comic book now.<br>He [e|is not catching] the bus now.<br>[e|Are] they [e|visiting] their grandparents now?<br>Yes, they [e|are]. / No, they [e|aren’t].</div></div>`,
+ ex:['I [e|am reading] a comic book. I [w|always] [e|read] comic books.']}],
+sets:{
+e:[
+{p:'📖',q:'I am reading a comic book.',o:TF2,a:'📸 Right now',h:'am reading = happening now.'},
+{p:'📚',q:'I always read comic books.',o:TF2,a:'⏰ Every day',h:'always + read = a habit.'},
+{p:'🚌',q:'Are we taking the bus home?',o:TF2,a:'📸 Right now',h:'Are … taking = now.'},
+{p:'👩🚗',q:'Mom doesn’t usually drive us to their house.',o:TF2,a:'⏰ Every day',h:'usually = routine.'},
+{p:'👵🎂',q:'Grandma sometimes makes chocolate cake!',o:TF2,a:'⏰ Every day',h:'sometimes = routine.'},
+{p:'⏰',q:'We use the ___ to talk about routines and habits.',o:['Simple Present','Present Progressive'],a:'Simple Present',h:'Routines → Simple Present.'},
+{p:'📸',q:'We use the ___ to talk about things that are happening now.',o:['Present Progressive','Simple Present'],a:'Present Progressive',h:'Now → Present Progressive.'},
+{p:'🧩',q:'We use to be + verb + -ing to form the ___.',o:['Present Progressive','Simple Present'],a:'Present Progressive',h:'am/is/are + ing → Present Progressive.'}],
+m:[
+{p:'👧🚌',q:'Fatima ___ to school by bus every day.',o:['goes','is going'],a:'goes',h:'every day → goes.'},
+{p:'👦📖',q:'Omar ___ his favorite comic book now.',o:['is reading','reads'],a:'is reading',h:'now → is reading.'},
+{p:'👩🚗',q:'Their mom always ___ them a ride.',o:['gives','is giving'],a:'gives',h:'always → gives.'},
+{p:'👵',q:'___ help your grandparents on weekends?',o:['Do you','Are you'],a:'Do you',h:'on weekends → Do you …?'},
+{p:'❓',q:'What ___ now?',o:['are you doing','do you do'],a:'are you doing',h:'now → are you doing.'},
+{p:'🚌',q:'___ catch the bus to school every day?',o:['Does she','Is she'],a:'Does she',h:'every day → Does she …?'},
+{p:'⏰',q:'What time ___ in the morning?',o:['does he wake up','is he waking up'],a:'does he wake up',h:'A morning routine → does he wake up.'},
+{p:'✏️',q:'Asma ___ her homework now.',o:['is not doing','does not do'],a:'is not doing',h:'now → is not doing.'}],
+a:[
+{p:'⏰😴',q:'Majid / always / get up / six o’clock',o:['Majid always gets up at six o’clock.','Majid is always getting up at six o’clock.','Majid always get up at six o’clock.'],a:'Majid always gets up at six o’clock.',h:'always → gets.'},
+{p:'👧🚌✘',q:'Mona / get on the bus / now',o:['Mona isn’t getting on the bus now.','Mona doesn’t get on the bus now.','Mona not getting on the bus now.'],a:'Mona isn’t getting on the bus now.',h:'The picture has ✘ and now → isn’t getting.'},
+{p:'👨🚗',q:'Fahad / drive to work / every morning',o:['Fahad drives to work every morning.','Fahad is driving to work every morning.','Fahad drive to work every morning.'],a:'Fahad drives to work every morning.',h:'every morning → drives.'},
+{p:'👩‍🏫📖',q:'My teacher / read a book / now',o:['My teacher is reading a book now.','My teacher reads a book now.','My teacher reading a book now.'],a:'My teacher is reading a book now.',h:'now → is reading.'},
+{t:'type',p:'👧🚌',q:'Fatima ___ to school every day. (go)',a:['goes'],h:'every day + she → goes.'},
+{t:'type',p:'👀📖',q:'Look! Omar ___ his comic book now. (read)',a:['is reading','\'s reading','’s reading'],h:'Look! now → is reading.'},
+{t:'type',p:'👩🍳',q:'Mom usually ___ dinner. (cook)',a:['cooks'],h:'usually + she → cooks.'},
+{t:'order',p:'⏰',w:['What time','do','you','get up','for school?']}]}},
+{id:'boss',n:4,t:'Boss Challenge',sub:'All of it together!',ar:'التحدي الأخير: كل ما تعلّمته',em:'🏆',mas:'Boss',c:'#f59e0b',c2:'#fff1c2',c3:'#ffc23c',boss:true,learn:[],
+sets:{b:[
+{p:'👦⚽',q:'Ali ___ football every Friday.',o:['plays','is playing','play'],a:'plays',h:'every Friday → plays.'},
+{p:'👀⚽',q:'Look! Ali ___ football now.',o:['is playing','plays','play'],a:'is playing',h:'Look! now → is playing.'},
+{p:'🙋',q:'I ___ like fish.',o:['don’t','doesn’t','am not'],a:'don’t',h:'I → don’t.'},
+{p:'👧📺',q:'She ___ watching TV at the moment.',o:['isn’t','doesn’t','don’t'],a:'isn’t',h:'at the moment → isn’t + ing.'},
+{p:'👫',q:'___ they visit their grandparents on weekends?',o:['Do','Are','Does'],a:'Do',h:'on weekends → Do they …?'},
+{p:'👫',q:'___ they visiting their grandparents now?',o:['Are','Do','Is'],a:'Are',h:'now → Are they …ing?'},
+{p:'👩🍳',q:'My mom usually ___ dinner.',o:['cooks','is cooking','cook'],a:'cooks',h:'usually → cooks.'},
+{p:'🙋📖',q:'Listen! I ___ a story.',o:['am reading','read','reads'],a:'am reading',h:'Listen! → am reading.'},
+{p:'⏰',q:'Which words are for routines?',o:['every day, always','now, at the moment','Look! Listen!'],a:'every day, always',h:'every day / always = routine.'},
+{p:'📸',q:'Which words are for right now?',o:['now, right now','always, usually','on weekends'],a:'now, right now',h:'now = at this moment.'},
+{p:'👦⏰',q:'What time ___ he get up for school?',o:['does','is','do'],a:'does',h:'he → does … get up?'},
+{p:'🧩',q:'Choose the correct sentence.',o:['He is catching the bus now.','He catching the bus now.','He is catch the bus now.'],a:'He is catching the bus now.',h:'is + catch + ing.'}]}}
+];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const fmt=t=>esc(t).replace(/\[(s|v|e|w)\|([^\]]+)\]/g,'<span class="chip $1">$2</span>');
+const fmtH=t=>String(t).replace(/\[(s|v|e|w)\|([^\]]+)\]/g,'<span class="chip $1">$2</span>');
+const plain=t=>String(t).replace(/\[(s|v|e|w)\|([^\]]+)\]/g,'$2');
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),2600)};
+const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const C=['#2f7bf5','#ff6b4a','#8b5cf6','#ffc23c','#1fb36b'];let P=Array.from({length:140},(_,i)=>({x:c.width/2,y:c.height*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,r:4+Math.random()*5,c:C[i%5],a:Math.random()*6}));let f=0;
+  const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};step()};
+
+/* ---------- saved progress ---------- */
+const KEY='cbg4-pt',TEACH=/teacher/i.test(location.hash);
+let ST={pts:0,sets:{},badges:{},read:{},retry:0,best:0};
+try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+$('pts').textContent=ST.pts;
+const star=el=>{good();ST.pts++;$('pts').textContent=ST.pts;const p=$('pill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');save();if(el)spark(el);checkBadges()};
+const buzz=el=>{bad();try{navigator.vibrate&&navigator.vibrate([90,50,90])}catch(e){}el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+const frameTop=()=>{try{if(window.frameElement){const r=window.frameElement.getBoundingClientRect();parent.scrollTo({top:parent.scrollY+r.top-60,behavior:'smooth'})}}catch(e){}};
+
+/* ---------- unlocking (Easy → Medium → Advanced; next topic after Easy + Medium) ---------- */
+const S=id=>ST.sets[id]||{};
+const isDone=id=>!!S(id).done;
+const topicOpen=i=>TEACH||i===0||(isDone(T[i-1].id+'-e')&&isDone(T[i-1].id+'-m'));
+const levelOpen=(t,lv)=>{const i=T.indexOf(t);if(!topicOpen(i))return false;if(TEACH||t.boss||lv==='e')return true;return lv==='m'?isDone(t.id+'-e'):isDone(t.id+'-m')};
+const setsOf=t=>t.boss?['b']:['e','m','a'];
+const ALL=T.flatMap(t=>setsOf(t).map(l=>t.id+'-'+l));
+const starsFor=id=>{const b=S(id).best;if(!S(id).done)return '☆☆☆';return b>=90?'⭐⭐⭐':b>=70?'⭐⭐☆':'⭐☆☆'};
+
+/* ---------- badges ---------- */
+const BADGES=[
+...T.filter(t=>!t.boss).flatMap(t=>LV.map(([l,n,em])=>({id:t.id+'-'+l,b:em,t:`${t.t} · ${n}`,d:t.sub,ok:()=>isDone(t.id+'-'+l)}))),
+{id:'boss',b:'🏆',t:'Boss Beater',d:'Finish the Boss Challenge',ok:()=>isDone('boss-b')},
+{id:'perfect',b:'💯',t:'Perfect!',d:'All right on the first try',ok:()=>ALL.some(k=>S(k).best===100)},
+{id:'s10',b:'⭐',t:'10 Stars',d:'Get 10 stars',ok:()=>ST.pts>=10},
+{id:'s50',b:'🌟',t:'50 Stars',d:'Get 50 stars',ok:()=>ST.pts>=50},
+{id:'s100',b:'💫',t:'100 Stars',d:'Get 100 stars',ok:()=>ST.pts>=100},
+{id:'retry',b:'🔁',t:'Never Give Up',d:'Fix a wrong answer',ok:()=>ST.retry>0},
+{id:'read',b:'📘',t:'Bookworm',d:'Read all the lessons',ok:()=>T.filter(t=>!t.boss).every(t=>t.learn.every((_,k)=>ST.read[t.id+k]))}];
+const checkBadges=()=>{BADGES.forEach(b=>{if(!ST.badges[b.id]&&b.ok()){ST.badges[b.id]=1;save();setTimeout(()=>{toast(`🎖️ New badge: ${b.b} ${b.t}!`);fanfare();confetti()},700)}})};
+
+/* ---------- navigation ---------- */
+let CT=0;
+const setTheme=t=>{const r=document.documentElement.style;r.setProperty('--c',t.c);r.setProperty('--c2',t.c2);r.setProperty('--c3',t.c3)};
+const show=(v,nav)=>{document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===(nav||v)));window.scrollTo({top:0,behavior:'smooth'});frameTop()};
+$('bnav').onclick=e=>{const b=e.target.closest('[data-nav]');if(!b)return;actx();tick();const n=b.dataset.nav;
+  if(n==='home')home();else if(n==='learn')learn(Math.min(CT,2));else if(n==='practice')practice(CT);else if(n==='badges')badges();else boss()};
+const boss=()=>{const i=T.length-1;if(!topicOpen(i)){toast('🔒 Finish Mix Them! Easy and Medium to open the Boss.');practice(2);return}openSet(i,'b')};
+
+/* ---------- home ---------- */
+const nextUp=()=>{for(let i=0;i<T.length;i++){const t=T[i];for(const l of setsOf(t)){if(levelOpen(t,l)&&!isDone(t.id+'-'+l))return [i,l]}}return null};
+const home=()=>{setTheme({c:'#2f7bf5',c2:'#dce9ff',c3:'#8b5cf6'});const d=ALL.filter(isDone).length,p=Math.round(d/ALL.length*100),nx=nextUp();
+  $('v-home').innerHTML=`<div class="card hello"><div><h2 style="color:#fff">Hi Adnan! 👋</h2><p class="lead" style="margin:0">Start with Clocky ⏰ (every day), then Snappy 📸 (right now), then mix them!</p><span class="ar">ابدأ بالمضارع البسيط، ثم المضارع المستمر، ثم اخلطهما</span>
+   ${nx?`<button class="cont" id="cont">▶ Continue: ${T[nx[0]].em} ${T[nx[0]].t}${T[nx[0]].boss?'':' · '+LV.find(x=>x[0]===nx[1])[1]}</button>`:`<button class="cont" id="cont">🏆 All done! Play the Boss again</button>`}</div>
+   <div class="ring" style="--p:${p}"><b>${p}%</b></div></div>
+   <h3>Your islands 🏝️</h3>
+   <div class="isles">${T.map((t,i)=>{const open=topicOpen(i),dn=setsOf(t).filter(l=>isDone(t.id+'-'+l)).length,all=setsOf(t).length;
+     return `<button class="isle${open?'':' lock'}" data-isle="${i}" style="--c:${t.c};--c2:${t.c2}"><span class="ic">${t.em}<b>${dn===all?'✔':open?t.n:'🔒'}</b></span><span><h4>${t.n}. ${t.t}</h4><p>${t.sub} · ${dn}/${all} levels</p><span class="ar" style="font-size:13px">${t.ar}</span><span class="bar" style="display:block"><i style="width:${dn/all*100}%"></i></span></span></button>`}).join('')}</div>
+   <div class="card" style="margin-top:16px;border:3px solid var(--gold)"><h3 style="margin-top:0">📊 My progress <span class="ar" style="display:inline;font-size:15px">تقدّمي</span></h3>
+   <p style="margin:0;font-weight:800;line-height:1.8">⭐ Stars: ${ST.pts}<br>✅ Levels finished: ${d} / ${ALL.length}<br>🎖️ Badges: ${Object.keys(ST.badges).length} / ${BADGES.length}${isDone('boss-b')?`<br>🏆 Boss Challenge best: ${S('boss-b').best}%`:''}</p>
+   <span id="score" hidden>${isDone('boss-b')?'Boss '+S('boss-b').best+'%':'Boss -'} · ${d}/${ALL.length} lv · ${ST.pts}⭐</span>
+   <p style="margin:8px 0 0;font-size:14px;font-weight:700;color:var(--mute)">On ClassBuzz: when you finish, press Submit at the bottom.<span class="ar">على ClassBuzz: عندما تنتهي اضغط زر الإرسال في الأسفل</span></p></div>`;
+  $('cont').onclick=()=>{actx();const n=nextUp();if(!n)return openSet(T.length-1,'b');openSet(n[0],n[1])};
+  $('v-home').querySelector('.isles').onclick=e=>{const b=e.target.closest('[data-isle]');if(!b)return;actx();const i=+b.dataset.isle;
+    if(!topicOpen(i)){buzz(b);toast('🔒 Finish Easy and Medium on the island before first!');return}
+    if(T[i].boss)return openSet(i,'b');learn(i)};
+  show('home')};
+
+/* ---------- learn ---------- */
+const chipsHTML=(cur,withBoss)=>`<div class="chips">${T.filter(t=>withBoss||!t.boss).map(t=>{const i=T.indexOf(t);return `<button data-tp="${i}" class="${i===cur?'on':''}${topicOpen(i)?'':' lock'}">${t.em} ${t.t}</button>`}).join('')}</div>`;
+const theadHTML=t=>`<div class="thead"><div class="big">${t.em}</div><div><h2>${t.n}. ${t.t}</h2><p>${t.sub} · with ${t.mas}</p><span class="ar">${t.ar}</span></div></div>`;
+const learn=(i,k=0)=>{const t=T[i];CT=i;setTheme(t);const c=t.learn[k];ST.read[t.id+k]=1;save();checkBadges();
+  $('v-learn').innerHTML=chipsHTML(i)+theadHTML(t)+`<div class="lsteps">${t.learn.map((_,j)=>`<i class="${j<=k?'on':''}"></i>`).join('')}</div>
+  <div class="card lcard"><h4>${k+1}. ${esc(c.h)}</h4>${fmtH(c.body)}
+  ${c.ex.map(x=>`<div class="ex"><span class="t">${fmt(x)}</span><button class="spk" data-say="${esc(plain(x))}" aria-label="Listen">🔊</button></div>`).join('')}
+  <div class="key"><span class="chip s">who</span><span class="chip v">action</span><span class="chip e">helper / ending</span><span class="chip w">time word</span></div>
+  ${c.words?`<p style="font-weight:900;margin:12px 0 6px">Clue words · tap to hear:</p><div class="words">${c.words.map(w=>`<button data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}</div>`:''}
+  ${c.more?`<div class="tip">💡 ${esc(c.more)}</div>`:''}
+  <div class="lnav"><button class="btn ghost" id="lb" ${k===0?'disabled':''}>⬅ Back</button>${k<t.learn.length-1?`<button class="btn" id="ln">Next ➜</button>`:`<button class="btn" id="lgo">🎯 Practise now!</button>`}</div></div>`;
+  $('v-learn').querySelector('.chips').onclick=e=>{const b=e.target.closest('[data-tp]');if(!b)return;actx();const j=+b.dataset.tp;if(!topicOpen(j)){buzz(b);toast('🔒 Finish Easy and Medium on the island before first!');return}learn(j)};
+  $('lb').onclick=()=>{actx();learn(i,k-1)};
+  if($('ln'))$('ln').onclick=()=>{actx();tick();learn(i,k+1)};
+  if($('lgo'))$('lgo').onclick=()=>{actx();practice(i)};
+  show('learn')};
+
+/* ---------- practice: Easy / Medium / Advanced ---------- */
+const practice=i=>{if(T[i].boss)i=2;if(!topicOpen(i))i=[0,1,2].filter(topicOpen).pop();const t=T[i];CT=i;setTheme(t);
+  $('v-practice').innerHTML=chipsHTML(i)+theadHTML(t)+`<p class="lead">Choose your level. Start with Easy 🌱<span class="ar">اختر المستوى. ابدأ بالسهل</span></p>
+  <div class="levels">${LV.map(([l,n,em,col,d,ar])=>{const id=t.id+'-'+l,open=levelOpen(t,l),s=S(id);
+    return `<button class="lvl${open?'':' lock'}" data-lv="${l}" style="--l:${col}"><span class="top2"><span class="em">${open?em:'🔒'}</span><span><h4>${n}</h4><p>${d}</p></span></span><span class="ar">${ar}</span>
+    <div class="stars3">${starsFor(id)}</div><span class="bar" style="display:block"><i style="width:${s.done?Math.max(s.best,8):0}%"></i></span><p style="font-size:13px">${t.sets[l].length} questions${s.done?` · best ${s.best}%`:''}</p></button>`}).join('')}</div>
+  <div class="tools" style="margin-top:16px"><button class="btn ghost" id="relearn">📘 Read the lesson again</button></div>`;
+  $('v-practice').querySelector('.chips').onclick=e=>{const b=e.target.closest('[data-tp]');if(!b)return;actx();const j=+b.dataset.tp;if(!topicOpen(j)){buzz(b);toast('🔒 Finish Easy and Medium on the island before first!');return}practice(j)};
+  $('v-practice').querySelector('.levels').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;actx();const l=b.dataset.lv;
+    if(!levelOpen(t,l)){buzz(b);toast(l==='m'?'🔒 Finish Easy first!':'🔒 Finish Medium first!');return}openSet(i,l)};
+  $('relearn').onclick=()=>{actx();learn(i)};
+  show('practice')};
+
+/* ---------- activity ---------- */
+const openSet=(i,l)=>{const t=T[i];CT=t.boss?CT:i;setTheme(t);const lv=t.boss?['b','Boss Challenge','🏆','#f59e0b']:LV.find(x=>x[0]===l),id=t.id+'-'+l;
+  $('v-act').innerHTML=`<div class="acthead"><button class="btn ghost" id="aback" style="min-height:46px;padding:6px 14px">⬅</button><h3>${t.em} ${t.t} · <span style="color:${lv[3]}">${lv[2]} ${lv[1]}</span></h3></div>
+  ${t.boss?`<div class="thead"><div class="big">🏆</div><div><h2>Boss Challenge</h2><p>12 questions about everything. Show what you know!</p><span class="ar">١٢ سؤالًا عن كل شيء. أرِنا ماذا تعلّمت</span></div></div>`:''}
+  <div id="runbox"></div><div id="actdone"></div>`;
+  $('aback').onclick=()=>{actx();t.boss?home():practice(i)};
+  run('runbox',t.sets[l],(f,n)=>{const pc=Math.round(f/n*100),s=ST.sets[id]=ST.sets[id]||{};s.done=1;if(!(s.best>=pc))s.best=pc;if(t.boss)ST.best=Math.max(ST.best||0,pc);save();checkBadges();fanfare();confetti();
+    const nx=nextUp();
+    $('actdone').innerHTML=`<div class="card" style="text-align:center"><div class="medal">${t.boss?'🏆':lv[2]}</div><h3 style="margin:4px 0">${t.boss?'You beat the Boss!':`${lv[1]} level complete!`}</h3><div class="stars3" style="font-size:30px">${starsFor(id)}</div>
+    <p class="lead">${f} / ${n} right on the first try (${pc}%)</p><span class="ar">${pc>=80?'ممتاز! أحسنت':'أحسنت! كرّر لتحصل على ٣ نجوم'}</span>
+    <div class="tools">${nx?`<button class="btn" id="nxb">▶ Next: ${T[nx[0]].em} ${T[nx[0]].boss?'Boss':LV.find(x=>x[0]===nx[1])[1]}</button>`:''}<button class="btn ghost" id="hmb">🏠 Home</button></div></div>`;
+    if($('nxb'))$('nxb').onclick=()=>{actx();const n2=nextUp();openSet(n2[0],n2[1])};$('hmb').onclick=()=>{actx();home()};
+    setTimeout(()=>$('actdone').scrollIntoView({behavior:'smooth',block:'center'}),400)});
+  show('act',t.boss?'boss':'practice')};
+
+/* ---------- badges ---------- */
+const badges=()=>{setTheme({c:'#8b5cf6',c2:'#ece4ff',c3:'#ff6b4a'});const n=Object.keys(ST.badges).length;
+  $('v-badges').innerHTML=`<div class="thead"><div class="big">🎖️</div><div><h2>My badges</h2><p>${n} of ${BADGES.length} badges · ⭐ ${ST.pts} stars</p><span class="ar">أوسمتي</span></div></div>
+  <div class="badges">${BADGES.map(b=>`<div class="bdg ${ST.badges[b.id]?'on':'off'}"><span class="b">${ST.badges[b.id]?b.b:'🔒'}</span><b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`).join('')}</div>`;
+  show('badges')};
+
+/* ---------- one-question runner (a missed question comes back once at the end) ---------- */
+const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/[.!?]/g,'').replace(/\s+/g,' ').trim();
+const run=(id,base,onDone)=>{const box=$(id);let items,i,first;
+  const start=()=>{items=base.map(x=>({...x}));i=0;first=0;$('actdone')&&($('actdone').innerHTML='');draw()};
+  const dots=()=>`<div class="dots">${items.map((it,k)=>`<span class="dot ${k<i?'d':k==i?'c':''}${it._r?' r':''}"></span>`).join('')}</div><div class="count">${Math.min(i+1,items.length)} / ${items.length}${items[i]&&items[i]._r?' · 🔁 try again':''}</div>`;
+  const draw=()=>{
+    if(i>=items.length){const n=base.length;box.innerHTML=`<div class="card step"><div class="fin">Finished! ${first} / ${n} first try</div><div class="tools"><button class="btn ghost again">🔁 Try again</button></div></div>`;
+      box.querySelector('.again').onclick=()=>{actx();start()};onDone(first,n);return}
+    const it=items[i];let miss=false;const t=it.t||'mc';
+    const finish=(c,el)=>{star(el);if(!miss)first++;else{if(it._r){ST.retry++;save()}if(!it._r)items.push({...it,_r:1})}
+      if(it.h)c.insertAdjacentHTML('beforeend',`<div class="why">✔ ${esc(it.h)}</div>`);
+      const ans=Array.isArray(it.a)?it.a[0]:it.a,full=t==='spell'?it.w:t==='order'?it.w.join(' '):it.q.includes('___')?it.q.replace(/\s*\([^)]*\)\s*$/,'').replace('___',ans):ans;
+      setTimeout(()=>say(full),450);setTimeout(()=>{i++;draw()},it.h?3000:2300)};
+    const tip=(c)=>{if(it.h&&!c.querySelector('.tip'))c.insertAdjacentHTML('beforeend',`<div class="tip">💡 ${esc(it.h)}</div>`)};
+    if(t==='mc'){const opts=it.o===TF2?it.o:shuf(it.o),two=opts.length===2?' two':'';
+      box.innerHTML=`<div class="card step">${dots()}<div class="pic">${it.p||''}</div><div class="q"><span>${esc(it.q).replace('___','<span class="blank">?</span>')}</span><button class="spk qs" aria-label="Listen to the question">🔊</button></div>
+       <div class="opts${two}">${opts.map(o=>`<button class="opt" data-v="${esc(o)}"><span>${esc(o)}</span><span class="say" data-sayo="${esc(o)}" role="button" aria-label="Listen">🔊</span></button>`).join('')}</div>
+       <div class="tools"><button class="help">💡 Help</button></div></div>`;
+      const c=box.firstChild;
+      c.querySelector('.qs').onclick=()=>{actx();say(it.q)};
+      c.querySelector('.help').onclick=e=>{actx();const wrong=[...c.querySelectorAll('.opt:not(.gone):not(:disabled)')].filter(b=>b.dataset.v!==it.a);if(wrong.length>1)wrong[0].classList.add('gone');tip(c);say(it.h||'');e.target.disabled=true};
+      c.querySelector('.opts').onclick=e=>{actx();const s=e.target.closest('[data-sayo]');if(s){say(s.dataset.sayo);return}
+        const b=e.target.closest('.opt');if(!b||b.disabled)return;
+        if(b.dataset.v===it.a){b.classList.add('right');const bl=c.querySelector('.blank');if(bl)bl.textContent=it.a;c.querySelectorAll('.opt').forEach(x=>x.disabled=true);c.querySelector('.help').disabled=true;finish(c,b)}
+        else{miss=true;b.classList.add('wrong');b.disabled=true;buzz(c);tip(c)}}}
+    else if(t==='type'){let hint=0;const A=it.a;
+      box.innerHTML=`<div class="card step">${dots()}<div class="pic">${it.p||''}</div><div class="q"><span>${esc(it.q).replace('___','<span class="blank">?</span>')}</span><button class="spk qs" aria-label="Listen to the question">🔊</button></div>
+       <p style="margin:0;font-weight:800;color:var(--mute)">Type the answer ✍️<span class="ar">اكتب الإجابة</span></p>
+       <form class="typ"><input aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Check ✔</button></form>
+       <div class="tools"><button class="help" type="button">💡 Help</button></div></div>`;
+      const c=box.firstChild,inp=c.querySelector('input');
+      c.querySelector('.qs').onclick=()=>{actx();say(it.q.replace(/\s*\(([^)]*)\)\s*$/,'. The verb is $1.'))};
+      c.querySelector('.help').onclick=()=>{actx();hint++;const w=A[0];const show=w.slice(0,Math.min(w.length,hint*2));inp.value=show;inp.focus();tip(c);if(hint*2>=w.length){c.querySelector('.help').disabled=true;miss=true}};
+      c.querySelector('form').onsubmit=e=>{e.preventDefault();actx();const v=norm(inp.value);if(!v){buzz(c);inp.focus();return}
+        if(A.some(a=>norm(a)===v)){inp.disabled=true;c.querySelector('.btn').disabled=true;c.querySelector('.help').disabled=true;inp.style.borderColor='var(--good)';const bl=c.querySelector('.blank');if(bl)bl.textContent=A[0];finish(c,inp)}
+        else{miss=true;buzz(c);tip(c);inp.select()}};
+      setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},50)}
+    else{const parts=t==='spell'?it.w.split(''):it.w;let pos=0;
+      box.innerHTML=`<div class="card step">${dots()}<div class="pic" style="font-size:42px">${it.p||''}</div><div class="q" style="font-size:19px">${t==='spell'?'Spell it with -ing':'Tap the words in order'}</div>
+       <div class="slot">${t==='spell'?parts.map(()=>'<span class="lb"></span>').join(''):''}</div>
+       <div class="tiles">${shuf(parts.map(x=>`<button class="tile" data-v="${esc(x)}">${esc(x)}</button>`)).join('')}</div>
+       <div class="tools"><button class="spk ls" aria-label="Listen">🔊</button><button class="help">💡 Help</button></div></div>`;
+      const c=box.firstChild,slot=c.querySelector('.slot');
+      c.querySelector('.ls').onclick=()=>{actx();say(t==='spell'?it.w:it.w.join(' '))};
+      c.querySelector('.help').onclick=()=>{actx();if(pos>=parts.length)return;const nx=[...c.querySelectorAll('.tiles .tile')].find(x=>!x.disabled&&x.dataset.v===parts[pos]);if(nx){nx.classList.remove('glow');void nx.offsetWidth;nx.classList.add('glow')}say(parts[pos])};
+      c.querySelector('.tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.disabled||pos>=parts.length)return;actx();
+        if(b.dataset.v===parts[pos]){b.disabled=true;b.classList.add('used');
+          if(t==='spell')slot.children[pos].textContent=parts[pos];else slot.insertAdjacentHTML('beforeend',`<span class="tile in">${esc(parts[pos])}</span>`);
+          pos++;if(pos===parts.length){c.querySelector('.help').disabled=true;finish(c,slot)}else{tick();if(t==='order')say(parts[pos-1])}}
+        else{miss=true;buzz(c)}}}};
+  start()};
+
+/* ---------- start ---------- */
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){actx();say(s.dataset.say)}});
+$('goBtn').onclick=()=>{actx();fanfare();say('Hi Adnan! Let’s go!');const w=$('welcome');w.classList.add('load');requestAnimationFrame(()=>$('ld').style.width='100%');setTimeout(()=>{w.classList.add('out');setTimeout(()=>w.remove(),500)},950)};
+if(TEACH)toast('👩‍🏫 Teacher mode: everything is open');
+home();checkBadges();
+
+}
+</script>
+</body>
+</html>

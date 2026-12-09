@@ -3,6 +3,11 @@
   "name": "Adnan",
   "notes": [
    {
+    "title": "⏰📸 Every Day or Right Now? (Simple Present & Present Progressive)",
+    "body": "A learning game: Every Day (simple present), Right Now (present progressive), Mix Them, then the Boss Challenge. Easy, Medium and Advanced levels with sound, help, stars and badges.",
+    "link": "https://amralshawwa.github.io/classbuzz/g4/present-tenses.html"
+   },
+   {
     "title": "👨‍👩‍👧‍👦 Unit 1 · People in My Family (pages 16–20)",
     "body": "Words with sound and Arabic meaning, reading with audio (tap a word, a sentence or play the passage), understanding the texts, grammar (mine, yours, his, hers…), writing and a quiz.",
     "link": "https://amralshawwa.github.io/classbuzz/g4/unit1.html"
@@ -300,6 +305,217 @@
     }
    ],
    "updated": 1796658809333
+  },
+  "ad-u2-tenses": {
+   "title": "Adnan · Unit 2 · Every Day or Right Now? (Simple Present & Present Progressive)",
+   "grade": "4",
+   "cls": [],
+   "tries": 3,
+   "sk": "mix",
+   "learn": "Simple present for routines (He plays every day. He doesn’t… Do/Does…?) and present progressive for now (She is reading now. Are they …ing?). Book pages 24–25. Tap 🔊 to hear any question or answer.",
+   "qs": [
+    {
+     "q": "He ___ football every day.",
+     "o": [
+      "playing",
+      "play",
+      "plays",
+      "is play"
+     ],
+     "a": 2,
+     "e": "He + every day → plays (add s).",
+     "t": 60
+    },
+    {
+     "q": "I ___ comic books every day.",
+     "o": [
+      "reads",
+      "am read",
+      "reading",
+      "read"
+     ],
+     "a": 3,
+     "e": "I → read (no s).",
+     "t": 60
+    },
+    {
+     "q": "Fatima ___ to school by bus every day.",
+     "o": [
+      "go",
+      "goes",
+      "going",
+      "is go"
+     ],
+     "a": 1,
+     "e": "Fatima = she → goes.",
+     "t": 60
+    },
+    {
+     "q": "He ___ catch the bus to school.",
+     "o": [
+      "not",
+      "isn’t",
+      "doesn’t",
+      "don’t"
+     ],
+     "a": 2,
+     "e": "he → doesn’t + verb.",
+     "t": 60
+    },
+    {
+     "q": "___ they visit their grandparents?",
+     "o": [
+      "Are",
+      "Do",
+      "Does",
+      "Is"
+     ],
+     "a": 1,
+     "e": "they → Do.",
+     "t": 60
+    },
+    {
+     "q": "I ___ reading a comic book now.",
+     "o": [
+      "are",
+      "do",
+      "am",
+      "is"
+     ],
+     "a": 2,
+     "e": "I → am + ing.",
+     "t": 60
+    },
+    {
+     "q": "She ___ reading a comic book now.",
+     "o": [
+      "am",
+      "does",
+      "are",
+      "is"
+     ],
+     "a": 3,
+     "e": "she → is + ing.",
+     "t": 60
+    },
+    {
+     "q": "Are we taking the bus home? No, we ___.",
+     "o": [
+      "not",
+      "aren’t",
+      "isn’t",
+      "don’t"
+     ],
+     "a": 1,
+     "e": "Are …? → No, we aren’t.",
+     "t": 60
+    },
+    {
+     "q": "Look! Mona ___ a book.",
+     "o": [
+      "reads",
+      "reading",
+      "is reading",
+      "read"
+     ],
+     "a": 2,
+     "e": "Look! now → is reading.",
+     "t": 60
+    },
+    {
+     "q": "We use the ___ to talk about routines and habits.",
+     "o": [
+      "Present Progressive",
+      "Simple Present"
+     ],
+     "a": 1,
+     "e": "Routines → Simple Present.",
+     "t": 60
+    },
+    {
+     "q": "We use to be + verb + -ing to form the ___.",
+     "o": [
+      "Simple Present",
+      "Present Progressive"
+     ],
+     "a": 1,
+     "e": "am/is/are + ing → Present Progressive.",
+     "t": 60
+    },
+    {
+     "q": "Omar ___ his favorite comic book now.",
+     "o": [
+      "is reading",
+      "reads"
+     ],
+     "a": 0,
+     "e": "now → is reading.",
+     "t": 60
+    },
+    {
+     "q": "Their mom always ___ them a ride.",
+     "o": [
+      "gives",
+      "is giving"
+     ],
+     "a": 0,
+     "e": "always → gives.",
+     "t": 60
+    },
+    {
+     "q": "What ___ now?",
+     "o": [
+      "do you do",
+      "are you doing"
+     ],
+     "a": 1,
+     "e": "now → are you doing.",
+     "t": 60
+    },
+    {
+     "q": "___ catch the bus to school every day?",
+     "o": [
+      "Is she",
+      "Does she"
+     ],
+     "a": 1,
+     "e": "every day → Does she …?",
+     "t": 60
+    },
+    {
+     "q": "Asma ___ her homework now.",
+     "o": [
+      "is not doing",
+      "does not do"
+     ],
+     "a": 0,
+     "e": "now → is not doing.",
+     "t": 60
+    },
+    {
+     "q": "Choose the correct sentence.",
+     "o": [
+      "Mr. Badr doesn’t drives the bus today.",
+      "Mr. Badr isn’t driving the bus today.",
+      "Mr. Badr not driving the bus today."
+     ],
+     "a": 1,
+     "e": "today (now) → isn’t driving.",
+     "t": 60
+    },
+    {
+     "q": "Choose the correct sentence.",
+     "o": [
+      "Majid always get up at six o’clock.",
+      "Majid is always get up at six o’clock.",
+      "Majid always gets up at six o’clock."
+     ],
+     "a": 2,
+     "e": "always + he → gets.",
+     "t": 60
+    }
+   ],
+   "updated": 1765300000000
   }
  }
 }

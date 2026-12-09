@@ -21,7 +21,7 @@
 </div>
 <script>
 {
-const U=[['unit1.html','u1p','Unit 1 · pages 16–20','People in My Family','👨‍👩‍👧‍👦','#7c5cff',['Describing words','Whose? mine, yours…','Daddy & mommy','Diriyah']]];
+const U=[['unit1.html','u1p','Unit 1 · pages 16–20','People in My Family','👨‍👩‍👧‍👦','#7c5cff',['Describing words','Whose? mine, yours…','Daddy & mommy','Diriyah']],['present-tenses.html','pt','Unit 2 · pages 24–25','Every Day or Right Now?','⏰','#2f7bf5',['Simple present','Present progressive','Mix them','Boss challenge']]];
 const best=k=>{try{const s=JSON.parse(localStorage.getItem('cbg4-'+k)||'{}');return s.best||0}catch(e){return 0}};
 let sum=0;document.getElementById('units').innerHTML=U.map(u=>{const b=best(u[1]);sum+=b;return `<a class="sec unit" href="${u[0]}" style="--c:${u[5]}"><div class="ic">${u[4]}</div><small style="font-weight:700;color:${u[5]}">${u[2]}</small><h3>${u[3]}</h3><div class="tags">${u[6].map(t=>`<span>${t}</span>`).join('')}</div><small>Best quiz score: ${b}%</small><div class="bar"><i style="width:${b}%"></i></div></a>`}).join('');
 const p=Math.round(sum/U.length);document.getElementById('pc').textContent=p+'%';document.getElementById('ring').style.setProperty('--p',p);
