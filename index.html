@@ -2740,7 +2740,7 @@ function obData(cid){const st=studsOf(cid),Q=qList().filter(q=>qresRows(q.id).so
   const rows=st.map(s=>{const cells=Q.map(q=>best[q.id][s.id]),done=cells.filter(Boolean),avg=done.length?Math.round(done.reduce((m,r)=>m+r.sc/r.N*100,0)/done.length):null;return{s,cells,avg}});
   return{Q,rows}}
 function onlineBook(){const cid=S.cid,{Q,rows}=obData(cid),col=p=>p>=80?'p-g':p>=50?'p-a':'p-r';
-  const head=`<div class="sec"><div><h2>${ic('link',22)} Online quiz marks · ${esc(cls().name)}</h2><p>Only quizzes students answered on the link you sent. Tap a mark to see his answers. To add marks to points, open Results → Marks report.</p></div>${Q.length?`<button class="btn" data-act="obCsv">${ic('dl',18)}Export to Excel (CSV)</button>`:''}</div>`;
+  const head=`<div class="sec"><div><h2>${ic('link',22)} Online quiz marks · ${esc(cls().name)}</h2><p>Only quizzes students answered on the link you sent. Tap a mark to see his answers. To add a quiz’s marks to points, open its Results and tap <b>Add to points</b>.</p></div>${Q.length?`<button class="btn" data-act="obCsv">${ic('dl',18)}Export to Excel (CSV)</button>`:''}</div>`;
   if(!Q.length)return head+`<div class="note">No online quiz results for ${esc(cls().name)} yet. Send a quiz with <b>Student link</b>, then the marks appear here by themselves.</div>`;
   return head+`<div class="sheetw"><table class="sheet"><thead><tr><th class="rn" style="top:0">#</th><th class="nmc" style="top:0">Student</th>${Q.map(q=>`<th style="top:0;cursor:default" title="${esc(q.title)}">${esc(q.title.length>20?q.title.slice(0,19)+'…':q.title)}</th>`).join('')}<th style="top:0;cursor:default">Average</th></tr></thead>
   <tbody>${rows.map((r,i)=>`<tr style="cursor:default"><td class="rn">${i+1}</td><td class="nmc"><span>${avImg(r.s.name,'')}${esc(r.s.name)}</span></td>${r.cells.map((c,k)=>c?`<td><button class="pill ${col(c.sc/c.N*100)}" style="border:0;cursor:pointer" data-act="obOpen" data-v="${esc(Q[k].id)}|${c.i}">${c.sc}/${c.N}</button></td>`:'<td style="color:var(--mute)">–</td>').join('')}<td>${r.avg==null?'–':`<span class="pill ${col(r.avg)}">${r.avg}%</span>`}</td></tr>`).join('')}</tbody></table></div>`}
@@ -2779,7 +2779,7 @@ function qResModal(){const qid=S.modal.qid,q=S.quizzes[qid];if(!q)return '';if(S
   const T=[['list','users','Who finished'],['rep','file','Marks report'],['qs','chart','Questions']];
   let body='';
   if(tab==='list'){
-    body=`<div class="cksum">${qRing(rows.length,st.length)}<div class="cktxt"><b>${rows.length} of ${st.length} finished</b><span class="foot">${miss.length?`${miss.length} student${miss.length>1?'s have':' has'} not finished yet`:st.length?'Everyone has finished 🎉':'Add students to this class in Setup'}</span>
+    body=`${qPtsBar(qid,cid,rows)}<div class="cksum">${qRing(rows.length,st.length)}<div class="cktxt"><b>${rows.length} of ${st.length} finished</b><span class="foot">${miss.length?`${miss.length} student${miss.length>1?'s have':' has'} not finished yet`:st.length?'Everyone has finished 🎉':'Add students to this class in Setup'}</span>
       <div class="row" style="margin-top:8px">${miss.length?`<button class="btn cc" data-act="qRemind">${ic('copy',18)}Copy reminder for WhatsApp</button>`:''}<button class="btn" data-act="qShare" data-v="${esc(qid)}">${ic('link',18)}Student link</button></div></div></div>
     ${hwNote}
     <div class="ckcols"><section class="ckcol ok"><h4>${ic('check',18)} Finished <span>${rows.length}</span></h4>${rows.length?rows.map(r=>`<button class="ckrow" data-act="qRev" data-v="${r.i}">${avImg(r.s.name,'')}<span class="ckn"><b>${esc(r.s.name)}</b><small>${qTm(r.t)}${r.tries>1?` · ${r.tries} tries, ${r.allowed>1?'best of '+Math.min(r.tries,r.allowed)+' counted':'first counted'}`:''}</small></span><span class="pill" style="background:${qBand(r.p)[3]};color:${qBand(r.p)[2]}">${r.sc}/${N}</span></button>`).join(''):'<p class="foot ckempty">Nobody has finished yet.</p>'}</section>
@@ -3800,7 +3800,10 @@ function onlineCard(x){const kind=x.k==='h'?'📄 HTML page':x.nafs?'📘 NAFS q
   return `<div class="panel cbxol"><div class="cbxolh"><span class="pill">${kind}</span>${x.t>1e12?`<span class="foot" style="margin:0">${x.k==='h'?'Added':'Sent'} ${fmt(new Date(x.t).toISOString().slice(0,10),{day:'numeric',month:'short'})}</span>`:''}<span class="cbxold">✓ ${x.done} submitted</span></div>
   <h3>${esc(x.title)}</h3>
   <input class="in cbxlink" readonly value="${esc(x.url)}" onclick="this.select()" aria-label="Link">
-  <div class="row"><button class="btn pri" data-act="olWa" data-v="${esc(x.k+'|'+x.id)}">${ic('chat',18)}WhatsApp</button><button class="btn" data-act="olCopy" data-v="${esc(x.k+'|'+x.id)}">${ic('copy',18)}Copy link</button><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${ic('right',18)}Open</a><button class="btn" data-act="${x.k==='h'?'hRes':'qRes'}" data-v="${esc(x.id)}">${ic('chart',18)}Results</button></div></div>`}
+  <div class="row"><button class="btn pri" data-act="olWa" data-v="${esc(x.k+'|'+x.id)}">${ic('chat',18)}WhatsApp</button><button class="btn" data-act="olCopy" data-v="${esc(x.k+'|'+x.id)}">${ic('copy',18)}Copy link</button><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${ic('right',18)}Open</a><button class="btn" data-act="${x.k==='h'?'hRes':'qRes'}" data-v="${esc(x.id)}">${ic('chart',18)}Results</button>${x.k==='q'?qPtsQuickBtn(x.id):''}</div></div>`}
+function qPtsPending(qid,cid){const st=studsOf(cid),done=qDone(qid,cid),by={};qresRows(qid).forEach(r=>{if(r.cid===cid&&r.sid&&st.some(s=>s.id===r.sid))by[r.sid]=1});return Object.keys(by).filter(sid=>!done[sid]).length}
+function qPtsQuickBtn(qid){const n=qPtsPending(qid,S.cid),any=Object.keys(qDone(qid,S.cid)).length;
+  return n?`<button class="btn ed" style="background:#ffc23c;color:#2a1d00;border:0" data-act="qPtsQuick" data-v="${esc(qid)}">${ic('star',18)}Add ${n} to points</button>`:any?`<span class="pill p-g" style="align-self:center">${ic('check',14)} In points</span>`:''}
 function classPagePanel(cid,c){return `<div class="panel cbxcp"><h3>📌 Class page for students · ${esc(c.name)}</h3>
   <p class="foot" style="margin:0 0 10px">One link for the whole class. Students open it and find every quiz and HTML page you sent them. Pin it in the WhatsApp group.</p>
   <input class="in cbxlink" readonly value="${esc(classLink(cid))}" onclick="this.select()" aria-label="Class page link">
@@ -3828,6 +3831,9 @@ function idxSync(){if(!S.db||!S.raw||!S.uid||S.readOnly)return;clearTimeout(idxT
   const doc={owner:S.uid,name:c.name,teacher:(S.settings&&S.settings.teacher)||(S.me&&S.me.name)||'',items},key=JSON.stringify(doc);
   if(IDX[cid]===key)return;IDX[cid]=key;S.raw.doc('pub/'+S.uid+'_cls-'+cid).set(Object.assign({t:Date.now()},doc)).catch(()=>{delete IDX[cid]})})},2500)}
 render=(f=>function(){const r=f.apply(this,arguments);try{idxSync()}catch(e){}return r})(render);
+
+EDIT.add('qPtsQuick');
+A.qPtsQuick=function(v){A.qRes(v);setTimeout(()=>{try{A.qResPts()}catch(e){}},700)};
 
 }
 </script>
