@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>My class · ClassBuzz</title>
+<meta name="theme-color" content="#0c1631">
+<link rel="icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My class">
+<style>
+:root{--navy:#0c1631;--teal:#0f7a80;--teal2:#14a3a8;--amber:#f5b301;--bg:#f4f7fb;--card:#fff;--ink:#14213d;--mute:#64748b;--g:#16a34a;
+--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{font-family:"Nunito","Segoe UI Rounded","SF Pro Rounded",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;min-height:100vh}
+button,a{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+.hero{background:radial-gradient(900px 420px at 10% -20%,#1d3b7a 0,transparent 60%),radial-gradient(700px 400px at 110% 120%,#0f7a80 0,transparent 55%),var(--navy);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 64px;border-radius:0 0 30px 30px}
+.hero .wrap{display:flex;align-items:center;gap:14px}
+.bee{font-size:48px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.hero small{display:block;opacity:.75;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(26px,7vw,34px);font-weight:900;line-height:1.1}
+.hero p{opacity:.85;font-weight:700;margin-top:2px}
+.tabs{display:flex;gap:6px;background:#fff;border-radius:18px;padding:6px;margin:-38px 0 14px;box-shadow:0 10px 24px rgba(12,22,49,.12);position:relative;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:max-content;padding:11px 14px;border-radius:13px;font-weight:800;color:var(--mute);white-space:nowrap}
+.tab.on{background:var(--teal);color:#fff;box-shadow:0 4px 10px rgba(15,122,128,.35)}
+.tab em{font-style:normal;margin-left:4px;font-size:13px;opacity:.8}
+.list{display:grid;gap:12px}
+.it{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:14px 14px 14px 16px;box-shadow:0 4px 0 #e2e8f0,0 8px 18px rgba(12,22,49,.06);animation:pop .4s var(--spring) both;transition:transform .15s var(--spring)}
+.it:active{transform:scale(.98)}
+.ico{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#e6f7f6}
+.ico.h{background:#eef2ff}.ico.n{background:#fff4d6}
+.it .tx{flex:1;min-width:0}
+.it b{display:block;font-size:17px;font-weight:900;line-height:1.25}
+.it small{display:block;color:var(--mute);font-weight:700;font-size:13px;margin-top:2px}
+.go{flex:none;padding:10px 16px;border-radius:14px;background:linear-gradient(180deg,#ffc94d,#f5a800);color:#2a1d00;font-weight:900;box-shadow:0 4px 0 #c98f00}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:900;vertical-align:middle}
+.tag.new{background:#e0335e;color:#fff}.tag.op{background:#dcfce7;color:#166534}
+.empty{text-align:center;background:#fff;border-radius:20px;padding:34px 20px;color:var(--mute);font-weight:700}
+.empty i{display:block;font-style:normal;font-size:48px;margin-bottom:8px}
+.foot{text-align:center;color:var(--mute);font-size:12px;font-weight:700;margin-top:22px;opacity:.85}
+.load{display:grid;place-items:center;min-height:40vh;color:var(--mute);font-weight:800}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="load">🐝 Opening your class…</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+'use strict';
+var P=new URLSearchParams(location.search),T=(P.get('t')||'').replace(/[^A-Za-z0-9_-]/g,''),C=(P.get('c')||'').replace(/[^A-Za-z0-9_-]/g,'');
+var app=document.getElementById('app'),D=null,tab='all',KEY='cbcls-'+T+'-'+C,L={};
+try{L=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}L.seen=L.seen||0;L.open=L.open||{};
+var lastSeen=L.seen;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dec(v){if(Array.isArray(v))return v.map(dec);if(v&&typeof v==='object'){var k=Object.keys(v);if(k.length===1&&k[0]==='__arr'&&Array.isArray(v.__arr))return v.__arr.map(dec);var o={};for(var x in v)o[x]=dec(v[x]);return o}return v}
+function url(x){return (x.k==='h'?'page.html':'quiz.html')+'?t='+encodeURIComponent(T)+'#'+encodeURIComponent(x.id)}
+function when(t){if(!t)return '';var d=new Date(t);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+function msg(i,h,p){app.innerHTML='<div class="hero"><div class="wrap"><span class="bee">🐝</span><div><small>ClassBuzz</small><h1>'+h+'</h1></div></div></div><div class="wrap"><div class="empty" style="margin-top:-30px"><i>'+i+'</i>'+p+'</div></div>'}
+function draw(){var I=(D.items||[]).slice().sort(function(a,b){return (b.t||0)-(a.t||0)}),q=I.filter(function(x){return x.k==='q'&&!x.nafs}),h=I.filter(function(x){return x.k==='h'}),n=I.filter(function(x){return x.nafs});
+  var T2=[['all','All',I.length],['q','⚡ Quizzes',q.length],['h','📄 Pages',h.length]];if(n.length)T2.push(['n','📘 NAFS',n.length]);
+  var S=tab==='q'?q:tab==='h'?h:tab==='n'?n:I;
+  app.innerHTML='<div class="hero"><div class="wrap"><span class="bee">🐝</span><div><small>My class</small><h1>'+esc(D.name||'My class')+'</h1>'+(D.teacher?'<p>Teacher: '+esc(D.teacher)+'</p>':'')+'</div></div></div>'+
+  '<div class="wrap"><nav class="tabs">'+T2.map(function(t){return '<button class="tab'+(tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'<em>'+t[2]+'</em></button>'}).join('')+'</nav>'+
+  (S.length?'<div class="list">'+S.map(function(x,i){var isNew=lastSeen&&(x.t||0)>lastSeen,op=L.open[x.k+x.id];
+    return '<a class="it" style="animation-delay:'+(i*40)+'ms" href="'+url(x)+'" data-o="'+esc(x.k+x.id)+'"><span class="ico '+(x.k==='h'?'h':x.nafs?'n':'')+'">'+(x.k==='h'?'📄':x.nafs?'📘':'⚡')+'</span><span class="tx"><b>'+esc(x.title)+(isNew?'<span class="tag new">NEW</span>':'')+(op?'<span class="tag op">Opened</span>':'')+'</b><small>'+(x.k==='h'?'Page':x.nafs?'NAFS quiz':'Quiz')+(x.n?' · '+x.n+' questions':'')+(x.t?' · '+when(x.t):'')+'</small></span><span class="go">▶ Start</span></a>'}).join('')+'</div>'
+   :'<div class="empty"><i>📭</i>Nothing here yet. Your teacher will add it soon.</div>')+
+  '<p class="foot">Tip: add this page to your home screen to find it fast · ClassBuzz</p></div>';
+  [].forEach.call(app.querySelectorAll('[data-t]'),function(b){b.onclick=function(){tab=b.getAttribute('data-t');draw()}});
+  [].forEach.call(app.querySelectorAll('[data-o]'),function(a){a.onclick=function(){L.open[a.getAttribute('data-o')]=Date.now();save()}});
+  L.seen=Date.now();save()}
+if(!T||!C)return msg('🔗','My class','Open the class link your teacher sent in the WhatsApp group.');
+var fs;try{if(!(firebase.apps&&firebase.apps.length))firebase.initializeApp(window.CLASSBUZZ_FIREBASE);fs=firebase.firestore()}catch(e){return msg('📶','My class','Could not connect. Check your internet and open the link again.')}
+fs.doc('pub/'+T+'_cls-'+C).onSnapshot(function(s){if(!s.exists)return msg('📭','My class','Nothing here yet. Your teacher will add it soon.');D=dec(s.data());draw()},function(){msg('📶','My class','Could not open your class page. Check your internet and try again.')});
+})();
+</script>
+</body>
+</html>
