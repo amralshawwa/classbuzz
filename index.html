@@ -1107,6 +1107,16 @@ body.cb-ar h1,body.cb-ar h2,body.cb-ar h3{letter-spacing:0}
 header.top .logo{cursor:pointer;position:relative;transition:transform .15s}
 header.top .logo:active{transform:scale(.92)}
 header.top .logo.cbback::after{content:"‹";position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#ffc23c;color:#2a1d00;font:900 18px/18px system-ui;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cbxmisg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.cbxtile{position:relative;border-radius:18px;background:#eef1f4;border:2px dashed #c3ccd4;overflow:hidden;transition:transform .15s}
+.cbxtile.on{background:var(--mc);border:2px solid transparent;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.cbxtile.on.dn{background:linear-gradient(160deg,#2fbf71,#1f8a4c)}
+.cbxtileb{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:16px 8px 12px;text-align:center;color:#5b6478;font:inherit;background:none;border:0;cursor:pointer}
+.cbxtile.on .cbxtileb{color:#fff}.cbxtileb i{font-style:normal;font-size:34px;line-height:1.1}.cbxtileb b{font-size:14px;line-height:1.2}.cbxtileb small{font-size:12px;opacity:.9;font-weight:700}
+.cbxst{margin-top:4px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.28);font-size:12px;font-weight:900}.cbxtile:not(.on) .cbxst{background:#dde3e8}
+.cbxtilet{position:absolute;top:6px;right:6px;display:flex;gap:4px}.cbxtilet a,.cbxtilet button{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:9px;background:rgba(255,255,255,.85);color:#333;border:0;font:800 12px inherit;cursor:pointer}
+.cbxtilet .del{background:#e11d48;color:#fff}
+.cbxmisadd{margin-top:12px}.cbxmisadd summary{cursor:pointer;font-weight:800;color:#0f7a80;padding:8px 0}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -2967,7 +2977,7 @@ function pvDetail(p){const x=pvStats(p),D=t=>fmt(t,{weekday:'short',day:'numeric
   <div class="panel" style="display:none"><h3>${ic('book',20)} Homework</h3>
     <div class="pvform ed"><input class="in" id="pvtt" placeholder="Task, e.g. Workbook page 12, exercises 1–4"><div class="row"><input class="in" type="date" id="pvtd" value="${nextSchool()}" aria-label="Due date"><button class="btn pri" data-act="pvTaskAdd" data-v="${esc(p.id)}">${ic('plus',18)}Set homework</button></div><textarea class="in" id="pvtb" placeholder="Details (optional)"></textarea></div>${pvQhwForm(p)}
     ${tasks.length?`<ul class="pvlist">${tasks.map(t=>{const st=pvTaskSt(p,t);return `<li><span><b>${esc(t.title)}</b><small>Due ${D(t.due)}${st[2]?` · ticked ${tm(st[2])}`:''}${t.body?` · ${esc(t.body.slice(0,80))}`:''}</small></span><span class="pill ${PVC[st[0]]}">${st[1]}</span><button class="ib" data-act="pvTaskWa" data-v="${esc(p.id)}|${esc(t.id)}" title="Tell him on WhatsApp" aria-label="Tell him on WhatsApp">${ic('chat',16)}</button><button class="ib del ed" data-act="pvTaskRm" data-v="${esc(p.id)}|${esc(t.id)}" aria-label="Delete ${esc(t.title)}">${ic('x',16)}</button></li>`}).join('')}</ul>`:'<p class="foot">No homework set yet. He ticks each task on his page when it is done; it counts as on time if he ticks it by the end of the due day.</p>'}</div>
-  ${pvMisPanel(p)}${pvGamesPanel(p)}<div class="panel"><h3>${ic('bolt',20)} Quizzes</h3>
+  ${pvMisPanel(p)}${pvGamesPanel(p)}<div class="panel" style="display:none"><h3>${ic('bolt',20)} Quizzes</h3>
     ${free.length?`<div class="row ed"><select class="in" id="pvqs" aria-label="Quiz">${free.map(q=>`<option value="${esc(q.id)}">${esc(q.title||'Untitled quiz')} (${(q.qs||[]).length} questions)</option>`).join('')}</select><button class="btn pri" data-act="pvQzAdd" data-v="${esc(p.id)}">${ic('plus',18)}Give him this quiz</button></div>`:`<p class="foot">${qList().length?'He already has all your quizzes.':'Make a quiz in the Quiz tab first, then give it to him here.'}</p>`}
     ${qz.length?`<ul class="pvlist">${qz.map(id=>{const q=S.quizzes[id],r=pvQuizRes(p,id);return `<li><span><b>${esc(q.title||'Quiz')}</b><small>${r?`Done ${tm(r.t)}${r.tries>1?` · ${r.tries} tries, ${r.allowed>1?'best one counted':'first one counted'}`:''}`:'Not done yet'}</small></span>${r?`<button class="pill ${r.sc/r.N>=.8?'p-g':r.sc/r.N>=.5?'p-a':'p-r'}" style="border:0;cursor:pointer" data-act="pvRev" data-v="${esc(p.id)}|${esc(id)}" title="See his answers">${r.sc}/${r.N} · Answers</button>`:'<span class="pill">–</span>'}<button class="ib" data-act="pvQzLink" data-v="${esc(p.id)}|${esc(id)}" aria-label="Copy quiz link" title="Copy a link to this quiz for WhatsApp">${ic('link',16)}</button><button class="ib del ed" data-act="pvQzRm" data-v="${esc(p.id)}|${esc(id)}" aria-label="Take ${esc(q.title)} away">${ic('x',16)}</button></li>`}).join('')}</ul>`:''}</div>
   <div class="panel"><h3>${ic('note',20)} Notes and materials</h3>
@@ -3778,7 +3788,7 @@ const PVG=[['u1','Unit 1','a · am · an'],['u2','Unit 2','ad · ag · ap · at'
 S.pvgSynced=S.pvgSynced||{};
 function pvgPub(p){if(!p||!p.code||!S.raw||!S.uid||S.readOnly)return;const g=p.games||{};S.pvgSynced[p.code]=1;
   return S.raw.doc('pub/'+S.uid+'_pvg-'+p.code).set({owner:S.uid,on:!!g.on,open:(g.open||[]).slice(),t:Date.now()}).catch(()=>{})}
-function pvGamesPanel(p){const g=p.games||{},on=!!g.on,open=new Set(g.open||[]);if(on&&!S.pvgSynced[p.code])pvgPub(p);
+function pvGamesPanel(p){if(!p.games&&!/adnan|عدنان/i.test(p.name||''))return '';const g=p.games||{},on=!!g.on,open=new Set(g.open||[]);if(on&&!S.pvgSynced[p.code])pvgPub(p);
   return `<div class="panel cbxpvg"><h3>🎮 Phonics World 2 games</h3>
   <div class="row" style="align-items:center;justify-content:space-between"><span class="foot" style="margin:0">${on?`Shown on his page in the <b>🎮 Games</b> tab. Tap a unit to open or lock it.`:`Show the Oxford Phonics World 2 games on his page. Each unit stays locked until you open it.`}</span>
   <button class="btn ${on?'':'pri'} ed" data-act="pvgOn" data-v="${esc(p.id)}">${on?'Hide games':'Show games on his page'}</button></div>
@@ -3862,17 +3872,24 @@ function misMigrate(p){const N=(p.notes||[]).filter(n=>n.link);if(!N.length||S.r
   N.forEach(n=>misOf(p).push({id:'m'+nid(),title:String(n.title||'Lesson').slice(0,160),desc:String(n.body||'').slice(0,300),url:n.link,open:true,added:n.t||Date.now(),openedAt:n.t||Date.now()}));
   p.notes=(p.notes||[]).filter(n=>!n.link);pvSave(p.id);pvmPub(p)}
 S.pvmSynced=S.pvmSynced||{};
-function pvMisPanel(p){misMigrate(p);if(!S.pvmSynced[p.code]&&misOf(p).length){S.pvmSynced[p.code]=1;pvmPub(p)}
-  const M=misOf(p),Q=qList().filter(q=>!String(q.id).startsWith('~'));
-  return `<div class="panel cbxmis"><h3>🎯 Missions</h3>
-  <p class="foot" style="margin:0 0 10px">Lessons, HTML pages and quizzes for him. A mission stays 🔒 locked on his page until you open it. When you open one, he gets a notification, and you get one when he finishes.</p>
-  <div class="pvform ed"><input class="in" id="pvmt" placeholder="Title, e.g. Unit 3 · Past simple">
-   <div class="row"><input class="in" id="pvml" type="url" placeholder="Link to the lesson or HTML page"><span class="foot" style="align-self:center">or</span><select class="in" id="pvmq" aria-label="Or a quiz"><option value="">A quiz…</option>${Q.map(q=>`<option value="${esc(q.id)}">${esc(q.title||'Quiz')}</option>`).join('')}</select></div>
-   <div class="row"><button class="btn pri" data-act="pvMisAdd" data-v="${esc(p.id)}|1">🔓 Add and open now</button><button class="btn" data-act="pvMisAdd" data-v="${esc(p.id)}|0">🔒 Add locked</button></div></div>
-  ${M.length?`<div class="cbxmisg">${M.map((m,i)=>{const d=m.qid?misQDone(p,m.qid):misDone(p,m.id);
-    return `<div class="cbxmisc ${m.open?'on':''}"><div class="cbxmish"><b>${m.open?'🔓':'🔒'} ${esc(m.title)}</b><span class="pill ${d?'p-g':m.open?'p-a':''}">${d?'✅ Finished '+fmt(iso(new Date(d)),{day:'numeric',month:'short'}):m.open?'Open · not finished':'Locked'}</span></div>
-     ${m.desc?`<small>${esc(m.desc.slice(0,120))}</small>`:''}<small>${m.qid?'⚡ Quiz':'📄 '+(m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">open link</a>`:'')}</small>
-     <div class="row ed"><button class="btn ${m.open?'':'pri'}" data-act="pvMisTog" data-v="${esc(p.id)}|${esc(m.id)}">${m.open?'🔒 Lock':'🔓 Open for him'}</button>${i>0?`<button class="ib" data-act="pvMisUp" data-v="${esc(p.id)}|${esc(m.id)}" aria-label="Move up">${ic('right',16)}</button>`:''}${S.confirm==='m'+m.id?`<button class="btn" style="background:var(--neg);color:#fff;border:0" data-act="pvMisRm" data-v="${esc(p.id)}|${esc(m.id)}">Delete?</button>`:`<button class="ib del" data-act="pvMisRm" data-v="${esc(p.id)}|${esc(m.id)}" aria-label="Delete">${ic('x',16)}</button>`}</div></div>`}).join('')}</div>`:''}</div>`}
+const MCOL=['#e21b3c','#1368ce','#d89e00','#26890c','#864cbf','#0aa3a3'];
+function misEmo(m){const e=String(m.title||'').match(/\p{Extended_Pictographic}/u);return m.emo||(e?e[0]:m.qid?'⚡':'📘')}
+/* quizzes he already had become missions too (open), so everything is on one board */
+function misQMigrate(p){if(S.readOnly)return;const have=new Set(misOf(p).map(m=>m.qid).filter(Boolean));let ch=false;
+  (p.qz||[]).forEach(qid=>{if(have.has(qid))return;const q=S.quizzes[qid];if(!q)return;misOf(p).push({id:'m'+nid(),title:String(q.title||'Quiz').slice(0,160),qid,open:true,added:q.created||Date.now(),openedAt:Date.now(),fromMis:true});ch=true});
+  if(ch){pvSave(p.id);pvmPub(p)}}
+function pvMisPanel(p){misMigrate(p);misQMigrate(p);if(!S.pvmSynced[p.code]&&misOf(p).length){S.pvmSynced[p.code]=1;pvmPub(p)}
+  const M=misOf(p),Q=qList().filter(q=>!String(q.id).startsWith('~')),nOpen=M.filter(m=>m.open).length,nDone=M.filter(m=>m.qid?misQDone(p,m.qid):misDone(p,m.id)).length;
+  return `<div class="panel cbxmis"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">🎯 Missions board</h3><span class="pill">${nOpen} open · ${nDone} finished</span></div>
+  <p class="foot" style="margin:6px 0 10px">Every quiz and lesson for ${esc(first(p.name))}. <b>Tap a tile to open 🔓 or lock 🔒 it.</b> When you open one, he gets a notification; when he finishes, you get one.</p>
+  ${M.length?`<div class="cbxmisg">${M.map((m,i)=>{const d=m.qid?misQDone(p,m.qid):misDone(p,m.id),r=m.qid&&d?pvQuizRes(p,m.qid):null;
+    return `<div class="cbxtile ${m.open?'on':''} ${d?'dn':''}" style="--mc:${MCOL[i%MCOL.length]}"><button class="cbxtileb ed" data-act="pvMisTog" data-v="${esc(p.id)}|${esc(m.id)}" aria-label="${m.open?'Lock':'Open'} ${esc(m.title)}"><i>${m.open?misEmo(m):'🔒'}</i><b>${esc(m.title)}</b><small>${m.qid?'⚡ Quiz':'📄 Lesson'}</small>
+      <span class="cbxst">${d?`✅ ${r?r.sc+'/'+r.N:'Finished'}`:m.open?'🔓 Open':'🔒 Locked'}</span></button>
+      <div class="cbxtilet">${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener" aria-label="Open the lesson">${ic('right',14)}</a>`:''}${m.qid?`<button data-act="qRes" data-v="${esc(m.qid)}" aria-label="Results">${ic('chart',14)}</button>`:''}${S.confirm==='m'+m.id?`<button class="del" data-act="pvMisRm" data-v="${esc(p.id)}|${esc(m.id)}">Delete?</button>`:`<button class="ed" data-act="pvMisRm" data-v="${esc(p.id)}|${esc(m.id)}" aria-label="Delete">${ic('x',14)}</button>`}</div></div>`}).join('')}</div>`:'<p class="foot">No missions yet. Add one below.</p>'}
+  <details class="cbxmisadd ed" ${M.length?'':'open'}><summary>＋ Add a mission (a quiz or a lesson link)</summary>
+   <div class="pvform"><select class="in" id="pvmq" aria-label="A quiz"><option value="">Choose a quiz…</option>${Q.map(q=>`<option value="${esc(q.id)}">${esc(q.title||'Quiz')}</option>`).join('')}</select>
+   <span class="foot">or a lesson / HTML page:</span><input class="in" id="pvmt" placeholder="Title, e.g. Unit 3 · Past simple"><input class="in" id="pvml" type="url" placeholder="Link, e.g. https://…">
+   <div class="row"><button class="btn pri" data-act="pvMisAdd" data-v="${esc(p.id)}|1">🔓 Add and open now</button><button class="btn" data-act="pvMisAdd" data-v="${esc(p.id)}|0">🔒 Add locked</button></div></div></details></div>`}
 ['pvMisAdd','pvMisTog','pvMisRm','pvMisUp'].forEach(k=>EDIT.add(k));
 function misQSync(p,m){if(!m.qid)return;const has=(p.qz||[]).includes(m.qid);if(m.open&&!has)p.qz=[...(p.qz||[]),m.qid];if(!m.open&&has&&m.fromMis)p.qz=(p.qz||[]).filter(x=>x!==m.qid)}
 Object.assign(A,{
