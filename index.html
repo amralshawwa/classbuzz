@@ -1114,9 +1114,39 @@ header.top .logo.cbback::after{content:"‹";position:absolute;left:-6px;top:50%
 .cbxtileb{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:16px 8px 12px;text-align:center;color:#5b6478;font:inherit;background:none;border:0;cursor:pointer}
 .cbxtile.on .cbxtileb{color:#fff}.cbxtileb i{font-style:normal;font-size:34px;line-height:1.1}.cbxtileb b{font-size:14px;line-height:1.2}.cbxtileb small{font-size:12px;opacity:.9;font-weight:700}
 .cbxst{margin-top:4px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.28);font-size:12px;font-weight:900}.cbxtile:not(.on) .cbxst{background:#dde3e8}
-.cbxtilet{position:absolute;top:6px;right:6px;display:flex;gap:4px}.cbxtilet a,.cbxtilet button{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:9px;background:rgba(255,255,255,.85);color:#333;border:0;font:800 12px inherit;cursor:pointer}
+.cbxtilet{position:absolute;top:6px;right:6px;display:flex;gap:4px}.cbxtilet a,.cbxtilet button{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:9px;background:rgba(255,255,255,.85);color:#333;border:0;font-weight:800;font-size:12px;font-family:inherit;cursor:pointer}
 .cbxtilet .del{background:#e11d48;color:#fff}
 .cbxmisadd{margin-top:12px}.cbxmisadd summary{cursor:pointer;font-weight:800;color:#0f7a80;padding:8px 0}
+/* private student page v2 */
+.pv2hero{position:relative;border-radius:28px;padding:16px 18px 18px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#e21b3c55,transparent 60%),linear-gradient(150deg,#2d0f5e,#46178f 55%,#5b2bb3);box-shadow:0 8px 0 #1f0a45,0 16px 34px rgba(45,15,94,.35);margin-bottom:18px;overflow:hidden}
+.pv2back{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:13px;font-family:inherit;padding:7px 12px;border-radius:99px;cursor:pointer}
+.pv2who{display:flex;align-items:center;gap:14px;margin:14px 0 16px}.pv2av{flex:none;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:30px;font-family:inherit;background:linear-gradient(140deg,#ffc23c,#ff8a3d);color:#3b1500;box-shadow:0 5px 0 #b86a12}
+.pv2who h1{margin:0;font-size:26px;line-height:1.15;color:#fff}.pv2chip{margin-top:6px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:5px 11px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:13px;font-family:inherit;letter-spacing:.08em;cursor:pointer}
+.pv2st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pv2st div{background:rgba(255,255,255,.13);border-radius:16px;padding:10px 6px;text-align:center}.pv2st b{display:block;font-size:22px;font-weight:900}.pv2st small{font-weight:800;font-size:12px;opacity:.9}
+.pv2tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:6px;border-radius:20px;background:var(--card,#fff);box-shadow:0 3px 0 #e2e8f0,0 6px 18px rgba(15,23,42,.06);margin-bottom:16px;overflow-x:auto}
+.pv2tabs button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;border-radius:15px;padding:8px 10px;font-weight:800;font-size:13px;font-family:inherit;color:#64748b;cursor:pointer;position:relative}.pv2tabs i{font-style:normal;font-size:20px}
+.pv2tabs button.on{background:#46178f;color:#fff;box-shadow:0 4px 0 #2d0f5e}.pv2tabs em{position:absolute;top:3px;right:8px;font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e21b3c;color:#fff;font-size:11px;line-height:18px}
+.pv2add{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;border:0;border-radius:20px;background:#26890c;color:#fff;font-weight:900;font-size:18px;font-family:inherit;box-shadow:0 6px 0 #16590a;cursor:pointer;margin-bottom:18px}.pv2add:active,.pv2go .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #16590a}
+.pv2new{background:var(--card,#fff);border-radius:22px;padding:16px;margin-bottom:18px;box-shadow:0 4px 0 #e2e8f0;border:2px solid #26890c;display:grid;gap:10px}.pv2nh{display:flex;justify-content:space-between;align-items:center}.pv2nh b{font-size:17px}
+.pv2kind{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pv2kind button{border:2px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:12px 6px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#334155}.pv2kind i{font-style:normal;font-size:26px}.pv2kind button.on{border-color:#1368ce;background:#e8f1fd;color:#0b4a99}
+.pv2go{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pv2go .btn{justify-content:center;padding:13px;font-weight:900}
+.pv2sec{margin-bottom:20px}.pv2sec h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:17px;font-weight:900}.pv2sec h4 span{font-size:12px;background:#e2e8f0;color:#475569;border-radius:99px;padding:2px 9px}
+.pv2empty{margin:0;padding:14px;border-radius:16px;background:#f1f5f9;color:#64748b;font-weight:700;font-size:14px;text-align:center}
+.pv2m{display:grid;grid-template-columns:52px 1fr auto;grid-template-areas:"ic tx sw" "ac ac ac";align-items:center;gap:6px 12px;padding:12px;border-radius:20px;background:var(--card,#fff);box-shadow:0 4px 0 #e2e8f0;margin-bottom:10px;border-left:6px solid var(--mc)}
+.pv2ic{grid-area:ic;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--mc);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.pv2m.off{border-left-color:#cbd5e1;background:#f8fafc}.pv2m.off .pv2ic{background:#e2e8f0;box-shadow:none}.pv2m.dn{border-left-color:#1f8a4c}.pv2m.dn .pv2ic{background:#dcfce7}
+.pv2tx{grid-area:tx;min-width:0}.pv2tx b{display:block;font-size:16px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}.pv2tx small{color:#64748b;font-weight:700;font-size:13px}
+.pv2sc{display:inline-block;padding:1px 8px;border-radius:99px;font-weight:900}.pv2sc.g{background:#dcfce7;color:#166534}.pv2sc.a{background:#fef3c7;color:#92400e}.pv2sc.r{background:#fee2e2;color:#991b1b}
+.pv2sw{grid-area:sw;width:58px;height:34px;border-radius:99px;border:0;background:#cbd5e1;position:relative;cursor:pointer;transition:background .2s}.pv2sw i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}.pv2sw.on{background:#26890c}.pv2sw.on i{left:28px}
+.pv2ac{grid-area:ac;display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed #e2e8f0}.pv2ac a,.pv2ac button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:12px;padding:7px 11px;background:#f1f5f9;color:#334155;font-weight:800;font-size:13px;font-family:inherit;text-decoration:none;cursor:pointer}.pv2ac .dl{margin-left:auto;color:#be123c;background:#fff1f2}
+.pv2undo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:#14213d;color:#fff;font-weight:800;margin-bottom:14px;animation:pop .3s}.pv2undo button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:12px;padding:7px 12px;background:#ffc23c;color:#2a1d00;font-weight:900;font-size:14px;font-family:inherit;cursor:pointer}
+.pv2chat{display:grid;gap:10px;margin-bottom:12px}.pv2bub{justify-self:end;max-width:85%;background:#46178f;color:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px}.pv2bub p{margin:0;font-weight:700;white-space:pre-wrap}.pv2bub small{display:flex;align-items:center;gap:6px;justify-content:flex-end;opacity:.8;font-size:11px;margin-top:4px}.pv2bub small button{border:0;background:transparent;color:#fff;cursor:pointer;padding:0}
+.pv2comp{display:flex;gap:8px;align-items:flex-end;background:var(--card,#fff);padding:10px;border-radius:20px;box-shadow:0 4px 0 #e2e8f0}.pv2comp textarea{flex:1;min-height:52px;margin:0}
+.pv2card{background:var(--card,#fff);border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 #e2e8f0;margin-bottom:14px}.pv2card h4{margin:0 0 10px;font-size:16px;font-weight:900}.pv2code{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pv2code b{font-size:24px;letter-spacing:.18em;padding:4px 12px;border-radius:12px;background:#f1f5f9}
+.pv2lnk{margin-top:10px;border:0;background:transparent;color:#64748b;font-weight:800;font-size:13px;font-family:inherit;display:inline-flex;gap:5px;align-items:center;cursor:pointer}.pv2nf{display:grid;gap:8px;margin-bottom:8px}.pv2nf .btn{justify-self:start}
+.pv2note{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #eef2f7}.pv2note b{display:block}.pv2note small{color:#64748b}
+.pv2body>.panel{margin:0}
+[dir=rtl] .pv2m{border-left:0;border-right:6px solid var(--mc)}[dir=rtl] .pv2ac .dl{margin-left:0;margin-right:auto}[dir=rtl] .pv2sw.on i{left:4px}[dir=rtl] .pv2sw i{left:28px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -3918,6 +3948,61 @@ document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest
 function cbBackPaint(){const l=document.querySelector('header.top .logo');if(!l)return;l.setAttribute('role','button');l.setAttribute('tabindex','0');l.setAttribute('aria-label','Go back');l.title='Go back';l.classList.toggle('cbback',cbCanBack())}
 render=(f=>function(){const r=f.apply(this,arguments);try{cbBackPaint()}catch(e){}return r})(render);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.matches('header.top .logo'))cbBack()});
+
+/* ===== Private student page v2: one clean coach screen (tabs, live / finished / locked missions, one-tap switches) ===== */
+S.pvTab=S.pvTab||'mis';
+misQSync=function(p,m){if(!m.qid)return;const has=(p.qz||[]).includes(m.qid);if(m.open&&!has)p.qz=[...(p.qz||[]),m.qid];if(!m.open&&has)p.qz=(p.qz||[]).filter(x=>x!==m.qid)};
+const pv2d=t=>t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+const pv2t=m=>String(m.title||'').replace(/^\p{Extended_Pictographic}️?\s*/u,'')||'Mission';
+function pv2Row(p,m,i){const d=m.qid?misQDone(p,m.qid):misDone(p,m.id),r=m.qid&&d?pvQuizRes(p,m.qid):null,pc=r?Math.round(r.sc/Math.max(1,r.N)*100):null,V=esc(p.id)+'|'+esc(m.id);
+  return `<div class="pv2m ${m.open?'on':'off'} ${d?'dn':''}" style="--mc:${MCOL[i%MCOL.length]}">
+   <div class="pv2ic">${d?'✅':m.open?misEmo(m):'🔒'}</div>
+   <div class="pv2tx"><b>${esc(pv2t(m))}</b><small>${m.qid?'⚡ Quiz':'📘 Lesson'} · ${d?(r?`<span class="pv2sc ${pc>=80?'g':pc>=50?'a':'r'}">${r.sc}/${r.N} · ${pc}%</span>`:'<span class="pv2sc g">Finished</span>'):m.open?(m.openedAt?'Sent '+pv2d(m.openedAt):'Open on his page'):'Hidden from him'}</small></div>
+   <button class="pv2sw ed ${m.open?'on':''}" role="switch" aria-checked="${m.open}" data-act="pvMisTog" data-v="${V}" aria-label="${m.open?'Lock':'Open'} ${esc(pv2t(m))}"><i></i></button>
+   <div class="pv2ac">${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">${ic('play',15)}<span>Preview</span></a>`:''}${m.qid?(r?`<button data-act="pvRev" data-v="${esc(p.id)}|${esc(m.qid)}">${ic('chart',15)}<span>His answers</span></button>`:`<button data-act="pvQzLink" data-v="${esc(p.id)}|${esc(m.qid)}">${ic('link',15)}<span>Copy link</span></button>`):''}<button class="ed dl" data-act="pvMisDel" data-v="${V}">${ic('trash',15)}<span>Delete</span></button></div></div>`}
+function pv2Missions(p){misMigrate(p);misQMigrate(p);if(!S.pvmSynced[p.code]&&misOf(p).length){S.pvmSynced[p.code]=1;pvmPub(p)}
+  const M=misOf(p),idx=new Map(M.map((m,i)=>[m.id,i])),isD=m=>m.qid?misQDone(p,m.qid):misDone(p,m.id);
+  const live=M.filter(m=>m.open&&!isD(m)),fin=M.filter(isD),lock=M.filter(m=>!m.open&&!isD(m));
+  const Q=qList().filter(q=>!String(q.id).startsWith('~')),ad=S.pvNew,u=S.misUndo&&S.misUndo.pid===p.id?S.misUndo:null;
+  const sec=(t,L,e)=>`<div class="pv2sec"><h4>${t}<span>${L.length}</span></h4>${L.length?L.map(m=>pv2Row(p,m,idx.get(m.id))).join(''):`<p class="pv2empty">${e}</p>`}</div>`;
+  return `${u?`<div class="pv2undo">🗑 “${esc(pv2t(u.m))}” deleted<button data-act="pvMisUndo">${ic('undo',15)} Undo</button></div>`:''}
+  ${ad?`<div class="pv2new ed"><div class="pv2nh"><b>New mission for ${esc(first(p.name))}</b><button class="ib" data-act="pvNewX" aria-label="Close">${ic('x',18)}</button></div>
+    <div class="pv2kind"><button class="${ad==='q'?'on':''}" data-act="pvNew" data-v="q"><i>⚡</i>Quiz</button><button class="${ad==='l'?'on':''}" data-act="pvNew" data-v="l"><i>🔗</i>Lesson / HTML link</button></div>
+    ${ad==='q'?`<select class="in" id="pvmq" aria-label="Quiz"><option value="">Choose one of your quizzes…</option>${Q.map(q=>`<option value="${esc(q.id)}">${esc(q.title||'Quiz')}</option>`).join('')}</select>`
+      :`<input class="in" id="pvmt" placeholder="Title, e.g. Unit 3 · Past simple"><input class="in" id="pvml" type="url" placeholder="Link, e.g. https://…">`}
+    <div class="pv2go"><button class="btn pri" data-act="pvMisAdd2" data-v="${esc(p.id)}|1">🚀 Send now</button><button class="btn" data-act="pvMisAdd2" data-v="${esc(p.id)}|0">🔒 Save locked</button></div></div>`
+   :`<button class="pv2add ed" data-act="pvNew" data-v="q">${ic('plus',22)} New mission</button>`}
+  ${sec('🔥 Live now',live,'Nothing open. Switch on a locked mission, or add a new one.')}
+  ${fin.length?sec('✅ Finished',fin,''):''}
+  ${sec('🔒 Locked',lock,'No locked missions.')}`}
+function pv2Msgs(p){const L=(p.cm||[]);return `<div class="pv2chat">${L.length?L.map(c=>`<div class="pv2bub"><p>${esc(c.text)}</p><small>${pv2d(c.t)}<button class="ed" data-act="pvCmRm" data-v="${esc(p.id)}|${esc(c.id)}" aria-label="Delete message">${ic('x',12)}</button></small></div>`).join(''):`<p class="pv2empty">Messages you send appear on ${esc(first(p.name))}'s page.</p>`}</div>
+  <div class="pv2comp ed"><textarea class="in" id="pvcm" placeholder="Write to ${esc(first(p.name))}… e.g. Great work this week!"></textarea><button class="btn pri" data-act="pvCmAdd" data-v="${esc(p.id)}">Send</button></div>`}
+function pv2More(p){const N=(p.notes||[]).filter(n=>!n.link);
+  return `<div class="pv2card"><h4>🔑 His sign-in</h4><div class="pv2code"><b>${esc(p.code||'…')}</b><button class="btn" data-act="pvCopy" data-v="${esc(p.id)}">${ic('copy',16)}Copy code</button><button class="btn" data-act="pvInvite" data-v="${esc(p.id)}">${ic('link',16)}Copy invitation</button></div><button class="pv2lnk ed" data-act="pvRecode" data-v="${esc(p.id)}">${ic('lock',15)} Make a new code</button></div>
+  <div class="pv2card"><h4>📝 Notes for him</h4><div class="ed pv2nf"><input class="in" id="pvnt" placeholder="Title"><textarea class="in" id="pvnb" placeholder="Notes"></textarea><button class="btn pri" data-act="pvNoteAdd" data-v="${esc(p.id)}">${ic('plus',16)}Add note</button></div>
+   ${N.map(n=>`<div class="pv2note"><span><b>${esc(n.title||'Note')}</b><small>${esc(String(n.body||'').slice(0,120))}</small></span><button class="ib del ed" data-act="pvNoteRm" data-v="${esc(p.id)}|${esc(n.id)}" aria-label="Delete note">${ic('x',15)}</button></div>`).join('')}</div>
+  <div class="pv2card ed"><h4>⚙️ Student</h4><div class="pv2code"><button class="btn" data-act="pvRename" data-v="${esc(p.id)}">${ic('pen',16)}Change name</button><button class="btn" style="color:var(--neg)" data-act="pvDel" data-v="${esc(p.id)}">${ic('trash',16)}Remove ${esc(first(p.name))}</button></div></div>`}
+pvDetail=function(p){misMigrate(p);misQMigrate(p);const M=misOf(p),isD=m=>m.qid?misQDone(p,m.qid):misDone(p,m.id),live=M.filter(m=>m.open&&!isD(m)).length,fin=M.filter(isD).length;
+  const rs=M.filter(m=>m.qid).map(m=>pvQuizRes(p,m.qid)).filter(Boolean),avg=rs.length?Math.round(rs.reduce((t,r)=>t+r.sc/Math.max(1,r.N),0)/rs.length*100):null;
+  const g=pvGamesPanel(p),tabs=[['mis','🎯','Missions',live],...(g?[['gm','🎮','Games','']]:[]),['msg','💬','Messages',''],['more','⚙️','More','']];
+  let t=S.pvTab;if(!tabs.some(x=>x[0]===t))t='mis';
+  return `<section class="pv2hero"><button class="pv2back" data-act="pvBack">${ic('left',16)} Private students</button>
+   <div class="pv2who"><div class="pv2av">${esc(String(p.name||'?').trim().charAt(0).toUpperCase())}</div><div><h1>${esc(p.name)}</h1><button class="pv2chip" data-act="pvCopy" data-v="${esc(p.id)}" title="Copy code">🔑 ${esc(p.code||'…')} ${ic('copy',13)}</button></div></div>
+   <div class="pv2st"><div><b>${live}</b><small>🔥 Live now</small></div><div><b>${fin}</b><small>✅ Finished</small></div><div><b>${avg==null?'–':avg+'%'}</b><small>🏅 Average</small></div></div></section>
+  <nav class="pv2tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-act="pvTab" data-v="${x[0]}"><i>${x[1]}</i>${x[2]}${x[3]?`<em>${x[3]}</em>`:''}</button>`).join('')}</nav>
+  <div class="pv2body">${t==='mis'?pv2Missions(p):t==='gm'?g:t==='msg'?pv2Msgs(p):pv2More(p)}</div>`};
+Object.assign(A,{
+  pvTab(v){S.pvTab=v;S.pvNew=null;render()},
+  pvNew(v){S.pvNew=v;render();setTimeout(()=>{const e=document.getElementById(v==='q'?'pvmq':'pvmt');if(e)e.focus()},60)},
+  pvNewX(){S.pvNew=null;render()},
+  pvMisAdd2(v){const n=misOf(S.priv[pvSplit(v)[0]]||{}).length;A.pvMisAdd(v);const p=S.priv[pvSplit(v)[0]];if(p&&misOf(p).length>n){S.pvNew=null;render()}},
+  pvMisDel(v){const [pid,id]=pvSplit(v),p=S.priv[pid];if(!p)return;const M=misOf(p),i=M.findIndex(x=>x.id===id);if(i<0)return;const m=M[i];
+    S.misUndo={pid,m:{...m},i,qz:m.qid&&(p.qz||[]).includes(m.qid)};if(m.qid)p.qz=(p.qz||[]).filter(x=>x!==m.qid);p.mis=M.filter(x=>x.id!==id);pvSave(pid);pvmPub(p);render();
+    clearTimeout(S.misUndoT);S.misUndoT=setTimeout(()=>{S.misUndo=null;render()},8000)},
+  pvMisUndo(){const u=S.misUndo;if(!u)return;const p=S.priv[u.pid];S.misUndo=null;if(!p)return render();const M=misOf(p).slice();M.splice(Math.min(u.i,M.length),0,u.m);p.mis=M;
+    if(u.qz&&u.m.qid&&!(p.qz||[]).includes(u.m.qid))p.qz=[...(p.qz||[]),u.m.qid];pvSave(u.pid);pvmPub(p);render();toast('Mission back')}});
+['pvMisAdd2','pvMisDel','pvMisUndo'].forEach(k=>EDIT.add(k));
+A.pvBack=(f=>function(){S.pvTab='mis';S.pvNew=null;S.misUndo=null;return f.apply(this,arguments)})(A.pvBack);
 
 }
 </script>
