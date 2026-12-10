@@ -1100,6 +1100,13 @@ body.cb-ar h1,body.cb-ar h2,body.cb-ar h3{letter-spacing:0}
 .cbxmisc.on{border:2px solid #22a06b;background:#f1fbf5}
 .cbxmish{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.cbxmish b{font-size:15px}
 .cbxmisc small{color:#5b6478}.cbxmisc .row{margin-top:6px}
+.cbxqfull{display:flex;flex-direction:column;gap:10px;padding:14px}
+.cbxqtop{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.cbxqtop b{font-size:16px}
+.cbxqlink{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cbxqlink .cbxlink{flex:1 1 200px;margin:0}
+.cbxqbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cbxqbtns .btn{min-height:40px;padding:0 12px}
+header.top .logo{cursor:pointer;position:relative;transition:transform .15s}
+header.top .logo:active{transform:scale(.92)}
+header.top .logo.cbback::after{content:"‹";position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#ffc23c;color:#2a1d00;font:900 18px/18px system-ui;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -2505,7 +2512,7 @@ function quizView(){
   const subsN=L.reduce((m,q)=>m+SS[q.id].n,0),pc=p=>p==null?'':p>=80?'p-g':p>=50?'p-a':'p-r';
   const gradeBtn=g&&(ALL.length>L.length||S.qAllG)?'<button class="btn" data-act="qAllGrades">'+(S.qAllG?'Show Grade '+g+' only':'Show all grades')+'</button>':'';
   let h='<section class="hero qhero"><div><p>'+esc(cls().name)+' · quizzes</p><h1>Quiz Arena</h1><p class="qsub">Make a quiz, play it live in class or send the link, then check results and marks.</p></div><div class="row ed"><button class="btn big" style="background:#ffc23c;color:#2a1d00;border:0" data-act="qNew">'+ic('plus',20)+'New quiz</button></div></section>';
-  const T=[['list','bolt','My quizzes',L.length],['res','chart','Results',subsN],['guides','book','Study guides','']];
+  const T=[['list','bolt','My quizzes',L.length],['guides','book','Study guides','']];
   h+='<nav class="qtabs" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(tab===t[0])+'" class="qtab'+(tab===t[0]?' on':'')+'" data-act="qArena" data-v="'+t[0]+'">'+ic(t[1],18)+'<span>'+t[2]+'</span>'+(t[3]!==''?'<em>'+t[3]+'</em>':'')+'</button>').join('')+'</nav>';
   if(tab==='list'){
     if(!L.length&&ALL.length)return h+'<div class="note" style="margin-top:16px"><h3>No Grade '+g+' quizzes yet</h3><p style="margin:0 0 14px">Your other quizzes are for other grades.</p><div class="row" style="justify-content:center"><button class="btn pri big ed" data-act="qNew">'+ic('plus',20)+'New quiz</button><button class="btn big" data-act="qAllGrades">Show all grades</button></div></div>';
@@ -3303,8 +3310,9 @@ quizView=function(){const h=_quizView(),tab=S.qTab||'list',mark='<div class="sec
   L.sort(F.o==='az'?(a,b)=>String(a.title).localeCompare(String(b.title),undefined,{numeric:true}):F.o==='most'?(a,b)=>SS[b.id].n-SS[a.id].n:(a,b)=>(b.updated||0)-(a.updated||0));
   const G={};L.forEach(q=>{(G[cbxUnit(q)]=G[cbxUnit(q)]||[]).push(q)});const keys=Object.keys(G).sort((a,b)=>{const n=x=>{const m=x.match(/\d+/);return m?+m[0]:x==='NAFS'?900:x==='Final exam'?950:999};return n(b)-n(a)});
   const pc=p=>p==null?'':p>=80?'p-g':p>=50?'p-a':'p-r';
-  const card=q=>{const st=SS[q.id],T=qClsOf(q);return `<div class="cbxq"><div class="cbxqm"><b>${esc(q.title||'Untitled quiz')}</b><small>${q.qs.length} Qs · ${T.map(c=>esc(S.classes[c].name)).join(', ')||'No class'}${qTries(q)>1?` · ${qTries(q)} tries`:''}${st.n?` · <b>${st.n}</b> done`:''}</small></div>${st.n?`<span class="pill ${pc(st.avg)}">${st.avg}%</span>`:''}
-    <div class="cbxqa"><button class="iconbtn" data-act="qPlay" data-v="${esc(q.id)}" title="Play live" aria-label="Play live">${ic('play',18)}</button><button class="iconbtn" data-act="qShare" data-v="${esc(q.id)}" title="Send link" aria-label="Send link">${ic('link',18)}</button><button class="iconbtn" data-act="qRes" data-v="${esc(q.id)}" title="Results" aria-label="Results">${ic('chart',18)}</button><button class="iconbtn ed" data-act="qEdit" data-v="${esc(q.id)}" title="Edit" aria-label="Edit">${ic('edit',18)}</button>${S.confirm==='q'+q.id?`<button class="btn ed" style="background:var(--neg);color:#fff;border:0;padding:6px 10px" data-act="qDel" data-v="${esc(q.id)}">Delete?</button>`:`<button class="iconbtn ed" data-act="qDel" data-v="${esc(q.id)}" title="Delete" aria-label="Delete">${ic('trash',18)}</button>`}</div></div>`};
+  const card=q=>{const st=SS[q.id],T=qClsOf(q),url=stuLink(q.id),del=S.confirm==='q'+q.id;return `<div class="cbxq cbxqfull"><div class="cbxqtop"><div class="cbxqm"><b>${esc(q.title||'Untitled quiz')}</b><small>${q.qs.length} questions · ${T.map(c=>esc(S.classes[c].name)).join(', ')||'No class'}${qTries(q)>1?` · ${qTries(q)} tries`:''}${q.nafs?' · NAFS':''}</small></div>${st.n?`<span class="pill ${pc(st.avg)}">${st.n} done · ${st.avg}%</span>`:'<span class="pill">Not answered yet</span>'}</div>
+    <div class="cbxqlink"><input class="in cbxlink" readonly value="${esc(url)}" onclick="this.select()" aria-label="Student link"><button class="btn" data-act="olCopy2" data-v="${esc(q.id)}">${ic('copy',16)}Copy</button><button class="btn pri" data-act="qShare" data-v="${esc(q.id)}">${ic('link',16)}Send link</button></div>
+    <div class="cbxqbtns"><button class="btn ed" data-act="qEdit" data-v="${esc(q.id)}">${ic('edit',16)}Edit</button><button class="btn" data-act="qRes" data-v="${esc(q.id)}">${ic('chart',16)}Results${st.n?` <em class="qbadge">${st.n}</em>`:''}</button>${qPtsQuickBtn(q.id)}<button class="btn" data-act="qPlay" data-v="${esc(q.id)}">${ic('play',16)}Play live</button>${del?`<button class="btn ed" style="background:var(--neg);color:#fff;border:0" data-act="qDel" data-v="${esc(q.id)}">Delete?</button>`:`<button class="iconbtn ed" data-act="qDel" data-v="${esc(q.id)}" title="Delete" aria-label="Delete">${ic('trash',16)}</button>`}</div></div>`};
   const tools=`<div class="cbxbar"><label class="cbxsearch">${ic('search',18)}<input class="in" id="cbx-qs" placeholder="Search quizzes…" value="${esc(F.s)}" autocomplete="off"></label>
     <div class="seg">${[['this','This class'],['grade','Grade '+(g||'')],['all','All']].map(([k,l])=>`<button class="${F.c===k?'on p':''}" data-act="cbxQF" data-v="c|${k}">${l}</button>`).join('')}</div>
     <select class="in cbxsort" id="cbx-qo" aria-label="Sort"><option value="new" ${F.o==='new'?'selected':''}>Newest first</option><option value="az" ${F.o==='az'?'selected':''}>A to Z</option><option value="most" ${F.o==='most'?'selected':''}>Most answers</option></select></div>`;
@@ -3876,6 +3884,23 @@ Object.assign(A,{
     toast(m.open?`🔓 Opened for ${first(p.name)}. He will get a notification.`:'🔒 Locked again')},
   pvMisRm(v){const [pid,id]=pvSplit(v),p=S.priv[pid];if(!p)return;if(S.confirm!=='m'+id){S.confirm='m'+id;render();return}S.confirm=null;const m=misOf(p).find(x=>x.id===id);if(m){m.open=false;misQSync(p,m)}p.mis=misOf(p).filter(x=>x.id!==id);pvSave(pid);pvmPub(p);render();toast('Mission deleted')},
   pvMisUp(v){const [pid,id]=pvSplit(v),p=S.priv[pid];if(!p)return;const M=misOf(p),i=M.findIndex(x=>x.id===id);if(i>0){[M[i-1],M[i]]=[M[i],M[i-1]];pvSave(pid);pvmPub(p);render()}}});
+
+A.olCopy2=function(v){cbCopy(stuLink(v),'Link copied. Paste it in WhatsApp.')};
+
+/* ---------- go back: tap the bee logo (top left) ---------- */
+function cbCanBack(){return !!(S.modal||S.qp||S.qe||S.pv||document.querySelector('#cbxMoreWrap.on,.cbxmore.on')||(S.view&&S.view!=='home'))}
+function cbBack(){const mw=document.querySelector('#cbxMoreWrap.on,.cbxmore.on');
+  if(S.modal){S.modal=null;render();return}
+  if(S.qp){try{A.qQuit()}catch(e){S.qp=null;render()}return}
+  if(S.qe){A.qCancel();return}
+  if(S.pv){A.pvBack();return}
+  if(mw){mw.classList.remove('on');return}
+  if(history.length>1&&location.hash&&location.hash!=='#'+(HASH.home||'home')){history.back();setTimeout(()=>{if(S.view!=='home'&&document.visibilityState==='visible'&&!location.hash)A.view('home')},350);return}
+  if(S.view!=='home')A.view('home')}
+document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('header.top .logo');if(!l)return;e.preventDefault();cbBack()});
+function cbBackPaint(){const l=document.querySelector('header.top .logo');if(!l)return;l.setAttribute('role','button');l.setAttribute('tabindex','0');l.setAttribute('aria-label','Go back');l.title='Go back';l.classList.toggle('cbback',cbCanBack())}
+render=(f=>function(){const r=f.apply(this,arguments);try{cbBackPaint()}catch(e){}return r})(render);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.matches('header.top .logo'))cbBack()});
 
 }
 </script>
