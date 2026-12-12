@@ -101,12 +101,32 @@ function mini(q,id,host){var h='<div class="qbox" data-id="'+id+'"><div class="q
   else h+='<div class="opts">'+q.o.map(function(o,i){return oRow(i,o)}).join('')+'</div><div class="out"></div>';
   return h+'</div>'}
 function bindMini(host,list,prefix){host.querySelectorAll('.qbox').forEach(function(box){var id=box.dataset.id,q=list[+id.split('#')[1]],out=box.querySelector('.out'),key=prefix+':'+id;
-  function fin(ok,msg){ok?good():bad();out.innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Correct! ✨':'Not quite.')+'</b>'+msg+sayB(msg)+'</div>';mark(key)}
+  function fin(ok,msg,mine,right,lvl){lvl=lvl||(ok?'ok':'no');box.classList.remove('ok','no','mid');void box.offsetWidth;box.classList.add(lvl);ok?good():(lvl==='mid'?tone(520,.18,'triangle',.12):bad());
+    var H={ok:'✅ Correct! Well done',mid:'🟡 Nearly there',no:'❌ Not quite'}[lvl];out.innerHTML='<div class="fb '+lvl+'"><b>'+H+'</b>'+msg+sayB(msg)+'</div>';mark(key);record(prefix,id,q,lvl,mine,right)}
   box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var v=+b.dataset.v,ans=q.t==='tf'?(q.a?1:0):q.a,ok=v===ans;box.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.v===ans)x.classList.add('ok')});if(!ok)b.classList.add('bad');
-    fin(ok,(q.t==='tf'?'The answer is '+(q.a?'True':'False')+'. ':ok?'':'The answer is '+esc(q.o[q.a])+'. ')+esc(q.e||''))}});
-  var f=box.querySelector('[data-act=fill]');if(f){var inp=box.querySelector('input');var chk=function(){if(!inp.value.trim())return toast('Type an answer first');var ok=q.a.some(function(a){return norm(a)===norm(inp.value)});inp.disabled=true;f.disabled=true;fin(ok,(ok?'':'Answer: <b style="display:inline">'+esc(q.a[0])+'</b>. ')+esc(q.e||''))};f.onclick=chk;inp.onkeydown=function(e){if(e.key==='Enter')chk()}}
-  var m=box.querySelector('[data-act=model]');if(m)m.onclick=function(){m.disabled=true;out.innerHTML='<div class="fb info"><b>Model answer</b>'+esc(q.m)+sayB(q.m)+'<div class="row" style="margin-top:10px"><button class="btn t" data-self="1">✓ I got it</button><button class="btn g" data-self="0">✗ Not yet</button></div></div>';
-    out.querySelectorAll('[data-self]').forEach(function(s){s.onclick=function(){var ok=s.dataset.self==='1';ok?(good(),toast('Great work! 🌟')):toast('Read the model again, then try in your own words.');out.querySelectorAll('[data-self]').forEach(function(x){x.disabled=true});mark(key)}})}})}
+    var rt=q.t==='tf'?(q.a?'True':'False'):q.o[q.a],mn=q.t==='tf'?(v?'True':'False'):q.o[v];
+    fin(ok,(q.t==='tf'?'The answer is '+rt+'. ':ok?'':'The answer is '+esc(String(rt).replace(/[.!?]+$/,''))+'. ')+esc(q.e||''),mn,rt)}});
+  var f=box.querySelector('[data-act=fill]');if(f){var inp=box.querySelector('input');var chk=function(){if(!inp.value.trim())return toast('Type an answer first');var ok=q.a.some(function(a){return norm(a)===norm(inp.value)});inp.disabled=true;f.disabled=true;inp.classList.add(ok?'okb':'nob');fin(ok,(ok?'':'Answer: <b style="display:inline">'+esc(q.a[0])+'</b>. ')+esc(q.e||''),inp.value,q.a[0])};f.onclick=chk;inp.onkeydown=function(e){if(e.key==='Enter')chk()}}
+  var m=box.querySelector('[data-act=model]');if(m){m.textContent='✔ Submit my answer';m.onclick=function(){var ta=box.querySelector('textarea'),v=ta.value.trim();if(v.length<3){toast('Write your answer first ✍️');ta.focus();return}
+    var sc=shortScore(v,q.m),lvl=sc>=.5?'ok':sc>=.28?'mid':'no';m.disabled=true;ta.readOnly=true;ta.classList.add(lvl==='ok'?'okb':lvl==='mid'?'midb':'nob');
+    fin(lvl==='ok',(lvl==='ok'?'Your answer matches the model. ':lvl==='mid'?'Some key ideas are there. Compare with the model answer. ':'Read the text again and compare with the model answer. ')+'<span class="model"><b>Model answer</b>'+esc(q.m)+'</span>',v,q.m,lvl);
+    var again=document.createElement('button');again.className='btn g';again.style.marginTop='10px';again.textContent='↻ Try again';again.onclick=function(){ta.readOnly=false;ta.className='';m.disabled=false;out.innerHTML='';box.classList.remove('ok','no','mid');ta.focus()};out.appendChild(again)}}})}
+var STOP={the:1,and:1,that:1,this:1,with:1,from:1,they:1,them:1,their:1,there:1,were:1,was:1,have:1,has:1,had:1,been:1,will:1,would:1,could:1,should:1,about:1,into:1,also:1,only:1,very:1,because:1,which:1,what:1,when:1,where:1,who:1,whom:1,your:1,you:1,his:1,her:1,she:1,him:1,its:1,are:1,for:1,but:1,not:1,any:1,all:1,one:1,did:1,does:1,text:1,says:1,said:1,than:1,then:1,some:1,more:1,most:1,such:1,each:1,other:1};
+function kws(t){return (String(t).toLowerCase().match(/[a-z']+/g)||[]).filter(function(w){return w.length>3&&!STOP[w]}).map(function(w){return w.slice(0,5)})}
+function shortScore(ans,model){var K=kws(model),U={};K.forEach(function(k){U[k]=1});K=Object.keys(U);if(!K.length)return 1;var A={};kws(ans).forEach(function(k){A[k]=1});var hit=K.filter(function(k){return A[k]}).length;return hit/Math.min(K.length,12)}
+/* every answered question is remembered, and each section's answers go to the teacher */
+var RES={};try{RES=JSON.parse(localStorage.getItem('cbg10-res-'+D.key)||'{}')}catch(e){}
+function secOf(prefix,id){var g=String(id).split('#')[0];if(prefix==='reading'){var r=(D.reading||[])[+g];return ['reading-'+g,'Reading · '+(r?r.title:''),r?(r.q||[]).length:0]}
+  if(prefix==='grammar'){var G=(D.grammar||[])[+g];return ['grammar-'+g,'Grammar · '+(G?G.t:''),G?(G.chk||[]).length:0]}
+  if(prefix==='writing'){var W=(D.writing||[])[+g];return ['writing-'+g,'Writing · '+(W?W.t:''),W?(W.tasks||[]).length:0]}
+  if(prefix==='lab')return ['lab',(D.lab&&D.lab.name)||'Lab',D.lab?D.lab.items.length:0];return ['analysis','Analysis',(D.analysis&&D.analysis.chk||[]).length]}
+var SECT={};
+function record(prefix,id,q,lvl,mine,right){var S2=secOf(prefix,id);RES[prefix+':'+id]={s:S2[0],q:String(q.q||q.ask||'').slice(0,90),m:String(mine==null?'':mine).slice(0,140),r:q.t==='short'?'':String(right==null?'':right).slice(0,70),l:lvl,t:Date.now()};
+  try{localStorage.setItem('cbg10-res-'+D.key,JSON.stringify(RES))}catch(e){}if(!LINK)return;clearTimeout(SECT[S2[0]]);SECT[S2[0]]=setTimeout(function(){sendSec(S2)},2500)}
+function sendSec(S2){var L=Object.keys(RES).map(function(k){return RES[k]}).filter(function(x){return x.s===S2[0]}),ok=L.filter(function(x){return x.l==='ok'}).length;
+  var o={u:D.unit+' · '+D.title,sec:S2[1],s:ok,n:S2[2],done:L.length>=S2[2],it:L.map(function(x){return {q:x.q,m:x.m,r:x.r,l:x.l}})},a=JSON.stringify(o);
+  while(a.length>1150&&o.it.length){var z=o.it[o.it.length-1];if(z.m.length>40)z.m=z.m.slice(0,40)+'…';else o.it.pop();a=JSON.stringify(o)}
+  fsReady().then(function(db){return db.collection('pv/'+LINK.c+'/subs').add({k:'quiz',q:'ev|sec|'+D.key+'~'+S2[0],a:a,t:Date.now()})}).then(function(){if(o.done)toast('📨 Your answers were sent to your teacher ✅')}).catch(function(){})}
 /* ---------- reading: word, sentence and passage audio ---------- */
 var RI=0,FS=18,RMODE='sentence',RATE=.95,SEQ=0;
 function clean(x){return String(x).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'\-]/g,'').replace(/^'+|'+$/g,'')}
@@ -174,7 +194,7 @@ function grammar(){var G=D.grammar,g=G[GI]||G[0];
 function lab(){var L=D.lab;
   app.innerHTML='<section class="view">'+head('lab',esc(L.intro))+L.items.map(function(it,i){return '<div class="card" data-lab="'+i+'"><div class="ev" style="font-size:18px;margin:0 0 12px">“'+esc(it.text)+'” <button class="spk" style="width:32px;height:32px;font-size:14px;vertical-align:middle" data-say="'+esc(it.text)+'" aria-label="Listen">🔊</button></div><div class="q" style="font-weight:700;margin-bottom:10px">'+esc(it.ask)+sayB(it.ask)+'</div><div class="opts">'+it.o.map(function(o,j){return oRow(j,o)}).join('')+'</div><div class="out"></div></div>'}).join('')+'</section>';
   document.querySelectorAll('[data-lab]').forEach(function(c){var it=L.items[+c.dataset.lab];c.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var ok=+b.dataset.v===it.a;c.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.v===it.a)x.classList.add('ok')});if(!ok)b.classList.add('bad');ok?good():bad();
-    c.querySelector('.out').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Correct! ✨':'The answer is '+esc(it.o[it.a])+'.')+'</b>'+esc(it.more)+sayB(it.more)+'</div>';mark('lab:'+c.dataset.lab)}})})}
+    c.classList.remove('ok','no');c.classList.add(ok?'ok':'no');c.querySelector('.out').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Correct! ✨':'The answer is '+esc(it.o[it.a])+'.')+'</b>'+esc(it.more)+sayB(it.more)+'</div>';mark('lab:'+c.dataset.lab);record('lab',c.dataset.lab,{q:it.text},ok?'ok':'no',it.o[+b.dataset.v],it.o[it.a])}})})}
 /* ---------- writing ---------- */
 function writing(){var W=D.writing;
   app.innerHTML='<section class="view">'+head('writing','How to plan it, a model to study, and tasks to check yourself.')+W.map(function(w,wi){return '<div class="card"><h3>'+(w.ic||'✍️')+' '+esc(w.t)+'</h3>'+(w.intro?'<p>'+esc(w.intro)+'</p>':'')+(w.tips||[]).map(function(t,i){return '<div class="rule"><i>'+(i+1)+'</i><div>'+esc(t)+'</div></div>'}).join('')+

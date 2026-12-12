@@ -124,7 +124,7 @@ main{padding:28px clamp(16px,3vw,40px) 110px;max-width:1180px;width:100%}
 .opt.ok{border-color:var(--ok);background:#e9fbef}.opt.bad{border-color:var(--bad);background:#fff0f2;animation:shake .4s}
 .opt:disabled{cursor:default}
 .fb{margin-top:10px;padding:12px 14px;border-radius:14px;font-weight:500;animation:in .3s var(--ease)}
-.fb.ok{background:#e9fbef}.fb.no{background:#fff0f2}.fb.info{background:var(--soft)}
+.fb.ok{background:#e9fbef}.fb.no{background:#fff0f2}.fb.mid{background:#fff8e1}
 .fb b{display:block}
 textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
 textarea:focus,input[type=text]:focus{border-color:var(--violet);outline:none}
@@ -215,3 +215,12 @@ textarea:focus,input[type=text]:focus{border-color:var(--violet);outline:none}
 .sent{margin:6px auto 0;max-width:460px;padding:10px 14px;border-radius:14px;background:var(--soft);font-weight:700;cursor:default}.sent.ok{background:#e9fbef;color:#0f6b34}.sent.no{background:#fff0f2;color:#a1173f;cursor:pointer}
 .back{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:7px 14px;border-radius:99px;background:var(--yellow);color:#2b1d00;font:800 13px Inter;text-decoration:none;box-shadow:0 6px 14px -6px rgba(255,200,61,.7)}
 .side .back{align-self:flex-start;font-size:14px}
+/* marked answers */
+.qbox,.card[data-lab]{transition:border-color .3s,box-shadow .3s,background .3s}
+.qbox.ok,.card[data-lab].ok{border-color:#22c55e;background:linear-gradient(180deg,#f0fdf4,#fff);box-shadow:0 0 0 4px rgba(34,197,94,.15);animation:okpop .45s cubic-bezier(.34,1.56,.64,1)}
+.qbox.no,.card[data-lab].no{border-color:#f43f5e;background:linear-gradient(180deg,#fff1f3,#fff);box-shadow:0 0 0 4px rgba(244,63,94,.13);animation:shake .4s}
+.qbox.mid{border-color:#f59e0b;background:linear-gradient(180deg,#fffbeb,#fff);box-shadow:0 0 0 4px rgba(245,158,11,.15)}
+@keyframes okpop{40%{transform:scale(1.015)}}
+.fb b{font-size:17px;margin-bottom:4px}.fb.ok b{color:#15803d}.fb.no b{color:#be123c}.fb.mid b{color:#b45309}
+.fb .model{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px dashed #c7cbe0}.fb .model b{color:var(--violet);font-size:14px}
+textarea.okb,input.okb{border-color:#22c55e;background:#f0fdf4}textarea.nob,input.nob{border-color:#f43f5e;background:#fff1f3}textarea.midb{border-color:#f59e0b;background:#fffbeb}
