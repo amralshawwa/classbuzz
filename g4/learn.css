@@ -196,7 +196,9 @@ textarea:focus,input[type=text]:focus{border-color:var(--violet);outline:none}
 .bub{position:absolute;z-index:6;width:min(300px,calc(100% - 24px));padding:10px 12px;border-radius:14px;background:#fff;border:2px solid var(--violet2);box-shadow:0 12px 28px rgba(20,26,58,.15);font:500 15px/1.45 Inter;font-style:normal;vertical-align:top;animation:in .25s var(--ease)}
 @media(max-width:900px){
  .shell{grid-template-columns:1fr}.side{display:none}
- .topbar{display:flex;position:sticky;top:0;z-index:20;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);color:#fff;overflow-x:auto}
+ .topbar{display:flex;position:sticky;top:0;z-index:20;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));background:var(--navy);color:#fff;overflow-x:auto;scrollbar-width:none}
+ .topbar::-webkit-scrollbar{display:none}
+ .topbar a.u{min-height:40px;display:inline-flex;align-items:center}
  .topbar .brand{font-size:16px;flex:none}.topbar .brand i{width:34px;height:34px;font-size:19px}
  .topbar a.u{flex:none;padding:7px 12px;border-radius:99px;font:700 13px Inter;text-decoration:none;background:rgba(255,255,255,.1)}
  .topbar a.u.on{background:var(--violet)}
@@ -215,3 +217,5 @@ textarea:focus,input[type=text]:focus{border-color:var(--violet);outline:none}
 .ar{font-family:Cairo,Tahoma,sans-serif;direction:rtl;color:#0e8f86;font-weight:700;font-size:16px}
 .vc .ar{display:block;text-align:center}
 .arh{font:700 16px Cairo,Tahoma,sans-serif;color:var(--mute);margin-inline-start:6px;white-space:nowrap}
+.back{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:7px 14px;border-radius:99px;background:var(--yellow,#ffc83d);color:#2b1d00;font:800 13px Inter,sans-serif;text-decoration:none}
+.side .back{align-self:flex-start;font-size:14px}

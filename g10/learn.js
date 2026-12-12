@@ -34,11 +34,13 @@ function prog(sec){if(sec==='vocab'){var W=allWords();return W.length?Math.round
 function total(){var s=0;ORDER.forEach(function(k){s+=prog(k)});return Math.round(s/ORDER.length)}
 function mark(id){if(ST.ans[id])return;ST.ans[id]=1;save();var sec=id.split(':')[0];if(sec==='reading'&&prog('reading')>=100)award('reading');if(sec==='grammar'&&prog('grammar')>=100)award('grammar');refreshNav()}
 /* ---------- shell ---------- */
+function backHref(){return '../my.html'}
+window.cbBack=function(e){try{if(document.referrer&&/\/my\.html/.test(document.referrer)&&history.length>1){e.preventDefault();history.back()}}catch(x){}};
 function shell(){var me=location.pathname.split('/').pop()||'index.html';
-  var side='<aside class="side"><a class="brand" href="index.html"><i>🐝</i><span>ClassBuzz<small>Grade 10 · First semester</small></span></a>'+
+  var side='<aside class="side"><a class="back" href="'+backHref()+'" onclick="cbBack(event)">← Back to my ClassBuzz page</a><a class="brand" href="index.html"><i>🐝</i><span>ClassBuzz<small>Grade 10 · First semester</small></span></a>'+
   '<div class="nav-h">Units</div><nav class="navl">'+PAGES.map(function(p){return '<a href="'+p[0]+'" class="'+(p[0]===me?'on':'')+'"><em>'+p[2]+'</em>'+p[1]+'</a>'}).join('')+'</nav>'+
   '<div class="nav-h">'+esc(D.unit)+' sections</div><nav class="navl" id="secnav"></nav><div class="foot">ClassBuzz · Webmaster Amr Elshawa</div></aside>';
-  var top='<div class="topbar"><a class="brand" href="index.html"><i>🐝</i></a>'+PAGES.map(function(p){return '<a class="u '+(p[0]===me?'on':'')+'" href="'+p[0]+'">'+p[2]+' '+p[1]+'</a>'}).join('')+'</div>';
+  var top='<div class="topbar"><a class="back" href="'+backHref()+'" onclick="cbBack(event)" aria-label="Back to my ClassBuzz page">← Back</a>'+PAGES.map(function(p){return '<a class="u '+(p[0]===me?'on':'')+'" href="'+p[0]+'">'+p[2]+' '+p[1]+'</a>'}).join('')+'</div>';
   document.body.insertAdjacentHTML('afterbegin',top);
   app.outerHTML='<div class="shell">'+side+'<main id="main"></main></div><nav class="bnav" id="bnav"></nav>';app=document.getElementById('main');refreshNav()}
 function refreshNav(){var L=['home'].concat(ORDER);var s=document.getElementById('secnav'),b=document.getElementById('bnav');
@@ -211,7 +213,21 @@ function qEnd(){var N=Q.list.length,p=Math.round(Q.score/N*100);if(!Q.retry&&p>S
   '<div class="skills">'+Object.keys(Q.per).map(function(k){var a=Q.per[k];return '<div class="sk"><span>'+esc(k)+'</span><div class="bar"><i style="width:'+(a[0]/a[1]*100)+'%"></i></div><span>'+a[0]+'/'+a[1]+'</span></div>'}).join('')+'</div>'+
   '<div class="row" style="justify-content:center">'+(Q.wrong.length?'<button class="btn y" id="qr">🔁 Retry wrong answers ('+Q.wrong.length+')</button>':'')+'<button class="btn g" id="qa">Start again</button></div>'+
   (Q.wrong.length?'<h3 style="text-align:left;margin:22px 0 6px">Review</h3>'+Q.wrong.map(function(w){var x=w.x;return '<div class="rv"><b>'+esc(x.q)+'</b><br><span style="color:#a1173f">Your answer: '+esc(w.mine)+'</span>'+(x.t==='match'?'':'<br><span style="color:#0f6b34;font-weight:700">Correct: '+esc(x.t==='tf'?(x.a?'True':'False'):x.t==='mcq'?x.o[x.a]:x.a[0])+'</span>')+(x.e?'<br><small class="mute">'+esc(x.e)+'</small>':'')+'</div>'}).join(''):'')+'</div>';
+  if(!Q.retry&&LINK){var box=document.createElement('p');box.className='sent';document.querySelector('.res').insertBefore(box,document.querySelector('.res .skills'));sendReport(Q.score,N,JSON.parse(JSON.stringify(Q.per)),Q.wrong,box)}
   var r=document.getElementById('qr');if(r)r.onclick=function(){var L=Q.wrong.map(function(w){var y=JSON.parse(JSON.stringify(w.x));return y});qStart(L)};document.getElementById('qa').onclick=function(){qStart()}}
+/* ---------- send results to the teacher (when opened as a ClassBuzz mission) ---------- */
+var LINK=null;try{var QS=new URLSearchParams(location.search),lc=(QS.get('c')||'').replace(/[^A-Za-z0-9]/g,''),lm=(QS.get('m')||'').replace(/[^A-Za-z0-9_-]/g,'');
+  if(lc&&lm)localStorage.setItem('cbg10-link-'+D.key,JSON.stringify({c:lc,m:lm}));LINK=JSON.parse(localStorage.getItem('cbg10-link-'+D.key)||'null')}catch(e){}
+function loadJs(src){return new Promise(function(ok,no){var x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
+var FS=null;function fsReady(){if(FS)return Promise.resolve(FS);var base='https://www.gstatic.com/firebasejs/10.14.1/';
+  return (window.firebase?Promise.resolve():loadJs(base+'firebase-app-compat.js').then(function(){return loadJs(base+'firebase-firestore-compat.js')})).then(function(){return window.CLASSBUZZ_FIREBASE?0:loadJs('../firebase-config.js')}).then(function(){if(!(firebase.apps&&firebase.apps.length))firebase.initializeApp(window.CLASSBUZZ_FIREBASE);FS=firebase.firestore();return FS})}
+function reportText(score,N,per,wrong){var o={u:D.unit,s:score,n:N,k:{},p:{},w:[]};Object.keys(per).forEach(function(k){o.k[k]=per[k]});ORDER.filter(function(k){return k!=='quiz'}).forEach(function(k){o.p[SEC[k][0]]=prog(k)});
+  var w=wrong.map(function(x){var q=x.x;return String(q.q).slice(0,70)+' → '+String(x.mine).slice(0,30)});while(w.length&&JSON.stringify(Object.assign({},o,{w:w})).length>900)w.pop();o.w=w;return JSON.stringify(o)}
+function sendReport(score,N,per,wrong,el){if(!LINK)return;var a=reportText(score,N,per,wrong),set=function(t,c){if(el){el.textContent=t;el.className='sent '+(c||'')}};set('📨 Sending your result to your teacher…');
+  fsReady().then(function(db){var col=db.collection('pv/'+LINK.c+'/subs'),t=Date.now();
+    return col.add({k:'done',h:LINK.m,v:true,a:a,t:t}).catch(function(){return col.add({k:'done',h:LINK.m,v:true,t:t}).then(function(){return col.add({k:'quiz',q:'pg|'+LINK.m,a:a,t:t+1})})})})
+  .then(function(){set('✅ Sent! Your teacher can see your score.','ok');toast('📨 Your teacher got your result!')})
+  .catch(function(){set('⚠️ Could not send. Check your internet, then tap here to try again.','no');if(el)el.onclick=function(){sendReport(score,N,per,wrong,el)}})}
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-say],[data-sayslow],[data-close],[data-vg],[data-vm],[data-ri],[data-gi],[data-word],[data-wd],.modal');if(!t)return;
   if(t.classList.contains('modal')&&e.target===t){t.remove();return}

@@ -10,11 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="learn.css">
 <style>.unit{min-height:220px}.unit .art{font-size:54px;line-height:1;animation:bob 4s ease-in-out infinite}.unit .tags{display:flex;gap:6px;flex-wrap:wrap}.unit .tags span{font:700 11px Inter;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
-.hub{max-width:1100px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 60px}.top2{display:flex;align-items:center;gap:12px;margin-bottom:20px}.top2 .brand{color:var(--ink)}.top2 .brand small{color:var(--mute)}</style>
+.hub{max-width:1100px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) clamp(14px,3vw,36px) 60px}.top2{display:flex;align-items:center;gap:12px;margin-bottom:20px}.top2 .brand{color:var(--ink)}.top2 .brand small{color:var(--mute)}</style>
 </head>
 <body>
 <div class="hub">
-<div class="top2"><a class="brand" href="../my.html"><i>🐝</i><span>ClassBuzz<small>Grade 10 English · First semester</small></span></a></div>
+<div class="top2"><a class="back" href="../my.html">← Back</a><a class="brand" href="../my.html"><i>🐝</i><span>ClassBuzz<small>Grade 10 English · First semester</small></span></a></div>
 <div class="hero"><div><span class="tag">Grade 10 · First semester</span><h1>Your English learning hub</h1><p>Two units, the play and the poem — each with vocabulary, reading, analysis, grammar and a quiz. Pick where to start.</p></div><div class="ring" id="ring" style="--p:0"><div><span><b id="pc">0%</b><small>overall</small></span></div></div></div>
 <div class="grid" id="units"></div>
 <p class="mute" style="text-align:center;margin-top:30px;font-size:13px">ClassBuzz · Webmaster Amr Elshawa</p>

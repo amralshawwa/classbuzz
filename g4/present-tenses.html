@@ -40,7 +40,7 @@ h3{font:800 22px/1.2 "Baloo 2",sans-serif;margin:20px 0 8px}
 .loader i{display:block;height:100%;width:0;background:var(--gold);border-radius:12px;transition:width .9s ease}
 #welcome.load .loader{display:block}#welcome.load .go{display:none}
 /* app */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#2f7bf5,#8b5cf6);font-size:22px}
 .top h1{margin:0;font:800 19px/1.1 "Baloo 2",sans-serif;flex:1}
 .top h1 small{display:block;font:700 13px Nunito;color:var(--mute)}
@@ -163,6 +163,7 @@ main{max-width:860px;margin:auto;padding:14px}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:600px){body{font-size:17px}.q{font-size:21px}.opts{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr 1fr}.opt{font-size:19px;padding-right:50px}.ex{font-size:18px}.mas{width:96px;height:96px;font-size:54px}.hello{grid-template-columns:1fr}.ring{margin:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bk{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#ffc83d;color:#2b1d00;font:900 22px system-ui;text-decoration:none}
 </style>
 </head>
 <body>
@@ -180,6 +181,7 @@ main{max-width:860px;margin:auto;padding:14px}
 <div class="toast" id="toast"></div>
 
 <div class="top">
+  <a class="bk" href="../my.html" onclick="try{if(/my\.html/.test(document.referrer)&&history.length>1){event.preventDefault();history.back()}}catch(e){}" aria-label="Back to my ClassBuzz page">←</a>
   <div class="logo" aria-hidden="true">🐝</div>
   <h1>Every Day or Right Now?<small>Adnan · Unit 2 · Grammar (pages 24–25)</small></h1>
   <span class="pill" id="pill" aria-live="polite">⭐ <span id="pts">0</span></span>

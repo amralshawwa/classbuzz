@@ -161,6 +161,7 @@ var KEY='cb_my_code';
 var S={code:null,d:null,tab:'quiz',unsub:null,local:{}};
 var GU=[['u1','Unit 1','a · am · an','🐜','#0b7285'],['u2','Unit 2','ad · ag · ap · at','🧢','#a61e4d'],['r1','Review 1','Units 1 & 2','🏅','#f76707'],['u3','Unit 3','e · et · en · ed','🐔','#1864ab'],['u4','Unit 4','i · ip · ib · id','🤐','#5c940d'],['r2','Review 2','Units 3 & 4','🥇','#f76707'],['u5','Unit 5','in · ig · it · ix','🐟','#c92a2a'],['u6','Unit 6','o · ot · op','🦊','#5f3dc4'],['r3','Review 3','Units 5 & 6','🎖️','#f76707'],['u7','Unit 7','u · ug · ud · up','☀️','#2b8a3e'],['u8','Unit 8','ut · ub · um · un','🐻','#e67700'],['r4','Review 4','Units 7 & 8','🏆','#f76707']];
 var G={d:null,un:null,key:''},M={d:null,un:null,key:''};
+function mUrl(m){var u=String(m.url||'');if(!/\/classbuzz\//.test(u)||!S.code)return u;var h='';var i=u.indexOf('#');if(i>=0){h=u.slice(i);u=u.slice(0,i)}return u+(u.indexOf('?')<0?'?':'&')+'c='+encodeURIComponent(S.code)+'&m='+encodeURIComponent(m.id)+h}
 function mItems(){return M.d&&Array.isArray(M.d.items)?M.d.items:[]}
 function mOn(){return mItems().length>0}
 function mOpen(){return mItems().filter(function(m){return m.open})}
@@ -181,7 +182,7 @@ function misPane(){var I=mItems(),op=I.filter(function(m){return m.open}),lk=I.f
   return '<div class="mstats"><div><b>⭐ '+xp+'</b><small>XP</small></div><div><b>🏅 '+lvl+'</b><small>Level</small></div><div><b>✅ '+dn.length+'/'+op.length+'</b><small>Done</small></div></div><div class="mprog"><i style="width:'+pr+'%"></i><span>'+pr+'% of your missions</span></div>'+hero+
   '<div class="mgrid">'+op.map(function(m,i){var d=mDone(m),r=mScore(m),nw=!d&&om.indexOf(m.id)<0;var tag=d?'<span class="mtg ok">'+(r?r.s+'/'+r.n+' '+mStars(r):'Done 🎉')+'</span>':nw?'<span class="mtg nw">NEW</span>':'<span class="mtg">To do</span>';
     var inner='<i>'+(d?'✅':mEmo(m))+'</i><b>'+mT(m)+'</b><small>'+(m.qid?'Quiz':'Lesson')+'</small>'+tag;
-    return m.qid?'<button class="mtile'+(d?' dn':'')+'" style="--k:'+KC[i%KC.length]+'" data-q="'+esc(m.qid)+'">'+inner+'</button>':'<div class="mtile'+(d?' dn':'')+'" style="--k:'+KC[i%KC.length]+'"><a class="mtl" href="'+esc(m.url)+'">'+inner+'</a>'+(d?'':'<button class="mfin sm" data-h="'+esc(m.id)+'">✓ I finished</button>')+'</div>'}).join('')+
+    return m.qid?'<button class="mtile'+(d?' dn':'')+'" style="--k:'+KC[i%KC.length]+'" data-q="'+esc(m.qid)+'">'+inner+'</button>':'<div class="mtile'+(d?' dn':'')+'" style="--k:'+KC[i%KC.length]+'"><a class="mtl" href="'+esc(mUrl(m))+'">'+inner+'</a>'+(d?'':'<button class="mfin sm" data-h="'+esc(m.id)+'">✓ I finished</button>')+'</div>'}).join('')+
   lk.map(function(m){return '<div class="mtile lk"><i>🔒</i><b>'+esc(m.title)+'</b><small>Opens soon</small></div>'}).join('')+'</div>'+(I.length?'':'<div class="card empty"><i>🎯</i>No missions yet.</div>')}
 function gOn(){return !!(G.d&&G.d.on)}
 function gOpen(){return gOn()&&Array.isArray(G.d.open)?G.d.open:[]}

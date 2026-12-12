@@ -1147,6 +1147,18 @@ header.top .logo.cbback::after{content:"‹";position:absolute;left:-6px;top:50%
 .pv2note{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #eef2f7}.pv2note b{display:block}.pv2note small{color:#64748b}
 .pv2body>.panel{margin:0}
 [dir=rtl] .pv2m{border-left:0;border-right:6px solid var(--mc)}[dir=rtl] .pv2ac .dl{margin-left:0;margin-right:auto}[dir=rtl] .pv2sw.on i{left:4px}[dir=rtl] .pv2sw i{left:28px}
+#cbxbell{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:12px 12px 12px 18px;border:0;border-radius:99px;background:#1d1b4b;color:#fff;font:700 15px Inter,system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.3);cursor:pointer;animation:cbxb .5s cubic-bezier(.34,1.56,.64,1)}
+#cbxbell span{background:#ffc83d;color:#2b1d00;border-radius:99px;padding:6px 12px;font-weight:800}
+@keyframes cbxb{from{transform:translate(-50%,40px);opacity:0}}
+.pgmod{position:fixed;inset:0;z-index:95;background:rgba(15,18,45,.55);display:grid;place-items:center;padding:16px}
+.pgbox{position:relative;width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;color:#1b1f3b;border-radius:24px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.pgbox h3{margin:4px 0 10px;font-size:22px}.pgbox h4{margin:16px 0 6px;font-size:15px}.pgbox small{color:#667}
+.pgx{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:12px;border:0;background:#eef0f8;font-size:16px;cursor:pointer}
+.pgbig{font:800 40px system-ui;display:flex;align-items:baseline;gap:10px}.pgbig span{font-size:18px;padding:3px 10px;border-radius:99px;background:#eef0f8}
+.pgbig.g{color:#15803d}.pgbig.a{color:#b45309}.pgbig.r{color:#be123c}
+.pgr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.pgr i{height:10px;border-radius:9px;background:#eef0f8;overflow:hidden}.pgr i b{display:block;height:100%;background:linear-gradient(90deg,#19c9b8,#7c5cff);border-radius:9px}.pgr em{font-style:normal;text-align:right;font-weight:700}
+.pgbox ul{margin:6px 0 0;padding-left:20px;font-size:14px}.pgbox li{margin:4px 0}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -2987,9 +2999,15 @@ function pvPub(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw||!S.uid||S.readOn
     got:(p.got||[]).map(g=>({id:g.id,k:g.k,q:g.q||'',h:g.h||'',v:!!g.v,a:g.a||'',t:g.t})),t:Date.now()}).catch(()=>{})}
 function pvWatch(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw)return;const w=S.pvW[pid];if(w&&w.code===p.code)return;if(w)try{w.u()}catch(e){}
   const u=S.raw.collection('pv/'+p.code+'/subs').onSnapshot(sn=>{const p=S.priv[pid];if(!p)return;p.got=p.got||[];let add=0;
-    for(const d of sn.docs){if(p.got.some(g=>g.id===d.id))continue;const x=d.data()||{};if(x.k!=='quiz'&&x.k!=='done')continue;
-      p.got.push({id:d.id,k:x.k,q:String(x.q||'').slice(0,60),h:String(x.h||'').slice(0,40),v:!!x.v,a:String(x.a||'').slice(0,300),t:+x.t||Date.now()});add++;if((+x.t||0)>(window.__cbBoot||0))pvNotify(p,x)}
-    if(add&&!S.readOnly){pvSave(pid);if(S.view==='priv'||S.view==='quiz')soon()}},()=>{});
+    const since=p.lastN||(Date.now()-3*864e5),fresh=[];let top=p.lastN||0;
+    for(const d of sn.docs){if(p.got.some(g=>g.id===d.id))continue;let x=d.data()||{};if(x.k!=='quiz'&&x.k!=='done')continue;
+      /* a lesson page sends its report as a quiz-shaped note "pg|missionId": file it under that mission */
+      if(x.k==='quiz'&&String(x.q||'').startsWith('pg|')){const mid=String(x.q).slice(3,43),g0=p.got.find(g=>g.k==='done'&&g.h===mid&&!g.a&&Math.abs(g.t-(+x.t||0))<5000);if(g0){g0.a=String(x.a||'').slice(0,1200);add++;continue}x={k:'done',h:mid,v:true,a:x.a,t:x.t}}
+      const g={id:d.id,k:x.k,q:String(x.q||'').slice(0,60),h:String(x.h||'').slice(0,40),v:!!x.v,a:String(x.a||'').slice(0,x.k==='done'?1200:300),t:+x.t||Date.now()};p.got.push(g);add++;
+      if(g.t>since&&((g.k==='done'&&g.v)||g.k==='quiz'))fresh.push(x);if(g.t>top)top=g.t}
+    if(fresh.length&&!S.readOnly){if(fresh.length===1||(+fresh[0].t||0)>(window.__cbBoot||0)&&fresh.length<3)fresh.forEach(x=>pvNotify(p,x));else{const m=`${first(p.name)} finished ${fresh.length} things while you were away`;toast('🔔 '+m);try{ding()}catch(e){}cbxPush('ClassBuzz · '+first(p.name),m,'pv-away-'+p.id)}}
+    if(top>(p.lastN||0)&&!S.readOnly){p.lastN=top;add++}
+    if(add&&!S.readOnly){pvSave(pid);if(S.view==='priv'||S.view==='quiz')soon();try{cbxBell()}catch(e){}}},()=>{});
   S.pvW[pid]={code:p.code,u}}
 function pvStats(p){const T=(p.tasks||[]).map(t=>pvTaskSt(p,t)[0]),Q=(p.qz||[]).filter(id=>S.quizzes[id]).map(id=>pvQuizRes(p,id)).filter(Boolean);
   return {todo:T.filter(x=>x==='W').length,miss:T.filter(x=>x==='M').length,on:T.filter(x=>x==='D').length,late:T.filter(x=>x==='L').length,tasks:T.length,qdone:Q.length,qall:(p.qz||[]).filter(id=>S.quizzes[id]).length,avg:Q.length?Math.round(Q.reduce((m,r)=>m+r.sc/Math.max(1,r.N)*100,0)/Q.length):null}}
@@ -3786,7 +3804,7 @@ function cbxPush(title,body,tag){try{if(!('Notification' in window)||Notificatio
   if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification(title,o)).catch(()=>{try{new Notification(title,o)}catch(e){}});else new Notification(title,o)}catch(e){}}
 function pvNotify(p,x){if(S.readOnly)return;const nm=first(p.name);let msg='';
   if(x.k==='quiz'){const q=S.quizzes[x.q];const sc=q?q.qs.reduce((m,y,k)=>m+(String(x.a||'')[k]===String(y.a)?1:0),0):null;msg=`${nm} finished the quiz “${q?q.title:'Quiz'}”${sc!=null?` · ${sc}/${q.qs.length}`:''}`}
-  else if(x.k==='done'&&x.v){const t=(p.tasks||[]).find(t=>t.id===x.h),m=(p.mis||[]).find(m=>m.id===x.h);msg=m?`${nm} finished the mission “${m.title}” ✅`:`${nm} finished his homework${t?`: “${t.title}”`:''}`}
+  else if(x.k==='done'&&x.v){const t=(p.tasks||[]).find(t=>t.id===x.h),m=(p.mis||[]).find(m=>m.id===x.h);msg=m?`${nm} finished the mission “${m.title}” ✅${pgRep(x.a)?` · ${pgRep(x.a).s}/${pgRep(x.a).n}`:''}`:`${nm} finished his homework${t?`: “${t.title}”`:''}`}
   if(!msg)return;toast('🔔 '+msg);try{ding()}catch(e){}cbxPush('ClassBuzz · '+nm,msg,'pv-'+x.k+'-'+(x.q||x.h))}
 function pvWaLink(p,extra){return `${MYPAGE}?c=${encodeURIComponent(p.code||'')}${extra||''}`}
 Object.assign(A,{pvTaskWa(v){const [pid,id]=pvSplit(v),p=S.priv[pid];if(!p)return;const t=(p.tasks||[]).find(x=>x.id===id);if(!t)return;
@@ -3949,17 +3967,38 @@ function cbBackPaint(){const l=document.querySelector('header.top .logo');if(!l)
 render=(f=>function(){const r=f.apply(this,arguments);try{cbBackPaint()}catch(e){}return r})(render);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.matches('header.top .logo'))cbBack()});
 
+
+/* ---------- private students: page reports, a "new work" bell, and seen marks ---------- */
+function pgRep(a){if(!a||a[0]!=='{')return null;try{const o=JSON.parse(a);return typeof o.s==='number'&&o.n?o:null}catch(e){return null}}
+function misRep(p,id){const L=(p.got||[]).filter(g=>g.k==='done'&&g.h===id&&g.v&&pgRep(g.a)).sort((a,b)=>a.t-b.t);return L.length?Object.assign({t:L[L.length-1].t},pgRep(L[L.length-1].a)):null}
+function pvNewOf(p){const s=p.seenT||(Date.now()-7*864e5);return (p.got||[]).filter(g=>g.t>s&&((g.k==='done'&&g.v)||g.k==='quiz'))}
+function cbxBell(){let b=document.getElementById('cbxbell');if(S.readOnly||!S.priv){if(b)b.remove();return}
+  const L=pvList().map(p=>[p,pvNewOf(p).length]).filter(x=>x[1]&&!(S.view==='priv'&&S.pv===x[0].id));
+  if(!L.length){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.id='cbxbell';document.body.appendChild(b)}
+  const [p,n]=L[0];b.innerHTML=`🔔 <b>${esc(first(p.name))}</b> finished ${n} new ${n>1?'things':'thing'}${L.length>1?` · +${L.length-1}`:''}<span>View</span>`;
+  b.onclick=()=>{S.view='priv';S.pv=p.id;S.pvTab='mis';render();scrollTo(0,0)}}
+render=(f=>function(){const r=f.apply(this,arguments);try{if(S.view==='priv'&&S.pv&&S.priv&&S.priv[S.pv]&&!S.readOnly){const p=S.priv[S.pv];if(pvNewOf(p).length){p.seenT=Date.now();pvSave(p.id)}}cbxBell()}catch(e){}return r})(render);
+A.pvPgRep=function(v){const [pid,mid]=pvSplit(v),p=S.priv[pid];if(!p)return;const m=misOf(p).find(x=>x.id===mid),r=misRep(p,mid);if(!r)return;
+  const pc=Math.round(r.s/Math.max(1,r.n)*100),bar=(k,a,b)=>`<div class="pgr"><span>${esc(k)}</span><i><b style="width:${Math.round(a/Math.max(1,b)*100)}%"></b></i><em>${a}/${b}</em></div>`;
+  const d=document.createElement('div');d.className='pgmod';d.innerHTML=`<div class="pgbox" role="dialog" aria-label="Report"><button class="pgx" aria-label="Close">✕</button>
+   <small>${esc(first(p.name))} · ${esc(r.u||'')} · ${new Date(r.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><h3>${esc(m?pv2t(m):'Lesson')}</h3>
+   <div class="pgbig ${pc>=80?'g':pc>=50?'a':'r'}">${r.s}/${r.n}<span>${pc}%</span></div>
+   <h4>Quiz score by skill</h4>${Object.entries(r.k||{}).map(([k,v])=>bar(k,v[0],v[1])).join('')}
+   <h4>Sections he worked through</h4>${Object.entries(r.p||{}).map(([k,v])=>bar(k,v,100).replace(`${v}/100`,v+'%')).join('')}
+   ${(r.w||[]).length?`<h4>Questions he got wrong</h4><ul>${r.w.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:'<p><b>No wrong answers 🎉</b></p>'}</div>`;
+  d.onclick=e=>{if(e.target===d||e.target.closest('.pgx'))d.remove()};document.body.appendChild(d)};
 /* ===== Private student page v2: one clean coach screen (tabs, live / finished / locked missions, one-tap switches) ===== */
 S.pvTab=S.pvTab||'mis';
 misQSync=function(p,m){if(!m.qid)return;const has=(p.qz||[]).includes(m.qid);if(m.open&&!has)p.qz=[...(p.qz||[]),m.qid];if(!m.open&&has)p.qz=(p.qz||[]).filter(x=>x!==m.qid)};
 const pv2d=t=>t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
 const pv2t=m=>String(m.title||'').replace(/^\p{Extended_Pictographic}️?\s*/u,'')||'Mission';
-function pv2Row(p,m,i){const d=m.qid?misQDone(p,m.qid):misDone(p,m.id),r=m.qid&&d?pvQuizRes(p,m.qid):null,pc=r?Math.round(r.sc/Math.max(1,r.N)*100):null,V=esc(p.id)+'|'+esc(m.id);
+function pv2Row(p,m,i){const d=m.qid?misQDone(p,m.qid):misDone(p,m.id),r=m.qid&&d?pvQuizRes(p,m.qid):null,pc=r?Math.round(r.sc/Math.max(1,r.N)*100):null,V=esc(p.id)+'|'+esc(m.id);const rp=!m.qid?misRep(p,m.id):null,rpc=rp?Math.round(rp.s/Math.max(1,rp.n)*100):0;
   return `<div class="pv2m ${m.open?'on':'off'} ${d?'dn':''}" style="--mc:${MCOL[i%MCOL.length]}">
    <div class="pv2ic">${d?'✅':m.open?misEmo(m):'🔒'}</div>
-   <div class="pv2tx"><b>${esc(pv2t(m))}</b><small>${m.qid?'⚡ Quiz':'📘 Lesson'} · ${d?(r?`<span class="pv2sc ${pc>=80?'g':pc>=50?'a':'r'}">${r.sc}/${r.N} · ${pc}%</span>`:'<span class="pv2sc g">Finished</span>'):m.open?(m.openedAt?'Sent '+pv2d(m.openedAt):'Open on his page'):'Hidden from him'}</small></div>
+   <div class="pv2tx"><b>${esc(pv2t(m))}</b><small>${m.qid?'⚡ Quiz':'📘 Lesson'} · ${d?(r?`<span class="pv2sc ${pc>=80?'g':pc>=50?'a':'r'}">${r.sc}/${r.N} · ${pc}%</span>`:(rp?`<span class="pv2sc ${rpc>=80?'g':rpc>=50?'a':'r'}">${rp.s}/${rp.n} · ${rpc}%</span>`:'<span class="pv2sc g">Finished</span>')):m.open?(m.openedAt?'Sent '+pv2d(m.openedAt):'Open on his page'):'Hidden from him'}</small></div>
    <button class="pv2sw ed ${m.open?'on':''}" role="switch" aria-checked="${m.open}" data-act="pvMisTog" data-v="${V}" aria-label="${m.open?'Lock':'Open'} ${esc(pv2t(m))}"><i></i></button>
-   <div class="pv2ac">${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">${ic('play',15)}<span>Preview</span></a>`:''}${m.qid?(r?`<button data-act="pvRev" data-v="${esc(p.id)}|${esc(m.qid)}">${ic('chart',15)}<span>His answers</span></button>`:`<button data-act="pvQzLink" data-v="${esc(p.id)}|${esc(m.qid)}">${ic('link',15)}<span>Copy link</span></button>`):''}<button class="ed dl" data-act="pvMisDel" data-v="${V}">${ic('trash',15)}<span>Delete</span></button></div></div>`}
+   <div class="pv2ac">${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">${ic('play',15)}<span>Preview</span></a>`:''}${rp?`<button data-act="pvPgRep" data-v="${V}">${ic('chart',15)}<span>His report</span></button>`:''}${m.qid?(r?`<button data-act="pvRev" data-v="${esc(p.id)}|${esc(m.qid)}">${ic('chart',15)}<span>His answers</span></button>`:`<button data-act="pvQzLink" data-v="${esc(p.id)}|${esc(m.qid)}">${ic('link',15)}<span>Copy link</span></button>`):''}<button class="ed dl" data-act="pvMisDel" data-v="${V}">${ic('trash',15)}<span>Delete</span></button></div></div>`}
 function pv2Missions(p){misMigrate(p);misQMigrate(p);if(!S.pvmSynced[p.code]&&misOf(p).length){S.pvmSynced[p.code]=1;pvmPub(p)}
   const M=misOf(p),idx=new Map(M.map((m,i)=>[m.id,i])),isD=m=>m.qid?misQDone(p,m.qid):misDone(p,m.id);
   const live=M.filter(m=>m.open&&!isD(m)),fin=M.filter(isD),lock=M.filter(m=>!m.open&&!isD(m));

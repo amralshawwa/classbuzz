@@ -35,11 +35,12 @@ function prog(sec){if(sec==='vocab'){var W=allWords();return W.length?Math.round
 function total(){var s=0;ORDER.forEach(function(k){s+=prog(k)});return Math.round(s/ORDER.length)}
 function mark(id){if(ST.ans[id])return;ST.ans[id]=1;save();var sec=id.split(':')[0];if(sec==='reading'&&prog('reading')>=100)award('reading');if(sec==='grammar'&&prog('grammar')>=100)award('grammar');refreshNav()}
 /* ---------- shell ---------- */
+window.cbBack=function(e){try{if(document.referrer&&/\/my\.html/.test(document.referrer)&&history.length>1){e.preventDefault();history.back()}}catch(x){}};
 function shell(){var me=location.pathname.split('/').pop()||'index.html';
-  var side='<aside class="side"><a class="brand" href="index.html"><i>🐝</i><span>ClassBuzz<small>Grade 4 · Adnan</small></span></a>'+
+  var side='<aside class="side"><a class="back" href="../my.html" onclick="cbBack(event)">← Back to my ClassBuzz page</a><a class="brand" href="index.html"><i>🐝</i><span>ClassBuzz<small>Grade 4 · Adnan</small></span></a>'+
   '<div class="nav-h">Units</div><nav class="navl">'+PAGES.map(function(p){return '<a href="'+p[0]+'" class="'+(p[0]===me?'on':'')+'"><em>'+p[2]+'</em>'+p[1]+'</a>'}).join('')+'</nav>'+
   '<div class="nav-h">'+esc(D.unit)+' sections</div><nav class="navl" id="secnav"></nav><div class="foot">ClassBuzz · Webmaster Amr Elshawa</div></aside>';
-  var top='<div class="topbar"><a class="brand" href="index.html"><i>🐝</i></a>'+PAGES.map(function(p){return '<a class="u '+(p[0]===me?'on':'')+'" href="'+p[0]+'">'+p[2]+' '+p[1]+'</a>'}).join('')+'</div>';
+  var top='<div class="topbar"><a class="back" href="../my.html" onclick="cbBack(event)" aria-label="Back to my ClassBuzz page">← Back</a>'+PAGES.map(function(p){return '<a class="u '+(p[0]===me?'on':'')+'" href="'+p[0]+'">'+p[2]+' '+p[1]+'</a>'}).join('')+'</div>';
   document.body.insertAdjacentHTML('afterbegin',top);
   app.outerHTML='<div class="shell">'+side+'<main id="main"></main></div><nav class="bnav" id="bnav"></nav>';app=document.getElementById('main');refreshNav()}
 function refreshNav(){var L=['home'].concat(ORDER);var s=document.getElementById('secnav'),b=document.getElementById('bnav');

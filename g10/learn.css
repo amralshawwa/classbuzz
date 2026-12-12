@@ -196,7 +196,9 @@ textarea:focus,input[type=text]:focus{border-color:var(--violet);outline:none}
 .bub{position:absolute;z-index:6;width:min(300px,calc(100% - 24px));padding:10px 12px;border-radius:14px;background:#fff;border:2px solid var(--violet2);box-shadow:0 12px 28px rgba(20,26,58,.15);font:500 15px/1.45 Inter;font-style:normal;vertical-align:top;animation:in .25s var(--ease)}
 @media(max-width:900px){
  .shell{grid-template-columns:1fr}.side{display:none}
- .topbar{display:flex;position:sticky;top:0;z-index:20;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);color:#fff;overflow-x:auto}
+ .topbar{display:flex;position:sticky;top:0;z-index:20;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));background:var(--navy);color:#fff;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .topbar::-webkit-scrollbar{display:none}
+ .topbar a.u{min-height:40px;display:inline-flex;align-items:center}
  .topbar .brand{font-size:16px;flex:none}.topbar .brand i{width:34px;height:34px;font-size:19px}
  .topbar a.u{flex:none;padding:7px 12px;border-radius:99px;font:700 13px Inter;text-decoration:none;background:rgba(255,255,255,.1)}
  .topbar a.u.on{background:var(--violet)}
@@ -210,3 +212,6 @@ textarea:focus,input[type=text]:focus{border-color:var(--violet);outline:none}
 }
 @media(max-width:560px){.game{grid-template-columns:1fr 1fr}.tile{font-size:13px;min-height:56px;padding:10px}.para{padding:16px 16px 16px 56px}.sk{grid-template-columns:minmax(0,1fr) 44px}.sk .bar{grid-column:1/-1;grid-row:2}.mist{grid-template-columns:1fr}.tf{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sent{margin:6px auto 0;max-width:460px;padding:10px 14px;border-radius:14px;background:var(--soft);font-weight:700;cursor:default}.sent.ok{background:#e9fbef;color:#0f6b34}.sent.no{background:#fff0f2;color:#a1173f;cursor:pointer}
+.back{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:7px 14px;border-radius:99px;background:var(--yellow);color:#2b1d00;font:800 13px Inter;text-decoration:none;box-shadow:0 6px 14px -6px rgba(255,200,61,.7)}
+.side .back{align-self:flex-start;font-size:14px}
