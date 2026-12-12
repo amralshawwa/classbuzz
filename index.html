@@ -83,6 +83,30 @@ main{max-width:1320px;margin:0 auto;padding:18px max(3vw,14px) 90px}
 .ptable tbody tr[data-act]{cursor:pointer}.ptable tbody tr[data-act]:hover{background:var(--soft)}
 .ptable td{text-align:start;vertical-align:top}.ptable th{text-align:start}
 .pcur{background:color-mix(in srgb,var(--pos) 10%,transparent)}.pbreak td{color:var(--mute)}.pbreak{background:var(--soft)}.pexam{background:var(--negbg)}
+.ypnow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px}
+.ypnl{flex:1 1 220px;display:grid;gap:2px}.ypnl small{color:var(--mute);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}.ypnl b{font-size:19px}.ypnl span{color:var(--mute);font-size:14.5px}
+.ypbar{flex:1 1 100%;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.ypbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand,#0f7a80),#1fb3a5)}
+.ypbt{flex:1 1 100%;margin-top:-6px;color:var(--mute);font-size:12.5px;font-weight:700}
+.ypf{display:flex;gap:6px;margin:16px 0 4px;padding:4px;background:var(--soft);border-radius:14px;overflow-x:auto;scrollbar-width:none}
+.ypf button{flex:1 0 auto;min-height:40px;padding:0 14px;border:0;border-radius:11px;background:none;font-weight:800;font-size:14px;font-family:inherit;color:var(--mute);cursor:pointer;white-space:nowrap}
+.ypf button.on{background:var(--card,#fff);color:var(--ink,#18213d);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.yph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 10px;flex-wrap:wrap}.yph h3{margin:0;font-size:20px}.yph small{color:var(--mute);font-weight:700;font-size:13px}
+.ypl{display:grid;gap:10px}
+.ypw{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;width:100%;text-align:start;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+button.ypw:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(20,30,60,.08);border-color:color-mix(in srgb,var(--brand,#0f7a80) 40%,var(--line))}
+.ypw.past{opacity:.62}.ypw.past:hover{opacity:1}
+.ypw.cur{border:2px solid var(--pos);box-shadow:0 8px 24px color-mix(in srgb,var(--pos) 18%,transparent);opacity:1}
+.ypd{display:grid;justify-items:center;align-content:center;min-height:62px;border-radius:12px;background:var(--soft);line-height:1.05;padding:6px 2px}
+.ypd b{font-size:22px;font-weight:900}.ypd span{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--mute);letter-spacing:.04em}.ypd i{font-style:normal;font-size:11px;color:var(--mute);margin-top:3px;font-weight:700}
+.ypw.cur .ypd{background:var(--posbg);color:var(--pos)}
+.ypm{min-width:0;display:grid;gap:4px}.ypm h4{margin:0;font-size:16px;line-height:1.35;overflow-wrap:anywhere}.ypm small{color:var(--mute);font-size:13px}
+.ypk{font-size:12.5px;font-weight:800;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ypk em{font-style:normal}
+.ypt{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.ypn{font-size:12px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:99px;padding:2px 9px}
+.ypgo{font-size:26px;color:var(--mute);line-height:1}
+.ypb{cursor:default;background:var(--soft);border-style:dashed;grid-template-columns:62px 1fr}.ypb .ypd{background:var(--card,#fff)}
+.ypx{cursor:default;background:var(--negbg);border-color:color-mix(in srgb,var(--neg) 30%,transparent);grid-template-columns:62px 1fr}
+@media (max-width:520px){.ypw{grid-template-columns:54px 1fr auto;gap:10px;padding:10px 12px}.ypb,.ypx{grid-template-columns:54px 1fr}.ypd{min-height:56px}.ypd b{font-size:19px}.ypm h4{font-size:15px}}
+
 .wtabs{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:6px;scrollbar-width:thin}
 .wsep{flex:none;align-self:center;font-size:12px;font-weight:800;background:rgba(0,0,0,.18);border-radius:99px;padding:3px 10px;white-space:nowrap}
 .wtab{flex:none;min-width:98px;border-radius:14px;background:rgba(255,255,255,.15);color:#fff;padding:7px 12px;text-align:start;line-height:1.15;display:grid;gap:2px;border:2px solid transparent}
@@ -1817,15 +1841,27 @@ function planView(){
   rows.push({ws:'2027-01-03',kind:'x',t:1,w:18,label:'Semester 1 Exams'},{ws:'2027-06-27',kind:'x',t:2,w:19,label:'Semester 2 Exams'});
   OFF.forEach(([a,b,l])=>{if(l.includes('Exams'))return;const days=(parse(b)-parse(a))/864e5+1;if(days>=5)rows.push({ws:weekStart(a),kind:'b',label:l,to:b})});
   rows.sort((x,y)=>x.ws<y.ws?-1:x.ws>y.ws?1:0);
-  const tr=rows.map(r=>{
-    const end=r.kind==='b'?r.to:addDays(r.ws,4),dates=`${fmt(r.ws)} – ${fmt(end)}`;
-    if(r.kind==='b')return `<tr class="pbreak"><td>${dates}</td><td colspan="3"><span class="pill p-n">Holiday</span> ${esc(r.label)}</td></tr>`;
-    if(r.kind==='x')return `<tr class="pexam"><td>${dates}</td><td>Term ${r.t} · Week ${r.w}</td><td><span class="pill p-r">Final exam</span></td><td>${esc(r.label)}: no lessons recorded</td></tr>`;
+  /* holidays belong to the term of the school week before them */
+  let lastT=1;rows.forEach(r=>{if(r.kind==='b')r.t=lastT;else lastT=r.t});
+  const terms=[...new Set(rows.map(r=>r.t))],ft=S.ypT&&terms.includes(S.ypT)?S.ypT:'all';
+  const curR=rows.find(r=>r.kind!=='b'&&r.ws===cur),curP=curR&&curR.kind==='w'?planFor(S.cid,cur):null;
+  const total=rows.filter(r=>r.kind==='w').length,past=rows.filter(r=>r.kind==='w'&&r.ws<cur).length,pct=Math.round(past/Math.max(1,total)*100);
+  const D=(ws,end)=>{const a=new Date(parse(ws)),z=new Date(parse(end)),m=d=>d.toLocaleDateString(S.settings.lang==='ar'?'ar':'en-GB',{month:'short'});
+    return `<div class="ypd"><b>${a.getDate()}</b><span>${m(a)}</span>${a.getMonth()===z.getMonth()&&a.getDate()===z.getDate()?'':`<i>– ${z.getDate()} ${a.getMonth()===z.getMonth()?'':m(z)}</i>`}</div>`};
+  const card=r=>{const end=r.kind==='b'?r.to:addDays(r.ws,4),isCur=r.ws===cur&&r.kind!=='b',isPast=r.kind!=='b'?addDays(r.ws,4)<today():r.to<today();
+    if(r.kind==='b')return `<div class="ypw ypb${isPast?' past':''}">${D(r.ws,end)}<div class="ypm"><span class="ypk">🏖 Holiday</span><h4>${esc(r.label)}</h4><small>${fmt(r.ws)} – ${fmt(end)}</small></div></div>`;
+    if(r.kind==='x')return `<div class="ypw ypx${isCur?' cur':''}${isPast?' past':''}"${isCur?' id="yp-cur"':''}>${D(r.ws,end)}<div class="ypm"><span class="ypk">Term ${r.t} · Week ${r.w}</span><h4>📝 ${esc(r.label)}</h4><small>Final exams · no lessons recorded</small></div></div>`;
     const p=planFor(S.cid,r.ws),part=weekDays(r.ws).filter(d=>!isSchool(d)).map(offInfo).filter(x=>x&&x!=='Weekend');
     const extra=[r.note,...new Set(part.map(x=>'No school: '+x))].filter(Boolean);
-    return `<tr class="${r.ws===cur?'pcur':''}" data-act="goWeek" data-v="${r.ws}" tabindex="0"><td>${dates}${r.ws===cur?' <span class="pill p-g">This week</span>':''}</td><td>Term ${r.t} · Week ${r.w}${p?`<small>Curriculum week ${p.n}</small>`:''}</td><td>${p?`<span class="pill p-${TYPEC[p.type]||'n'}">${esc(p.type)}</span>`:''}</td><td>${p?esc(unitShort(p.text)):''}${extra.length?`<small>${extra.map(esc).join(' · ')}</small>`:''}</td></tr>`}).join('');
+    return `<button class="ypw${isCur?' cur':''}${isPast?' past':''}"${isCur?' id="yp-cur"':''} data-act="goWeek" data-v="${r.ws}">${D(r.ws,end)}<div class="ypm"><span class="ypk">Term ${r.t} · Week ${r.w}${p?` · Curriculum week ${p.n}`:''}${isCur?' <em class="pill p-g">This week</em>':''}</span>
+      <h4>${p?esc(unitShort(p.text)):'<span class="mute">No curriculum entry</span>'}</h4>${p||extra.length?`<div class="ypt">${p?`<span class="pill p-${TYPEC[p.type]||'n'}">${esc(p.type)}</span>`:''}${extra.map(x=>`<span class="ypn">${esc(x)}</span>`).join('')}</div>`:''}</div><span class="ypgo" aria-hidden="true">›</span></button>`};
+  const list=terms.filter(t=>ft==='all'||t===ft).map(t=>{const R=rows.filter(r=>r.t===t),n=R.filter(r=>r.kind==='w').length;
+    return `<div class="yph"><h3>Term ${t}</h3><small>${n} school weeks · ${fmt(R[0].ws)} – ${fmt(R[R.length-1].kind==='b'?R[R.length-1].to:addDays(R[R.length-1].ws,4))}</small></div><div class="ypl">${R.map(card).join('')}</div>`}).join('');
   return `<section class="banner"><div><p>${esc(c.name)} · ${esc(S.settings.subject)} · ${esc(S.settings.year)}</p><h1>Year plan</h1><p style="margin-top:10px">Weeks from the school calendar, matched with the Regal ELA curriculum map${has?'':` <span class="wchip">No curriculum map for this grade</span>`}.</p></div></section>
-  <div class="panel" style="padding:8px"><div class="scroll"><table class="ptable"><thead><tr><th>Dates</th><th>School week</th><th>Type</th><th>Unit and text</th></tr></thead><tbody>${tr}</tbody></table></div></div>
+  <div class="panel ypnow">${curR?`<div class="ypnl"><small>This week</small><b>Term ${curR.t} · Week ${curR.w}</b><span>${curP?esc(unitShort(curP.text)):curR.kind==='x'?esc(curR.label):'—'}</span></div><button class="btn pri" data-act="ypNow">Go to this week ↓</button>`:`<div class="ypnl"><small>This week</small><b>No school this week</b><span>Holiday or weekend</span></div>`}
+    <div class="ypbar" title="${past} of ${total} school weeks done"><i style="width:${pct}%"></i></div><small class="ypbt">${past} of ${total} school weeks done · ${pct}%</small></div>
+  <div class="ypf" role="tablist">${['all',...terms].map(t=>`<button role="tab" aria-selected="${ft===t}" class="${ft===t?'on':''}" data-act="ypT" data-v="${t}">${t==='all'?'Whole year':'Term '+t}</button>`).join('')}</div>
+  ${list}
   <p class="foot">Tap a week to open it in the Classroom. Term 2 has one more school week than the curriculum map, so its last week continues the Semester 2 review.</p>`;
 }
 function wpopView(){
@@ -2224,6 +2260,7 @@ const A={
   view(v){if(v===S.view)return;vt(()=>{S.view=v;LS.set('ch.view',v);S.modal=null;S.selMode=false;S.wpop=null;const hs=HASH[v];if(hs&&location.hash!=='#'+hs)history.pushState(null,'','#'+hs);if(v==='roster'&&S.owner&&!S.teachers)loadTeachers();render()})},
   date(v){S.date=v;render()},
   wk(v){let d=addDays(S.date,+v);for(let i=0;i<60&&!hasSchool(d)&&d>=CAL_START&&d<=CAL_END;i++)d=addDays(d,+v);if(!isSchool(d)){const f=weekDays(d).find(isSchool);if(f)d=f}S.date=d;render()},
+  ypT(v){S.ypT=v==='all'?'all':+v;render()},ypNow(){if(S.ypT&&S.ypT!=='all'){S.ypT='all';render()}setTimeout(()=>{const el=document.getElementById('yp-cur');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},60)},
   goWeek(v){const f=weekDays(v).find(isSchool);S.date=f||v;S.view='class';LS.set('ch.view','class');render();scrollTo(0,0)},
   goWk(v){if(S.view==='class'){S.wpop=S.wpop===v?null:v;render();return}const f=weekDays(v).find(isSchool);S.date=f||v;render()},
   wpop(v){S.wpop=S.wpop===v?null:v;render()},
@@ -3645,6 +3682,9 @@ qPub=(f=>function(id){const q=S.quizzes&&S.quizzes[id];if(!q||String(id).startsW
   return Promise.resolve(p).then(()=>S.raw.doc('pub/'+S.uid+'_'+id).set({owner:S.uid,id,title:String(q.title||'Quiz'),grade:String(q.grade||''),cl:qClsOf(q).map(c=>S.classes[c].name),tries:qTries(q),lt:!!q.lt,
     ...(q.nafs?{nafs:true,sk:String(q.sk||''),skl:String((NAFS_SK.find(s=>s[0]===q.sk)||[,''])[1]),tm:+q.tm||0,learn:String(q.learn||''),ex:String(q.ex||'')}:{}),
     qs:(q.qs||[]).map(x=>Object.assign({q:x.q,o:x.o,a:x.a,e:x.e||'',t:+x.t||20},x.ty==='match'?{ty:'match',pr:(x.pr||[]).map(z=>({w:String(z.w),m:String(z.m)}))}:{})),t:Date.now()}).catch(()=>{}))})(qPub);
+/* the student quiz page shows the teacher's name and school on the finish screen */
+qPub=(f=>function(id){return Promise.resolve(f(id)).then(()=>{const q=S.quizzes&&S.quizzes[id],st=S.settings||{};if(!q||!S.raw||!S.uid||S.readOnly||String(id).startsWith('~'))return;
+  const tn=String(st.teacher||'').trim(),sch=String(st.school||'').trim();if(!tn&&!sch)return;return S.raw.doc('pub/'+S.uid+'_'+id).update({tn:tn.slice(0,60),sch:sch.slice(0,80)}).catch(()=>{})})})(qPub);
 /* premium loader between sections */
 function cbLoader(ms){if(reduced())return;let el=document.getElementById('cbLoad');
   if(!el){el=document.createElement('div');el.id='cbLoad';el.setAttribute('aria-hidden','true');el.innerHTML=`<div class="cbl-in"><div class="cbl-ic"><span class="cbl-halo"></span><span class="cbl-disc">${BEE.replace('width="96" height="96"','width="74" height="74"')}</span></div><b>ClassBuzz</b><span class="cbl-bar"><i></i></span></div>`;document.body.appendChild(el)}

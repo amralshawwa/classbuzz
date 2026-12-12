@@ -317,6 +317,15 @@ body.nafs .foot2{color:#5b6478}body.nafs .foot2 b{color:#1e2a4a}
 .ans .a .lt{background:rgba(255,255,255,.25)!important;color:#fff!important;font-size:22px}
 .ans .a.dim{opacity:.35}
 body.cb-ar,body.cb-ar button,body.cb-ar input{font-family:Cairo,Nunito,system-ui,sans-serif}
+
+.fin{padding-top:26px}.fin .stack{margin-top:14px}.fin-h{margin:6px 0 12px;font-size:clamp(30px,8vw,40px);letter-spacing:-.5px}.fin-h.wait{color:var(--mute,#5b6478)}
+.fin-score{display:inline-grid;justify-items:center;gap:0;margin:0 auto 10px;padding:12px 30px;border-radius:20px;background:#e3f6ec;color:#16794a}.fin-score.low{background:#fff1dc;color:#9a5b00}
+.fin-score .big{margin:0;line-height:1}.fin-score>small{font-weight:800;font-size:14px;opacity:.85}
+.fin-msg{margin:12px auto 0;max-width:420px;font-size:17px;line-height:1.5}
+.fin-retry{margin:14px auto 0;max-width:420px;padding:10px 14px;border-radius:14px;background:#eef2f8;font-size:15.5px}
+.tcard{display:flex;align-items:center;gap:12px;text-align:start;margin:18px auto 0;max-width:420px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #e3e7ef;border-inline-start:5px solid #ffc23c;box-shadow:0 6px 18px rgba(20,30,60,.08)}
+.tav{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#1d9aa0,#0b5c62);color:#fff;font-weight:900;font-size:19px}
+.tcard b{display:block;font-size:16px}.tcard small{display:block;color:#5b6478;font-size:13px;font-weight:700}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -386,7 +395,7 @@ async function load(){
   V={scr:'load'};draw();
   try{const s=await fs.doc('pub/'+key()).get();
     if(!s.exists){V={scr:'gone'};return draw()}
-    const d=s.data()||{};Q={title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),lt:!!d.lt,ex:(d.ex&&typeof d.ex==='object')?d.ex:{},qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||''),t:+x.t||20,ty:String(x.ty||''),pr:(x.pr||[]).map(p=>({w:String(p.w),m:String(p.m)})).slice(0,8)}))};
+    const d=s.data()||{};Q={tn:String(d.tn||'').slice(0,60),sch:String(d.sch||'').slice(0,80),title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),lt:!!d.lt,ex:(d.ex&&typeof d.ex==='object')?d.ex:{},qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||''),t:+x.t||20,ty:String(x.ty||''),pr:(x.pr||[]).map(p=>({w:String(p.w),m:String(p.m)})).slice(0,8)}))};
   }catch(e){V={scr:'neterr'};return draw()}
   const done=LS.get(LK()+'-done');
   if(done&&done.ans&&done.ans.length===Q.qs.length){V={scr:'done',...done,sent:LS.get(LK()+'-sent')?'ok':null};draw();return sendDb()}
@@ -433,11 +442,18 @@ function result(){const sc=Q.qs.reduce((m,x,i)=>m+(V.ans[i]===x.a?1:0),0);
   const pay=b64(JSON.stringify({v:1,q:QID,n:V.name,c:V.cls||'',a,t:V.t}));
   const msg=`ClassBuzz quiz ✅\nName: ${V.name}\nClass: ${V.cls||'-'}\nQuiz: ${Q.title}\nScore: ${sc}/${Q.qs.length}\nCB1~${pay}~${hash(pay+'|cbz')}`;
   return {sc,N:Q.qs.length,a,msg}}
-function done(){const r=result(),p=Math.round(r.sc/r.N*100),ok=V.sent==='ok';
-  const st=ok?`<div class="sent ok">✔ Sent to your teacher</div>`:V.sent==='err'?`<div class="sent err">Could not send your answers. <button class="btn sm lite" data-a="resend">Try again</button></div>`:`<div class="sent">Sending to your teacher…</div>`;
-  return brand+`<div class="card center"><div class="medal">${MEDAL}</div><h2>${esc(V.name.split(/\s+/)[0])}, you finished!</h2>${Q.nafs?`<p class="note" style="margin:4px 0 0">NAFS skill: <b>${esc(Q.skl||'Reading')}</b></p>`:''}<div class="big"><span data-count="${r.sc}">0</span><small> / ${r.N}</small></div><span class="rank">${p>=90?'Excellent! 🌟':p>=70?'Great job! 👏':p>=50?'Good try! 👍':'Keep practising! 💪'} · ${p}%</span>
-  <div class="stack">${st}${MAXT()>1&&TRY()<MAXT()&&ok?`<button class="btn lite" data-a="again">↻ Try again (${MAXT()-TRY()} ${MAXT()-TRY()===1?'try':'tries'} left · best mark counts)</button>`:''}${V.sent==='err'?`<button class="btn lite" data-a="copyres">Copy my result to send to my teacher</button>`:''}</div>
-  <p class="note" style="margin:14px 0 0">${ok?'Your teacher can see your mark now. You do not need to send anything else.':V.sent==='err'?'If it still does not send, copy your result and send it to your teacher on WhatsApp.':'Please wait a moment.'}</p></div>`+wrap()}
+function done(){const r=result(),p=Math.round(r.sc/r.N*100),ok=V.sent==='ok',first=esc(String(V.name).split(/\s+/)[0]||''),left=Math.max(0,MAXT()-TRY());
+  const head=ok?'Submitted!':V.sent==='err'?'Not sent yet':'Sending…';
+  const msg=ok?`${p>=50?'Well done':'Thank you'}, ${first}. Your teacher can see your result. You can close this page.`:V.sent==='err'?'Your answers did not reach your teacher. Check your internet and press Try again. If it still does not send, copy your result and send it to your teacher on WhatsApp.':'Please wait a moment while your answers are sent to your teacher.';
+  const err=V.sent==='err'?`<div class="sent err">Could not send your answers. <button class="btn sm lite" data-a="resend">Try again</button></div>`:'';
+  const tn=Q.tn?String(Q.tn):'',ini=esc((tn.replace(/^(mr|mrs|ms|miss|dr)\.?\s+/i,'')[0]||'T').toUpperCase());
+  return brand+`<div class="card center fin"><div class="medal">${MEDAL}</div><h1 class="fin-h${ok?'':' wait'}">${head}</h1>${Q.nafs?`<p class="note" style="margin:0 0 6px">NAFS skill: <b>${esc(Q.skl||'Reading')}</b></p>`:''}
+  <div class="fin-score ${p>=50?'good':'low'}"><div class="big"><span data-count="${r.sc}">0</span><small> / ${r.N}</small></div><small>Your result · ${p}%</small></div>
+  <span class="rank">${p>=90?'Excellent! 🌟':p>=70?'Great job! 👏':p>=50?'Good try! 👍':'Keep practising! 💪'}</span>
+  <p class="fin-msg">${msg}</p>${err}
+  <div class="stack">${left>0&&ok?`<button class="btn lite" data-a="again">↻ Try again (${left} ${left===1?'try':'tries'} left · best mark counts)</button>`:''}${V.sent==='err'?`<button class="btn lite" data-a="copyres">Copy my result to send to my teacher</button>`:''}</div>
+  ${ok&&left<=0?`<p class="fin-retry">Want a second chance? <b>Ask your teacher for a retry.</b></p>`:''}
+  ${tn?`<div class="tcard"><span class="tav">${ini}</span><span><b>${esc(tn)}</b><small>Your teacher${Q.sch?' · '+esc(Q.sch):''}</small></span></div>`:''}</div>`+wrap()}
 /* wrap-up: every question with the student's answer, the right answer and why */
 function wrap(){const L=Q.qs.map((x,i)=>{const a=V.ans[i],sk=a==null||a<0,ok=!sk&&a===x.a;return{x,i,a,sk,ok}}),nR=L.filter(l=>l.ok).length,nS=L.filter(l=>l.sk).length,nW=L.length-nR-nS,f=V.flt||(nW+nS?'wrong':'all');
   const vis=L.filter(l=>f==='all'||(f==='wrong'?!l.ok:l.ok));
