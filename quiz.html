@@ -326,6 +326,17 @@ body.cb-ar,body.cb-ar button,body.cb-ar input{font-family:Cairo,Nunito,system-ui
 .tcard{display:flex;align-items:center;gap:12px;text-align:start;margin:18px auto 0;max-width:420px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #e3e7ef;border-inline-start:5px solid #ffc23c;box-shadow:0 6px 18px rgba(20,30,60,.08)}
 .tav{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#1d9aa0,#0b5c62);color:#fff;font-weight:900;font-size:19px}
 .tcard b{display:block;font-size:16px}.tcard small{display:block;color:#5b6478;font-size:13px;font-weight:700}
+
+.psb{display:grid;gap:12px;text-align:start;margin:0 0 16px;max-height:none}
+.psp{display:flex;gap:12px;margin:0;font-size:17px;line-height:1.65;font-weight:600}.psp span{flex:1}
+.psn{flex:none;display:grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:#fff3cf;color:#7a4b00;font-weight:900;font-size:15px}.psn.i{font-size:10px;text-transform:uppercase}
+.psh{margin:8px 0 -4px;color:#0f7a80;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.psc{text-align:start}
+.psgb{font-size:20px}
+.pss{position:fixed;inset:0;z-index:999;background:rgba(8,12,30,.55);display:flex;align-items:flex-end;justify-content:center}
+.pssi{background:#fff;color:#18213d;width:min(760px,100%);max-height:84vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 26px;animation:pssin .28s ease both}
+.pssi h3{margin:4px 0 14px;font-size:20px;padding-inline-end:90px}.pssx{float:right}
+@keyframes pssin{from{transform:translateY(40px);opacity:0}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -395,7 +406,7 @@ async function load(){
   V={scr:'load'};draw();
   try{const s=await fs.doc('pub/'+key()).get();
     if(!s.exists){V={scr:'gone'};return draw()}
-    const d=s.data()||{};Q={tn:String(d.tn||'').slice(0,60),sch:String(d.sch||'').slice(0,80),title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),lt:!!d.lt,ex:(d.ex&&typeof d.ex==='object')?d.ex:{},qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||''),t:+x.t||20,ty:String(x.ty||''),pr:(x.pr||[]).map(p=>({w:String(p.w),m:String(p.m)})).slice(0,8)}))};
+    const d=s.data()||{};Q={psg:Array.isArray(d.psg)?d.psg.map(String).slice(0,40):[],pt:String(d.pt||''),tn:String(d.tn||'').slice(0,60),sch:String(d.sch||'').slice(0,80),title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),lt:!!d.lt,ex:(d.ex&&typeof d.ex==='object')?d.ex:{},qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||''),t:+x.t||20,ty:String(x.ty||''),pr:(x.pr||[]).map(p=>({w:String(p.w),m:String(p.m)})).slice(0,8)}))};
   }catch(e){V={scr:'neterr'};return draw()}
   const done=LS.get(LK()+'-done');
   if(done&&done.ans&&done.ans.length===Q.qs.length){V={scr:'done',...done,sent:LS.get(LK()+'-sent')?'ok':null};draw();return sendDb()}
@@ -413,7 +424,7 @@ function countdown(cb){const card=app.querySelector('.card.start');if(card)card.
   const show=()=>{if(i>=seq.length){o.classList.add('out');setTimeout(()=>o.remove(),300);cb();return}o.innerHTML=`<b class="${i===3?'go':''}">${seq[i]}</b>`;tone(i===3?[[784,0,.12],[1047,.08,.35,.2]]:[[523,0,.14,.12]]);i++;setTimeout(show,i===4?520:600)};
   setTimeout(show,card?260:0)}
 function sparkle(j){if(RMQ)return;const b=app.querySelector('.a[data-v="'+j+'"]');if(!b)return;const r=b.getBoundingClientRect();for(let k=0;k<10;k++){const e=document.createElement('i');e.className='spk';const a=Math.random()*6.28,d=40+Math.random()*70;e.style.cssText=`left:${r.left+r.width*Math.random()}px;top:${r.top+r.height/2}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-30}px;background:${['#ffd54a','#7cf0a8','#fff'][k%3]}`;document.body.appendChild(e);setTimeout(()=>e.remove(),800)}}
-function draw(){const f={load:loading,nolink,gone,neterr,start,q:qv,check,done,nl:nafsV}[V.scr]||nolink;document.body.classList.toggle('nafs',V.scr==='nl'||(Q&&Q.nafs&&V.scr==='done'));app.innerHTML=f();afterDraw();const a=app.querySelector('[autofocus]');if(a&&V.scr==='start'&&!V.name)a.focus()}
+function draw(){const f={load:loading,nolink,gone,neterr,start,q:qv,check,done,nl:nafsV,rd:readV}[V.scr]||nolink;document.body.classList.toggle('nafs',V.scr==='nl'||(Q&&Q.nafs&&V.scr==='done'));app.innerHTML=f()+(V.scr==='q'?psgSheet():'');afterDraw();const a=app.querySelector('[autofocus]');if(a&&V.scr==='start'&&!V.name)a.focus()}
 
 function loading(){return `<div class="cbl"><div class="cbl-ic"><span class="cbl-halo"></span><span class="cbl-disc">${LOGO('L',78)}</span></div><b>ClassBuzz</b><small>Opening your quiz…</small><span class="cbl-bar"><i></i></span></div>`}
 function nolink(){return brand+`<div class="card"><h1>Quizzes</h1><p class="note" style="margin:8px 0 0">${fs?'Open the quiz link your teacher sent you in the class group.':'This quiz page is not set up yet.'}</p></div>`}
@@ -428,7 +439,7 @@ function start(){
 function qv(){if(Q.qs[V.i].ty==='match')return matchV();const x=Q.qs[V.i],N=Q.qs.length,pk=V.ans[V.i],done=pk!=null,sc=Q.qs.reduce((m,y,i)=>m+(V.ans[i]===y.a?1:0),0);
   const tf=x.o.filter(Boolean).length===2&&/^true$/i.test(String(x.o[0]).trim())&&/^false$/i.test(String(x.o[1]).trim()),gap=/_{3,}/.test(x.q),type=gap?'Fill in the gap':tf?'True or false':'Multiple choice';
   const ok0=pk!=null&&pk===x.a,body=gap?esc(x.q).replace(/_{3,}/g,()=>done&&!(HIDEP()&&!ok0)?`<span class="gapw">${esc(x.o[x.a])}</span>`:'<span class="gapw e">&nbsp;</span>'):esc(x.q),ok=done&&pk===x.a;
-  return `<div class="qhead">${LOGO('h',36)}<span>ClassBuzz</span><span class="qn">${V.i+1} / ${N}</span><span class="qs">Score ${sc}</span><button class="snd" data-a="snd" aria-label="Sound on or off">${SND?'🔊':'🔇'}</button></div>
+  return `<div class="qhead">${LOGO('h',36)}<span>ClassBuzz</span><span class="qn">${V.i+1} / ${N}</span>${Q.psg&&Q.psg.length?'<button class="snd psgb" data-a="psg" aria-label="Open the passage">📖</button>':''}<span class="qs">Score ${sc}</span><button class="snd" data-a="snd" aria-label="Sound on or off">${SND?'🔊':'🔇'}</button></div>
   <div class="bar" style="flex:none"><i data-w="${(V.i+(done?1:0))/N*100}" style="width:${V.pw||0}%"></i></div>
   ${ringH()}<div class="card qq"><span class="qtype">${type}</span><div class="qtext">${body} <span class="say" role="button" tabindex="0" data-a="say" data-v="${esc(String(x.q).replace(/_{3,}/g,' blank '))}" aria-label="Read the question aloud">🔊</span></div>${done&&x.e&&!(HIDEP()&&!ok)?`<p class="qexp"><b>Why:</b> ${esc(x.e)}</p>`:''}</div>
   <div class="ans">${x.o.map((o,j)=>o?`<button class="a ${done?(j===x.a&&(ok||!HIDEP())?'right':j===pk?'wrong':'dim'):''}" style="animation-delay:${j*60}ms" data-a="pick" data-v="${j}" ${done?'disabled':''}><span class="lt">${'ABCD'[j]}</span><span>${esc(o)}</span>${done?'':`<span class="say sa" role="button" tabindex="0" data-a="say" data-v="${esc(o)}" aria-label="Read this answer aloud">🔊</span>`}${done&&j===x.a&&(ok||!HIDEP())?'<i class="tk">✔</i>':done&&j===pk?'<i class="tk">✘</i>':''}</button>`:'').join('')}</div>
@@ -442,6 +453,10 @@ function result(){const sc=Q.qs.reduce((m,x,i)=>m+(V.ans[i]===x.a?1:0),0);
   const pay=b64(JSON.stringify({v:1,q:QID,n:V.name,c:V.cls||'',a,t:V.t}));
   const msg=`ClassBuzz quiz ✅\nName: ${V.name}\nClass: ${V.cls||'-'}\nQuiz: ${Q.title}\nScore: ${sc}/${Q.qs.length}\nCB1~${pay}~${hash(pay+'|cbz')}`;
   return {sc,N:Q.qs.length,a,msg}}
+
+function psgH(){return (Q.psg||[]).map(l=>{const k=l.indexOf('|'),n=l.slice(0,k),t=l.slice(k+1);return n==='#'?`<h4 class="psh">${esc(t)}</h4>`:`<p class="psp"><b class="psn${n==='0'?' i':''}">${n==='0'?'Intro':esc(n)}</b><span>${esc(t)}</span></p>`}).join('')}
+function readV(){return brand+`<div class="card psc"><span class="tag">Read first</span><h1 style="font-size:clamp(22px,5.4vw,30px)">${esc(Q.pt||Q.title)}</h1><p class="note" style="margin:4px 0 14px">Read the passage carefully. The paragraphs are numbered. You can open it again during the quiz with the 📖 button.</p><div class="psb">${psgH()}</div><button class="btn" data-a="rdgo">I have read it · start the questions ▶</button></div>`}
+function psgSheet(){return Q.psg&&Q.psg.length&&V.psgOpen?`<div class="pss" data-a="psgx"><div class="pssi" data-a="noop"><button class="btn sm lite pssx" data-a="psgx">Close ✕</button><h3>${esc(Q.pt||Q.title)}</h3><div class="psb">${psgH()}</div></div></div>`:''}
 function done(){const r=result(),p=Math.round(r.sc/r.N*100),ok=V.sent==='ok',first=esc(String(V.name).split(/\s+/)[0]||''),left=Math.max(0,MAXT()-TRY());
   const head=ok?'Submitted!':V.sent==='err'?'Not sent yet':'Sending…';
   const msg=ok?`${p>=50?'Well done':'Thank you'}, ${first}. Your teacher can see your result. You can close this page.`:V.sent==='err'?'Your answers did not reach your teacher. Check your internet and press Try again. If it still does not send, copy your result and send it to your teacher on WhatsApp.':'Please wait a moment while your answers are sent to your teacher.';
@@ -477,7 +492,10 @@ const ACT={
   cls(v){save();V.cls=v;if(/class/i.test(V.err))V.err='';draw()},
   again(){if(TRY()>=MAXT())return;LS.set(LK()+'-done',null);LS.set(LK()+'-sent',null);LS.set(LK()+'-tried',null);const me=LS.get('cbq-me')||{};V={scr:'start',name:V.name||me.name||'',cls:V.cls||me.cls||'',ans:[],i:0,err:''};draw();scrollTo(0,0)},
   go(){save();if(V.name.length<2){V.err='Write your name.';return draw()}if(V.name.split(' ').length<2){V.err='Write your first and family name (or father’s name), so your teacher knows it is you.';return draw()}if(!CLS().includes(V.cls)){V.err='Choose your class: '+CLS().join(', ')+'.';return draw()}
-    LS.set('cbq-me',{name:V.name,cls:V.cls});V.err='';if(Q.nafs){V.scr='nl';V.tab='how';V.mk={};V.chk={};V.t0=Date.now();draw();scrollTo(0,0);return}countdown(()=>{V.scr='q';V.i=0;V.lock=false;V.review=false;V.fresh=1;draw();scrollTo(0,0)})},
+    LS.set('cbq-me',{name:V.name,cls:V.cls});V.err='';if(Q.nafs){V.scr='nl';V.tab='how';V.mk={};V.chk={};V.t0=Date.now();draw();scrollTo(0,0);return}if(Q.psg&&Q.psg.length&&!V.readOk){V.scr='rd';draw();scrollTo(0,0);return}countdown(()=>{V.scr='q';V.i=0;V.lock=false;V.review=false;V.fresh=1;draw();scrollTo(0,0)})},
+  rdgo(){V.readOk=true;ACT.go()},
+  psg(){V.psgOpen=true;draw()},
+  psgx(){V.psgOpen=false;draw()},
   pick(v){if(V.ans[V.i]!=null)return;V.ans[V.i]=+v;const ok=+v===Q.qs[V.i].a;V.pop=ok;draw();V.pop=0;if(ok){chime();burst(v);sparkle(v)}else{tone([[220,0,.25,.12]],'square');navigator.vibrate&&navigator.vibrate(60)}},
   say(v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(v||''));u.lang='en-US';u.rate=.85;const vs=speechSynthesis.getVoices().filter(z=>/^en(-|_)/i.test(z.lang));const pk=vs.find(z=>/US/i.test(z.lang))||vs[0];if(pk)u.voice=pk;speechSynthesis.speak(u)}catch(e){}},
   snd(){SND=!SND;LS.set('cbq-snd',SND?1:0);draw();if(SND)chime()},

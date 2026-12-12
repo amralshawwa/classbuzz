@@ -83,6 +83,9 @@ main{max-width:1320px;margin:0 auto;padding:18px max(3vw,14px) 90px}
 .ptable tbody tr[data-act]{cursor:pointer}.ptable tbody tr[data-act]:hover{background:var(--soft)}
 .ptable td{text-align:start;vertical-align:top}.ptable th{text-align:start}
 .pcur{background:color-mix(in srgb,var(--pos) 10%,transparent)}.pbreak td{color:var(--mute)}.pbreak{background:var(--soft)}.pexam{background:var(--negbg)}
+.panel.wbint{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:16px 18px;border-inline-start:5px solid #2f6fd6}
+.wbint .wbic{font-size:30px;line-height:1}.wbint b{font-size:16.5px}.wbint p{margin:4px 0 0;color:var(--mute);font-size:14.5px;line-height:1.5}
+
 .ypnow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px}
 .ypnl{flex:1 1 220px;display:grid;gap:2px}.ypnl small{color:var(--mute);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}.ypnl b{font-size:19px}.ypnl span{color:var(--mute);font-size:14.5px}
 .ypbar{flex:1 1 100%;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.ypbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand,#0f7a80),#1fb3a5)}
@@ -2606,7 +2609,7 @@ const SAMPLES=[
   {q:'“The man ___ called you is my uncle.”',o:['which','whom','who','whose'],a:2,t:20},
   {q:'“Neither of the answers ___ correct.”',o:['are','is','were','be'],a:1,t:20}]}
 ];
-const qList=()=>Object.entries(S.quizzes||{}).map(([id,q])=>({id,...q})).sort((a,b)=>(b.updated||0)-(a.updated||0));
+let qList=()=>Object.entries(S.quizzes||{}).map(([id,q])=>({id,...q})).sort((a,b)=>(b.updated||0)-(a.updated||0));
 function quizView(){
   if(S.qe)return quizEditor();
   const ALL=qList(),g=gradeNum(cls()&&cls().name),L=g&&!S.qAllG?ALL.filter(q=>!q.grade||+q.grade===g):ALL,tab=S.qTab||'list';
@@ -3421,7 +3424,7 @@ quizView=function(){const h=_quizView(),tab=S.qTab||'list',mark='<div class="sec
   const s=F.s.trim().toLowerCase();if(s)L=L.filter(q=>(q.title||'').toLowerCase().includes(s));
   const SS={};L.forEach(q=>{const A=qresRows(q.id),n=A.length;SS[q.id]={n,avg:n?Math.round(A.reduce((m,r)=>m+r.sc/Math.max(1,r.N)*100,0)/n):null}});
   L.sort(F.o==='az'?(a,b)=>String(a.title).localeCompare(String(b.title),undefined,{numeric:true}):F.o==='most'?(a,b)=>SS[b.id].n-SS[a.id].n:(a,b)=>(b.updated||0)-(a.updated||0));
-  const G={};L.forEach(q=>{(G[cbxUnit(q)]=G[cbxUnit(q)]||[]).push(q)});const keys=Object.keys(G).sort((a,b)=>{const n=x=>{const m=x.match(/\d+/);return m?+m[0]:x==='NAFS'?900:x==='Final exam'?950:999};return n(b)-n(a)});
+  const G={};L.forEach(q=>{(G[cbxUnit(q)]=G[cbxUnit(q)]||[]).push(q)});const keys=Object.keys(G).sort((a,b)=>{const n=x=>{const m=x.match(/\d+/);return m?+m[0]:x==='NAFS'?900:x==='Final exam'?950:999};return S._wb?n(a)-n(b):n(b)-n(a)});
   const pc=p=>p==null?'':p>=80?'p-g':p>=50?'p-a':'p-r';
   const card=q=>{const st=SS[q.id],T=qClsOf(q),url=stuLink(q.id),del=S.confirm==='q'+q.id;return `<div class="cbxq cbxqfull"><div class="cbxqtop"><div class="cbxqm"><b>${esc(q.title||'Untitled quiz')}</b><small>${q.qs.length} questions · ${T.map(c=>esc(S.classes[c].name)).join(', ')||'No class'}${qTries(q)>1?` · ${qTries(q)} tries`:''}${q.nafs?' · NAFS':''}</small></div>${st.n?`<span class="pill ${pc(st.avg)}">${st.n} done · ${st.avg}%</span>`:'<span class="pill">Not answered yet</span>'}</div>
     <div class="cbxqlink"><input class="in cbxlink" readonly value="${esc(url)}" onclick="this.select()" aria-label="Student link"><button class="btn" data-act="olCopy2" data-v="${esc(q.id)}">${ic('copy',16)}Copy</button><button class="btn pri" data-act="qShare" data-v="${esc(q.id)}">${ic('link',16)}Send link</button></div>
@@ -3429,7 +3432,7 @@ quizView=function(){const h=_quizView(),tab=S.qTab||'list',mark='<div class="sec
   const tools=`<div class="cbxbar"><label class="cbxsearch">${ic('search',18)}<input class="in" id="cbx-qs" placeholder="Search quizzes…" value="${esc(F.s)}" autocomplete="off"></label>
     <div class="seg">${[['this','This class'],['grade','Grade '+(g||'')],['all','All']].map(([k,l])=>`<button class="${F.c===k?'on p':''}" data-act="cbxQF" data-v="c|${k}">${l}</button>`).join('')}</div>
     <select class="in cbxsort" id="cbx-qo" aria-label="Sort"><option value="new" ${F.o==='new'?'selected':''}>Newest first</option><option value="az" ${F.o==='az'?'selected':''}>A to Z</option><option value="most" ${F.o==='most'?'selected':''}>Most answers</option></select></div>`;
-  const body=L.length?keys.map((k,j)=>{const open=F.open[k]!=null?F.open[k]:(j<2||!!s);return `<details class="cbxfold" ${open?'open':''} data-fold="${esc(k)}"><summary><b>${esc(k)}</b><em>${G[k].length}</em></summary><div class="cbxql">${G[k].map(card).join('')}</div></details>`}).join(''):`<div class="note" style="margin-top:12px"><h3>No quizzes found</h3><p style="margin:0">Try another search or choose <b>All</b>.</p></div>`;
+  const body=L.length?keys.map((k,j)=>{const open=F.open[k]!=null?F.open[k]:(j<2||!!s||(S._wb&&j<6));return `<details class="cbxfold" ${open?'open':''} data-fold="${esc(k)}"><summary><b>${esc(k)}</b><em>${G[k].length}</em></summary><div class="cbxql">${G[k].map(card).join('')}</div></details>`}).join(''):`<div class="note" style="margin-top:12px"><h3>No quizzes found</h3><p style="margin:0">Try another search or choose <b>All</b>.</p></div>`;
   return h.slice(0,i)+`<div class="sec"><div><h2>My quizzes</h2><p>${L.length} of ${ALL.length} · grouped by unit · tap a unit to open it</p></div></div>`+tools+body};
 Object.assign(A,{cbxQF(v){const [k,x]=String(v).split('|');S.qf[k]=x;render()},cbxTries(v){if(S.qe){S.qe.tries=+v;render()}}});
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='cbx-qs'&&S.qf){S.qf.s=t.value;render()}});
@@ -3685,6 +3688,31 @@ qPub=(f=>function(id){const q=S.quizzes&&S.quizzes[id];if(!q||String(id).startsW
 /* the student quiz page shows the teacher's name and school on the finish screen */
 qPub=(f=>function(id){return Promise.resolve(f(id)).then(()=>{const q=S.quizzes&&S.quizzes[id],st=S.settings||{};if(!q||!S.raw||!S.uid||S.readOnly||String(id).startsWith('~'))return;
   const tn=String(st.teacher||'').trim(),sch=String(st.school||'').trim();if(!tn&&!sch)return;return S.raw.doc('pub/'+S.uid+'_'+id).update({tn:tn.slice(0,60),sch:sch.slice(0,80)}).catch(()=>{})})})(qPub);
+/* ================= Workbook homework: Regal Workbook Units 1–6, Grade 7 classes only ================= */
+const isWB=q=>/^wb-g7-/.test(String(q&&q.id||''));
+const wbG=()=>S.qAllG?0:gradeNum(cls()&&cls().name);
+const wbOK=()=>{const c=cls();return !!c&&!isPriv(c)&&gradeNum(c.name)===7};
+qList=(f=>function(){const L=f();if(S._wb)return L.filter(isWB).sort((a,b)=>(+a.wbo||0)-(+b.wbo||0));if(S._nowb||isPriv(cls()))return L.filter(q=>!isWB(q));return L})(qList);
+function wbInstall(){if(S.wbBusy||S.readOnly||!S.raw)return;S.wbBusy=true;
+  fetch('packs/workbook-g7.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const cl=S.order.filter(c=>S.classes[c]&&!isPriv(S.classes[c])&&gradeNum(S.classes[c].name)===7);let n=0;
+    Object.entries(d.quizzes||{}).forEach(([id,x],i)=>{if(S.quizzes[id])return;S.quizzes[id]=Object.assign(clone(x),{cls:cl,created:Date.now(),updated:Date.now()-(+x.wbo||i)*1000});queue('quizzes/'+id,()=>S.quizzes[id]);n++;setTimeout(()=>qPub(id),300+i*150)});
+    S.wbBusy=false;S.wbDone=true;render();if(n)toast('Workbook homework added: '+n+' quizzes for Grade 7')}).catch(()=>{S.wbBusy=false;S.wbErr=true;render()})}
+quizView=(f=>function(){if(S.qe)return f();const ok=wbOK();if(!ok&&S.qTab==='wb')S.qTab='list';const on=S.qTab==='wb';let h;
+  if(on){S._wb=true;S.qTab='list';try{h=f()}finally{S.qTab='wb';S._wb=false}
+    const nL=qList().filter(q=>!isWB(q)&&(!wbG()||!q.grade||+q.grade===wbG())).length;h=h.replace(/aria-selected="true" class="qtab on"([^>]*data-v="list"[^>]*>[\s\S]*?)<em>\d+<\/em>/,'aria-selected="false" class="qtab"$1<em>'+nL+'</em>').replace(/aria-selected="true" class="qtab on"/,'aria-selected="false" class="qtab"').replace('<h2>My quizzes</h2>','<h2>Workbook homework</h2>');
+    const nI=Object.keys(S.quizzes||{}).filter(k=>/^wb-g7-/.test(k)).length,i=h.indexOf('</nav>');
+    const intro=`<div class="panel wbint"><span class="wbic">📘</span><div><b>Regal Workbook · Units 1–6</b><p>Each unit has a <b>Reading</b> quiz (the workbook passage opens inside the quiz) and a <b>Grammar</b> quiz. Tap <b>Send</b> for the link, or set it as <b>homework</b> with a due day. Marks, mistakes and who has not done it appear in <b>Results</b>, like your other quizzes. Only Grade 7 classes see this.</p></div></div>`;
+    if(!nI){if(!S.wbBusy&&!S.wbErr&&!S.readOnly)setTimeout(wbInstall,50);
+      h=h.slice(0,i+6)+intro+`<div class="note" style="margin-top:16px"><h3>${S.wbErr?'Could not load the workbook':S.readOnly?'View only':'Adding the workbook homework…'}</h3><p style="margin:0">${S.wbErr?'Check your internet, then open this tab again.':S.readOnly?'Only the class teacher can add the workbook quizzes.':'12 quizzes: Reading and Grammar for Units 1 to 6.'}</p>${S.wbErr?'<button class="btn pri" style="margin-top:12px" data-act="wbRetry">Try again</button>':''}</div>`}
+    else h=h.slice(0,i+6)+intro+h.slice(i+6)}
+  else{S._nowb=true;try{h=f()}finally{S._nowb=false}}
+  if(ok){const nW=Object.keys(S.quizzes||{}).filter(k=>/^wb-g7-/.test(k)).length;
+    h=h.replace('</nav>',`<button role="tab" aria-selected="${on}" class="qtab${on?' on':''}" data-act="qArena" data-v="wb">${ic('book',18)}<span>Workbook</span>${nW?`<em>${nW}</em>`:''}</button></nav>`)}
+  return h})(quizView);
+A.wbRetry=function(){S.wbErr=false;wbInstall()};
+/* reading passages travel with the published quiz */
+qPub=(f=>function(id){return Promise.resolve(f(id)).then(()=>{const q=S.quizzes&&S.quizzes[id];if(!q||!Array.isArray(q.psg)||!q.psg.length||!S.raw||!S.uid||S.readOnly)return;
+  return S.raw.doc('pub/'+S.uid+'_'+id).update({psg:q.psg.map(String).slice(0,40),pt:String(q.pt||'')}).catch(()=>{})})})(qPub);
 /* premium loader between sections */
 function cbLoader(ms){if(reduced())return;let el=document.getElementById('cbLoad');
   if(!el){el=document.createElement('div');el.id='cbLoad';el.setAttribute('aria-hidden','true');el.innerHTML=`<div class="cbl-in"><div class="cbl-ic"><span class="cbl-halo"></span><span class="cbl-disc">${BEE.replace('width="96" height="96"','width="74" height="74"')}</span></div><b>ClassBuzz</b><span class="cbl-bar"><i></i></span></div>`;document.body.appendChild(el)}
