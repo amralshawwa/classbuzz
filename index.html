@@ -1159,6 +1159,17 @@ header.top .logo.cbback::after{content:"‹";position:absolute;left:-6px;top:50%
 .pgr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
 .pgr i{height:10px;border-radius:9px;background:#eef0f8;overflow:hidden}.pgr i b{display:block;height:100%;background:linear-gradient(90deg,#19c9b8,#7c5cff);border-radius:9px}.pgr em{font-style:normal;text-align:right;font-weight:700}
 .pgbox ul{margin:6px 0 0;padding-left:20px;font-size:14px}.pgbox li{margin:4px 0}
+.cbactb{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;border:0;background:#ffc83d;color:#2b1d00;font:800 14px Nunito,Inter,sans-serif;cursor:pointer;min-height:40px}
+@media(max-width:520px){.cbactb span{display:none}}
+.achero .row{gap:8px}.acbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.acbar select,.acbar input{font:inherit;font-size:16px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line,#dde);background:var(--card,#fff);color:inherit;min-height:44px}.acbar input{flex:1;min-width:180px}
+.acstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:14px}.acstats div{background:var(--card,#fff);border:1px solid var(--line,#e5e7f0);border-radius:16px;padding:12px;text-align:center}.acstats b{display:block;font-size:26px}.acstats span{font-size:13px;opacity:.75;font-weight:700}
+.actop{margin:0;padding-left:22px}.actop li{margin:6px 0}.acday{margin:18px 4px 8px;font-size:15px;opacity:.8}
+.acrow{background:var(--card,#fff);border:1px solid var(--line,#e5e7f0);border-radius:16px;margin-bottom:8px;overflow:hidden}.acrow summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;cursor:pointer;list-style:none}.acrow summary::-webkit-details-marker{display:none}.acrow[data-nodet] summary{cursor:default}
+.acav{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:#6d5efc;flex:none}.acrow.play .acav{background:#e8590c}.acrow.view .acav{background:#868e96}.acrow.lesson .acav{background:#0ca678}
+.actx{min-width:120px}.actx b{display:block}.actx small{opacity:.7;font-weight:700}.acti{flex:1;min-width:160px;font-weight:700}
+.acsc{padding:4px 10px;border-radius:99px;font-weight:800;font-size:13px;white-space:nowrap}.acsc.g{background:#d3f9d8;color:#2b8a3e}.acsc.a{background:#fff3bf;color:#a15c00}.acsc.r{background:#ffe3e3;color:#c92a2a}
+.acmore{font-size:13px;font-weight:800;color:#6d5efc}.acdet{padding:0 16px 14px 62px}.acdet ol{margin:6px 0 0;padding-left:18px}.acdet li{margin:8px 0}.acno{color:#c92a2a;font-weight:700}.acok{color:#2b8a3e;font-weight:700}.acsk{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+@media print{.noprint,header.top,#cbxbell,.cbactb,nav{display:none!important}.acrow{break-inside:avoid}.acrow .acdet{display:block}details.acrow>*:not(summary){display:block}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -1577,6 +1588,7 @@ function mainView(){
   if(S.status==='slow')return SKEL('Still connecting… your records will appear by themselves. Check your internet connection.');
   if(S.status==='nodb')return `<div class="note"><h3>Please sign in</h3>Sign in to see your classes.</div>`;
   const ro=S.readOnly?`<div class="ro">View only. Only the class teacher can record or change anything here.</div>`:'';
+  if(S.view==='activity')return ro+actView();
   if(S.view==='priv')return ro+privView();
   if(!S.order.length||!cls())return ro+setupView();
   return ro+(S.view==='home'?homeView():S.view==='dash'?dashView():S.view==='quiz'?quizView():S.view==='reports'?reportsView():S.view==='plan'?planView():S.view==='roster'?setupView():classView());
@@ -3001,6 +3013,10 @@ function pvWatch(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw)return;const w=
   const u=S.raw.collection('pv/'+p.code+'/subs').onSnapshot(sn=>{const p=S.priv[pid];if(!p)return;p.got=p.got||[];let add=0;
     const since=p.lastN||(Date.now()-3*864e5),fresh=[];let top=p.lastN||0;
     for(const d of sn.docs){if(p.got.some(g=>g.id===d.id))continue;let x=d.data()||{};if(x.k!=='quiz'&&x.k!=='done')continue;
+      /* activity events (views, game plays, quiz opens, lesson reports) arrive as quiz-shaped notes "ev|type|id" */
+      if(x.k==='quiz'&&String(x.q||'').startsWith('ev|')){const P=String(x.q).split('|'),g={id:d.id,k:'ev',q:String(P[1]||'').slice(0,12),h:P.slice(2).join('|').slice(0,60),v:false,a:String(x.a||'').slice(0,1200),t:+x.t||Date.now()};p.got.push(g);add++;if(g.t>top)top=g.t;
+        if(g.q==='lesson'&&g.t>since){const r=pgRep(g.a);if(r){const m=`${first(p.name)} finished the quiz in ${r.u||'a lesson'} · ${r.s}/${r.n}`;toast('🔔 '+m);cbxPush('ClassBuzz · '+first(p.name),m,'pv-ev-'+g.id)}}
+        const E=p.got.filter(z=>z.k==='ev');if(E.length>400){const cut=new Set(E.sort((a,b)=>a.t-b.t).slice(0,E.length-400).map(z=>z.id));p.got=p.got.filter(z=>!cut.has(z.id))}continue}
       /* a lesson page sends its report as a quiz-shaped note "pg|missionId": file it under that mission */
       if(x.k==='quiz'&&String(x.q||'').startsWith('pg|')){const mid=String(x.q).slice(3,43),g0=p.got.find(g=>g.k==='done'&&g.h===mid&&!g.a&&Math.abs(g.t-(+x.t||0))<5000);if(g0){g0.a=String(x.a||'').slice(0,1200);add++;continue}x={k:'done',h:mid,v:true,a:x.a,t:x.t}}
       const g={id:d.id,k:x.k,q:String(x.q||'').slice(0,60),h:String(x.h||'').slice(0,40),v:!!x.v,a:String(x.a||'').slice(0,x.k==='done'?1200:300),t:+x.t||Date.now()};p.got.push(g);add++;
@@ -3988,6 +4004,44 @@ A.pvPgRep=function(v){const [pid,mid]=pvSplit(v),p=S.priv[pid];if(!p)return;cons
    <h4>Sections he worked through</h4>${Object.entries(r.p||{}).map(([k,v])=>bar(k,v,100).replace(`${v}/100`,v+'%')).join('')}
    ${(r.w||[]).length?`<h4>Questions he got wrong</h4><ul>${r.w.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:'<p><b>No wrong answers 🎉</b></p>'}</div>`;
   d.onclick=e=>{if(e.target===d||e.target.closest('.pgx'))d.remove()};document.body.appendChild(d)};
+
+/* ================= Activity report: everyone who viewed, played or did a quiz, with their mistakes ================= */
+S.act=S.act||{who:'all',type:'all',per:'7',q:''};
+function actScore(q,a){a=String(a||'');const W=[];let sc=0;(q.qs||[]).forEach((x,k)=>{const m=a[k];if(m===String(x.a))sc++;else W.push({q:x.q,mine:m!=null&&m!=='-'&&x.o&&x.o[+m]!=null?x.o[+m]:'(no answer)',right:x.o?x.o[x.a]:''})});return {sc,N:(q.qs||[]).length,W}}
+function actRows(){const R=[];
+  Object.keys(S.quizzes||{}).forEach(qid=>{const q=S.quizzes[qid];if(!q||String(qid).startsWith('~'))return;((S.qres[qid]||{}).rows||[]).forEach(r=>{const z=actScore(q,r.a);R.push({who:r.n,grp:r.c||'Class link',gk:'c:'+(r.c||''),type:'quiz',ic:'⚡',title:q.title||'Quiz',t:r.t,sc:z.sc,N:z.N,W:z.W.map(w=>({q:w.q,mine:w.mine,right:w.right}))})})});
+  pvList().forEach(p=>{const nm=p.name,gk='p:'+p.id;(p.got||[]).forEach(g=>{
+    if(g.k==='quiz'){const q=S.quizzes[g.q];if(!q)return;const z=actScore(q,g.a);R.push({who:nm,grp:'Private',gk,type:'quiz',ic:'⚡',title:q.title||'Quiz',t:g.t,sc:z.sc,N:z.N,W:z.W})}
+    else if(g.k==='done'&&g.v){const m=misOf(p).find(x=>x.id===g.h),t0=(p.tasks||[]).find(x=>x.id===g.h),r=pgRep(g.a);
+      R.push({who:nm,grp:'Private',gk,type:'lesson',ic:'📘',title:r&&r.u?r.u:(m?pv2t(m):t0?t0.title:'Lesson'),t:g.t,sc:r?r.s:null,N:r?r.n:null,W:r?(r.w||[]).map(w=>({txt:w})):[],sk:r?r.k:null,pr:r?r.p:null})}
+    else if(g.k==='ev'){let o={};try{o=JSON.parse(g.a||'{}')}catch(e){}
+      if(g.q==='lesson'){const r=pgRep(g.a);if(r)R.push({who:nm,grp:'Private',gk,type:'lesson',ic:'📘',title:r.u||'Lesson',t:g.t,sc:r.s,N:r.n,W:(r.w||[]).map(w=>({txt:w})),sk:r.k,pr:r.p})}
+      else if(g.q==='play')R.push({who:nm,grp:'Private',gk,type:'play',ic:'🎮',title:o.title||'Game',t:g.t,stars:o.stars,miss:o.miss,n:o.n});
+      else R.push({who:nm,grp:'Private',gk,type:'view',ic:g.q==='open'?'👀':'📖',title:(g.q==='open'?'Opened quiz: ':'Opened: ')+(o.title||'page'),t:g.t})}})});
+  return R.sort((a,b)=>b.t-a.t)}
+function actView(){Object.keys(S.quizzes||{}).forEach(id=>{if(!String(id).startsWith('~'))try{qSubs(id)}catch(e){}});
+  const F=S.act,now=Date.now(),lim=F.per==='all'?0:F.per==='1'?new Date().setHours(0,0,0,0):now-(+F.per)*864e5,qq=F.q.trim().toLowerCase();
+  const all=actRows(),L=all.filter(r=>r.t>=lim&&(F.type==='all'||r.type===F.type)&&(F.who==='all'||(F.who==='priv'?r.grp==='Private':r.gk===F.who))&&(!qq||(r.who+' '+r.title).toLowerCase().includes(qq)));
+  const grs=[...new Set(all.filter(r=>r.gk.startsWith('c:')).map(r=>r.gk))].sort(),pvs=pvList();
+  const people=new Set(L.map(r=>r.who.toLowerCase())).size,Qz=L.filter(r=>(r.type==='quiz'||r.type==='lesson')&&r.N),avg=Qz.length?Math.round(Qz.reduce((m,r)=>m+r.sc/Math.max(1,r.N)*100,0)/Qz.length):null;
+  /* most-missed questions */
+  const miss={};L.forEach(r=>(r.W||[]).forEach(w=>{const k=(w.q||w.txt||'').split(' → ')[0];if(!k)return;miss[k]=miss[k]||{q:k,n:0,right:w.right||'',src:r.title};miss[k].n++}));
+  const top=Object.values(miss).sort((a,b)=>b.n-a.n).slice(0,10);
+  const sel=(k,opts)=>`<select onchange="cbActSet('${k}',this.value)" aria-label="${k}">${opts.map(o=>`<option value="${esc(o[0])}"${F[k]===o[0]?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+  const pill=r=>r.N?(()=>{const pc=Math.round(r.sc/Math.max(1,r.N)*100);return `<span class="acsc ${pc>=80?'g':pc>=50?'a':'r'}">${r.sc}/${r.N} · ${pc}%</span>`})():r.type==='play'?`<span class="acsc ${r.stars>=3?'g':r.stars>=2?'a':'r'}">${'⭐'.repeat(r.stars||0)}${r.miss?` · ${r.miss} mistake${r.miss>1?'s':''}`:''}</span>`:'';
+  let lastD='';const rows=L.slice(0,400).map(r=>{const d=new Date(r.t).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'}),hd=d!==lastD?`<h4 class="acday">${d}</h4>`:'';lastD=d;
+    const det=(r.W&&r.W.length)||r.sk;return hd+`<details class="acrow ${r.type}"${det?'':' data-nodet'}><summary><span class="acav">${esc((r.who||'?').trim()[0]||'?').toUpperCase()}</span><span class="actx"><b>${esc(r.who)}</b><small>${esc(r.grp)} · ${new Date(r.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</small></span><span class="acti">${r.ic} ${esc(r.title)}</span>${pill(r)}${det?'<span class="acmore">Mistakes ▾</span>':''}</summary>
+    ${det?`<div class="acdet">${r.sk?`<div class="acsk">${Object.entries(r.sk).map(([k,v])=>`<span>${esc(k)}: <b>${v[0]}/${v[1]}</b></span>`).join('')}</div>`:''}${(r.W||[]).length?`<ol>${r.W.map(w=>w.txt?`<li>${esc(w.txt)}</li>`:`<li><b>${esc(w.q)}</b><br><span class="acno">✗ ${esc(w.mine)}</span> <span class="acok">✓ ${esc(w.right)}</span></li>`).join('')}</ol>`:'<p>No mistakes 🎉</p>'}</div>`:''}</details>`}).join('');
+  return `<section class="hero achero"><div><p>Everyone who viewed a page, played a game or did a quiz</p><h1>📊 Activity report</h1></div><div class="row noprint"><button class="btn" onclick="document.querySelectorAll('details.acrow').forEach(d=>d.open=true);setTimeout(()=>window.print(),100)">🖨 Print / Save PDF</button><button class="btn" onclick="S.view=S.actBack||'home';render()">← Back</button></div></section>
+  <div class="acbar noprint">${sel('who',[['all','Everyone'],['priv','All private students']].concat(pvs.map(p=>['p:'+p.id,'🔐 '+p.name])).concat(grs.map(g=>[g,'🏫 '+(g.slice(2)||'Class link (no class)')])))}${sel('type',[['all','All activity'],['quiz','⚡ Quizzes'],['lesson','📘 Lesson pages'],['play','🎮 Games played'],['view','👀 Views']])}${sel('per',[['1','Today'],['7','Last 7 days'],['30','Last 30 days'],['all','All time']])}<input type="search" placeholder="Search a name or title" value="${esc(F.q)}" oninput="cbActQ(this.value)" aria-label="Search"></div>
+  <div class="acstats"><div><b>${people}</b><span>people</span></div><div><b>${L.filter(r=>r.type==='quiz').length}</b><span>quizzes done</span></div><div><b>${L.filter(r=>r.type==='lesson').length}</b><span>lesson quizzes</span></div><div><b>${L.filter(r=>r.type==='play').length}</b><span>games played</span></div><div><b>${L.filter(r=>r.type==='view').length}</b><span>views</span></div><div><b>${avg==null?'–':avg+'%'}</b><span>average score</span></div></div>
+  ${top.length?`<div class="panel"><h3 style="margin:0 0 8px">❌ Most-missed questions</h3><ol class="actop">${top.map(m=>`<li><b>${esc(m.q)}</b>${m.right?` <span class="acok">✓ ${esc(m.right)}</span>`:''}<small> · ${m.n} wrong · ${esc(m.src)}</small></li>`).join('')}</ol></div>`:''}
+  <div class="aclist">${rows||'<div class="note"><h3>Nothing here yet</h3><p style="margin:0">Change the filters, or wait for students to open their work. Views and games are recorded from today for private students.</p></div>'}</div>`}
+window.cbActSet=(k,v)=>{S.act[k]=v;render()};
+let actT=0;window.cbActQ=v=>{S.act.q=v;clearTimeout(actT);actT=setTimeout(()=>{render();const i=document.querySelector('.acbar input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)};
+/* a button to open it from the top bar */
+render=(f=>function(){const r=f.apply(this,arguments);try{const h=document.querySelector('header.top');if(h&&!S.readOnly&&!document.getElementById('cbactb')){const b=document.createElement('button');b.id='cbactb';b.className='cbactb';b.innerHTML='📊 <span>Activity</span>';b.title='Activity report';b.onclick=()=>{if(S.view!=='activity')S.actBack=S.view;S.view='activity';render();scrollTo(0,0)};h.appendChild(b)}}catch(e){}return r})(render);
+if(location.hash==='#activity')S.view='activity';
 /* ===== Private student page v2: one clean coach screen (tabs, live / finished / locked missions, one-tap switches) ===== */
 S.pvTab=S.pvTab||'mis';
 misQSync=function(p,m){if(!m.qid)return;const has=(p.qz||[]).includes(m.qid);if(m.open&&!has)p.qz=[...(p.qz||[]),m.qid];if(!m.open&&has)p.qz=(p.qz||[]).filter(x=>x!==m.qid)};

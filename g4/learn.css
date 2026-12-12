@@ -219,3 +219,4 @@ textarea:focus,input[type=text]:focus{border-color:var(--violet);outline:none}
 .arh{font:700 16px Cairo,Tahoma,sans-serif;color:var(--mute);margin-inline-start:6px;white-space:nowrap}
 .back{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:7px 14px;border-radius:99px;background:var(--yellow,#ffc83d);color:#2b1d00;font:800 13px Inter,sans-serif;text-decoration:none}
 .side .back{align-self:flex-start;font-size:14px}
+.sent{margin:6px auto 0;max-width:460px;padding:10px 14px;border-radius:14px;background:#eef1fb;font-weight:700}.sent.ok{background:#e9fbef;color:#0f6b34}.sent.no{background:#fff0f2;color:#a1173f;cursor:pointer}
