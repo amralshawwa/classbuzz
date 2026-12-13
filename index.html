@@ -1128,6 +1128,9 @@ body.cb-ar h1,body.cb-ar h2,body.cb-ar h3{letter-spacing:0}
 .cbxmisc.on{border:2px solid #22a06b;background:#f1fbf5}
 .cbxmish{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.cbxmish b{font-size:15px}
 .cbxmisc small{color:#5b6478}.cbxmisc .row{margin-top:6px}
+#cbaskfab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:8px 18px 8px 8px;background:linear-gradient(135deg,#ff8a3d,#e21b3c);color:#fff;box-shadow:0 6px 0 #a3122b,0 12px 26px rgba(226,27,60,.35);cursor:pointer;font-family:inherit;animation:cbxpulse 1.8s infinite;max-width:92vw}
+#cbaskfab .cbaf-i{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px}
+#cbaskfab .cbaf-t{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15}#cbaskfab b{font-size:15px}#cbaskfab small{font-size:12px;opacity:.95}
 .cbxaskb{background:linear-gradient(135deg,#ff8a3d,#e21b3c)!important;color:#fff!important;border:0!important;font-weight:800;animation:cbxpulse 1.6s infinite}
 .cbxask{border:2px solid #ff8a3d;background:#fff7ed;border-radius:16px;padding:12px 14px;margin:0 0 14px}.cbxask h4{margin:0 0 8px;font-size:16px}.cbxaskr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #fde3c8}.cbxaskr span{flex:1;min-width:0}.cbxaskr b{display:block}.cbxaskr small{color:#7c5a3a}
 .cbxqfull{display:flex;flex-direction:column;gap:10px;padding:14px}
@@ -4177,7 +4180,7 @@ A.pvBack=(f=>function(){S.pvTab='mis';S.pvNew=null;S.misUndo=null;return f.apply
 function asksOf(qid){const d=S.qres[qid];if(!d||!d.asks)return [];const D=d.askDone||{},q=S.quizzes[qid];if(!q)return [];
   const by={};d.asks.forEach(r=>{const k=nkey(r.n,r.c);if((D[k]||0)>=r.t)return;if(!by[k]||by[k].t<r.t)by[k]={...r,k}});return Object.values(by).sort((a,b)=>a.t-b.t)}
 function askBtn(qid){const n=asksOf(qid).length;return n?`<button class="btn cbxaskb" data-act="qRes" data-v="${esc(qid)}">🙋 ${n} ${n===1?'asks':'ask'} for another try</button>`:''}
-function askPing(qid,x){const q=S.quizzes[qid];if(!q||S.readOnly)return;const t=+x.t||0;if(Date.now()-t>36e5*24*3)return;
+function askPing(qid,x){const q=S.quizzes[qid];if(!q||S.readOnly)return;const t=+x.t||0;if(Date.now()-t>36e5*24*3)return;const d=S.qres[qid]||{};if(((d.askDone||{})[nkey(x.n,x.c)]||0)>=t)return;try{ding()}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
   try{toast(`🙋 ${String(x.n).split(/\s+/)[0]} asks for another try: ${q.title||'Quiz'}`)}catch(e){}
   try{if(navigator.serviceWorker&&Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('ClassBuzz',{body:`🙋 ${x.n} asks for another try in "${q.title||'Quiz'}"`,tag:'ask-'+qid}))}catch(e){}
   soon()}
@@ -4190,6 +4193,13 @@ Object.assign(A,{
   qAskNo(v){const [qid,k]=pvSplit(v);askMark(qid,k);render();toast('Request closed')},
   qAskAll(v){const qid=v,q=S.quizzes[qid];if(!q)return;q.ex=q.ex||{};asksOf(qid).forEach(r=>{q.ex[r.k]=(q.ex[r.k]||0)+1;askMark(qid,r.k)});queue('quizzes/'+qid,()=>S.quizzes[qid]);qPub(qid);render();toast('Everyone can try again ✅')}});
 ['qAskOk','qAskNo','qAskAll'].forEach(k=>EDIT.add(k));
+
+/* floating "asks for another try" bell, on every screen */
+function askAll(){return Object.keys(S.quizzes||{}).map(id=>({id,n:asksOf(id).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
+A.askOpen=function(){const L=askAll();if(!L.length)return;qSubs(L[0].id);S.modal={t:'qres',qid:L[0].id,cid:S.cid,cid0:S.cid};render()};
+render=(f=>function(){const r=f.apply(this,arguments);try{let b=document.getElementById('cbaskfab');const L=S.readOnly?[]:askAll(),n=L.reduce((m,x)=>m+x.n,0),hide=!n||(S.modal&&S.modal.t==='qres');
+  if(hide){if(b)b.remove()}else{if(!b){b=document.createElement('button');b.id='cbaskfab';b.setAttribute('data-act','askOpen');document.body.appendChild(b)}
+    b.innerHTML=`<span class="cbaf-i">🙋</span><span class="cbaf-t"><b>${n} ${n===1?'student asks':'students ask'}</b><small>for another try · tap to answer</small></span>`}}catch(e){}return r})(render);
 qResModal=(f=>function(){let h=f();const qid=S.modal&&S.modal.qid;if(!qid||S.modal.rev!=null||!S.quizzes[qid])return h;const b=askBox(qid);if(!b)return h;
   const i=h.indexOf('<h4');return i<0?h+b:h.slice(0,i)+b+h.slice(i)})(qResModal);
 /* ===== Give a teacher a copy of my ClassBuzz: one link; the teacher signs in and taps Add ===== */
