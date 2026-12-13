@@ -1134,6 +1134,10 @@ body.cb-ar h1,body.cb-ar h2,body.cb-ar h3{letter-spacing:0}
 .pv2rec{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #eef2f7}.pv2rec span{flex:1;min-width:0}.pv2rec b{display:block;font-size:17px}.pv2rec small{color:#64748b;font-weight:700}.pv2rec em{font-style:normal;font-size:12px;font-weight:800;color:#64748b}.pv2rec em.nw{background:#e21b3c;color:#fff;border-radius:99px;padding:2px 8px}.pv2rec.nw b{color:#46178f}
 .pv2play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#46178f;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 0 #2d0f5e}
 .sbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}.sbk{display:flex;flex-direction:column;align-items:center;border:2px solid #e2e8f0;background:#f8fafc;border-radius:14px;padding:6px 2px;font-weight:900;font-size:22px;cursor:pointer;font-family:inherit;color:#14213d}.sbk small{font-size:11px;font-weight:800;color:#64748b}.sbk.ok{border-color:#26890c;background:#ecfdf3}.sbk.ok small{color:#26890c}.sbk.on{border-color:#e21b3c;background:#fee2e2;animation:cbxpulse 1s infinite}.sbl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-weight:700}
+.rpsum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rpsum div{border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;font-weight:800}.rpsum b{display:block;font-size:22px}.rpsum .g{background:#dcfce7;color:#166534}.rpsum .a{background:#fef3c7;color:#92400e}.rpsum .b{background:#e0e7ff;color:#3730a3}.rpsum .n{background:#f1f5f9;color:#475569}
+.rprow,.rptl{display:flex;gap:10px;padding:10px 0;border-top:1px solid #eef2f7}.rprow>i,.rptl>i{font-style:normal;font-size:22px;flex:none;width:28px;text-align:center}.rprow span,.rptl span{flex:1;min-width:0}.rprow b,.rptl b{display:block;font-size:15px}.rprow small,.rptl small{color:#64748b;font-weight:700}.rprow.none b{color:#64748b}.rprow.part b{color:#92400e}
+.rpsecs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rpsecs span{font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px}.rpsecs .g{background:#dcfce7;color:#166534}.rpsecs .a{background:#fef3c7;color:#92400e}.rpsecs .r{background:#fee2e2;color:#991b1b}.rpsecs .p{background:#e0e7ff;color:#3730a3}
+.rptl em{display:block;font-style:normal;font-size:13px;color:#991b1b;margin-top:3px}
 .cbxaskb{background:linear-gradient(135deg,#ff8a3d,#e21b3c)!important;color:#fff!important;border:0!important;font-weight:800;animation:cbxpulse 1.6s infinite}
 .cbxask{border:2px solid #ff8a3d;background:#fff7ed;border-radius:16px;padding:12px 14px;margin:0 0 14px}.cbxask h4{margin:0 0 8px;font-size:16px}.cbxaskr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #fde3c8}.cbxaskr span{flex:1;min-width:0}.cbxaskr b{display:block}.cbxaskr small{color:#7c5a3a}
 .cbxqfull{display:flex;flex-direction:column;gap:10px;padding:14px}
@@ -4252,6 +4256,38 @@ Object.assign(A,{
   g4Copy(v){const {p,l,u}=g4Pick(v);if(!p||!l)return;const m=g4Mis(p,l[0]);cbCopy(g4Msg(p,l,u,m?m.url:g4Url(p,l[0])),'Link copied. Paste it in WhatsApp.')},
   g4Wa(v){const {p,l,u}=g4Pick(v);if(!p||!l)return;const m=g4Mis(p,l[0]);window.open('https://wa.me/?text='+encodeURIComponent(g4Msg(p,l,u,m?m.url:g4Url(p,l[0]))),'_blank')}});
 EDIT.add('g4Assign');
+
+/* ===== 📊 Report tab: everything a private student viewed, started, finished or skipped ===== */
+const G4K={'u1-family.html':'u1a','u1-how-often.html':'u1b','u1-story.html':'u1c','unit1.html':'u1p','u1-review.html':'u1r','u2-morning.html':'u2a','u2-grammar.html':'u2b','present-tenses.html':'pt','u2-story.html':'u2c','u2-chores.html':'u2d'};
+const rpT=t=>t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+function rpEv(p){return (p.got||[]).filter(g=>g.k==='ev').map(g=>{let o={};try{o=JSON.parse(g.a||'{}')}catch(e){}return Object.assign({o},g)})}
+function rpKeyStat(p,key){const E=rpEv(p),secs={};let view=0;E.forEach(g=>{if(g.q==='view'&&g.h===key)view=Math.max(view,g.t);if(g.q==='sec'&&String(g.h).startsWith(key+'~')){const k=String(g.h).slice(key.length+1);if(!secs[k]||secs[k].t<=g.t)secs[k]={t:g.t,o:g.o}}});return {view,secs}}
+function rpMis(p,m){const E=rpEv(p),key=m.url?G4K[String(m.url).split('?')[0].split('/').pop()]:'';let view=0;E.forEach(g=>{if(g.q==='view'&&g.h===m.id)view=Math.max(view,g.t)});
+  let secs={};if(key){const k=rpKeyStat(p,key);view=Math.max(view,k.view);secs=k.secs}
+  const L=Object.values(secs),last=Math.max(view,...L.map(x=>x.t),0);
+  if(m.qid){const r=misQDone(p,m.qid)?pvQuizRes(p,m.qid):null;if(r)return {st:'done',txt:`Finished · ${r.sc}/${r.N}`,t:r.t||last}}
+  if(misDone(p,m.id))return {st:'done',txt:'Finished'+(L.length?` · ${L.filter(x=>x.o.done).length} parts done`:''),t:last,secs};
+  if(L.length)return {st:'part',txt:`Started · ${L.filter(x=>x.o.done).length} part${L.filter(x=>x.o.done).length===1?'':'s'} finished`,t:last,secs};
+  if(view)return {st:'view',txt:'Opened, nothing answered yet',t:view};
+  return {st:m.open?'none':'lock',txt:m.open?'Not opened yet':'Locked (he can’t see it)',t:0}}
+function rpSecs(secs){const L=Object.entries(secs||{});if(!L.length)return '';return '<div class="rpsecs">'+L.sort((a,b)=>a[1].t-b[1].t).map(([k,x])=>{const o=x.o,pc=o.n?Math.round(o.s/o.n*100):null;return `<span class="${o.done?(pc>=80?'g':pc>=50?'a':'r'):'p'}">${esc(o.sec||k)} ${o.n?o.s+'/'+o.n:''}${o.done?'':' · partial'}</span>`}).join('')+'</div>'}
+function pv2Report(p){const M=misOf(p),S2=M.map(m=>[m,rpMis(p,m)]),cnt=k=>S2.filter(x=>x[1].st===k).length,E=rpEv(p);
+  const ico={done:'✅',part:'🟡',view:'👀',none:'⚪',lock:'🔒'};
+  let h=`<div class="pv2card"><h4>📊 ${esc(first(p.name))}'s report</h4><div class="rpsum"><div class="g"><b>${cnt('done')}</b>Finished</div><div class="a"><b>${cnt('part')}</b>Started</div><div class="b"><b>${cnt('view')}</b>Opened only</div><div class="n"><b>${cnt('none')}</b>Not opened</div></div></div>`;
+  const ord={part:0,view:1,none:2,done:3,lock:4};
+  h+=`<div class="pv2card"><h4>🎯 Assigned work</h4>${S2.length?S2.sort((a,b)=>ord[a[1].st]-ord[b[1].st]||b[1].t-a[1].t).map(([m,r])=>`<div class="rprow ${r.st}"><i>${ico[r.st]}</i><span><b>${esc(pv2t(m))}</b><small>${esc(r.txt)}${r.t?' · '+rpT(r.t):''}</small>${rpSecs(r.secs)}</span></div>`).join(''):'<p class="pv2empty">Nothing assigned yet.</p>'}</div>`;
+  if(pvGamesPanel(p)){h+=`<div class="pv2card"><h4>📘 School book lessons</h4>`+G4B.map(u=>u[1].map(l=>{const k=G4K[l[0]],st=rpKeyStat(p,k),L=Object.values(st.secs),dn=L.filter(x=>x.o.done).length;const s=L.length?(dn?'part':'part'):st.view?'view':'none';
+      return `<div class="rprow ${L.length?'part':st.view?'view':'none'}"><i>${L.length?'📝':st.view?'👀':'⚪'}</i><span><b>${esc(u[0].replace(/ · .*/,''))} · ${esc(l[1])}</b><small>${L.length?dn+' part'+(dn===1?'':'s')+' finished':st.view?'Opened':'Not opened'}${L.length||st.view?' · '+rpT(Math.max(st.view,...L.map(x=>x.t))):''}</small>${rpSecs(st.secs)}</span></div>`}).join('')).join('')+`</div>`;
+    const PL={};E.filter(g=>g.q==='play').forEach(g=>{const k=String(g.h);if(!PL[k]||PL[k].o.stars<(g.o.stars||0)||(PL[k].o.stars===g.o.stars&&PL[k].t<g.t))PL[k]=Object.assign({n:0},g);});E.filter(g=>g.q==='play').forEach(g=>{PL[String(g.h)].n=(PL[String(g.h)].n||0)+1});
+    const U={};Object.values(PL).forEach(g=>{const u=String(g.h).split('-')[0];(U[u]=U[u]||[]).push(g)});
+    h+=`<div class="pv2card"><h4>🔤 Phonics games played</h4>${Object.keys(U).length?Object.keys(U).sort().map(u=>`<div class="rprow done"><i>🎮</i><span><b>${esc(u.replace(/^u/,'Unit ').replace(/^r/,'Review '))}</b><small>${U[u].length} game${U[u].length===1?'':'s'} played</small><div class="rpsecs">${U[u].map(g=>`<span class="g">${esc(String(g.o.title||g.h).split(' · ')[0])} ${'⭐'.repeat(g.o.stars||0)}${g.n>1?' ×'+g.n:''}</span>`).join('')}</div></span></div>`).join(''):'<p class="pv2empty">No games played yet.</p>'}</div>`}
+  const R=actRows().filter(r=>r.gk==='p:'+p.id).slice(0,60);
+  h+=`<div class="pv2card"><h4>🕒 Everything he did (newest first)</h4>${R.length?R.map(r=>`<div class="rptl"><i>${r.ic}</i><span><b>${esc(r.title)}</b><small>${rpT(r.t)}${r.N!=null&&r.sc!=null?` · ${r.sc}/${r.N}`:''}${r.type==='practice'&&!r.fin?' · partial':''}${r.stars!=null?' · '+'⭐'.repeat(r.stars||0):''}</small>${(r.W||[]).filter(w=>w.lv!=='ok').slice(0,4).map(w=>`<em>✗ ${esc(w.q||w.txt||'')}${w.mine?' — he wrote: '+esc(w.mine):''}${w.right?' · right: '+esc(w.right):''}</em>`).join('')}</span></div>`).join(''):'<p class="pv2empty">No activity yet.</p>'}</div>`;
+  return h}
+pvDetail=(f=>function(p){let h=f(p);const on=S.pvTab==='report';
+  h=h.replace(/<button class="[^"]*" data-act="pvTab" data-v="mis">/,m=>m+'').replace(/(<button class="[^"]*" data-act="pvTab" data-v="msg">)/,`<button class="${on?'on':''}" data-act="pvTab" data-v="report"><i>📊</i>Report</button>$1`);
+  if(on){h=h.replace('class="on" data-act="pvTab" data-v="mis"','class="" data-act="pvTab" data-v="mis"');const i=h.indexOf('<div class="pv2body">');if(i>=0)h=h.slice(0,i)+'<div class="pv2body">'+pv2Report(p)+'</div>'}
+  return h})(pvDetail);
 pvDetail=(f=>function(p){let h=f(p);if(!pvGamesPanel(p))return h;
   h=h.replace(/(data-act="pvTab" data-v="gm"><i>)🎮(<\/i>)Games/,'$1🔤$2Phonics');
   const on=S.pvTab==='book';h=h.replace(/<button class="[^"]*" data-act="pvTab" data-v="gm">/,m=>`<button class="${on?'on':''}" data-act="pvTab" data-v="book"><i>📘</i>Book</button>`+m);
