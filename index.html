@@ -11,6 +11,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="cb-firebase.js"></script>
+<script>try{var cpu=new URLSearchParams(location.search).get('copy');if(cpu&&/^[\w-]{2,128}$/.test(cpu))localStorage.setItem('cb.copy',cpu)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Cairo:wght@600;700;800&family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <meta name="author" content="Amr Elshawa">
@@ -1817,7 +1818,7 @@ function setupView(){
   ${langPanel()}${S.owner?teachersPanel():''}
   <div class="panel"><h3>Your records are saved</h3>
     <p class="foot" style="margin:0">Everything you record is saved online in ClassBuzz’s storage the moment you tap. Closing the app, switching devices or waiting a month changes nothing: open any past week from the week tabs or Reports and it is all there.</p>
-    <div class="row"><button class="btn" data-act="backupCsv">${ic('dl',18)}Download all records (Excel / CSV)</button><button class="btn" data-act="backupJson">${ic('file',18)}Full backup file</button><label class="btn ed" style="cursor:pointer">${ic('file',18)}Import a backup<input type="file" accept=".json,application/json" multiple hidden onchange="cbImport(this)"></label></div>
+    <div class="row"><button class="btn" data-act="backupCsv">${ic('dl',18)}Download all records (Excel / CSV)</button><button class="btn" data-act="backupJson">${ic('file',18)}Full backup file</button><button class="btn ed" data-act="cpTeach">${ic('users',18)}Give a teacher a copy</button><label class="btn ed" style="cursor:pointer">${ic('file',18)}Import a backup<input type="file" accept=".json,application/json" multiple hidden onchange="cbImport(this)"></label></div>
     <span class="foot">A backup is your own copy, for your portfolio or just in case. It includes every class and every day.</span></div>
   <div class="panel ed"><h3>Add a class</h3><div class="row"><input class="in" id="newclass" placeholder="e.g. Grade 8A" style="flex:1"><button class="btn cc" data-act="addClass">Create</button></div></div>
   <div class="panel"><h3>How the report colours work</h3><div class="foot" style="display:grid;gap:6px">
@@ -4168,6 +4169,51 @@ Object.assign(A,{
     if(u.qz&&u.m.qid&&!(p.qz||[]).includes(u.m.qid))p.qz=[...(p.qz||[]),u.m.qid];pvSave(u.pid);pvmPub(p);render();toast('Mission back')}});
 ['pvMisAdd2','pvMisDel','pvMisUndo'].forEach(k=>EDIT.add(k));
 A.pvBack=(f=>function(){S.pvTab='mis';S.pvNew=null;S.misUndo=null;return f.apply(this,arguments)})(A.pvBack);
+/* ===== Give a teacher a copy of my ClassBuzz: one link; the teacher signs in and taps Add ===== */
+const CPK='cb.copy';
+function cpFrom(){try{const u=new URLSearchParams(location.search).get('copy');if(u&&/^[\w-]{2,128}$/.test(u))localStorage.setItem(CPK,u);return localStorage.getItem(CPK)||''}catch(e){return ''}}
+cpFrom();
+function cpBox(h){let o=document.getElementById('cbcp');if(!o){o=document.createElement('div');o.id='cbcp';document.body.appendChild(o)}
+  o.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:18px';
+  o.innerHTML=h?`<div role="dialog" aria-modal="true" style="max-width:440px;width:100%;background:#fff;border-radius:24px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:inherit;color:#14213d">${h}</div>`:'';if(!h)o.remove()}
+const cpBtn=(a,t,c)=>`<button onclick="__cb.A.${a}()" style="flex:1;border:0;border-radius:14px;padding:13px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;${c?'background:#0f7a80;color:#fff':'background:#eef2f7;color:#14213d'}">${t}</button>`;
+Object.assign(A,{
+  async cpTeach(){if(!S.raw||!S.uid||S.readOnly)return toast('Sign in first');toast('Preparing a copy for a teacher…');
+    const Q={};Object.keys(S.quizzes||{}).forEach(k=>{if(!String(k).startsWith('~'))Q[k]=S.quizzes[k]});
+    const pack={from:(S.settings&&S.settings.teacher)||'',subject:(S.settings&&S.settings.subject)||'',classes:S.classes||{},quizzes:Q,html:(S.hub&&S.hub.html)||{},t:Date.now()};
+    const s=JSON.stringify(pack),Z=700000,N=Math.max(1,Math.ceil(s.length/Z));
+    try{for(let i=0;i<N;i++)await S.raw.doc('pub/'+S.uid+'_cp-'+i).set({owner:S.uid,i,n:N,d:s.slice(i*Z,(i+1)*Z),t:Date.now()});
+      await S.raw.doc('pub/'+S.uid+'_cp').set({owner:S.uid,n:N,from:pack.from,nc:Object.keys(pack.classes).length,nq:Object.keys(Q).length,nh:Object.keys(pack.html).length,t:Date.now()})}
+    catch(e){return toast('Could not prepare the copy. Check the internet and try again.')}
+    S.cpLink=location.href.split(/[?#]/)[0].replace(/index\.html$/,'')+'?copy='+S.uid;
+    S.cpMsg=`Hello! Here is a copy of my ClassBuzz (classes and quizzes) for you:\n${S.cpLink}\nOpen the link, sign in with your Google account or email, then press "Add to my ClassBuzz".`;
+    cpBox(`<h2 style="margin:0 0 6px;font-size:21px">👥 Give a teacher a copy</h2><p style="margin:0 0 12px;color:#475569;line-height:1.5">Send this link to the teacher. They sign in and press <b>Add to my ClassBuzz</b>. They get their own copy of your <b>${Object.keys(pack.classes).length} classes</b>, <b>${Object.keys(Q).length} quizzes</b> and <b>${Object.keys(pack.html).length} HTML pages</b>. Your ClassBuzz does not change.</p>
+      <input readonly value="${esc(S.cpLink)}" onclick="this.select()" style="width:100%;box-sizing:border-box;padding:11px;border:2px solid #e2e8f0;border-radius:12px;font:inherit;margin-bottom:12px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${cpBtn('cpWa','📲 Send on WhatsApp',1)}${cpBtn('cpCopyL','Copy link')}</div><div style="display:flex;margin-top:8px">${cpBtn('cpX','Close')}</div>
+      <p style="margin:12px 0 0;font-size:13px;color:#64748b">Added more quizzes later? Press this button again and send the link again.</p>`)},
+  cpWa(){window.open('https://wa.me/?text='+encodeURIComponent(S.cpMsg||''),'_blank')},
+  cpCopyL(){cbCopy(S.cpMsg||'','Link copied. Paste it in WhatsApp.')},
+  cpX(){cpBox('')},
+  cpLater(){try{localStorage.removeItem(CPK)}catch(e){}cpBox('')},
+  async cpAdd(){const from=cpFrom();if(!from||!S.raw||!S.uid)return;cpBox('<h2 style="margin:0;font-size:20px">📦 Adding… one moment</h2>');
+    try{const m=await S.raw.doc('pub/'+from+'_cp').get(),M=m.exists?m.data():null;if(!M)throw 0;let s='';
+      for(let i=0;i<M.n;i++){const d=await S.raw.doc('pub/'+from+'_cp-'+i).get();if(!d.exists)throw 0;s+=d.data().d||''}
+      const P=JSON.parse(s),nid2=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);let nc=0,nq=0,nh=0;
+      Object.keys(P.classes||{}).forEach(id=>{const c=JSON.parse(JSON.stringify(P.classes[id]));let k=id;if(S.classes[k])k=nid2('c');c.id=k;S.classes[k]=c;queue('classes/'+k,()=>S.classes[k]);nc++});
+      S.quizzes=S.quizzes||{};Object.keys(P.quizzes||{}).forEach(id=>{const q=JSON.parse(JSON.stringify(P.quizzes[id]));let k=id;if(S.quizzes[k])k=nid2('q');q.id=k;delete q.sent;S.quizzes[k]=q;queue('quizzes/'+k,()=>S.quizzes[k]);nq++});
+      S.hub=S.hub||{};S.hub.html=S.hub.html||{};Object.keys(P.html||{}).forEach(id=>{const h=JSON.parse(JSON.stringify(P.html[id]));let k=id;if(S.hub.html[k])k=nid2('h');h.id=k;S.hub.html[k]=h;queue('html/'+k,()=>S.hub.html[k]);nh++});
+      try{localStorage.setItem('cb.copied.'+from,'1');localStorage.removeItem(CPK)}catch(e){}
+      if(!S.cid||!S.classes[S.cid])S.cid=Object.keys(S.classes)[0];render();
+      cpBox(`<h2 style="margin:0 0 8px;font-size:21px">🎉 Done!</h2><p style="margin:0 0 14px;color:#475569;line-height:1.5">${nc} classes, ${nq} quizzes and ${nh} HTML pages are now in your ClassBuzz. They are yours: change them as you like.</p><div style="display:flex">${cpBtn('cpX','Start',1)}</div>`)}
+    catch(e){console.warn('cpAdd',e);cpBox(`<h2 style="margin:0 0 8px;font-size:20px">Could not add the copy</h2><p style="margin:0 0 14px;color:#475569">Check the internet, or ask for a new link.</p><div style="display:flex;gap:8px">${cpBtn('cpAdd','Try again',1)}${cpBtn('cpLater','Close')}</div>`)}}});
+EDIT.add('cpTeach');
+async function cpCheck(){const from=cpFrom();if(S.cpChecked||!from||!S.uid||!S.raw||S.readOnly)return;S.cpChecked=1;
+  if(from===S.uid){try{localStorage.removeItem(CPK)}catch(e){}return}try{if(localStorage.getItem('cb.copied.'+from))return}catch(e){}
+  try{const m=await S.raw.doc('pub/'+from+'_cp').get();if(!m.exists)return;const M=m.data();
+    cpBox(`<div style="font-size:44px;text-align:center">📦</div><h2 style="margin:4px 0 8px;font-size:21px;text-align:center">${esc(M.from||'A teacher')} shared a copy of ClassBuzz with you</h2><p style="margin:0 0 14px;color:#475569;line-height:1.5;text-align:center">${M.nc} classes, ${M.nq} quizzes and ${M.nh||0} HTML pages. They are added to <b>your own</b> space; nothing you already have is changed.</p><div style="display:flex;gap:8px">${cpBtn('cpAdd','Add to my ClassBuzz',1)}${cpBtn('cpLater','Not now')}</div>`)}catch(e){S.cpChecked=0}}
+render=(f=>function(){const r=f.apply(this,arguments);setTimeout(()=>{try{cpCheck()}catch(e){}},300);return r})(render);
+{let n=0;const iv=setInterval(()=>{if(S.cpChecked||++n>40||!cpFrom())return clearInterval(iv);try{cpCheck()}catch(e){}},1500)}
+window.__cb.cpCheck=cpCheck;
 
 }
 </script>
