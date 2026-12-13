@@ -4230,6 +4230,33 @@ Object.assign(A,{
   sbPlay(k){const B=(S.sb&&S.sb.s)||{};if(B[k])sbAudio(B[k])},
   sbDel(k){if(!S.sb||!S.sb.s[k])return;delete S.sb.s[k];S.sbLast=null;sbSave();render()}});
 ['sbRec','sbDel'].forEach(k=>EDIT.add(k));
+
+/* ===== Adnan: 📘 School book (Grade 4 lessons, one page per section) + 🔤 Phonics ===== */
+const G4B=[['Unit 1 · Family Events',[['u1-family.html','My Family Words','pages 10–11','👪'],['u1-how-often.html','How Often? (grammar)','pages 12–13','⏰'],['u1-story.html','Story: The Family Photo','pages 14–15','📸'],['unit1.html','People in My Family','pages 16–20','👨‍👩‍👧‍👦'],['u1-review.html','Unit 1 Review','page 21','🏁']]],
+ ['Unit 2 · Chores',[['u2-morning.html','A Visit to Their Grandparents','pages 22–23','🚌'],['u2-grammar.html','Simple Present & Present Progressive','pages 24–25','⏰'],['present-tenses.html','Game: Every Day or Right Now?','pages 24–25','🎮'],['u2-story.html','Story: Helping at the Grandparents’','pages 26–27','🐔'],['u2-chores.html','Chores · Can I …? Can you …?','pages 28–29','🧹']]]];
+const g4Base=()=>location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'g4/';
+const g4Url=(p,f,mid)=>g4Base()+f+'?c='+encodeURIComponent(p.code||'')+(mid?'&m='+encodeURIComponent(mid):'');
+const g4Mis=(p,f)=>misOf(p).find(m=>String(m.url||'').split('?')[0].endsWith('/g4/'+f));
+function pv2Book(p){return `<div class="pv2card"><h4>📘 School book · Grade 4</h4><p style="margin:0;color:#64748b;font-weight:700;font-size:14px">Each unit is split into short lessons. <b>Assign</b> one and it opens on ${esc(first(p.name))}'s page with a notification; his answers come back to you. Or copy the link and send it on WhatsApp.</p></div>`+
+  G4B.map((u,ui)=>`<div class="pv2sec"><h4>${esc(u[0])}</h4>${u[1].map((l,li)=>{const m=g4Mis(p,l[0]),d=m&&misDone(p,m.id),V=`${esc(p.id)}|${ui}|${li}`;
+    return `<div class="pv2m ${m?(m.open?'on':'off'):'off'} ${d?'dn':''}" style="--mc:${MCOL[(ui*5+li)%MCOL.length]}"><div class="pv2ic">${d?'✅':l[3]}</div><div class="pv2tx"><b>${esc(l[1])}</b><small>${esc(l[2])} · ${d?'<span class="pv2sc g">Finished</span>':m?(m.open?'Assigned · open':'Assigned · locked'):'Not assigned yet'}</small></div>
+     ${m?`<button class="pv2sw ed ${m.open?'on':''}" role="switch" aria-checked="${m.open}" data-act="pvMisTog" data-v="${esc(p.id)}|${esc(m.id)}" aria-label="Open or lock"><i></i></button>`:`<button class="btn pri sm ed" style="grid-area:sw" data-act="g4Assign" data-v="${V}">🚀 Assign</button>`}
+     <div class="pv2ac"><a href="${esc(g4Url(p,l[0]))}" target="_blank" rel="noopener">${ic('play',15)}<span>Preview</span></a><button data-act="g4Copy" data-v="${V}">${ic('copy',15)}<span>Copy link</span></button><button data-act="g4Wa" data-v="${V}">📲<span>WhatsApp</span></button></div></div>`}).join('')}</div>`).join('')}
+const g4Pick=v=>{const [pid,ui,li]=pvSplit2(v);const p=S.priv[pid],l=G4B[+ui]&&G4B[+ui][1][+li];return {p,l,u:G4B[+ui]}};
+function pvSplit2(v){const a=String(v).split('|');return [a[0],a[1],a[2]]}
+const g4Msg=(p,l,u,url)=>`Hello ${first(p.name)}! 🐝 Your English lesson: ${u[0]} · ${l[1]} (${l[2]})\n${url}\nOpen the link and do every part. Your answers come to me ✅`;
+Object.assign(A,{
+  g4Assign(v){const {p,l,u}=g4Pick(v);if(!p||!l)return;if(g4Mis(p,l[0]))return toast('Already assigned');const id='m'+nid();
+    const m={id,title:(u[0].replace(/ · .*/,'')+' · '+l[1]).slice(0,160),url:g4Url(p,l[0],id),qid:'',open:true,added:Date.now(),openedAt:Date.now()};
+    misOf(p).push(m);pvSave(p.id);pvmPub(p);render();toast(`🔓 “${l[1]}” is open on ${first(p.name)}'s page. He will get a notification.`)},
+  g4Copy(v){const {p,l,u}=g4Pick(v);if(!p||!l)return;const m=g4Mis(p,l[0]);cbCopy(g4Msg(p,l,u,m?m.url:g4Url(p,l[0])),'Link copied. Paste it in WhatsApp.')},
+  g4Wa(v){const {p,l,u}=g4Pick(v);if(!p||!l)return;const m=g4Mis(p,l[0]);window.open('https://wa.me/?text='+encodeURIComponent(g4Msg(p,l,u,m?m.url:g4Url(p,l[0]))),'_blank')}});
+EDIT.add('g4Assign');
+pvDetail=(f=>function(p){let h=f(p);if(!pvGamesPanel(p))return h;
+  h=h.replace(/(data-act="pvTab" data-v="gm"><i>)🎮(<\/i>)Games/,'$1🔤$2Phonics');
+  const on=S.pvTab==='book';h=h.replace(/<button class="[^"]*" data-act="pvTab" data-v="gm">/,m=>`<button class="${on?'on':''}" data-act="pvTab" data-v="book"><i>📘</i>Book</button>`+m);
+  if(on){h=h.replace('class="on" data-act="pvTab" data-v="mis"','class="" data-act="pvTab" data-v="mis"');const i=h.indexOf('<div class="pv2body">');if(i>=0)h=h.slice(0,i)+'<div class="pv2body">'+pv2Book(p)+'</div>'}
+  return h})(pvDetail);
 pvDetail=(f=>function(p){let h=f(p);const n=recNew(p.id);
   h=h.replace(`<button class="${S.pvTab==='more'?'on':''}" data-act="pvTab" data-v="more">`,`<button class="${S.pvTab==='voice'?'on':''}" data-act="pvTab" data-v="voice"><i>🎙️</i>Voice${n?`<em>${n}</em>`:''}</button><button class="${S.pvTab==='more'?'on':''}" data-act="pvTab" data-v="more">`);
   if(S.pvTab==='voice'){h=h.replace('class="on" data-act="pvTab" data-v="mis"','class="" data-act="pvTab" data-v="mis"');if(pvGamesPanel(p))sbLoad();const i=h.indexOf('<div class="pv2body">');if(i>=0)h=h.slice(0,i)+'<div class="pv2body">'+pv2Voice(p)+'</div>'}

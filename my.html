@@ -189,7 +189,16 @@ function gOn(){return !!(G.d&&G.d.on)}
 function gOpen(){return gOn()&&Array.isArray(G.d.open)?G.d.open:[]}
 function gWatch(){if(!fs||!S.d||!S.d.owner||!S.code)return;var k='pub/'+S.d.owner+'_pvg-'+S.code;if(G.key===k)return;if(G.un)try{G.un()}catch(e){}G.key=k;G.un=fs.doc(k).onSnapshot(function(s){var was=gOn(),before=gOpen().join();G.d=s.exists?dec(s.data()):null;if(!was&&gOn()&&!S.tabSet){S.tab='games';S.tabSet=1}if(S.d&&!document.querySelector('.play')&&(was!==gOn()||before!==gOpen().join()))home()},function(){})}
 var G4L=[['g4/present-tenses.html','Every Day or Right Now?','Unit 2 · present simple & progressive','⏰','#2f7bf5'],['g4/unit1.html','People in My Family','Unit 1 · pages 16–20','👨‍👩‍👧‍👦','#7c5cff']];
-function gamesPane(){var o=gOpen();return '<div class="card ghead"><b>🎓 My English lessons</b><small>Learn, play and win stars and badges.</small></div><div class="ggrid">'+G4L.map(function(u){return '<a class="gu" style="background:linear-gradient(160deg,'+u[4]+'cc,'+u[4]+')" href="'+u[0]+'"><i>'+u[3]+'</i><b>'+u[1]+'</b><small>'+u[2]+'</small><span>▶ Play</span></a>'}).join('')+'</div><div class="card ghead"><b>🎮 Phonics World 2 games</b><small>Tap an open unit to play. 🔒 Locked units open when your teacher says.</small></div><div class="ggrid">'+GU.map(function(u){var on=o.indexOf(u[0])>=0;return on?'<a class="gu" style="background:linear-gradient(160deg,'+u[4]+'cc,'+u[4]+')" href="phonics2/?u='+u[0]+'&c='+encodeURIComponent(S.code)+'"><i>'+u[3]+'</i><b>'+u[1]+'</b><small>'+u[2]+'</small><span>▶ Play</span></a>':'<div class="gu off"><i>🔒</i><b>'+u[1]+'</b><small>'+u[2]+'</small><span>Locked</span></div>'}).join('')+'</div>'}
+
+/* ---------- 📘 School book: lessons the teacher assigned, by unit ---------- */
+var BKC=['#7c5cff','#2f7bf5','#e21b3c','#26890c','#d89e00','#0aa3a3'];
+function bookItems(){return mItems().filter(function(m){return /\/g4\//.test(String(m.url||''))})}
+function bookOn(){return bookItems().length>0}
+function bookPane(){var L=bookItems(),U={};L.forEach(function(m){var u=String(m.title).split(' · ')[0];(U[u]=U[u]||[]).push(m)});
+  return '<div class="card ghead"><b>📘 My school book</b><small>Lessons from your Grade 4 book. Open ones are ready for you; 🔒 ones open when your teacher says.</small></div>'+
+  Object.keys(U).map(function(u,ui){return '<div class="card ghead" style="margin-top:14px"><b>'+esc(u)+'</b></div><div class="ggrid">'+U[u].map(function(m,i){var c=BKC[(ui*3+i)%BKC.length],t=String(m.title).split(' · ').slice(1).join(' · ')||m.title,d=mDone(m);
+    return m.open?'<a class="gu" data-mid="'+esc(m.id)+'" style="background:linear-gradient(160deg,'+c+'cc,'+c+')" href="'+esc(m.url)+'"><i>'+(d?'✅':'📘')+'</i><b>'+esc(t)+'</b><small>'+(d?'Finished':'Ready')+'</small><span>▶ Open</span></a>':'<div class="gu off"><i>🔒</i><b>'+esc(t)+'</b><small>Locked</small><span>Soon</span></div>'}).join('')+'</div>'}).join('')}
+function gamesPane(){var o=gOpen();return '<div class="card ghead"><b>🔤 Oxford Phonics World 2</b><small>Tap an open unit to play. 🔒 Locked units open when your teacher says.</small></div><div class="ggrid">'+GU.map(function(u){var on=o.indexOf(u[0])>=0;return on?'<a class="gu" style="background:linear-gradient(160deg,'+u[4]+'cc,'+u[4]+')" href="phonics2/?u='+u[0]+'&c='+encodeURIComponent(S.code)+'"><i>'+u[3]+'</i><b>'+u[1]+'</b><small>'+u[2]+'</small><span>▶ Play</span></a>':'<div class="gu off"><i>🔒</i><b>'+u[1]+'</b><small>'+u[2]+'</small><span>Locked</span></div>'}).join('')+'</div>'}
 function lk(x){var h=esc(x);return h.replace(/https?:\/\/[^\s<]+/g,function(u){var raw=u.replace(/&amp;/g,'&'),q=null,tb=null;try{var U=new URL(raw);if(/my\.html$/.test(U.pathname)){q=U.searchParams.get('q');tb=U.searchParams.get('t')}}catch(e){}
   if(q)return '<button class="lkq" data-q="'+esc(q)+'">▶ Start the quiz</button>';if(tb)return '<button class="lkq" data-tab="'+esc(tb)+'">Open</button>';return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'})}
 function seenK(){return S.code+'|seen'}
@@ -256,7 +265,7 @@ function home(){
   var first=String(d.name||'').split(' ')[0];
   var h='<div class="top"><div class="wrap"><div class="toprow"><div class="hi"><small>Welcome back 👋</small><b>'+esc(first)+'</b></div><button class="out" id="out">Sign out</button></div><div style="opacity:.8;font-weight:700;margin-top:4px">Teacher: '+esc(d.teacher||'')+'</div></div></div>'+
   '<div class="wrap"><div class="stats"><div class="st"><b>'+dn.length+'<small style="font-size:14px;color:var(--mute)">/'+qz.length+'</small></b><span>Quizzes done</span></div><div class="st"><b>'+(avg==null?'–':avg+'%')+'</b><span>Average</span></div><div class="st"><b>'+(mOn()?mOpen().filter(function(m){return !mDone(m)}).length:todo)+'</b><span>'+(mOn()?'Missions to do':'Homework to do')+'</span></div></div>'+
-  '<div class="tabs">'+(mOn()?[['mis','🎯 Missions']]:[]).concat(gOn()?[['games','🎮 Games']]:[]).concat([['quiz','⚡ Quizzes'],['notes','📝 Notes'],['msg','💬 Messages']]).map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="pane">'+pane()+'</div>'+
+  '<div class="tabs">'+(mOn()?[['mis','🎯 Missions']]:[]).concat(bookOn()?[['book','📘 Book']]:[]).concat(gOn()?[['games','🔤 Phonics']]:[]).concat([['quiz','⚡ Quizzes'],['notes','📝 Notes'],['msg','💬 Messages']]).map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="pane">'+pane()+'</div>'+
   '<div class="foot">ClassBuzz · Webmaster Amr Elshawa</div></div>';
   app.innerHTML=h;afterHome();
   document.getElementById('out').onclick=function(){if(!confirm('Sign out of your page?'))return;try{localStorage.removeItem(KEY)}catch(e){}if(S.unsub)S.unsub();S.d=null;gate()};
@@ -268,6 +277,7 @@ function pane(){
   var d=S.d;
   if(S.tab==='mis')return misPane();
   if(S.tab==='games')return gamesPane();
+  if(S.tab==='book')return bookPane();
   if(S.tab==='quiz'){var qz=d.qz||[];if(!qz.length)return '<div class="card empty"><i>🎯</i>No quizzes yet. Your teacher will add some soon!</div>';
     return qz.map(function(q){var a=done(q.id),s=a!=null?score(q,a):null,N=q.qs.length,p=s!=null?s/N:0;
       return '<div class="card qcard" data-q="'+esc(q.id)+'" role="button" tabindex="0"><div class="qi">'+emo(q.title)+'</div><div class="qt"><b>'+esc(String(q.title).replace(/\s*\p{Extended_Pictographic}\s*$/u,''))+'</b><small>'+N+' questions · '+(a!=null?'Tap to see your answers':'Tap to start')+'</small></div>'+(a!=null?'<span class="pill '+(p>=.8?'pg':p>=.5?'pa':'pr')+'">'+s+'/'+N+'</span>':'<span class="pill pt">Start</span>')+'</div>'}).join('')}

@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var D=window.DATA,app=document.getElementById('app');
-var PAGES=[['index.html','Home','🏠'],['unit1.html','Unit 1 · People','👨‍👩‍👧']];
+var PAGES=[['index.html','All lessons','📚']];
 var SHORT={home:'Home',vocab:'Words',reading:'Read',analysis:'Analyse',grammar:'Grammar',lab:'Lab',writing:'Write',quiz:'Quiz'};
 var AR={home:'البداية',vocab:'الكلمات الجديدة',reading:'القراءة',analysis:'فهم النص',grammar:'القواعد',lab:'',writing:'الكتابة',quiz:'التدريب والاختبار'};
 var SEC={home:['Overview','🧭','#7c5cff'],vocab:['Vocabulary','🔤','#7c5cff'],reading:['Reading','📖','#19c9b8'],analysis:['Analysis','🔍','#ff9f1c'],grammar:['Grammar','🧩','#ff5d8f'],lab:['Lab','💬','#3b82f6'],writing:['Writing','✍️','#0ea5e9'],quiz:['Practice & Quiz','🏆','#ffc83d']};
