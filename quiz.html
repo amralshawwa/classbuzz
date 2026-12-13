@@ -337,6 +337,7 @@ body.cb-ar,body.cb-ar button,body.cb-ar input{font-family:Cairo,Nunito,system-ui
 .pssi{background:#fff;color:#18213d;width:min(760px,100%);max-height:84vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 26px;animation:pssin .28s ease both}
 .pssi h3{margin:4px 0 14px;font-size:20px;padding-inline-end:90px}.pssx{float:right}
 @keyframes pssin{from{transform:translateY(40px);opacity:0}}
+.fin-askb{width:100%;margin-top:12px;background:linear-gradient(135deg,#ff8a3d,#e21b3c);color:#fff;border:0;font-weight:900;font-size:17px;padding:15px;border-radius:16px;box-shadow:0 5px 0 #a3122b;cursor:pointer}.fin-askb:active{transform:translateY(3px);box-shadow:0 2px 0 #a3122b}.fin-askb[disabled]{opacity:.6}.fin-ask{margin-top:12px;padding:12px 14px;border-radius:14px;background:#ecfdf5;color:#065f46;font-weight:700;line-height:1.5}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ClassBuzz"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -467,7 +468,7 @@ function done(){const r=result(),p=Math.round(r.sc/r.N*100),ok=V.sent==='ok',fir
   <span class="rank">${p>=90?'Excellent! 🌟':p>=70?'Great job! 👏':p>=50?'Good try! 👍':'Keep practising! 💪'}</span>
   <p class="fin-msg">${msg}</p>${err}
   <div class="stack">${left>0&&ok?`<button class="btn lite" data-a="again">↻ Try again (${left} ${left===1?'try':'tries'} left · best mark counts)</button>`:''}${V.sent==='err'?`<button class="btn lite" data-a="copyres">Copy my result to send to my teacher</button>`:''}</div>
-  ${ok&&left<=0?`<p class="fin-retry">Want a second chance? <b>Ask your teacher for a retry.</b></p>`:''}
+  ${ok&&left<=0?(LS.get(LK()+'-ask')?`<div class="fin-ask sent">🙋 <b>Request sent.</b> When your teacher says yes, open this link again to take the quiz.</div>`:`<button class="btn fin-askb" data-a="ask"${V.asking?' disabled':''}>🙋 Ask my teacher for another try</button>`):''}
   ${tn?`<div class="tcard"><span class="tav">${ini}</span><span><b>${esc(tn)}</b><small>Your teacher${Q.sch?' · '+esc(Q.sch):''}</small></span></div>`:''}</div>`+wrap()}
 /* wrap-up: every question with the student's answer, the right answer and why */
 function wrap(){const L=Q.qs.map((x,i)=>{const a=V.ans[i],sk=a==null||a<0,ok=!sk&&a===x.a;return{x,i,a,sk,ok}}),nR=L.filter(l=>l.ok).length,nS=L.filter(l=>l.sk).length,nW=L.length-nR-nS,f=V.flt||(nW+nS?'wrong':'all');
@@ -490,7 +491,8 @@ function save(){const n=($('#nm')||{}).value,c=($('#cl')||{}).value;if(n!=null)V
 const ACT={
   reload(){load()},
   cls(v){save();V.cls=v;if(/class/i.test(V.err))V.err='';draw()},
-  again(){if(TRY()>=MAXT())return;LS.set(LK()+'-done',null);LS.set(LK()+'-sent',null);LS.set(LK()+'-tried',null);const me=LS.get('cbq-me')||{};V={scr:'start',name:V.name||me.name||'',cls:V.cls||me.cls||'',ans:[],i:0,err:''};draw();scrollTo(0,0)},
+  async ask(){if(V.asking||!fs)return;V.asking=1;draw();try{await fs.doc('pub/'+key()+'/subs/'+'ask'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({n:String(V.name).slice(0,80),c:String(V.cls||'').slice(0,40),a:'?ask',t:Date.now()});LS.set(LK()+'-ask',Date.now())}catch(e){alert('Could not send. Check your internet and try again.')}V.asking=0;draw()},
+  again(){if(TRY()>=MAXT())return;LS.set(LK()+'-ask',null);LS.set(LK()+'-done',null);LS.set(LK()+'-sent',null);LS.set(LK()+'-tried',null);const me=LS.get('cbq-me')||{};V={scr:'start',name:V.name||me.name||'',cls:V.cls||me.cls||'',ans:[],i:0,err:''};draw();scrollTo(0,0)},
   go(){save();if(V.name.length<2){V.err='Write your name.';return draw()}if(V.name.split(' ').length<2){V.err='Write your first and family name (or father’s name), so your teacher knows it is you.';return draw()}if(!CLS().includes(V.cls)){V.err='Choose your class: '+CLS().join(', ')+'.';return draw()}
     LS.set('cbq-me',{name:V.name,cls:V.cls});V.err='';if(Q.nafs){V.scr='nl';V.tab='how';V.mk={};V.chk={};V.t0=Date.now();draw();scrollTo(0,0);return}if(Q.psg&&Q.psg.length&&!V.readOk){V.scr='rd';draw();scrollTo(0,0);return}countdown(()=>{V.scr='q';V.i=0;V.lock=false;V.review=false;V.fresh=1;draw();scrollTo(0,0)})},
   rdgo(){V.readOk=true;ACT.go()},

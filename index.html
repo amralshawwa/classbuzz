@@ -1128,6 +1128,8 @@ body.cb-ar h1,body.cb-ar h2,body.cb-ar h3{letter-spacing:0}
 .cbxmisc.on{border:2px solid #22a06b;background:#f1fbf5}
 .cbxmish{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.cbxmish b{font-size:15px}
 .cbxmisc small{color:#5b6478}.cbxmisc .row{margin-top:6px}
+.cbxaskb{background:linear-gradient(135deg,#ff8a3d,#e21b3c)!important;color:#fff!important;border:0!important;font-weight:800;animation:cbxpulse 1.6s infinite}
+.cbxask{border:2px solid #ff8a3d;background:#fff7ed;border-radius:16px;padding:12px 14px;margin:0 0 14px}.cbxask h4{margin:0 0 8px;font-size:16px}.cbxaskr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #fde3c8}.cbxaskr span{flex:1;min-width:0}.cbxaskr b{display:block}.cbxaskr small{color:#7c5a3a}
 .cbxqfull{display:flex;flex-direction:column;gap:10px;padding:14px}
 .cbxqtop{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.cbxqtop b{font-size:16px}
 .cbxqlink{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cbxqlink .cbxlink{flex:1 1 200px;margin:0}
@@ -2833,6 +2835,7 @@ function qSubs(id){if(S.qsubs[id]||!S.raw||!S.uid)return;
   S.qsubs[id]=S.raw.collection('pub/'+S.uid+'_'+id+'/subs').onSnapshot(sn=>{if(!S.quizzes[id])return;
     const doc=S.qres[id]=S.qres[id]||{rows:[]};doc.rows=doc.rows||[];doc.seen=doc.seen||[];let add=0;
     let seen=0;for(const d of sn.docs){if(doc.seen.includes(d.id))continue;const x=d.data()||{};doc.seen.push(d.id);seen++;
+      if(typeof x.a==='string'&&x.a.startsWith('?ask')){doc.asks=doc.asks||[];if(x.n&&!doc.asks.some(r=>r.n===x.n&&r.t===x.t)){doc.asks.push({n:String(x.n).slice(0,80),c:String(x.c||'').slice(0,40),t:+x.t||Date.now()});if(typeof askPing==='function')askPing(id,x)}continue}
       if(typeof x.a!=='string'||!x.n||doc.rows.some(r=>r.n===x.n&&r.t===x.t))continue;
       doc.rows.push({n:String(x.n).slice(0,80),c:String(x.c||'').slice(0,40),a:String(x.a).slice(0,300),t:+x.t||Date.now()});add++}
     if(seen){doc.updated=Date.now();if(!S.readOnly)queue('qres/'+id,()=>S.qres[id])}if(add)qHwSched();
@@ -3429,7 +3432,7 @@ quizView=function(){const h=_quizView(),tab=S.qTab||'list',mark='<div class="sec
   const pc=p=>p==null?'':p>=80?'p-g':p>=50?'p-a':'p-r';
   const card=q=>{const st=SS[q.id],T=qClsOf(q),url=stuLink(q.id),del=S.confirm==='q'+q.id;return `<div class="cbxq cbxqfull"><div class="cbxqtop"><div class="cbxqm"><b>${esc(q.title||'Untitled quiz')}</b><small>${q.qs.length} questions · ${T.map(c=>esc(S.classes[c].name)).join(', ')||'No class'}${qTries(q)>1?` · ${qTries(q)} tries`:''}${q.nafs?' · NAFS':''}</small></div>${st.n?`<span class="pill ${pc(st.avg)}">${st.n} done · ${st.avg}%</span>`:'<span class="pill">Not answered yet</span>'}</div>
     <div class="cbxqlink"><input class="in cbxlink" readonly value="${esc(url)}" onclick="this.select()" aria-label="Student link"><button class="btn" data-act="olCopy2" data-v="${esc(q.id)}">${ic('copy',16)}Copy</button><button class="btn pri" data-act="qShare" data-v="${esc(q.id)}">${ic('link',16)}Send link</button></div>
-    <div class="cbxqbtns"><button class="btn ed" data-act="qEdit" data-v="${esc(q.id)}">${ic('edit',16)}Edit</button><button class="btn" data-act="qRes" data-v="${esc(q.id)}">${ic('chart',16)}Results${st.n?` <em class="qbadge">${st.n}</em>`:''}</button>${qPtsQuickBtn(q.id)}<button class="btn" data-act="qPlay" data-v="${esc(q.id)}">${ic('play',16)}Play live</button>${del?`<button class="btn ed" style="background:var(--neg);color:#fff;border:0" data-act="qDel" data-v="${esc(q.id)}">Delete?</button>`:`<button class="iconbtn ed" data-act="qDel" data-v="${esc(q.id)}" title="Delete" aria-label="Delete">${ic('trash',16)}</button>`}</div></div>`};
+    <div class="cbxqbtns"><button class="btn ed" data-act="qEdit" data-v="${esc(q.id)}">${ic('edit',16)}Edit</button><button class="btn" data-act="qRes" data-v="${esc(q.id)}">${ic('chart',16)}Results${st.n?` <em class="qbadge">${st.n}</em>`:''}</button>${askBtn(q.id)}${qPtsQuickBtn(q.id)}<button class="btn" data-act="qPlay" data-v="${esc(q.id)}">${ic('play',16)}Play live</button>${del?`<button class="btn ed" style="background:var(--neg);color:#fff;border:0" data-act="qDel" data-v="${esc(q.id)}">Delete?</button>`:`<button class="iconbtn ed" data-act="qDel" data-v="${esc(q.id)}" title="Delete" aria-label="Delete">${ic('trash',16)}</button>`}</div></div>`};
   const tools=`<div class="cbxbar"><label class="cbxsearch">${ic('search',18)}<input class="in" id="cbx-qs" placeholder="Search quizzes…" value="${esc(F.s)}" autocomplete="off"></label>
     <div class="seg">${[['this','This class'],['grade','Grade '+(g||'')],['all','All']].map(([k,l])=>`<button class="${F.c===k?'on p':''}" data-act="cbxQF" data-v="c|${k}">${l}</button>`).join('')}</div>
     <select class="in cbxsort" id="cbx-qo" aria-label="Sort"><option value="new" ${F.o==='new'?'selected':''}>Newest first</option><option value="az" ${F.o==='az'?'selected':''}>A to Z</option><option value="most" ${F.o==='most'?'selected':''}>Most answers</option></select></div>`;
@@ -4169,6 +4172,26 @@ Object.assign(A,{
     if(u.qz&&u.m.qid&&!(p.qz||[]).includes(u.m.qid))p.qz=[...(p.qz||[]),u.m.qid];pvSave(u.pid);pvmPub(p);render();toast('Mission back')}});
 ['pvMisAdd2','pvMisDel','pvMisUndo'].forEach(k=>EDIT.add(k));
 A.pvBack=(f=>function(){S.pvTab='mis';S.pvNew=null;S.misUndo=null;return f.apply(this,arguments)})(A.pvBack);
+
+/* ===== Students ask for another try after submitting; teacher allows in one tap ===== */
+function asksOf(qid){const d=S.qres[qid];if(!d||!d.asks)return [];const D=d.askDone||{},q=S.quizzes[qid];if(!q)return [];
+  const by={};d.asks.forEach(r=>{const k=nkey(r.n,r.c);if((D[k]||0)>=r.t)return;if(!by[k]||by[k].t<r.t)by[k]={...r,k}});return Object.values(by).sort((a,b)=>a.t-b.t)}
+function askBtn(qid){const n=asksOf(qid).length;return n?`<button class="btn cbxaskb" data-act="qRes" data-v="${esc(qid)}">🙋 ${n} ${n===1?'asks':'ask'} for another try</button>`:''}
+function askPing(qid,x){const q=S.quizzes[qid];if(!q||S.readOnly)return;const t=+x.t||0;if(Date.now()-t>36e5*24*3)return;
+  try{toast(`🙋 ${String(x.n).split(/\s+/)[0]} asks for another try: ${q.title||'Quiz'}`)}catch(e){}
+  try{if(navigator.serviceWorker&&Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('ClassBuzz',{body:`🙋 ${x.n} asks for another try in "${q.title||'Quiz'}"`,tag:'ask-'+qid}))}catch(e){}
+  soon()}
+function askBox(qid){const L=asksOf(qid);if(!L.length)return '';
+  return `<div class="cbxask"><h4>🙋 Asking for another try · ${L.length}</h4>${L.map(r=>`<div class="cbxaskr"><span><b>${esc(r.n)}</b><small>${esc(r.c||'')} · ${subTm(r.t)}</small></span><button class="btn pri sm ed" data-act="qAskOk" data-v="${esc(qid)}|${esc(r.k)}">✓ Allow</button><button class="iconbtn ed" data-act="qAskNo" data-v="${esc(qid)}|${esc(r.k)}" aria-label="Say no">${ic('x',16)}</button></div>`).join('')}
+  <div class="row" style="margin-top:8px">${L.length>1?`<button class="btn sm ed" data-act="qAskAll" data-v="${esc(qid)}">✓ Allow all ${L.length}</button>`:''}</div></div>`}
+function askMark(qid,k){const d=S.qres[qid]=S.qres[qid]||{rows:[]};d.askDone=d.askDone||{};d.askDone[k]=Date.now();queue('qres/'+qid,()=>S.qres[qid])}
+Object.assign(A,{
+  qAskOk(v){const [qid,k]=pvSplit(v),q=S.quizzes[qid];if(!q)return;q.ex=q.ex||{};q.ex[k]=(q.ex[k]||0)+1;queue('quizzes/'+qid,()=>S.quizzes[qid]);qPub(qid);askMark(qid,k);render();toast('Allowed ✅ They can open the same link and take the quiz again.')},
+  qAskNo(v){const [qid,k]=pvSplit(v);askMark(qid,k);render();toast('Request closed')},
+  qAskAll(v){const qid=v,q=S.quizzes[qid];if(!q)return;q.ex=q.ex||{};asksOf(qid).forEach(r=>{q.ex[r.k]=(q.ex[r.k]||0)+1;askMark(qid,r.k)});queue('quizzes/'+qid,()=>S.quizzes[qid]);qPub(qid);render();toast('Everyone can try again ✅')}});
+['qAskOk','qAskNo','qAskAll'].forEach(k=>EDIT.add(k));
+qResModal=(f=>function(){let h=f();const qid=S.modal&&S.modal.qid;if(!qid||S.modal.rev!=null||!S.quizzes[qid])return h;const b=askBox(qid);if(!b)return h;
+  const i=h.indexOf('<h4');return i<0?h+b:h.slice(0,i)+b+h.slice(i)})(qResModal);
 /* ===== Give a teacher a copy of my ClassBuzz: one link; the teacher signs in and taps Add ===== */
 const CPK='cb.copy';
 function cpFrom(){try{const u=new URLSearchParams(location.search).get('copy');if(u&&/^[\w-]{2,128}$/.test(u))localStorage.setItem(CPK,u);return localStorage.getItem(CPK)||''}catch(e){return ''}}
