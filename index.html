@@ -1131,6 +1131,9 @@ body.cb-ar h1,body.cb-ar h2,body.cb-ar h3{letter-spacing:0}
 #cbaskfab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:8px 18px 8px 8px;background:linear-gradient(135deg,#ff8a3d,#e21b3c);color:#fff;box-shadow:0 6px 0 #a3122b,0 12px 26px rgba(226,27,60,.35);cursor:pointer;font-family:inherit;animation:cbxpulse 1.8s infinite;max-width:92vw}
 #cbaskfab .cbaf-i{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px}
 #cbaskfab .cbaf-t{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15}#cbaskfab b{font-size:15px}#cbaskfab small{font-size:12px;opacity:.95}
+.pv2rec{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #eef2f7}.pv2rec span{flex:1;min-width:0}.pv2rec b{display:block;font-size:17px}.pv2rec small{color:#64748b;font-weight:700}.pv2rec em{font-style:normal;font-size:12px;font-weight:800;color:#64748b}.pv2rec em.nw{background:#e21b3c;color:#fff;border-radius:99px;padding:2px 8px}.pv2rec.nw b{color:#46178f}
+.pv2play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#46178f;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 0 #2d0f5e}
+.sbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}.sbk{display:flex;flex-direction:column;align-items:center;border:2px solid #e2e8f0;background:#f8fafc;border-radius:14px;padding:6px 2px;font-weight:900;font-size:22px;cursor:pointer;font-family:inherit;color:#14213d}.sbk small{font-size:11px;font-weight:800;color:#64748b}.sbk.ok{border-color:#26890c;background:#ecfdf3}.sbk.ok small{color:#26890c}.sbk.on{border-color:#e21b3c;background:#fee2e2;animation:cbxpulse 1s infinite}.sbl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-weight:700}
 .cbxaskb{background:linear-gradient(135deg,#ff8a3d,#e21b3c)!important;color:#fff!important;border:0!important;font-weight:800;animation:cbxpulse 1.6s infinite}
 .cbxask{border:2px solid #ff8a3d;background:#fff7ed;border-radius:16px;padding:12px 14px;margin:0 0 14px}.cbxask h4{margin:0 0 8px;font-size:16px}.cbxaskr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #fde3c8}.cbxaskr span{flex:1;min-width:0}.cbxaskr b{display:block}.cbxaskr small{color:#7c5a3a}
 .cbxqfull{display:flex;flex-direction:column;gap:10px;padding:14px}
@@ -3058,9 +3061,9 @@ function pvPub(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw||!S.uid||S.readOn
   return S.raw.doc('pv/'+p.code).set({owner:S.uid,teacher:String(S.settings.teacher||(S.me&&S.me.name)||'Your teacher'),name:p.name,tasks:p.tasks||[],notes:p.notes||[],cm:p.cm||[],qz,
     got:(p.got||[]).map(g=>({id:g.id,k:g.k,q:g.q||'',h:g.h||'',v:!!g.v,a:g.a||'',t:g.t})),t:Date.now()}).catch(()=>{})}
 function pvWatch(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw)return;const w=S.pvW[pid];if(w&&w.code===p.code)return;if(w)try{w.u()}catch(e){}
-  const u=S.raw.collection('pv/'+p.code+'/subs').onSnapshot(sn=>{const p=S.priv[pid];if(!p)return;p.got=p.got||[];let add=0;
+  const u=S.raw.collection('pv/'+p.code+'/subs').onSnapshot(sn=>{const p=S.priv[pid];if(!p)return;p.got=p.got||[];let add=0;try{pvRecScan(pid,sn)}catch(e){}
     const since=p.lastN||(Date.now()-3*864e5),fresh=[];let top=p.lastN||0;
-    for(const d of sn.docs){if(p.got.some(g=>g.id===d.id))continue;let x=d.data()||{};if(x.k!=='quiz'&&x.k!=='done')continue;
+    for(const d of sn.docs){if(p.got.some(g=>g.id===d.id))continue;let x=d.data()||{};if(String(x.q||'').startsWith('ev|rec|'))continue;if(x.k!=='quiz'&&x.k!=='done')continue;
       /* activity events (views, game plays, quiz opens, lesson reports) arrive as quiz-shaped notes "ev|type|id" */
       if(x.k==='quiz'&&String(x.q||'').startsWith('ev|')){const P=String(x.q).split('|'),g={id:d.id,k:'ev',q:String(P[1]||'').slice(0,12),h:P.slice(2).join('|').slice(0,60),v:false,a:String(x.a||'').slice(0,1200),t:+x.t||Date.now()};p.got.push(g);add++;if(g.t>top)top=g.t;
         if(g.q==='sec'&&g.t>since){let o2=null;try{o2=JSON.parse(g.a)}catch(e){}if(o2&&o2.done){const m=`${first(p.name)} finished ${o2.sec} · ${o2.s}/${o2.n} correct`;toast('🔔 '+m);try{ding()}catch(e){}cbxPush('ClassBuzz · '+first(p.name),m,'pv-sec-'+g.h)}}
@@ -4193,6 +4196,44 @@ Object.assign(A,{
   qAskNo(v){const [qid,k]=pvSplit(v);askMark(qid,k);render();toast('Request closed')},
   qAskAll(v){const qid=v,q=S.quizzes[qid];if(!q)return;q.ex=q.ex||{};asksOf(qid).forEach(r=>{q.ex[r.k]=(q.ex[r.k]||0)+1;askMark(qid,r.k)});queue('quizzes/'+qid,()=>S.quizzes[qid]);qPub(qid);render();toast('Everyone can try again ✅')}});
 ['qAskOk','qAskNo','qAskAll'].forEach(k=>EDIT.add(k));
+
+/* ===== Voice: student recordings + the teacher's own letter sounds for the phonics games ===== */
+S.pvRec=S.pvRec||{};
+const recHeard=()=>{try{return JSON.parse(localStorage.getItem('cb.recHeard')||'{}')}catch(e){return {}}};
+function pvRecScan(pid,sn){const p=S.priv[pid];if(!p)return;const old=S.pvRec[pid]||[],L=[];
+  sn.docs.forEach(d=>{const x=d.data()||{};if(!String(x.q||'').startsWith('ev|rec|'))return;let o={};try{o=JSON.parse(x.a||'{}')}catch(e){}if(!o.au)return;L.push({id:d.id,w:String(o.w||'').slice(0,40),u:String(o.u||'').slice(0,20),t:+x.t||0,au:o.au})});
+  L.sort((a,b)=>b.t-a.t);S.pvRec[pid]=L;const H=recHeard(),boot=window.__cbBoot||0;
+  const nw=L.filter(r=>!H[r.id]&&!old.some(o=>o.id===r.id)&&r.t>Date.now()-3*864e5);
+  if(old.length||L.length)if(nw.length&&!S.readOnly){const m=nw.length===1?`🎙️ ${first(p.name)} sent a recording: “${nw[0].w}”`:`🎙️ ${first(p.name)} sent ${nw.length} recordings`;toast(m);try{ding()}catch(e){}try{cbxPush('ClassBuzz · '+first(p.name),m,'pv-rec-'+pid)}catch(e){}}
+  if(old.length!==L.length)soon()}
+function recNew(pid){const H=recHeard();return (S.pvRec[pid]||[]).filter(r=>!H[r.id]).length}
+function pv2Voice(p){const L=S.pvRec[p.id]||[],H=recHeard();
+  return `<div class="pv2card"><h4>🎙️ ${esc(first(p.name))}'s recordings</h4>${L.length?L.map(r=>`<div class="pv2rec ${H[r.id]?'':'nw'}"><button class="pv2play" data-act="recPlay" data-v="${esc(p.id)}|${esc(r.id)}" aria-label="Play ${esc(r.w)}">▶</button><span><b>${esc(r.w||'Recording')}</b><small>${esc(String(r.u||'').replace(/^u/,'Unit ').replace(/^r/,'Review '))} · ${pv2d(r.t)} ${new Date(r.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</small></span>${H[r.id]?'<em>✓ heard</em>':'<em class="nw">NEW</em>'}</div>`).join(''):`<p class="pv2empty">When ${esc(first(p.name))} taps 🎙️ “Record & send to my teacher” in the phonics games, his voice appears here.</p>`}</div>
+  ${pvGamesPanel(p)?sbPanel():''}`}
+function sbPanel(){const B=(S.sb&&S.sb.s)||{},L='abcdefghijklmnopqrstuvwxyz'.split(''),n=L.filter(k=>B[k]).length,rec=S.sbRec;
+  return `<div class="pv2card"><h4>🔤 Your voice for the letter sounds · ${n}/26</h4><p style="margin:0 0 10px;color:#64748b;font-weight:700;font-size:14px">Tap a letter and say only its sound (/h/, /ɪ/, /p/…). The games then use <b>your</b> voice when they sound out words. Letters you don't record use the computer voice.</p>
+   <div class="sbg">${L.map(k=>`<button class="sbk ${B[k]?'ok':''} ${rec===k?'on':''} ed" data-act="sbRec" data-v="${k}">${k}<small>${rec===k?'● stop':B[k]?'✓':'🎙️'}</small></button>`).join('')}</div>
+   ${S.sbLast?`<div class="sbl">Letter <b>${esc(S.sbLast)}</b>: <button class="btn sm" data-act="sbPlay" data-v="${esc(S.sbLast)}">▶ Listen</button><button class="btn sm ed" data-act="sbDel" data-v="${esc(S.sbLast)}">${ic('trash',14)} Remove</button></div>`:''}</div>`}
+async function sbLoad(){if(S.sbLoading||S.sb||!S.raw||!S.uid)return;S.sbLoading=1;try{const d=await S.raw.doc('pub/'+S.uid+'_snd').get();S.sb=d.exists?d.data():{s:{}};if(!S.sb.s)S.sb.s={}}catch(e){S.sb={s:{}}}S.sbLoading=0;render()}
+function sbSave(){if(!S.sb)return;S.raw.doc('pub/'+S.uid+'_snd').set({owner:S.uid,s:S.sb.s,t:Date.now()}).then(()=>toast('Saved ✅ The games use your voice now.')).catch(()=>toast('Could not save. Check the internet.'))}
+const sbAudio=src=>{try{const a=new Audio(src);a.play().catch(()=>{})}catch(e){}};
+Object.assign(A,{
+  recPlay(v){const [pid,id]=pvSplit(v),r=(S.pvRec[pid]||[]).find(x=>x.id===id);if(!r)return;sbAudio(r.au);const H=recHeard();if(!H[id]){H[id]=Date.now();try{localStorage.setItem('cb.recHeard',JSON.stringify(H))}catch(e){}render()}},
+  async sbRec(k){if(S.sbRec&&S.sbMR){try{S.sbMR.stop()}catch(e){}return}
+    let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return toast('Please allow the microphone.')}
+    const ty=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+    let mr;try{mr=new MediaRecorder(st,ty?{mimeType:ty,audioBitsPerSecond:32000}:{})}catch(e){mr=new MediaRecorder(st)}const ch=[];
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(S.sbTo);S.sbRec=null;S.sbMR=null;const bl=new Blob(ch,{type:mr.mimeType||ty||'audio/mp4'});if(!bl.size){render();return toast('Nothing recorded. Try again.')}
+      const fr=new FileReader();fr.onload=()=>{S.sb=S.sb||{s:{}};S.sb.s[k]=fr.result;S.sbLast=k;sbAudio(fr.result);sbSave();render()};fr.readAsDataURL(bl)};
+    S.sbRec=k;S.sbMR=mr;mr.start();S.sbTo=setTimeout(()=>{try{mr.stop()}catch(e){}},2500);render()},
+  sbPlay(k){const B=(S.sb&&S.sb.s)||{};if(B[k])sbAudio(B[k])},
+  sbDel(k){if(!S.sb||!S.sb.s[k])return;delete S.sb.s[k];S.sbLast=null;sbSave();render()}});
+['sbRec','sbDel'].forEach(k=>EDIT.add(k));
+pvDetail=(f=>function(p){let h=f(p);const n=recNew(p.id);
+  h=h.replace(`<button class="${S.pvTab==='more'?'on':''}" data-act="pvTab" data-v="more">`,`<button class="${S.pvTab==='voice'?'on':''}" data-act="pvTab" data-v="voice"><i>🎙️</i>Voice${n?`<em>${n}</em>`:''}</button><button class="${S.pvTab==='more'?'on':''}" data-act="pvTab" data-v="more">`);
+  if(S.pvTab==='voice'){h=h.replace('class="on" data-act="pvTab" data-v="mis"','class="" data-act="pvTab" data-v="mis"');if(pvGamesPanel(p))sbLoad();const i=h.indexOf('<div class="pv2body">');if(i>=0)h=h.slice(0,i)+'<div class="pv2body">'+pv2Voice(p)+'</div>'}
+  return h})(pvDetail);
 
 /* floating "asks for another try" bell, on every screen */
 function askAll(){return Object.keys(S.quizzes||{}).map(id=>({id,n:asksOf(id).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n)}

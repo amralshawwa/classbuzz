@@ -219,6 +219,7 @@ body::after{width:300px;height:300px;background:#9ee6d0;bottom:-60px;right:-70px
 .m-word .rw{cursor:pointer}.m-word .rw:hover{background:#ffeec2}
 .m-sentence .rl,.m-story .rl{cursor:pointer}.m-sentence .rl:hover,.m-story .rl:hover{border-color:#d6c9ff}
 @media(max-width:420px){.rpic{font-size:32px}.seg2 button{padding:9px 11px;font-size:14px}.spk.osp{width:42px;height:42px}}
+.recb{margin:14px auto 4px;max-width:340px}.recbtn{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:18px;padding:10px 14px;background:linear-gradient(135deg,#f472b6,#ec4899);color:#fff;font:800 16px 'Nunito',sans-serif;box-shadow:0 5px 0 #be185d;cursor:pointer}.recbtn span{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;flex:none}.recbtn.on{background:linear-gradient(135deg,#ef4444,#dc2626);animation:recp 1s infinite}@keyframes recp{50%{transform:scale(1.03)}}.recrow{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:10px}.recrow[hidden]{display:none}.recmsg{margin-top:6px;font-weight:800;color:var(--mute);min-height:20px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -304,9 +305,14 @@ function pickVoice(){try{const v=speechSynthesis.getVoices();VO=v.find(x=>/^en[-
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function say(t,rate,cb){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VO)u.voice=VO;u.rate=rate||.8;u.pitch=1.05;if(cb){u.onend=cb;u.onerror=cb}speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
 const sayW=w=>say(w,.7);
+/* teacher's recorded letter sounds (from ClassBuzz); the computer voice is only a fallback */
+const SB={};let SBA=null;
+function sbPlay(k,cb){const src=SB[k];if(!src)return false;try{speechSynthesis.cancel()}catch(e){}try{if(!SBA)SBA=new Audio();SBA.pause();SBA.src=src;SBA.onended=()=>{if(cb)cb()};SBA.play().catch(()=>{if(cb)cb()})}catch(e){if(cb)cb()}return true}
+function saySnd(k,rate){if(!sbPlay(k))say(SND[k]||k,rate||.72)}
+document.addEventListener('touchend',function un(){try{if(!SBA){SBA=new Audio();SBA.muted=true;SBA.play().catch(()=>{});SBA.muted=false}}catch(e){}document.removeEventListener('touchend',un)},{once:true});
 const SND={a:'ah',e:'eh',i:'ih',o:'aw',u:'uh',b:'buh',c:'kuh',d:'duh',f:'fff',g:'guh',h:'huh',j:'juh',k:'kuh',l:'lll',m:'mmm',n:'nnn',p:'puh',r:'rrr',s:'sss',t:'tuh',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz'};
 function soundOut(w,el){const sp=el?[...el.querySelectorAll('span')]:[];let i=0;
-  (function nx(){sp.forEach(s=>s.classList.remove('lit'));if(i<w.length){if(sp[i])sp[i].classList.add('lit');say(SND[w[i]]||w[i],.75);i++;setTimeout(nx,700)}else{sp.forEach(s=>s.classList.add('lit'));setTimeout(()=>{sayW(w);setTimeout(()=>sp.forEach(s=>s.classList.remove('lit')),900)},150)}})()}
+  (function nx(){sp.forEach(s=>s.classList.remove('lit'));if(i<w.length){if(sp[i])sp[i].classList.add('lit');saySnd(w[i],.75);i++;setTimeout(nx,800)}else{sp.forEach(s=>s.classList.add('lit'));setTimeout(()=>{sayW(w);setTimeout(()=>sp.forEach(s=>s.classList.remove('lit')),900)},150)}})()}
 function fb(ok){const d=document.createElement('div');d.className='fb';d.textContent=ok?['⭐','🎉','👏','🌟','💯','🐝'][Math.floor(Math.random()*6)]:'🤔';document.body.appendChild(d);setTimeout(()=>d.remove(),950);if(ok)yay();else{oops();try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}}
 function confetti(n){if(RM)return;const C=['#ff8a00','#22c55e','#3b82f6','#ec4899','#facc15','#a855f7'];for(let i=0;i<(n||40);i++){const s=document.createElement('i');s.className='conf';s.style.left=(innerWidth/2)+'px';s.style.top=(innerHeight*.35)+'px';s.style.background=C[i%C.length];const a=Math.random()*Math.PI*2,d=120+Math.random()*220;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+120+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}}
 const PRAISE=['Great job','Super','Well done','Amazing','Fantastic','You did it'];
@@ -383,15 +389,15 @@ function dragKit(cardSel,targetSel,onDrop){let sel=null;
     c.addEventListener('pointerup',end);c.addEventListener('pointercancel',()=>{if(cl){cl.remove();cl=null}c.classList.remove('ghost');pid=null})})}
 const card=(w,showWord)=>'<div class="dc'+(E[w]?'':' wonly')+'" data-w="'+w+'" role="button" tabindex="0" aria-label="'+w+'">'+(E[w]?'<span class="e">'+E[w]+'</span>'+(showWord?'<span class="w">'+w+'</span>':''):'<span class="w">'+w+'</span>')+'</div>';
 /* 1. Listen & Learn (blend like the book: c + at = cat) */
-function learn(u){const w=G.items[G.i],f=famOf(u,w),parts=f.length>1&&w.endsWith(f)&&w!==f?[w.slice(0,w.length-f.length),f]:w.split('');
+function learn(u){const w=G.items[G.i],f='',parts=w.split('');
   shell('<div class="panel"><div class="inst">Listen and learn 👂</div>'+(E[w]?'<button class="pic" id="pp" aria-label="Hear '+w+'">'+E[w]+'</button>':'<button class="pic txt" id="pp">'+w+'</button>')+
   '<div class="eq">'+parts.map((p,k)=>'<span class="bx'+(p===f?' rm':'')+'" data-p="'+p+'">'+p+'</span>').join('<span class="op">+</span>')+'<span class="op">=</span><span class="bx wd" id="b3">'+vs(w)+'</span></div>'+
-  '<div class="rowb" style="margin-top:6px"><button class="spk slow" id="sl" aria-label="Sound it out">🐢</button><button class="spk" id="sw" aria-label="Say the word">🔊</button></div><p style="font-weight:800;color:var(--mute);margin-top:6px">🐢 sound it out · 🔊 say it · then you say it!</p>'+
+  '<div class="rowb" style="margin-top:6px"><button class="spk slow" id="sl" aria-label="Sound it out">🐢</button><button class="spk" id="sw" aria-label="Say the word">🔊</button></div><p style="font-weight:800;color:var(--mute);margin-top:6px">🐢 sound it out · 🔊 say it · then you say it!</p>'+recHTML()+
   '<button class="btn" id="nx">'+(G.i===G.n-1?'Finish 🎉':'Next ➜')+'</button></div>');
   const bxs=[...app.querySelectorAll('.eq .bx')];
-  const blendAnim=()=>{const seq=bxs.map(b=>[b,b.id==='b3'?w:(b.dataset.p.length===1?(SND[b.dataset.p]||b.dataset.p):b.dataset.p)]);let i=0;(function nx(){bxs.forEach(b=>b.classList.remove('lit'));if(i>=seq.length)return;seq[i][0].classList.add('lit');say(seq[i][1],.72);i++;setTimeout(nx,850)})()};
+  const blendAnim=()=>{let i=0;(function nx(){bxs.forEach(b=>b.classList.remove('lit'));if(i>=bxs.length)return;const b=bxs[i];b.classList.add('lit');if(b.id==='b3')sayW(w);else saySnd(b.dataset.p,.72);i++;setTimeout(nx,i>=bxs.length-1?1000:850)})()};
   $('#pp').onclick=()=>sayW(w);$('#sw').onclick=()=>sayW(w);$('#sl').onclick=blendAnim;
-  $('#nx').onclick=()=>{G.score++;step()};setTimeout(blendAnim,350)}
+  $('#nx').onclick=()=>{G.score++;step()};recBind(w,u.id);setTimeout(blendAnim,350)}
 /* 2. Listen & Circle */
 function listen(u){const w=G.items[G.i],opts=shuf([w,...pick(u.pics.filter(x=>x!==w&&E[x]!==E[w]),2)]);
   shell('<div class="panel"><div class="inst"><button class="spk bigs" id="sw" aria-label="Listen again">🔊</button><span>Listen. Tap the picture.</span></div><div class="choices">'+opts.map(o=>'<button class="ch" data-w="'+o+'" aria-label="'+o+'">'+E[o]+'</button>').join('')+'</div></div>');
@@ -475,7 +481,7 @@ function memory(u){const ws=pick(u.pics,4);let cards=shuf([...ws.map(w=>({w,p:1}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function chant(u){const line=G.items[G.i],words=line.replace(/[.,!?]/g,'').split(' ').filter(Boolean),target=words.find(w=>u.words.includes(w.toLowerCase()))||words[0];let done=false;
   shell('<div class="panel"><div class="inst">Listen and read along 🎶</div><div class="sent" id="ln">'+line.split(' ').map(w=>'<span>'+esc(w)+'</span>').join(' ')+'</div><div class="rowb" style="margin-top:4px"><button class="spk" id="pl" aria-label="Play the chant">▶️</button></div>'+
-  '<p style="font-weight:900;font-size:20px;margin-top:14px">Now you say: <span style="color:var(--o)">'+esc(target.toLowerCase())+'</span> '+(E[target.toLowerCase()]||'')+'</p><div style="margin-top:10px"><button class="mic" id="mic" aria-label="Say it">🎤</button></div><div class="heard" id="hd">'+(SR?'Tap 🎤 and say the word':'Say the chant out loud, then tap ✅')+'</div><button class="btn green" id="ok">✅ I said it</button></div>');
+  '<p style="font-weight:900;font-size:20px;margin-top:14px">Now you say: <span style="color:var(--o)">'+esc(target.toLowerCase())+'</span> '+(E[target.toLowerCase()]||'')+'</p><div style="margin-top:10px"><button class="mic" id="mic" aria-label="Say it">🎤</button></div><div class="heard" id="hd">'+(SR?'Tap 🎤 and say the word':'Say the chant out loud, then tap ✅')+'</div>'+recHTML()+'<button class="btn green" id="ok">✅ I said it</button></div>');setTimeout(()=>recBind(target.toLowerCase(),u.id),0);
   const spans=[...app.querySelectorAll('#ln span')];
   const play=()=>{let i=0;(function nx(){spans.forEach(s=>s.classList.remove('lit'));if(i>=spans.length)return;spans[i].classList.add('lit');say(spans[i].textContent.replace(/[.,!?]/g,''),.85);i++;setTimeout(nx,650)})()};
   $('#pl').onclick=play;setTimeout(play,400);spans.forEach(s=>{s.style.cursor='pointer';s.onclick=()=>{spans.forEach(x=>x.classList.remove('lit'));s.classList.add('lit');sayW(s.textContent.replace(/[.,!?]/g,''));setTimeout(()=>s.classList.remove('lit'),800)}});
@@ -486,6 +492,32 @@ function chant(u){const line=G.items[G.i],words=line.replace(/[.,!?]/g,'').split
     r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript.toLowerCase());if(alts.some(t=>t.split(/\W+/).includes(tw))){hd.innerHTML='I heard: <b>'+esc(tw)+'</b> ✅';ok()}else{G.miss++;hd.innerHTML='I heard: <b>'+esc(alts[0]||'…')+'</b>. Listen 🔊 and try again!';oops();setTimeout(()=>sayW(tw),600)}};
     r.onerror=()=>{hd.textContent='I could not hear you. Tap 🎤 again, or tap ✅.'};r.onend=()=>mic.classList.remove('on');
     try{r.start()}catch(e){mic.classList.remove('on')}}}
+
+/* ---------- record your voice and send it to the teacher ---------- */
+const RC={mr:null,ch:[],url:'',b64:'',w:'',u:''};
+function recHTML(){if(!navigator.mediaDevices||!window.MediaRecorder)return '';return '<div class="recb" id="recb"><button class="recbtn" id="rcgo" aria-label="Record your voice"><span>🎙️</span><b>Record &amp; send to my teacher</b></button><div class="recrow" id="rcrow" hidden><button class="spk" id="rcpl" aria-label="Listen to yourself">▶️</button><button class="btn green" id="rcsd" style="margin:0">📤 Send</button><button class="spk slow" id="rcag" aria-label="Record again">↺</button></div><div class="recmsg" id="rcms"></div></div>'}
+function recBind(w,uid){const go=$('#rcgo');if(!go)return;const row=$('#rcrow'),ms=$('#rcms');RC.w=w;RC.u=uid;
+  const stop=()=>{try{if(RC.mr&&RC.mr.state!=='inactive')RC.mr.stop()}catch(e){}};
+  go.onclick=async()=>{if(RC.mr&&RC.mr.state==='recording'){stop();return}if(RC.busy)return;RC.busy=1;
+    try{speechSynthesis.cancel()}catch(e){}
+    let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){RC.busy=0;ms.textContent='Please allow the microphone, then tap 🎙️ again.';return}RC.busy=0;
+    const ty=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+    try{RC.mr=new MediaRecorder(st,ty?{mimeType:ty,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000})}catch(e){RC.mr=new MediaRecorder(st)}
+    RC.ch=[];RC.mr.ondataavailable=e=>{if(e.data&&e.data.size)RC.ch.push(e.data)};
+    RC.mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());go.classList.remove('on');go.querySelector('b').textContent='Record again';clearTimeout(RC.to);
+      const bl=new Blob(RC.ch,{type:RC.mr.mimeType||ty||'audio/mp4'});if(!bl.size){ms.textContent='I could not hear you. Tap 🎙️ and try again.';return}
+      if(RC.url)URL.revokeObjectURL(RC.url);RC.url=URL.createObjectURL(bl);const fr=new FileReader();fr.onload=()=>{RC.b64=fr.result};fr.readAsDataURL(bl);
+      row.hidden=false;ms.textContent='Listen ▶️, then tap 📤 Send.';try{new Audio(RC.url).play().catch(()=>{})}catch(e){}};
+    RC.mr.start();go.classList.add('on');go.querySelector('b').textContent='Recording… tap to stop';ms.textContent='Say: '+w;row.hidden=true;RC.to=setTimeout(stop,6000)};
+  $('#rcpl').onclick=()=>{try{new Audio(RC.url).play().catch(()=>{})}catch(e){}};
+  $('#rcag').onclick=()=>go.onclick();
+  $('#rcsd').onclick=()=>{if(!RC.b64){ms.textContent='One moment…';return}
+    if(!LK.code||!window.firebase){ms.textContent='Open your games from your ClassBuzz page to send.';return}
+    if(RC.b64.length>700000){ms.textContent='Too long. Record a shorter one.';return}
+    const sd=$('#rcsd');sd.disabled=true;ms.textContent='Sending…';
+    try{if(!(firebase.apps&&firebase.apps.length))firebase.initializeApp(window.CLASSBUZZ_FIREBASE);
+      firebase.firestore().collection('pv/'+LK.code+'/subs').add({k:'quiz',q:('ev|rec|'+uid+'|'+w).slice(0,60),a:JSON.stringify({w,u:uid,au:RC.b64}),t:Date.now()})
+      .then(()=>{ms.textContent='Sent ✅ Your teacher will listen.';row.hidden=true;fb(true)}).catch(()=>{ms.textContent='Could not send. Check your internet and try again.';sd.disabled=false})}catch(e){ms.textContent='Could not send. Try again.';sd.disabled=false}}}
 /* ---------- ClassBuzz: each unit opens only when the teacher opens it ---------- */
 const LK={open:null,code:'',why:''};
 (function(){const P=new URLSearchParams(location.search);let c=(P.get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)try{c=localStorage.getItem('cb_my_code')||''}catch(e){}LK.code=c;LK.go=P.get('u')||''})();
@@ -501,7 +533,7 @@ function lockLoad(){
   let fs=null;try{if(!(firebase.apps&&firebase.apps.length))firebase.initializeApp(window.CLASSBUZZ_FIREBASE);fs=firebase.firestore()}catch(e){LK.why='Could not connect. Check your internet.';return}
   const dec=v=>{if(Array.isArray(v))return v.map(dec);if(v&&typeof v==='object'){const k=Object.keys(v);if(k.length===1&&k[0]==='__arr'&&Array.isArray(v.__arr))return v.__arr.map(dec);const o={};for(const x in v)o[x]=dec(v[x]);return o}return v};
   fs.doc('pv/'+LK.code).get().then(s=>{if(!s.exists){LK.why='Open your games from your ClassBuzz page.';if(cur.u==null&&NAME)home();return}
-    const own=s.data().owner;fs.doc('pub/'+own+'_pvg-'+LK.code).onSnapshot(g=>{const d=g.exists?dec(g.data()):null;LK.open=d&&d.on&&Array.isArray(d.open)?d.open:[];
+    const own=s.data().owner;LK.own=own;fs.doc('pub/'+own+'_snd').get().then(b=>{const d=b.exists?b.data():null;if(d&&d.s)Object.assign(SB,d.s)}).catch(()=>{});fs.doc('pub/'+own+'_pvg-'+LK.code).onSnapshot(g=>{const d=g.exists?dec(g.data()):null;LK.open=d&&d.on&&Array.isArray(d.open)?d.open:[];
       if(LK.go){const i=UNITS.findIndex(u=>u.id===LK.go);LK.go='';if(i>=0&&isOpen(UNITS[i])&&NAME){unitScreen(i);return}}
       if(cur.u==null&&NAME&&!G)home();else if(cur.u!=null&&!G&&!isOpen(UNITS[cur.u]))home()},()=>{LK.why='Could not open your units. Check your internet.';if(cur.u==null&&NAME)home()})
   }).catch(()=>{LK.why='Could not open your units. Check your internet.';if(cur.u==null&&NAME)home()})}
