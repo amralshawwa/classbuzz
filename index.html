@@ -3922,7 +3922,7 @@ const ids0=P=>Object.keys(P.quizzes||{}).length;
       /* a pack can name a private student: his quizzes go straight onto his page (he is added first if he is not on the Private list yet) */
       if(P.student&&P.student.name){for(let w=0;w<40&&!S.pvLoaded;w++)await new Promise(r=>setTimeout(r,250));
         const nm=String(P.student.name).trim(),low=nm.toLowerCase();let p=pvList().find(x=>String(x.name||'').trim().toLowerCase()===low)||pvList().find(x=>first(String(x.name||'')).toLowerCase()===low),made=false;
-        if(!p){const id='p'+nid(),code=await pvNewCode();S.priv[id]={id,name:nm.slice(0,80),code,created:Date.now(),tasks:[],notes:[],cm:[],qz:[],got:[]};p=S.priv[id];made=true;pvWatch(id)}
+        if(!p){const id='p'+nid();let code='';const want=String(P.student.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(want.length>=4){try{const sn=await S.raw.doc('pv/'+want).get();if(!sn.exists)code=want}catch(e){}}if(!code)code=await pvNewCode();S.priv[id]={id,name:nm.slice(0,80),code,created:Date.now(),tasks:[],notes:[],cm:[],qz:[],got:[]};p=S.priv[id];made=true;pvWatch(id)}
         if(P.student.grade&&!p.grade)p.grade=String(P.student.grade).slice(0,40);
         if(made&&!ids0(P)&&!(P.student.notes||[]).length){pvSave(p.id);try{pvmPub(p)}catch(e){}S.view='priv';S.pv=p.id;render();toast(`✅ ${first(p.name)} is added to your Private students. Code: ${p.code}`);return}
         const ids=Object.keys(P.quizzes||{});p.qz=[...(p.qz||[]).filter(x=>!ids.includes(x)),...ids];
