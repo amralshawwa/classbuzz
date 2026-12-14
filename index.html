@@ -1138,6 +1138,7 @@ body.cb-ar h1,body.cb-ar h2,body.cb-ar h3{letter-spacing:0}
 .rprow,.rptl{display:flex;gap:10px;padding:10px 0;border-top:1px solid #eef2f7}.rprow>i,.rptl>i{font-style:normal;font-size:22px;flex:none;width:28px;text-align:center}.rprow span,.rptl span{flex:1;min-width:0}.rprow b,.rptl b{display:block;font-size:15px}.rprow small,.rptl small{color:#64748b;font-weight:700}.rprow.none b{color:#64748b}.rprow.part b{color:#92400e}
 .rpsecs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rpsecs span{font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px}.rpsecs .g{background:#dcfce7;color:#166534}.rpsecs .a{background:#fef3c7;color:#92400e}.rpsecs .r{background:#fee2e2;color:#991b1b}.rpsecs .p{background:#e0e7ff;color:#3730a3}
 .rptl em{display:block;font-style:normal;font-size:13px;color:#991b1b;margin-top:3px}
+.pv2bub.them{justify-self:start;background:#fff;color:#0f172a;border:2px solid #e2e8f0;border-radius:18px 18px 18px 4px}.pv2bub.them small{justify-content:flex-start;color:#64748b;opacity:1}
 .cbxaskb{background:linear-gradient(135deg,#ff8a3d,#e21b3c)!important;color:#fff!important;border:0!important;font-weight:800;animation:cbxpulse 1.6s infinite}
 .cbxask{border:2px solid #ff8a3d;background:#fff7ed;border-radius:16px;padding:12px 14px;margin:0 0 14px}.cbxask h4{margin:0 0 8px;font-size:16px}.cbxaskr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #fde3c8}.cbxaskr span{flex:1;min-width:0}.cbxaskr b{display:block}.cbxaskr small{color:#7c5a3a}
 .cbxqfull{display:flex;flex-direction:column;gap:10px;padding:14px}
@@ -3070,6 +3071,7 @@ function pvWatch(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw)return;const w=
     for(const d of sn.docs){if(p.got.some(g=>g.id===d.id))continue;let x=d.data()||{};if(String(x.q||'').startsWith('ev|rec|'))continue;if(x.k!=='quiz'&&x.k!=='done')continue;
       /* activity events (views, game plays, quiz opens, lesson reports) arrive as quiz-shaped notes "ev|type|id" */
       if(x.k==='quiz'&&String(x.q||'').startsWith('ev|')){const P=String(x.q).split('|'),g={id:d.id,k:'ev',q:String(P[1]||'').slice(0,12),h:P.slice(2).join('|').slice(0,60),v:false,a:String(x.a||'').slice(0,1200),t:+x.t||Date.now()};p.got.push(g);add++;if(g.t>top)top=g.t;
+        if(g.q==='msg'&&g.t>since){let o3={};try{o3=JSON.parse(g.a)}catch(e){}const m=`💬 ${first(p.name)}: ${String(o3.text||'').slice(0,80)}`;toast(m);try{ding()}catch(e){}cbxPush('ClassBuzz · '+first(p.name),m,'pv-msg-'+pid)}
         if(g.q==='sec'&&g.t>since){let o2=null;try{o2=JSON.parse(g.a)}catch(e){}if(o2&&o2.done){const m=`${first(p.name)} finished ${o2.sec} · ${o2.s}/${o2.n} correct`;toast('🔔 '+m);try{ding()}catch(e){}cbxPush('ClassBuzz · '+first(p.name),m,'pv-sec-'+g.h)}}
         if(g.q==='lesson'&&g.t>since){const r=pgRep(g.a);if(r){const m=`${first(p.name)} finished the quiz in ${r.u||'a lesson'} · ${r.s}/${r.n}`;toast('🔔 '+m);cbxPush('ClassBuzz · '+first(p.name),m,'pv-ev-'+g.id)}}
         const E=p.got.filter(z=>z.k==='ev');if(E.length>400){const cut=new Set(E.sort((a,b)=>a.t-b.t).slice(0,E.length-400).map(z=>z.id));p.got=p.got.filter(z=>!cut.has(z.id))}continue}
@@ -4261,6 +4263,14 @@ Object.assign(A,{
   g4Copy(v){const {p,l,u}=g4Pick(v);if(!p||!l)return;const m=g4Mis(p,l[0]);cbCopy(g4Msg(p,l,u,m?m.url:g4Url(p,l[0])),'Link copied. Paste it in WhatsApp.')},
   g4Wa(v){const {p,l,u}=g4Pick(v);if(!p||!l)return;const m=g4Mis(p,l[0]);window.open('https://wa.me/?text='+encodeURIComponent(g4Msg(p,l,u,m?m.url:g4Url(p,l[0]))),'_blank')}});
 EDIT.add('g4Assign');
+
+/* two-way messages: the student's replies arrive as "ev|msg" notes; one chat thread on the teacher's side */
+function pvThread(p){const L=(p.cm||[]).map(c=>({me:1,text:c.text,t:c.t,id:c.id}));(p.got||[]).forEach(g=>{if(g.k==='ev'&&g.q==='msg'){let o={};try{o=JSON.parse(g.a)}catch(e){}if(o.text)L.push({me:0,text:o.text,t:g.t})}});return L.sort((a,b)=>a.t-b.t)}
+function pvMsgNew(p){const s=p.msgSeen||0;return (p.got||[]).filter(g=>g.k==='ev'&&g.q==='msg'&&g.t>s).length}
+pv2Msgs=function(p){const L=pvThread(p);return `<div class="pv2chat">${L.length?L.map(c=>`<div class="pv2bub ${c.me?'':'them'}"><p>${esc(c.text)}</p><small>${c.me?'':esc(first(p.name))+' · '}${pv2d(c.t)} ${new Date(c.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${c.me&&c.id?`<button class="ed" data-act="pvCmRm" data-v="${esc(p.id)}|${esc(c.id)}" aria-label="Delete message">${ic('x',12)}</button>`:''}</small></div>`).join(''):`<p class="pv2empty">Write to ${esc(first(p.name))}. Her replies appear here.</p>`}</div>
+  <div class="pv2comp ed"><textarea class="in" id="pvcm" placeholder="Write to ${esc(first(p.name))}…"></textarea><button class="btn pri" data-act="pvCmAdd" data-v="${esc(p.id)}">Send</button></div>`};
+pvDetail=(f=>function(p){let h=f(p);const n=pvMsgNew(p);if(S.pvTab==='msg'&&n){p.msgSeen=Date.now();pvSave(p.id)}else if(n)h=h.replace(/(data-act="pvTab" data-v="msg"><i>💬<\/i>Messages)/,`$1<em>${n}</em>`);
+  if(S.pvTab==='msg')setTimeout(()=>{const c=document.querySelector('.pv2chat');if(c&&c.lastElementChild)c.lastElementChild.scrollIntoView({block:'nearest'})},50);return h})(pvDetail);
 
 /* grade on the private student's profile (older students get a calm, professional student page) */
 pvDetail=(f=>function(p){let h=f(p);if(p.grade)h=h.replace(/(<button class="pv2chip"[^>]*>)/,`<span class="pv2chip" style="margin-right:6px">🎓 ${esc(p.grade)}</span>$1`);

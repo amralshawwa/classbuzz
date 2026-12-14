@@ -172,6 +172,8 @@ body.pro{background:#f3f5fa!important}body.pro .mstats{display:none}body.pro .mh
 .px .pxlist{padding:10px 14px 14px;display:grid;gap:10px}.px .pxr{display:flex;gap:10px;background:#fff;border-radius:16px;padding:12px;border-inline-start:5px solid #16a34a;line-height:1.7}.px .pxr.no{border-color:#dc2626}.px .pxr.sk{border-color:#f59e0b}
 .px .pxrn{flex:none;width:30px;height:30px;border-radius:50%;background:#f1f5f9;display:grid;place-items:center;font-weight:900}.px .pxr b{display:block;font-size:15px}.px .pxr small{display:block;color:#475569;font-weight:700}.px .pxr .pxrc{color:#166534}.px .pxr .pxre{color:#64748b}
 .px .ring{background:conic-gradient(#16a34a calc(var(--p)*1%),#e2e8f0 0)}.px .ring div{background:#fff}.px .ring b{color:#1e3a8a;font-size:40px}.px .ring small{color:#64748b;opacity:1}
+.chat{display:grid;gap:10px;padding-bottom:6px}.bub{justify-self:start;max-width:85%;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 14px;box-shadow:0 3px 10px rgba(15,23,42,.08)}.bub.me{justify-self:end;background:linear-gradient(135deg,#0f7a80,#14a3a8);color:#fff;border-radius:18px 18px 4px 18px}.bub p{margin:0;font-weight:700;white-space:pre-wrap;line-height:1.6}.bub small{display:block;margin-top:4px;font-size:11px;opacity:.7;font-weight:700}
+.comp{position:sticky;bottom:10px;display:flex;gap:8px;align-items:flex-end;margin-top:12px;background:#fff;border-radius:22px;padding:8px;box-shadow:0 6px 20px rgba(15,23,42,.12)}.comp textarea{flex:1;border:0;outline:none;resize:none;min-height:46px;max-height:140px;font:inherit;font-weight:700;padding:10px;background:transparent}.comp button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#0f7a80;color:#fff;font-size:20px}
 </style>
 </head>
 <body>
@@ -328,8 +330,12 @@ function pane(){
     return T.map(function(t){if(t.qid){var qd=done(t.qid)!=null,qq=qOf(t.qid);return '<div class="card hw"><button class="tick'+(qd?' on':' qplay')+'" '+(qq?'data-q="'+esc(t.qid)+'"':'')+' aria-label="Start the quiz">'+(qd?'✓':'▶')+'</button><div><b>'+lk(t.title)+'</b><small>Due '+esc(fmtD(t.due))+(qd?' · Done ✅ · '+score(qq,done(t.qid))+'/'+qq.qs.length:' · Tap ▶ to start the quiz')+'</small>'+(t.body?'<p>'+lk(t.body)+'</p>':'')+'</div></div>'}var on=ticked(t.id);return '<div class="card hw"><button class="tick'+(on?' on':'')+'" data-h="'+esc(t.id)+'" aria-label="Mark done">'+(on?'✓':'')+'</button><div><b>'+lk(t.title)+'</b><small>Due '+esc(fmtD(t.due))+(on?' · Done ✅':'')+'</small>'+(t.body?'<p>'+lk(t.body)+'</p>':'')+'</div></div>'}).join('')}
   if(S.tab==='notes'){var N=(d.notes||[]).slice().reverse();if(!N.length)return '<div class="card empty"><i>📝</i>No notes yet.</div>';
     return N.map(function(n){var l=/^https?:\/\//i.test(n.link||'')?n.link:'';return '<div class="card note"><b>'+esc(n.title)+'</b><small>'+new Date(n.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</small>'+(n.body?'<p>'+lk(n.body)+'</p>':'')+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener">Open link →</a>':'')+'</div>'}).join('')}
-  var M=(d.cm||[]).slice().reverse();if(!M.length)return '<div class="card empty"><i>💬</i>No messages yet.</div>';
-  return M.map(function(c){return '<div class="card note msg"><p style="margin:0;font-weight:700">'+lk(c.text)+'</p><small>'+new Date(c.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</small></div>'}).join('');
+  var mine=[];try{mine=JSON.parse(S.local[S.code+'|msgs']||'[]')}catch(e){}
+  var M=(d.cm||[]).map(function(c){return {me:0,text:c.text,t:c.t}}).concat(mine.map(function(c){return {me:1,text:c.text,t:c.t}})).sort(function(a,b){return a.t-b.t});
+  var tm=function(t){var x=new Date(t);return x.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+x.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+  setTimeout(function(){var c=document.querySelector('.chat');if(c&&c.lastElementChild)c.lastElementChild.scrollIntoView({block:'nearest'});var b=document.getElementById('msgsend');if(b)b.onclick=sendMsg},30);
+  return '<div class="chat">'+(M.length?M.map(function(c){return '<div class="bub'+(c.me?' me':'')+'"><p>'+lk(c.text)+'</p><small>'+(c.me?'':esc(d.teacher||'Teacher')+' · ')+tm(c.t)+(c.me?' ✓':'')+'</small></div>'}).join(''):'<div class="card empty"><i>💬</i>Write a message to your teacher.</div>')+'</div>'+
+    '<div class="comp"><textarea id="msgtx" placeholder="Write a message… / اكتب رسالة"></textarea><button id="msgsend" aria-label="Send">➤</button></div>';
 }
 function send(o){o.t=Date.now();return fs.collection('pv/'+S.code+'/subs').add(o)}
 function tick(id){var on=!ticked(id);S.local[S.code+'|h|'+id]=on;saveLocal();
@@ -386,6 +392,10 @@ function pxRes(rev){var Z=Q,q=Z.q,T=Z.T,N=q.qs.length,p=document.querySelector('
   [].forEach.call(p.querySelectorAll('[data-f]'),function(b){b.onclick=function(){Z.f=b.getAttribute('data-f');pxRes(rev)}});
   var ag=document.getElementById('again');if(ag)ag.onclick=function(){var pp=document.querySelector('.play');if(pp)pp.remove();Q=null;startQuiz(q.id,true)};
   if(!rev&&pc>=70)try{good();sparkle(p.querySelector('.ring'))}catch(e){}p.scrollTop=0}
+
+home=(function(f){return function(){var e=document.getElementById('msgtx'),v=e?e.value:'',foc=e&&document.activeElement===e;var r=f.apply(this,arguments);var n=document.getElementById('msgtx');if(n&&v){n.value=v;if(foc)n.focus()}return r}})(home);
+function sendMsg(){var e=document.getElementById('msgtx');if(!e)return;var t=e.value.trim();if(!t)return;t=t.slice(0,800);var b=document.getElementById('msgsend');b.disabled=true;
+  send({k:'quiz',q:'ev|msg|'+Date.now(),a:JSON.stringify({text:t})}).then(function(){var L=[];try{L=JSON.parse(S.local[S.code+'|msgs']||'[]')}catch(x){}L.push({text:t,t:Date.now()});S.local[S.code+'|msgs']=JSON.stringify(L.slice(-100));saveLocal();toast('Sent ✅');e.value='';home()},function(){b.disabled=false;toast('Could not send. Check your internet.')})}
 function startQuiz(id,fresh){var q=(S.d.qz||[]).filter(function(x){return x.id===id})[0];if(!q)return;if(usePro(q)){try{if(!S.evq||S.evq[id]!==1){S.evq=S.evq||{};S.evq[id]=1;send({k:'quiz',q:'ev|open|'+id,a:JSON.stringify({title:q.title||'Quiz'})}).catch(function(){})}}catch(e){}return proQuiz(q,fresh)}try{if(!S.evq||S.evq[id]!==1){S.evq=S.evq||{};S.evq[id]=1;send({k:'quiz',q:'ev|open|'+id,a:JSON.stringify({title:q.title||'Quiz'})}).catch(function(){})}}catch(e){}var a=fresh?null:done(id);
   Q={q:q,i:0,ans:[],sc:0,review:a!=null?a:null,hide:triesOf(id)>1&&used(id)<triesOf(id)-1};
   var p=document.createElement('div');p.className='play';document.body.appendChild(p);document.body.style.overflow='hidden';
