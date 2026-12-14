@@ -142,6 +142,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 @keyframes spk{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 @keyframes dot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body.pro{background:#f3f5fa!important}body.pro .mstats{display:none}body.pro .mhero{background:linear-gradient(135deg,#0f172a,#1e3a8a)!important;box-shadow:0 8px 24px rgba(15,23,42,.25)!important;animation:none}body.pro .mhz{background:#38bdf8;color:#0c1a2e;animation:none;letter-spacing:.14em}body.pro .mhe{font-size:44px}body.pro .mbig{color:#1e3a8a;box-shadow:0 3px 0 #cbd5e1}body.pro .mtile{background:#fff!important;color:#0f172a!important;border-left:6px solid var(--k);box-shadow:0 2px 10px rgba(15,23,42,.08)!important;animation:none;align-items:flex-start;text-align:left;padding:14px}body.pro .mtile .mtl{color:#0f172a;align-items:flex-start}body.pro .mtile i{font-size:26px}body.pro .mtile small{color:#64748b}body.pro .mtg{background:#eef2ff;color:#3730a3}body.pro .mtg.nw{background:#fee2e2;color:#991b1b;animation:none}body.pro .mtile.dn{background:#f0fdf4!important;border-left-color:#16a34a}body.pro .mtile.lk{background:#f1f5f9!important;color:#94a3b8!important}body.pro .mstats div{box-shadow:0 2px 8px rgba(15,23,42,.06)}body.pro .mprog i{background:linear-gradient(90deg,#1e3a8a,#38bdf8)}
 </style>
 </head>
 <body>
@@ -167,10 +168,11 @@ function mItems(){return M.d&&Array.isArray(M.d.items)?M.d.items:[]}
 function mOn(){return mItems().length>0}
 function mOpen(){return mItems().filter(function(m){return m.open})}
 function mDone(m){return m.qid?done(m.qid)!=null:ticked(m.id)}
-function mWatch(){if(!fs||!S.d||!S.d.owner||!S.code)return;var k='pub/'+S.d.owner+'_pvm-'+S.code;if(M.key===k)return;if(M.un)try{M.un()}catch(e){}M.key=k;var firstM=true;M.un=fs.doc(k).onSnapshot(function(s){var before=mOpen().map(function(m){return m.id});M.d=s.exists?dec(s.data()):null;
+function mWatch(){if(!fs||!S.d||!S.d.owner||!S.code)return;var k='pub/'+S.d.owner+'_pvm-'+S.code;if(M.key===k)return;if(M.un)try{M.un()}catch(e){}M.key=k;var firstM=true;M.un=fs.doc(k).onSnapshot(function(s){var before=mOpen().map(function(m){return m.id});M.d=s.exists?dec(s.data()):null;try{document.body.classList.toggle('pro',!!(M.d&&M.d.theme==='pro'))}catch(e){}
   var now=mOpen(),fresh=now.filter(function(m){return before.indexOf(m.id)<0});
   if(!firstM&&fresh.length){var t='🎯 New mission: '+fresh[0].title;toast(t);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}try{good()}catch(e){}pushN('ClassBuzz · '+(S.d.teacher||'Your teacher'),t)}
   if(firstM&&now.some(function(m){return !mDone(m)})&&!S.tabSet){S.tab='mis';S.tabSet=1}firstM=false;if(S.d&&!document.querySelector('.play'))home()},function(){})}
+function isPro(){return document.body.classList.contains('pro')}
 var KC=['#e21b3c','#1368ce','#d89e00','#26890c','#864cbf','#0aa3a3'];
 function mEmo(m){var e=String(m.title||'').match(/\p{Extended_Pictographic}/u);return e?e[0]:m.qid?'⚡':'📘'}
 function mScore(m){if(!m.qid)return null;var q=(S.d.qz||[]).filter(function(x){return x.id===m.qid})[0],a=done(m.qid);if(!q||a==null)return null;return {s:score(q,a),n:q.qs.length}}
@@ -178,7 +180,7 @@ function mStars(r){if(!r)return '⭐⭐⭐';var p=r.s/Math.max(1,r.n);return p>=
 function mT(m){return esc(String(m.title||'').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,''))}
 function misPane(){var I=mItems(),op=I.filter(function(m){return m.open}),lk=I.filter(function(m){return !m.open}),dn=op.filter(mDone),todo=op.filter(function(m){return !mDone(m)}),nx=todo[0];
   var xp=dn.reduce(function(t,m){var r=mScore(m);return t+10+(r?r.s*5:5)},0),lvl=Math.floor(xp/100)+1,pr=op.length?Math.round(dn.length/op.length*100):0,om=(seen().mis||[]);
-  var hero=nx?'<div class="mhero"><div class="mhz">🔥 DO THIS NOW</div><div class="mhe">'+mEmo(nx)+'</div><b>'+mT(nx)+'</b><small>'+(nx.qid?'Quiz · beat your best score!':'Lesson · learn it, then tap ✓ I finished')+'</small>'+(nx.qid?'<button class="mbig" data-q="'+esc(nx.qid)+'">▶ START NOW</button>':'<a class="mbig" href="'+esc(nx.url)+'">▶ START NOW</a><button class="mfin" data-h="'+esc(nx.id)+'">✓ I finished</button>')+'</div>'
+  var hero=nx?'<div class="mhero"><div class="mhz">'+(isPro()?'UP NEXT':'🔥 DO THIS NOW')+'</div><div class="mhe">'+mEmo(nx)+'</div><b>'+mT(nx)+'</b><small>'+(nx.qid?'Quiz · beat your best score!':'Lesson · learn it, then tap ✓ I finished')+'</small>'+(nx.qid?'<button class="mbig" data-q="'+esc(nx.qid)+'">'+(isPro()?'Start ➜':'▶ START NOW')+'</button>':'<a class="mbig" href="'+esc(nx.url)+'">'+(isPro()?'Open ➜':'▶ START NOW')+'</a><button class="mfin" data-h="'+esc(nx.id)+'">✓ I finished</button>')+'</div>'
     :op.length?'<div class="mhero mall"><div class="mhe">🏆</div><b>All missions done!</b><small>Amazing work. New missions will appear here.</small></div>':'';
   return '<div class="mstats"><div><b>⭐ '+xp+'</b><small>XP</small></div><div><b>🏅 '+lvl+'</b><small>Level</small></div><div><b>✅ '+dn.length+'/'+op.length+'</b><small>Done</small></div></div><div class="mprog"><i style="width:'+pr+'%"></i><span>'+pr+'% of your missions</span></div>'+hero+
   '<div class="mgrid">'+op.map(function(m,i){var d=mDone(m),r=mScore(m),nw=!d&&om.indexOf(m.id)<0;var tag=d?'<span class="mtg ok">'+(r?r.s+'/'+r.n+' '+mStars(r):'Done 🎉')+'</span>':nw?'<span class="mtg nw">NEW</span>':'<span class="mtg">To do</span>';

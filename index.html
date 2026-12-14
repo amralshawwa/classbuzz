@@ -3924,7 +3924,7 @@ const ids0=P=>Object.keys(P.quizzes||{}).length;
         const nm=String(P.student.name).trim(),low=nm.toLowerCase();let p=pvList().find(x=>String(x.name||'').trim().toLowerCase()===low)||pvList().find(x=>first(String(x.name||'')).toLowerCase()===low),made=false;
         if(!p){const id='p'+nid(),code=await pvNewCode();S.priv[id]={id,name:nm.slice(0,80),code,created:Date.now(),tasks:[],notes:[],cm:[],qz:[],got:[]};p=S.priv[id];made=true;pvWatch(id)}
         if(P.student.grade&&!p.grade)p.grade=String(P.student.grade).slice(0,40);
-        if(made&&!ids0(P)&&!(P.student.notes||[]).length){pvSave(p.id);S.view='priv';S.pv=p.id;render();toast(`✅ ${first(p.name)} is added to your Private students. Code: ${p.code}`);return}
+        if(made&&!ids0(P)&&!(P.student.notes||[]).length){pvSave(p.id);try{pvmPub(p)}catch(e){}S.view='priv';S.pv=p.id;render();toast(`✅ ${first(p.name)} is added to your Private students. Code: ${p.code}`);return}
         const ids=Object.keys(P.quizzes||{});p.qz=[...(p.qz||[]).filter(x=>!ids.includes(x)),...ids];
         let nn=0;for(const n of (P.student.notes||[])){p.notes=p.notes||[];if(p.notes.some(x=>x.link&&x.link===n.link))continue;p.notes.push({id:'n'+nid(),t:Date.now()+nn,title:String(n.title||'Notes').slice(0,160),body:String(n.body||'').slice(0,4000),link:String(n.link||'').slice(0,500)});nn++}
         pvSave(p.id);S.view='priv';S.pv=p.id;render();
@@ -4017,7 +4017,8 @@ function misDone(p,id){const L=(p.got||[]).filter(g=>g.k==='done'&&g.h===id).sor
 function misQDone(p,qid){const L=(p.got||[]).filter(g=>g.k==='quiz'&&g.q===qid);return L.length?L[L.length-1].t:0}
 function pvmPub(p){if(!p||!p.code||!S.raw||!S.uid||S.readOnly)return;
   const items=misOf(p).map(m=>({id:m.id,title:m.title,desc:m.desc||'',url:m.url||'',qid:m.qid||'',emo:m.emo||'',open:!!m.open,t:m.openedAt||m.added||0}));
-  return S.raw.doc('pub/'+S.uid+'_pvm-'+p.code).set({owner:S.uid,items,t:Date.now()}).catch(()=>{})}
+  return S.raw.doc('pub/'+S.uid+'_pvm-'+p.code).set({owner:S.uid,items,grade:p.grade||'',theme:proG(p)?'pro':'',t:Date.now()}).catch(()=>{})}
+function proG(p){return /grade\s*(9|1[0-2])\b|secondary|ثانوي|high school/i.test(String(p&&p.grade||''))}
 /* links that were saved as notes become missions (already open, as he had them) */
 function misMigrate(p){const N=(p.notes||[]).filter(n=>n.link);if(!N.length||S.readOnly)return;
   N.forEach(n=>misOf(p).push({id:'m'+nid(),title:String(n.title||'Lesson').slice(0,160),desc:String(n.body||'').slice(0,300),url:n.link,open:true,added:n.t||Date.now(),openedAt:n.t||Date.now()}));
@@ -4260,6 +4261,12 @@ Object.assign(A,{
   g4Copy(v){const {p,l,u}=g4Pick(v);if(!p||!l)return;const m=g4Mis(p,l[0]);cbCopy(g4Msg(p,l,u,m?m.url:g4Url(p,l[0])),'Link copied. Paste it in WhatsApp.')},
   g4Wa(v){const {p,l,u}=g4Pick(v);if(!p||!l)return;const m=g4Mis(p,l[0]);window.open('https://wa.me/?text='+encodeURIComponent(g4Msg(p,l,u,m?m.url:g4Url(p,l[0]))),'_blank')}});
 EDIT.add('g4Assign');
+
+/* grade on the private student's profile (older students get a calm, professional student page) */
+pvDetail=(f=>function(p){let h=f(p);if(p.grade)h=h.replace(/(<button class="pv2chip"[^>]*>)/,`<span class="pv2chip" style="margin-right:6px">🎓 ${esc(p.grade)}</span>$1`);
+  if(S.pvTab==='more')h=h.replace('<div class="pv2card"><h4>📝 Notes for him</h4>',`<div class="pv2card ed"><h4>🎓 Grade / level</h4><div class="pv2code"><input class="in" id="pvgr" style="flex:1;min-width:180px;margin:0" value="${esc(p.grade||'')}" placeholder="e.g. Grade 12 · 3rd secondary (Egypt)"><button class="btn pri" data-act="pvGrade" data-v="${esc(p.id)}">Save</button></div><small style="color:#64748b;font-weight:700">Grade 9 and up (or “secondary”) gets a calm, professional student page.</small></div><div class="pv2card"><h4>📝 Notes for him</h4>`);
+  return h})(pvDetail);
+A.pvGrade=function(v){const p=S.priv[v];if(!p)return;const e=document.getElementById('pvgr');p.grade=String(e?e.value:'').trim().slice(0,60);pvSave(p.id);pvmPub(p);render();toast('Saved ✅')};EDIT.add('pvGrade');
 
 /* ===== 📊 Report tab: everything a private student viewed, started, finished or skipped ===== */
 const G4K={'u1-family.html':'u1a','u1-how-often.html':'u1b','u1-story.html':'u1c','unit1.html':'u1p','u1-review.html':'u1r','u2-morning.html':'u2a','u2-grammar.html':'u2b','present-tenses.html':'pt','u2-story.html':'u2c','u2-chores.html':'u2d'};
