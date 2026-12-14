@@ -4103,6 +4103,7 @@ function actRows(){const R=[];
       else if(g.q==='sec'){if(R.some(r=>r.type==='practice'&&r.gk===gk&&r.h===g.h&&r.t>=g.t))return;for(let i=R.length-1;i>=0;i--)if(R[i].type==='practice'&&R[i].gk===gk&&R[i].h===g.h)R.splice(i,1);
         R.push({who:nm,grp:'Private',gk,h:g.h,type:'practice',ic:'📝',title:(o.sec||'Section')+(o.u?' — '+o.u:''),t:g.t,sc:o.s,N:o.n,fin:!!o.done,W:(o.it||[]).map(x=>({q:x.q,mine:x.m||'(no answer)',right:x.r,lv:x.l}))})}
       else if(g.q==='play')R.push({who:nm,grp:'Private',gk,type:'play',ic:'🎮',title:o.title||'Game',t:g.t,stars:o.stars,miss:o.miss,n:o.n});
+      else if(g.q==='words')R.push({who:nm,grp:'Private',gk,type:'view',ic:'🔎',title:'Checked word meanings in '+(o.u||'a lesson')+': '+(o.w||[]).slice(-15).join(', '),t:g.t});
       else R.push({who:nm,grp:'Private',gk,type:'view',ic:g.q==='open'?'👀':'📖',title:(g.q==='open'?'Opened quiz: ':'Opened: ')+(o.title||'page'),t:g.t})}})});
   return R.sort((a,b)=>b.t-a.t)}
 function actView(){Object.keys(S.quizzes||{}).forEach(id=>{if(!String(id).startsWith('~'))try{qSubs(id)}catch(e){}});
@@ -4351,6 +4352,75 @@ async function cpCheck(){const from=cpFrom();if(S.cpChecked||!from||!S.uid||!S.r
 render=(f=>function(){const r=f.apply(this,arguments);setTimeout(()=>{try{cpCheck()}catch(e){}},300);return r})(render);
 {let n=0;const iv=setInterval(()=>{if(S.cpChecked||++n>40||!cpFrom())return clearInterval(iv);try{cpCheck()}catch(e){}},1500)}
 window.__cb.cpCheck=cpCheck;
+
+/* ===== Full reports for private students: every lesson, hub and quiz (G10 + G4), with each answer and mistake. Book & Phonics only for Adnan ===== */
+const isAd=p=>/adnan|عدنان/i.test((p&&p.name)||'');
+pvGamesPanel=(f=>function(p){return isAd(p)?f(p):''})(pvGamesPanel);
+pvDetail=(f=>function(p){if(!isAd(p)&&(S.pvTab==='book'||S.pvTab==='gm'))S.pvTab='mis';let h=f(p);if(!isAd(p))h=h.replace(/<button class="[^"]*" data-act="pvTab" data-v="(book|gm)">[\s\S]*?<\/button>/g,'');return h})(pvDetail);
+const G10K={'unit1.html':'u1','unit2.html':'u2','play.html':'play','poetry.html':'poem'};
+const RPN={u1:'Unit 1 · Scaling the Heights',u2:'Unit 2 · Like Comment Share',play:'The Play · The Government Inspector',poem:'Poetry · Sonnet 18'};
+G4B.forEach(u=>u[1].forEach(l=>{if(G4K[l[0]])RPN[G4K[l[0]]]=l[1]}));
+function rpKeys(url){const u=String(url||'').split(/[?#]/)[0],f=u.split('/').pop()||'index.html';
+  if(/\/g10\//.test(u))return f==='index.html'?Object.values(G10K):(G10K[f]?[G10K[f]]:[]);
+  if(/\/g4\//.test(u))return f==='index.html'?Object.values(G4K):(G4K[f]?[G4K[f]]:[]);return []}
+function rpAll(p,m){const E=rpEv(p),K=m.url?rpKeys(m.url):[];let view=0;const secs={},quiz=[],words={},maps={},views={};
+  E.forEach(g=>{const h=String(g.h||''),k=h.split('~')[0];
+    if(g.q==='view'&&(h===m.id||K.includes(h))){view=Math.max(view,g.t);if(K.includes(h)){views[h]=Math.max(views[h]||0,g.t);if(g.o&&g.o.secs&&(!maps[h]||maps[h].t<g.t))maps[h]={t:g.t,L:g.o.secs}}}
+    if(g.q==='sec'&&K.includes(k)){if(!secs[h]||secs[h].t<=g.t)secs[h]={t:g.t,o:g.o,pg:k,id:h.slice(k.length+1)}}
+    if(g.q==='lesson'&&K.includes(h))quiz.push({t:g.t,o:g.o,pg:h});
+    if(g.q==='words'&&K.includes(h))(g.o.w||[]).forEach(w=>{words[h]=words[h]||new Set();words[h].add(w)})});
+  const mr=m.qid?null:misRep(p,m.id);if(mr)quiz.push({t:mr.t,o:mr,pg:K.length===1?K[0]:''});
+  return {K,view,views,secs,quiz,words,maps}}
+rpMis=function(p,m){const A2=rpAll(p,m),L=Object.values(A2.secs),dn=L.filter(x=>x.o.done).length,tot=Object.values(A2.maps).reduce((t,x)=>t+x.L.length,0),last=Math.max(A2.view,...L.map(x=>x.t),...A2.quiz.map(x=>x.t),0);
+  const q=A2.quiz.sort((a,b)=>b.t-a.t)[0],qs=q&&typeof q.o.s==='number'?` · quiz ${q.o.s}/${q.o.n}`:'',of=tot?` of ${tot}`:'';
+  if(m.qid){const r=misQDone(p,m.qid)?pvQuizRes(p,m.qid):null;if(r)return {st:'done',txt:`Finished · ${r.sc}/${r.N}`,t:r.t||last}}
+  if(misDone(p,m.id)||q)return {st:'done',txt:`Finished${qs}${L.length?` · ${dn}${of} parts done`:''}`,t:last,secs:A2.secs};
+  if(L.length)return {st:'part',txt:`Started · ${dn}${of} part${dn===1&&!tot?'':'s'} finished${L.length>dn?` · ${L.length-dn} half done`:''}`,t:last,secs:A2.secs};
+  if(A2.view)return {st:'view',txt:'Opened · nothing answered yet',t:A2.view};
+  return {st:m.open?'none':'lock',txt:m.open?'Not opened yet':'Locked (he can’t see it)',t:0}};
+const RPI={done:'✅',part:'🟡',view:'👀',none:'⚪',lock:'🔒'};
+pv2Row=(f=>function(p,m,i){let h=f(p,m,i);if(m.qid)return h;const r=rpMis(p,m),V=esc(p.id)+'|'+esc(m.id);
+  h=h.replace('</small></div>',`</small><span class="pv2rs ${r.st}">${RPI[r.st]} ${esc(r.txt)}${r.t?' · '+rpT(r.t):''}</span></div>`);
+  h=h.replace(/<button data-act="pvPgRep"[\s\S]*?<\/button>/,'').replace('<div class="pv2ac">',`<div class="pv2ac"><button class="pv2rb" data-act="pvMisRep" data-v="${V}">${ic('chart',15)}<span>Report</span></button>`);return h})(pv2Row);
+function rpItems(it){return (it||[]).length?`<ol class="rdit">${it.map(x=>{const l=x.l||'no',wr=!x.r&&x.m&&x.m.length>40;return `<li class="${l}"><b>${l==='ok'?'✓':l==='mid'?'≈':'✗'} ${esc(x.q||'')}</b>${x.m?`<span>${wr?'He wrote':'His answer'}: <em>${esc(x.m)}</em></span>`:''}${l!=='ok'&&x.r?`<span class="rt">Right answer: ${esc(x.r)}</span>`:''}</li>`}).join('')}</ol>`:''}
+function rpPage(p,m,A2,k,multi){const map=A2.maps[k]?A2.maps[k].L:[],S2=Object.values(A2.secs).filter(x=>x.pg===k),seen=new Set(),Q=A2.quiz.filter(x=>x.pg===k||(!x.pg&&!multi)),W=A2.words[k]?[...A2.words[k]]:[];
+  const opened=A2.views[k]||(!multi&&A2.view)||S2.length||Q.length;
+  let h=multi?`<h4 class="rdpg">${esc(RPN[k]||k)} <small>${opened?'opened '+rpT(A2.views[k]||Math.max(0,...S2.map(x=>x.t))):'<b class="rdno">not opened</b>'}</small></h4>`:'';
+  if(!opened)return h;
+  const row=(name,x)=>{const o=x?x.o:null,pc=o&&o.n?Math.round(o.s/o.n*100):null,st=!o?'none':o.done?(pc>=80?'g':pc>=50?'a':'r'):'p';
+    return `<details class="rdsec ${st}"${o&&o.it&&o.it.some(i=>i.l!=='ok')?' open':''}><summary><i>${!o?'⚪':o.done?(pc>=80?'✅':pc>=50?'🟠':'❌'):'🟡'}</i><b>${esc(name)}</b><span>${!o?'Not started':(o.n?`${o.s}/${o.n}`:'')+(o.done?'':' · half done')+' · '+rpT(x.t)}</span></summary>${o?rpItems(o.it)||'<p class="rdm">No answers saved.</p>':'<p class="rdm">He has not answered this part yet.</p>'}</details>`};
+  let rows='';map.forEach(([id,name])=>{const x=S2.find(z=>z.id===id);if(x)seen.add(x);if(id!=='quiz')rows+=row(name,x)});
+  S2.filter(x=>!seen.has(x)&&x.id!=='quiz').forEach(x=>rows+=row(x.o.sec||x.id,x));
+  const kq=S2.find(x=>x.id==='quiz');if(kq)rows+=row(kq.o.sec||'Final quiz',kq);
+  h+=rows?`<div class="rdsecs">${rows}</div>`:'<p class="rdm">Opened, but no answers yet.</p>';
+  Q.sort((a,b)=>b.t-a.t).slice(0,1).forEach(x=>{const o=x.o,pc=Math.round(o.s/Math.max(1,o.n)*100),bar=(kk,a,b)=>`<div class="pgr"><span>${esc(kk)}</span><i><b style="width:${Math.round(a/Math.max(1,b)*100)}%"></b></i><em>${a}/${b}</em></div>`;
+    h+=`<div class="rdq"><div class="rdqh"><b>🏆 Lesson quiz</b><span class="pgbig ${pc>=80?'g':pc>=50?'a':'r'}" style="font-size:22px;margin:0">${o.s}/${o.n}<span>${pc}%</span></span></div><small>${rpT(x.t)}${Q.length>1?` · tried ${Q.length} times`:''}</small>
+    ${Object.entries(o.k||{}).map(([kk,v])=>bar(kk,v[0],v[1])).join('')}${(o.w||[]).length?`<h5>Wrong answers</h5><ul class="rdw">${o.w.map(w=>`<li>✗ ${esc(w)}</li>`).join('')}</ul>`:'<p class="rdm"><b>No wrong answers 🎉</b></p>'}</div>`});
+  if(W.length)h+=`<div class="rdwords"><b>🔎 Words he tapped to check the meaning (${W.length})</b><div>${W.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`;
+  return h}
+A.pvMisRep=function(v){const [pid,mid]=pvSplit(v),p=S.priv[pid];if(!p)return;const m=misOf(p).find(x=>x.id===mid);if(!m)return;const A2=rpAll(p,m),r=rpMis(p,m),multi=A2.K.length>1;
+  let body=A2.K.length?A2.K.map(k=>rpPage(p,m,A2,k,multi)).join(''):(()=>{const q=A2.quiz[0];return q?rpPage(p,m,Object.assign({},A2,{quiz:A2.quiz.map(x=>Object.assign({},x,{pg:''}))}),'',false):''})();
+  if(!body)body=`<p class="rdm">${r.st==='none'?'He has not opened it yet.':r.st==='lock'?'It is locked, so he can’t see it.':'He opened it but has not answered anything yet.'}</p>`;
+  const d=document.createElement('div');d.className='pgmod';d.innerHTML=`<div class="pgbox rdbox" role="dialog" aria-label="Report"><button class="pgx" aria-label="Close">✕</button>
+   <small>${esc(first(p.name))}'s report</small><h3>${esc(pv2t(m))}</h3><div class="pv2rs ${r.st}" style="margin:0 0 6px">${RPI[r.st]} ${esc(r.txt)}${r.t?' · '+rpT(r.t):''}</div>
+   <p class="rdm" style="margin:0 0 8px">✅ 80%+ &nbsp;🟠 50–79% &nbsp;❌ under 50% &nbsp;🟡 half done &nbsp;⚪ not started. Tap a part to see every answer.</p>${body}
+   <div class="row" style="margin-top:14px;gap:8px"><button class="btn" onclick="this.closest('.pgmod').querySelectorAll('details').forEach(x=>x.open=true);setTimeout(()=>print(),100)">🖨 Print</button></div></div>`;
+  d.onclick=e=>{if(e.target===d||e.target.closest('.pgx'))d.remove()};document.body.appendChild(d)};
+/* the Report tab: each assigned item gets a Details button */
+pv2Report=(f=>function(p){let h=f(p);const a=h.indexOf('<div class="pv2card"><h4>🎯 Assigned work</h4>');if(a<0)return h;const b=h.indexOf('<div class="pv2card"><h4>',a+10),M=misOf(p),ord={part:0,view:1,none:2,done:3,lock:4};
+  const rows=M.map(m=>[m,rpMis(p,m)]).sort((x,y)=>ord[x[1].st]-ord[y[1].st]||y[1].t-x[1].t).map(([m,r])=>`<div class="rprow ${r.st}"><i>${RPI[r.st]}</i><span><b>${esc(pv2t(m))}</b><small>${esc(r.txt)}${r.t?' · '+rpT(r.t):''}</small>${rpSecs(r.secs)}${m.qid?(misQDone(p,m.qid)?`<button class="rpdet" data-act="pvRev" data-v="${esc(p.id)}|${esc(m.qid)}">📊 His answers</button>`:''):(r.st!=='none'&&r.st!=='lock'?`<button class="rpdet" data-act="pvMisRep" data-v="${esc(p.id)}|${esc(m.id)}">📊 Details & mistakes</button>`:'')}</span></div>`).join('');
+  return h.slice(0,a)+`<div class="pv2card"><h4>🎯 Assigned work</h4>${rows||'<p class="pv2empty">Nothing assigned yet.</p>'}</div>`+(b<0?'':h.slice(b))})(pv2Report);
+{const st=document.createElement('style');st.textContent=`.pv2rs{display:block;margin-top:5px;font-size:12.5px;font-weight:800;border-radius:10px;padding:4px 9px;width:max-content;max-width:100%;white-space:normal}.pv2rs.done{background:#dcfce7;color:#166534}.pv2rs.part{background:#fef3c7;color:#92400e}.pv2rs.view{background:#e0ecff;color:#1e40af}.pv2rs.none{background:#f1f5f9;color:#64748b}.pv2rs.lock{background:#f1f5f9;color:#94a3b8}
+.pv2ac .pv2rb{background:#ede9fe!important;color:#5b21b6!important;font-weight:800}
+.rpdet{margin-top:8px;border:0;border-radius:10px;background:#ede9fe;color:#5b21b6;font:inherit;font-weight:800;font-size:13px;padding:6px 12px;cursor:pointer}
+.rdbox{width:min(640px,100%)}.rdbox h3{margin:2px 0 8px}.rdpg{margin:16px 0 6px;padding-top:10px;border-top:2px solid #eef2f7;font-size:16px}.rdpg small{font-weight:600;color:#64748b;font-size:12.5px;margin-left:6px}.rdno{color:#b91c1c}
+.rdm{color:#64748b;font-size:13.5px}.rdsecs{display:grid;gap:6px}
+.rdsec{border:1.5px solid #e2e8f0;border-radius:14px;padding:0 12px;background:#fff}.rdsec.g{border-color:#bbf7d0}.rdsec.a{border-color:#fde68a}.rdsec.r{border-color:#fecaca}.rdsec.p{border-color:#fde68a;background:#fffdf5}.rdsec.none{opacity:.75}
+.rdsec summary{display:flex;align-items:center;gap:8px;padding:10px 0;cursor:pointer;list-style:none}.rdsec summary::-webkit-details-marker{display:none}.rdsec summary i{font-style:normal}.rdsec summary b{flex:1;font-size:14.5px}.rdsec summary span{font-size:12.5px;font-weight:700;color:#475569;text-align:right}
+.rdit{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}.rdit li{font-size:13.5px;line-height:1.4}.rdit li b{display:block;font-weight:700}.rdit li span{display:block;color:#334155}.rdit li em{font-style:normal;font-weight:700}.rdit li.ok b{color:#166534}.rdit li.mid b{color:#92400e}.rdit li.no b{color:#b91c1c}.rdit .rt{color:#166534!important;font-weight:700}
+.rdq{margin-top:10px;border-radius:14px;background:#f8fafc;padding:10px 12px}.rdqh{display:flex;justify-content:space-between;align-items:center}.rdq h5{margin:10px 0 4px}.rdw{margin:0;padding-left:16px;font-size:13.5px;color:#b91c1c}
+.rdwords{margin-top:10px;font-size:13.5px}.rdwords div{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.rdwords span{background:#e0f2fe;color:#075985;border-radius:99px;padding:3px 10px;font-weight:700;font-size:12.5px}
+@media print{.pgmod{position:static;background:none}.pgbox{max-height:none;box-shadow:none}}`;document.head.appendChild(st)}
 
 }
 </script>
