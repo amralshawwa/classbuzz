@@ -11,6 +11,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="cb-firebase.js"></script>
+<script src="avatars.js"></script>
 <script>try{var cpu=new URLSearchParams(location.search).get('copy');if(cpu&&/^[\w-]{2,128}$/.test(cpu))localStorage.setItem('cb.copy',cpu)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Cairo:wght@600;700;800&family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -1397,7 +1398,9 @@ function avatarMature(name){
 }
 const gradeNum=n=>{const m=String(n||'').match(/\d+/);return m?+m[0]:0};
 const styleOf=cid=>{const c=S.classes[cid]||{};return c.avatarStyle&&c.avatarStyle!=='auto'?c.avatarStyle:(gradeNum(c.name)>=9?'mature':'fun')};
-const avURL=(n,st)=>{st=st||styleOf(S.cid);const k=st+'|'+n;return avU[k]||(avU[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(st==='mature'?avatarMature(n):avatar(n)))};
+/* a student keeps the avatar his teacher chose; without one he gets the automatic picture made from his name */
+const avPick=n=>{if(!window.CBAV)return '';for(const id of [S.cid,...(S.order||[])]){const s=studsOf(id).find(x=>x.name===n);if(s)return s.av||''}return ''};
+const avURL=(n,st)=>{const pk=avPick(n);if(pk&&CBAV.url(pk))return CBAV.url(pk);st=st||styleOf(S.cid);const k=st+'|'+n;return avU[k]||(avU[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(st==='mature'?avatarMature(n):avatar(n)))};
 const avImg=(n,cls='av')=>`<img class="${cls}" src="${avURL(n)}" alt="">`;
 {const bee=`<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cbYu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdb55"/><stop offset="1" stop-color="#ffb21f"/></linearGradient><clipPath id="cbCu"><ellipse cx="34" cy="39" rx="17.5" ry="14"/></clipPath></defs><g class="wg"><ellipse cx="26.5" cy="21" rx="8.6" ry="6.8" transform="rotate(-24 26.5 21)" fill="#fff" fill-opacity=".96" stroke="#16203b" stroke-opacity=".22" stroke-width="1.2"/><ellipse cx="38.5" cy="19.2" rx="8.4" ry="6.6" transform="rotate(18 38.5 19.2)" fill="#dff7f7" stroke="#16203b" stroke-opacity=".22" stroke-width="1.2"/></g><path d="M41.5 27c.6-3.6 2.4-6 5.2-7.2M45.2 28.6c1.6-2.8 3.9-4.4 6.8-4.7" stroke="#16203b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="47.4" cy="19.2" r="2" fill="#16203b"/><circle cx="52.6" cy="23.6" r="2" fill="#16203b"/><path d="M17.2 37.4L12 39.2l5.3 1.9z" fill="#16203b" stroke="#16203b" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="34" cy="39" rx="17.5" ry="14" fill="url(#cbYu)"/><g clip-path="url(#cbCu)" fill="#16203b"><path d="M22.6 23c3 9.5 3 22.5 0 32h5.8c2.8-9.5 2.8-22.5 0-32z"/><path d="M31.4 23c3 9.5 3 22.5 0 32h5.8c2.8-9.5 2.8-22.5 0-32z"/><ellipse cx="35" cy="52.5" rx="20" ry="6.5" fill="#b85a00" fill-opacity=".2"/></g><ellipse cx="34" cy="39" rx="17.5" ry="14" fill="none" stroke="#16203b" stroke-width="2.2"/><ellipse cx="42.5" cy="31.2" rx="4.2" ry="1.6" transform="rotate(12 42.5 31.2)" fill="#fff" opacity=".45"/><circle cx="44.4" cy="36.4" r="3.1" fill="#16203b"/><circle cx="45.5" cy="35.2" r="1.15" fill="#fff"/><path d="M41.8 42.4q3.1 2.9 6.2 0" stroke="#16203b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="48.9" cy="40.6" r="1.9" fill="#ff8f8f" opacity=".8"/></svg>`;
  document.documentElement.style.setProperty('--beeimg',`url("data:image/svg+xml,${encodeURIComponent(bee)}")`);
@@ -1738,7 +1741,7 @@ function modalView(){
   const one=ids.length===1&&!m.group,s=one?studs().find(x=>x.id===ids[0]):null;
   let h=`<div class="dlg" ${one?`data-sid="${esc(s.id)}"`:''} role="dialog" aria-modal="true" aria-label="${one?esc(s.name):'Give points'}">
   ${S.burst?`<div class="burst"><span>+1</span></div>`:''}
-  <div class="dhead">${one?avImg(s.name):`<span class="gi">${ic('users',32)}</span>`}<div><h3>${one?esc(s.name):esc(m.group||`${ids.length} students`)}</h3>${m.rand?'<span class="chip">Random pick</span>':one?`<span class="foot">${esc(cls().name)} · today · <button class="chip" style="background:var(--grad);color:#fff" data-act="prof" data-v="${esc(s.id)}">Level ${levelOf(yearOf(S.cid,s.id).pts).n} · profile</button></span>`:`<span class="foot">${ids.length} students get the point</span>`}</div><button class="iconbtn x" data-act="close" aria-label="Close">${ic('x',22)}</button></div>
+  <div class="dhead">${one?avBtn('s',s.id,avImg(s.name)):`<span class="gi">${ic('users',32)}</span>`}<div><h3>${one?esc(s.name):esc(m.group||`${ids.length} students`)}</h3>${m.rand?'<span class="chip">Random pick</span>':one?`<span class="foot">${esc(cls().name)} · today · <button class="chip" style="background:var(--grad);color:#fff" data-act="prof" data-v="${esc(s.id)}">Level ${levelOf(yearOf(S.cid,s.id).pts).n} · profile</button></span>`:`<span class="foot">${ids.length} students get the point</span>`}</div><button class="iconbtn x" data-act="close" aria-label="Close">${ic('x',22)}</button></div>
   <div class="skills">${Object.entries(SK).map(([k,[l,i,c,sub]])=>{const n=one?(d[k][s.id]||0):0;return `<div style="display:grid;justify-items:center"><button class="skill" style="width:100%" data-act="award" data-v="${k}"><span class="ic" style="background:${c}">${ic(i,34)}</span>${l}<small>${one&&n?`${n} today`:sub}</small></button>${one&&n?`<button class="minus" data-act="minus" data-v="${k}">Remove one</button>`:''}</div>`}).join('')}</div>`;
   if(m.rand)h+=`<div class="row" style="justify-content:center;margin-bottom:14px"><button class="btn" data-act="pick">${ic('dice',18)}Pick another student</button></div>`;
   if(one){
@@ -2597,7 +2600,7 @@ function profModal(){
   const wk=y.wk.filter(w=>w.v!=='n').slice(-12),mx=Math.max(1,...wk.map(w=>w.pts));
   return `<div class="dlg" style="width:min(720px,100%)" data-sid="${esc(s.id)}" role="dialog" aria-modal="true" aria-label="Profile of ${esc(s.name)}">
   <button class="iconbtn x" data-act="close" aria-label="Close" style="position:absolute;top:14px;right:14px;z-index:2;color:#fff">${ic('x',22)}</button>
-  <div class="prof">${avImg(s.name,'bigav')}<div><h3>${esc(s.name)}</h3><span class="lvbig">${ic('star',14)} Level ${lv.n} · ${lv.name}</span>
+  <div class="prof">${avBtn('s',s.id,avImg(s.name,'bigav'))}<div><h3>${esc(s.name)}</h3><span class="lvbig">${ic('star',14)} Level ${lv.n} · ${lv.name}</span>
   <div class="xp"><span>${y.pts} points this year</span><span>${lv.hi?`${lv.hi-y.pts} to Level ${lv.n+1}`:'Top level!'}</span></div><span class="bar"><i style="--w:${Math.round(lv.p*100)}%"></i></span></div></div>
   <div class="pstats"><div><b>${P(y.attP)}</b><span>Attendance</span></div><div><b>${P(y.hwP)}</b><span>Homework on time</span></div><div><b>${P(y.matP)}</b><span>Book &amp; copybook</span></div><div><b>${y.part}/${y.wr}/${y.int}</b><span>Part. / writing / talk</span></div><div><b>${y.behN}</b><span>Behaviour notes</span></div><div><b>${y.qz||0}</b><span>Quiz answers right</span></div></div>
   ${wk.length?`<h4 style="margin:4px 0 8px;color:var(--mute);font-size:14px">Points per week</h4><div style="display:flex;align-items:flex-end;gap:6px;height:90px;padding:0 2px">${wk.map((w,i)=>`<div title="${fmt(w.ws)}: ${w.pts}" style="flex:1;display:grid;gap:4px;justify-items:center;font-size:10px;font-weight:800;color:var(--mute)"><span style="width:100%;height:${Math.max(4,w.pts/mx*64)}px;border-radius:7px 7px 3px 3px;background:${({g:'#20c997',a:'#ffb627',r:'#ff6b6b',n:'#dee2e6'})[w.v]};animation:rise .6s ${i*.04}s var(--ease) both"></span>${w.pts}</div>`).join('')}</div>`:''}
@@ -3096,7 +3099,7 @@ function pvStats(p){const T=(p.tasks||[]).map(t=>pvTaskSt(p,t)[0]),Q=(p.qz||[]).
 function privView(){if(S.pv&&S.priv[S.pv])return pvDetail(S.priv[S.pv]);S.pv=null;const L=pvList();
   return `<section class="hero"><div><p>Private lessons · kept apart from your school classes</p><h1>Private students</h1><p style="margin-top:6px;opacity:.9;font-weight:600;max-width:60ch">Each private student gets his own code. He opens the student page, types his code and sees only his own homework, quizzes, marks and notes. Nothing here appears in your class records or reports.</p></div></section>
   ${('Notification' in window)&&Notification.permission!=='granted'?`<div class="panel cbxnotif"><b>🔔 Get a notification when a private student finishes homework or a quiz</b><button class="btn pri" data-act="dutyNotif">Turn on notifications</button></div>`:''}<div class="panel pvadd ed"><label class="f" for="pvnm">Add a private student</label><div class="row"><input class="in" id="pvnm" autocomplete="off" placeholder="First and family name" onkeydown="if(event.key==='Enter')A.pvAdd()"><button class="btn pri" data-act="pvAdd">${ic('plus',18)}Add student</button></div></div>
-  ${L.length?`<div class="pvgrid">${L.map(p=>{const x=pvStats(p);return `<button class="pvcard" data-act="pvOpen" data-v="${esc(p.id)}">${avImg(p.name,'')}<span class="pvn"><b>${esc(p.name)}</b><small>Code <code>${esc(p.code||'…')}</code></small></span><span class="pvm">${x.todo?`<span class="pill p-a">${x.todo} to do</span>`:''}${x.miss?`<span class="pill p-r">${x.miss} missing</span>`:''}${x.qall?`<span class="pill">${x.qdone}/${x.qall} quizzes</span>`:''}${x.avg!=null?`<span class="pill p-g">${x.avg}%</span>`:''}</span></button>`}).join('')}</div>`:`<div class="note"><h3>No private students yet</h3>Add a name above. ClassBuzz makes a code for him straight away.</div>`}
+  ${L.length?`<div class="pvgrid">${L.map(p=>{const x=pvStats(p);return `<button class="pvcard" data-act="pvOpen" data-v="${esc(p.id)}">${pvAvImg(p,'')}<span class="pvn"><b>${esc(p.name)}</b><small>Code <code>${esc(p.code||'…')}</code></small></span><span class="pvm">${x.todo?`<span class="pill p-a">${x.todo} to do</span>`:''}${x.miss?`<span class="pill p-r">${x.miss} missing</span>`:''}${x.qall?`<span class="pill">${x.qdone}/${x.qall} quizzes</span>`:''}${x.avg!=null?`<span class="pill p-g">${x.avg}%</span>`:''}</span></button>`}).join('')}</div>`:`<div class="note"><h3>No private students yet</h3>Add a name above. ClassBuzz makes a code for him straight away.</div>`}
   <p class="foot" style="margin:14px 2px">Student page: <a href="${esc(MYPAGE)}" target="_blank" rel="noopener">${esc(MYPAGE)}</a></p>`}
 function pvDetail(p){const x=pvStats(p),D=t=>fmt(t,{weekday:'short',day:'numeric',month:'short'}),tm=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
   const tasks=(p.tasks||[]).slice().sort((a,b)=>a.due<b.due?1:-1),qz=(p.qz||[]).filter(id=>S.quizzes[id]),free=qList().filter(q=>!qz.includes(q.id));
@@ -4182,7 +4185,7 @@ pvDetail=function(p){misMigrate(p);misQMigrate(p);const M=misOf(p),isD=m=>m.qid?
   const g=pvGamesPanel(p),tabs=[['mis','🎯','Missions',live],...(g?[['gm','🎮','Games','']]:[]),['msg','💬','Messages',''],['more','⚙️','More','']];
   let t=S.pvTab;if(!tabs.some(x=>x[0]===t))t='mis';
   return `<section class="pv2hero"><button class="pv2back" data-act="pvBack">${ic('left',16)} Private students</button>
-   <div class="pv2who"><div class="pv2av">${esc(String(p.name||'?').trim().charAt(0).toUpperCase())}</div><div><h1>${esc(p.name)}</h1><button class="pv2chip" data-act="pvCopy" data-v="${esc(p.id)}" title="Copy code">🔑 ${esc(p.code||'…')} ${ic('copy',13)}</button></div></div>
+   <div class="pv2who">${avBtn('p',p.id,pvAvImg(p,'pv2avi'))}<div><h1>${esc(p.name)}</h1><button class="pv2chip" data-act="pvCopy" data-v="${esc(p.id)}" title="Copy code">🔑 ${esc(p.code||'…')} ${ic('copy',13)}</button></div></div>
    <div class="pv2st"><div><b>${live}</b><small>🔥 Live now</small></div><div><b>${fin}</b><small>✅ Finished</small></div><div><b>${avg==null?'–':avg+'%'}</b><small>🏅 Average</small></div></div></section>
   <nav class="pv2tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-act="pvTab" data-v="${x[0]}"><i>${x[1]}</i>${x[2]}${x[3]?`<em>${x[3]}</em>`:''}</button>`).join('')}</nav>
   <div class="pv2body">${t==='mis'?pv2Missions(p):t==='gm'?g:t==='msg'?pv2Msgs(p):pv2More(p)}</div>`};
@@ -4492,6 +4495,170 @@ pv2Report=(f=>function(p){let h=f(p);const a=h.indexOf('<div class="pv2card"><h4
 .rdq{margin-top:10px;border-radius:14px;background:#f8fafc;padding:10px 12px}.rdqh{display:flex;justify-content:space-between;align-items:center}.rdq h5{margin:10px 0 4px}.rdw{margin:0;padding-left:16px;font-size:13.5px;color:#b91c1c}
 .rdwords{margin-top:10px;font-size:13.5px}.rdwords div{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.rdwords span{background:#e0f2fe;color:#075985;border-radius:99px;padding:3px 10px;font-weight:700;font-size:12.5px}
 @media print{.pgmod{position:static;background:none}.pgbox{max-height:none;box-shadow:none}}`;document.head.appendChild(st)}
+
+/* ================= Avatars: change any student's picture (classes and private students) ================= */
+function pvAvOf(p){return p.av&&window.CBAV&&CBAV.parse(p.av)?p.av:window.CBAV?CBAV.auto(p.name):''}
+function pvAvImg(p,c){const u=window.CBAV?CBAV.url(pvAvOf(p)):avURL(p.name);return `<img class="${c||''}" src="${u}" alt="">`}
+function avBtn(k,id,img){return S.readOnly||!window.CBAV?img:`<button class="avbtn" data-act="avOpen" data-v="${esc(k+'|'+id)}" aria-label="Change avatar" title="Change avatar">${img}<i>${ic('edit',14)}</i></button>`}
+function avWho(){const a=S.avp;return !a?null:a.k==='p'?S.priv[a.id]:studsOf(a.cid).find(s=>s.id===a.id)}
+function avDraw(){let d=document.getElementById('avp');const a=S.avp,w=avWho();if(!a||!w){if(d)d.remove();S.avp=null;return}
+  if(!d){d=document.createElement('div');d.id='avp';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)A.avClose()})}
+  const keep=d.querySelector('.avlist'),st=keep?keep.scrollTop:0,now=a.sh?a.sh+':'+a.col:'';
+  const auto=a.k==='p'?CBAV.url(CBAV.auto(w.name)):(av=>{const o=w.av;delete w.av;const u=avURL(w.name);if(o)w.av=o;return u})();
+  d.innerHTML=`<div class="avbox" role="dialog" aria-modal="true" aria-label="Choose an avatar"><div class="avhead"><img src="${now?CBAV.url(now):auto}" alt=""><div><h3>${esc(w.name)}</h3><small>Choose a character, then a colour</small></div><button class="iconbtn" data-act="avClose" aria-label="Close">${ic('x',22)}</button></div>
+  <div class="avcols" role="group" aria-label="Colour">${CBAV.COL.map((c,i)=>`<button data-act="avCol" data-v="${i}" class="${a.col===i?'on':''}" style="background:${c}" aria-label="Colour ${i+1}" aria-pressed="${a.col===i}"></button>`).join('')}</div>
+  <div class="avlist">${CBAV.GROUPS.map(([g,l])=>`<h4>${l}</h4><div class="avgrid">${CBAV.list(g).map(x=>`<button data-act="avSh" data-v="${x.id}" class="${a.sh===x.id?'on':''}" aria-label="${esc(x.name)}" aria-pressed="${a.sh===x.id}"><img src="${CBAV.url(x.id+':'+a.col)}" alt=""></button>`).join('')}</div>`).join('')}</div>
+  <div class="avfoot"><button class="btn" data-act="avAuto">Automatic</button><button class="btn pri" data-act="avSave" ${now?'':'disabled'}>${ic('check',18)}Save avatar</button></div></div>`;
+  const l=d.querySelector('.avlist');if(l)l.scrollTop=st}
+function avKeep(v){const a=S.avp,w=avWho();if(!a||!w||S.readOnly)return;if(v)w.av=v;else delete w.av;
+  if(a.k==='p'){pvSave(a.id);pvmPub(w)}else saveClass(a.cid);S.avp=null;avDraw();render();toast(`${first(w.name)} has a new avatar`)}
+Object.assign(A,{
+  avOpen(v){const i=String(v).indexOf('|'),k=String(v).slice(0,i),id=String(v).slice(i+1);S.avp={k,id,cid:S.cid};const w=avWho();if(!w){S.avp=null;return}
+    const c=CBAV.parse(k==='p'?pvAvOf(w):w.av);S.avp.sh=c?c.id:'';S.avp.col=c?c.col:0;avDraw()},
+  avClose(){S.avp=null;avDraw()},avSh(v){if(S.avp){S.avp.sh=v;avDraw()}},avCol(v){if(S.avp){S.avp.col=+v;avDraw()}},
+  avSave(){const a=S.avp;if(a&&a.sh)avKeep(a.sh+':'+a.col)},avAuto(){avKeep('')}
+});
+['avOpen','avSave','avAuto'].forEach(k=>EDIT.add(k));
+cbCanBack=(f=>function(){return !!S.avp||f()})(cbCanBack);
+cbBack=(f=>function(){if(S.avp){A.avClose();return}return f.apply(this,arguments)})(cbBack);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.avp){e.stopImmediatePropagation();A.avClose()}},true);
+/* the private student's own page shows the same avatar */
+pvmPub=(f=>function(p){const r=f(p);if(!r||!p||!p.code||!window.CBAV)return r;return Promise.resolve(r).then(()=>S.raw.doc('pub/'+S.uid+'_pvm-'+p.code).update({av:pvAvOf(p)})).catch(()=>{})})(pvmPub);
+
+/* ================= Quiz points: +1, +2, +3 or one for each right answer, for everyone or one by one ================= */
+const ptCh=q=>q&&q.pts==='each'?'each':[1,2,3].includes(+(q&&q.pts))?+q.pts:1;
+const ptOf=(c,r)=>c==='each'?r.sc:c;
+const PTC=[[1,'+1'],[2,'+2'],[3,'+3'],['each','Each right answer']];
+qPtsBar=function(qid,cid,rows){if(!rows.length)return '';const q=S.quizzes[qid],done=qDone(qid,cid),n=rows.filter(r=>!done[r.s.id]).length,c=ptCh(q),open=!!(S.modal&&S.modal.ptl);
+  return `<div class="ptbox"><div class="pth"><b>${ic('star',18)} Quiz points</b><span class="foot">Added to each student’s overall points, on the last lesson.</span></div>
+  <div class="ed ptrow"><div class="seg ptseg">${PTC.map(([v,l])=>`<button data-act="qPtsN" data-v="${v}" class="${c===v?'on p':''}" aria-pressed="${c===v}">${l}</button>`).join('')}</div>
+  ${n?`<button class="btn pri" data-act="qResPts">${ic('plus',18)}Add ${c==='each'?'points':'+'+c} to ${n} student${n>1?'s':''}</button>`:`<span class="pill p-g">${ic('check',14)} Everyone who finished has points</span>`}</div>
+  <button class="ptmore" data-act="qPtsL" aria-expanded="${open}">${open?'Hide the list':'Choose for each student'}</button>
+  ${open?`<div class="ptlist">${rows.map(r=>{const a=done[r.s.id];return `<div class="ptst"><img src="${avURL(r.s.name)}" alt=""><span><b>${esc(r.s.name)}</b><small>${r.sc}/${r.N} in the quiz${cid===S.cid?` · ${yearOf(cid,r.s.id).pts} points in total`:''}</small></span><div class="seg ptseg ed">${[1,2,3].map(k=>`<button data-act="qPtsStu" data-v="${esc(r.s.id)}|${k}" class="${a&&a.p===k?'on p':''}" aria-pressed="${!!(a&&a.p===k)}" aria-label="Plus ${k} for ${esc(r.s.name)}">+${k}</button>`).join('')}${a&&![1,2,3].includes(a.p)?`<button class="on p" data-act="qPtsStu" data-v="${esc(r.s.id)}|${a.p}" aria-label="Remove ${a.p} points">+${a.p}</button>`:''}</div></div>`}).join('')}<p class="foot" style="margin:6px 2px 0">Tap another number to change it. Tap the same number to take the points back.</p></div>`:''}</div>`};
+/* give, change or take back quiz points; want = {studentId: points}, 0 takes them back */
+async function ptApply(qid,cid,want){const q=S.quizzes[qid],R=S.qres[qid];if(S.readOnly||!q||!R)return 0;
+  if(cid!==S.cid){try{const sn=await S.db.collection('days').where('cid','==',cid).get();for(const d of sn.docs)if(!dirty.has('days/'+d.id))S.days[d.id]=clone(d.data())}catch(e){toast('Could not load that class. Check your internet and try again.');return -1}}
+  const by={};qResData(qid,cid).rows.forEach(r=>by[r.s.id]=r);R.added=R.added||{};const a=R.added[cid]=R.added[cid]||{},last=qLastLesson(cid),ch=new Set();let n=0;
+  const day=dt=>{const k=dayKey(cid,dt);if(!ch.has(k)){const d=clone(getDay(cid,dt));d.part=d.part||{};d.qz=d.qz||{};S.days[k]=d;ch.add(k)}return S.days[k]};
+  for(const sid in want){const r=by[sid],v=want[sid],old=a[sid];if(!r||(old&&old.p===v))continue;const dt=(old&&old.d)||last;if(!dt)return -2;const d=day(dt);
+    if(old){d.part[sid]=Math.max(0,(d.part[sid]||0)-old.p);d.qz[sid]=Math.max(0,(d.qz[sid]||0)-(old.r!=null?old.r:old.p));delete a[sid]}
+    if(v>0||!old){if(v>0)d.part[sid]=(d.part[sid]||0)+v;d.qz[sid]=(d.qz[sid]||0)+r.sc;a[sid]={p:v,d:dt,r:r.sc}}n++}
+  if(n){ch.forEach(k=>{S.days[k].updated=Date.now();queue('days/'+k,()=>S.days[k])});DV++;R.updated=Date.now();queue('qres/'+qid,()=>S.qres[qid])}return n}
+const ptErr=(n,cid)=>{if(n===-2)toast('Record a lesson for '+S.classes[cid].name+' first, then add the points');return n<0};
+Object.assign(A,{
+  qPtsN(v){const id=S.modal&&S.modal.qid,q=S.quizzes[id];if(!q||S.readOnly)return;q.pts=v==='each'?'each':+v;queue('quizzes/'+id,()=>S.quizzes[id]);render()},
+  qPtsL(){if(S.modal){S.modal.ptl=!S.modal.ptl;render()}},
+  async qPtsStu(v){const m=S.modal;if(!m||S.ptBusy)return;const i=String(v).lastIndexOf('|'),sid=String(v).slice(0,i),k=+String(v).slice(i+1),cid=m.cid||S.cid,cur=qDone(m.qid,cid)[sid],w=cur&&cur.p===k?0:k;
+    S.ptBusy=1;let n;try{n=await ptApply(m.qid,cid,{[sid]:w})}finally{S.ptBusy=0}if(ptErr(n,cid)||!n)return;const s=studsOf(cid).find(x=>x.id===sid);render();if(w)ding(1.1);toast(w?`+${w} for ${first(s.name)}`:`Points taken back from ${first(s.name)}`)},
+  async qResPts(){const m=S.modal;if(!m||S.readOnly||S.ptBusy)return;const cid=m.cid||S.cid,qid=m.qid,c=ptCh(S.quizzes[qid]),done=qDone(qid,cid),want={};
+    qResData(qid,cid).rows.forEach(r=>{if(!done[r.s.id])want[r.s.id]=ptOf(c,r)});if(!Object.keys(want).length)return toast('These points are already added');
+    S.ptBusy=1;let n;try{n=await ptApply(qid,cid,want)}finally{S.ptBusy=0}if(ptErr(n,cid)||!n)return;render();ding(1.1);confetti({n:90});toast(`Points added for ${n} student${n>1?'s':''}`)}
+});
+['qPtsN','qPtsStu'].forEach(k=>EDIT.add(k));
+/* the quick button on quiz cards opens the choice instead of adding straight away */
+A.qPtsQuick=function(v){A.qRes(v)};
+qPtsQuickBtn=function(qid){const n=qPtsPending(qid,S.cid),any=Object.keys(qDone(qid,S.cid)).length;
+  return n?`<button class="btn ed" style="background:#ffc23c;color:#2a1d00;border:0" data-act="qPtsQuick" data-v="${esc(qid)}">${ic('star',18)}Give points (${n})</button>`:any?`<span class="pill p-g" style="align-self:center">${ic('check',14)} In points</span>`:''};
+/* choose the points while sending the quiz too */
+qShareModal=(f=>function(){const h=f(),q=S.quizzes[S.modal&&S.modal.qid];if(!q)return h;const c=ptCh(q);
+  return h.replace('<ol class="qsteps">',`<div class="cbxwk ed"><b>${ic('star',18)} Points for finishing this quiz</b><span class="foot">You add them from Results when the answers arrive. You can still change them for one student.</span><div class="seg ptseg">${PTC.map(([v,l])=>`<button class="${c===v?'on p':''}" data-act="qPtsN" data-v="${v}">${l}</button>`).join('')}</div></div><ol class="qsteps">`)})(qShareModal);
+
+/* ================= Quiz reports: one card per shared quiz, every try with its mark and time, and a PDF to share ================= */
+const qrOrd=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const qrSc=(q,a)=>q.qs.reduce((m,x,k)=>m+(String(a||'')[k]===String(x.a)?1:0),0);
+/* one entry per student, with all his tries in order */
+function qrLink(qid,cid){const q=S.quizzes[qid],G={};if(!q)return [];((S.qres[qid]||{}).rows||[]).forEach((r,i)=>{const c=r.cid||cidByName(r.c);if(c!==cid)return;const sid=r.sid||matchStu(r.n,c),s=sid&&studsOf(c).find(x=>x.id===sid),k=s?sid:'?'+nkey(r.n,r.c);
+    (G[k]=G[k]||{k,name:s?s.name:r.n,img:avURL(s?s.name:r.n),chance:nkey(r.n,r.c),T:[]}).T.push({sc:qrSc(q,r.a),t:+r.t||0,a:String(r.a||''),ref:qid+'|'+i})});
+  return Object.values(G).map(qrFin).sort((a,b)=>b.last-a.last)}
+function qrPriv(qid,p){const q=S.quizzes[qid];if(!q)return null;const T=(p.got||[]).filter(g=>g.k==='quiz'&&g.q===qid).map(g=>({sc:qrSc(q,g.a),t:+g.t||0,a:String(g.a||''),ref:qid+'|'+p.id+'|'+g.id}));
+  return T.length?qrFin({k:p.id,pv:p.id,name:p.name,img:window.CBAV?CBAV.url(pvAvOf(p)):avURL(p.name),T}):null}
+function qrFin(g){g.T.sort((a,b)=>a.t-b.t);g.last=g.T[g.T.length-1].t;g.best=Math.max(...g.T.map(x=>x.sc));return g}
+function qrCard(qid,who){const q=S.quizzes[qid],N=q.qs.length,p=who.pv&&S.priv[who.pv],L=p?[qrPriv(qid,p)].filter(Boolean):qrLink(qid,who.cid);if(!L.length)return '';
+  const sub=L.reduce((m,g)=>m+g.T.length,0),best=Math.max(...L.map(g=>g.best)),key=qid+'|'+(who.pv||who.cid),all=(S.qrAll||{})[key],show=all?L:L.slice(0,3),v=esc((p?'p|'+p.id:'c|'+who.cid)+'|'+qid),one=L.length===1;
+  return `<article class="qrc"><h3>${esc(q.title||'Quiz')}</h3><p>For ${esc(p?p.name:S.classes[who.cid].name)}${p?'':` · ${L.length} student${one?'':'s'}`} · ${sub} submitted</p>
+  <div class="qrb"><span class="pill ${subCol(best,N)}">Best ${best} / ${N}</span><button class="btn qrm" data-act="qrRes" data-v="${v}">${ic('chart',17)}Results</button><button class="btn ed" data-act="qrEdit" data-v="${esc(qid)}">${ic('edit',17)}Edit</button><button class="btn" data-act="qrCopy" data-v="${v}">${ic('link',17)}Copy link</button><button class="btn" data-act="qrPdf" data-v="${v}">${ic('file',17)}Share PDF</button></div>
+  <div class="qrl">${show.map(g=>`<div class="qrg">${g.T.map((t,i)=>({t,i})).reverse().map(({t,i},j)=>`<button class="qrt2" data-act="${g.pv?'pvRev2':'qRevOpen'}" data-v="${esc(t.ref)}"><span class="qrn"><img src="${g.img}" alt=""><b>${esc(g.name)}</b>${i?`<em>${qrOrd(i+1)} try</em>`:''}</span><span class="qrx"><span class="pill ${subCol(t.sc,N)}">${t.sc} / ${N}</span><small>${subTm(t.t)}</small></span></button>`).join('')}${g.chance&&!S.readOnly?`<button class="qrch" data-act="qChance" data-v="${esc(qid+'|'+g.chance)}">Second chance${(q.ex||{})[g.chance]?` · ${q.ex[g.chance]} given`:''}</button>`:''}</div>`).join('')}</div>
+  ${L.length>3?`<button class="btn qrall" data-act="qrAll" data-v="${esc(key)}">${all?'Show fewer':`Show all ${L.length} students`}</button>`:''}</article>`}
+const qrIds=()=>Object.keys(S.quizzes||{}).filter(id=>!id.startsWith('~')&&S.quizzes[id]&&Array.isArray(S.quizzes[id].qs));
+function qrTab(){const pv=S.qrF==='priv',cn=esc(cls().name),C=[];
+  if(pv)pvList().forEach(p=>qrIds().forEach(id=>{const g=qrPriv(id,p);if(g)C.push({t:g.last,id,who:{pv:p.id}})}));else qrIds().forEach(id=>{const L=qrLink(id,S.cid);if(L.length)C.push({t:L[0].last,id,who:{cid:S.cid}})});
+  C.sort((a,b)=>b.t-a.t);const n=S.qrN||10;
+  return `<div class="sec"><div><h2>Shared by link</h2><p>Every quiz your students answered, newest first. Tap a mark to see the answers.</p></div></div>
+  <div class="seg qrf"><button class="${pv?'':'on p'}" data-act="qrF" data-v="cls">${cn}</button><button class="${pv?'on p':''}" data-act="qrF" data-v="priv">Private students</button></div>
+  ${C.length?`<div class="qrcs">${C.slice(0,n).map(x=>qrCard(x.id,x.who)).join('')}</div>${C.length>n?`<button class="btn qrall" data-act="qrMore">Show more quizzes (${C.length-n})</button>`:''}`:`<div class="note" style="margin-top:14px"><h3>No answers yet</h3><p style="margin:0">${pv?'When a private student finishes a quiz, it appears here.':`When a student in ${cn} answers a quiz link, it appears here.`}</p></div>`}`}
+quizView=(f=>function(){if(S.qe)return f();const on=S.qTab==='res';let h=f();
+  h=h.replace(/(<button role="tab"[^>]*data-v="list"[\s\S]*?<\/button>)/,`$1<button role="tab" aria-selected="${on}" class="qtab${on?' on':''}" data-act="qArena" data-v="res">${ic('chart',18)}<span>Reports</span></button>`);
+  if(!on)return h;const i=h.indexOf('</nav>');return i<0?h:h.slice(0,i+6)+qrTab()})(quizView);
+/* the same cards inside each private student's Report tab */
+pv2Report=(f=>function(p,pdf){const h=f.apply(this,arguments);if(pdf)return h;const L=qrIds().map(id=>[id,qrPriv(id,p)]).filter(x=>x[1]).sort((a,b)=>b[1].last-a[1].last);if(!L.length)return h;
+  const c=`<h4 class="qrph">Quiz results</h4><div class="qrcs">${L.map(x=>qrCard(x[0],{pv:p.id})).join('')}</div>`,i=h.indexOf('<div class="pv2card">');return i<0?h+c:h.slice(0,i)+c+h.slice(i)})(pv2Report);
+const qrV=v=>{const s=String(v).split('|');return{pv:s[0]==='p',who:s[1],qid:s.slice(2).join('|')}};
+Object.assign(A,{
+  qrF(v){S.qrF=v;S.qrN=10;render()},qrMore(){S.qrN=(S.qrN||10)+10;render()},qrAll(v){S.qrAll=S.qrAll||{};S.qrAll[v]=!S.qrAll[v];render()},
+  qrRes(v){const x=qrV(v);if(!x.pv)return A.qRes(x.qid);const g=qrPriv(x.qid,S.priv[x.who]);if(g)A.pvRev2(g.T.find(t=>t.sc===g.best).ref)},
+  qrEdit(v){if(!S.quizzes[v])return;S.modal=null;S.view='quiz';A.qEdit(v);scrollTo(0,0)},
+  qrCopy(v){const x=qrV(v);if(x.pv)return A.pvQzLink(x.who+'|'+x.qid);A.qCopyStu(x.qid)},
+  async qrPdf(v){if(S.qrBusy)return;const x=qrV(v),q=S.quizzes[x.qid];if(!q)return;S.qrBusy=1;toast('Making the PDF…');
+    try{await fontsReady().catch(()=>{});let P,nm;if(x.pv){const p=S.priv[x.who];nm=p.name;P=await qrPdfOne(q,qrPriv(x.qid,p),'Private student')}else{nm=S.classes[x.who].name;P=await qrPdfAll(x.qid,x.who)}
+      await qrShare(P,nm,q.title)}catch(e){toast('Could not make the PDF. Please try again.')}finally{S.qrBusy=0}},
+  async qrPdf1(v){if(S.qrBusy)return;const s=String(v).split('|');let q,g,w;if(s[0]==='p'){const p=S.priv[s[2]];q=S.quizzes[s[1]];g=p&&qrPriv(s[1],p);w='Private student'}else{q=S.quizzes[s[1]];const r=qresRows(s[1]).find(r=>r.i===+s[2]);const c=r&&r.cid;g=c&&qrLink(s[1],c).find(g=>g.T.some(t=>t.ref===s[1]+'|'+s[2]));w=c?S.classes[c].name:''}
+    if(!q||!g)return toast('Choose the student’s name in Results first, then share the PDF');S.qrBusy=1;toast('Making the PDF…');
+    try{await fontsReady().catch(()=>{});await qrShare(await qrPdfOne(q,g,w),g.name,q.title)}catch(e){toast('Could not make the PDF. Please try again.')}finally{S.qrBusy=0}}
+});
+EDIT.add('qrEdit');
+/* ----- drawing the PDF pages (A4) ----- */
+async function qrShare(pages,who,title){const b=await makePDF(pages),cl=t=>String(t||'').replace(/[^\p{L}\p{N}]+/gu,'_').replace(/^_+|_+$/g,'').slice(0,50),name=`${cl(who)}_${cl(title)||'Quiz'}_Result.pdf`;
+  try{const f=new File([b],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:`${who} · ${title}`});return}}catch(e){if(e&&e.name==='AbortError')return}
+  return saveFile(name,b)}
+function qrPages(sub,title,line){const W=1240,H=1754,M=80,P=[],F='Nunito, Cairo, Arial';let x,y;const box=(X,Y,w,h,r,f)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fillStyle=f;x.fill()};
+  const tx=(t,X,Y,o)=>{o=o||{};x.font=`${o.w||700} ${o.s||26}px ${F}`;x.fillStyle=o.c||'#18213d';x.textAlign=o.a||'left';x.fillText(String(t),X,Y);x.textAlign='left'};
+  const fit=(t,w,s,wt)=>{x.font=`${wt||800} ${s}px ${F}`;t=String(t);if(x.measureText(t).width<=w)return t;while(t.length>2&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  const wrap=(t,w,s,wt)=>{x.font=`${wt||700} ${s}px ${F}`;return wrapL(x,String(t),w)};
+  const page=big=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);P.push(cv);x.fillStyle='#0f5f78';x.fillRect(0,0,W,big?270:90);
+    if(big){tx('ClassBuzz · '+sub,M,76,{s:28,w:800,c:'#ffd166'});const L=wrap(title,W-2*M,50,900).slice(0,2);L.forEach((l,i)=>tx(l,M,142+i*56,{s:50,w:900,c:'#fff'}));tx(fit(line,W-2*M,27,700),M,L.length>1?244:196,{s:27,c:'#d7ecf2'});y=320}
+    else{tx(fit(title,W-2*M-220,28,800),M,56,{s:28,w:800,c:'#fff'});tx('Page '+P.length,W-M,56,{s:24,c:'#d7ecf2',a:'right'});y=140}
+    tx('ClassBuzz · Mr. Amr Elshawa',W/2,H-40,{s:22,c:'#7b8499',a:'center'})};
+  const im=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+  page(true);return{P,W,M,box,tx,fit,wrap,im,get x(){return x},get y(){return y},set y(v){y=v},need(h){if(y+h>H-90){page(false);return true}return false}}}
+const qrCol=p=>p>=80?['#15803d','#dcf5e6']:p>=50?['#8a5a00','#fdf1d6']:['#b4233c','#fde6ea'];
+const qrToday=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function qrStats(D,L){const w=(D.W-2*D.M-20*(L.length-1))/L.length;L.forEach(([a,b],i)=>{const X=D.M+i*(w+20);D.box(X,D.y,w,120,18,'#f1f5fb');D.tx(a,X+24,D.y+42,{s:23,c:'#5b6478'});D.tx(b,X+24,D.y+94,{s:42,w:900})});D.y+=165}
+async function qrPdfAll(qid,cid){const q=S.quizzes[qid],N=q.qs.length,L=qrLink(qid,cid).sort((a,b)=>b.best-a.best||a.name.localeCompare(b.name)),ids=new Set(L.map(g=>g.k)),miss=studsOf(cid).filter(s=>!ids.has(s.id)),D=qrPages('Quiz result',q.title||'Quiz',`${S.classes[cid].name} · ${N} questions · ${qrToday()}`);
+  const avg=Math.round(L.reduce((m,g)=>m+g.best/N*100,0)/L.length);
+  qrStats(D,[['Finished',`${L.filter(g=>g.k[0]!=='?').length} of ${studsOf(cid).length}`],['Average of best marks',avg+'%'],['Highest',L[0].best+' / '+N]]);
+  const head=()=>{[['Student',D.M+96],['Best mark',720],['Tries',900],['Last sent',1000]].forEach(([t,X])=>D.tx(t,X,D.y,{s:22,w:800,c:'#5b6478'}));D.y+=20};head();
+  for(const g of L){if(D.need(82)){head()}D.box(D.M,D.y,D.W-2*D.M,72,16,'#f7f9fd');const a=await D.im(g.img);if(a)D.x.drawImage(a,D.M+16,D.y+9,54,54);D.tx(D.fit(g.name,520,27,800),D.M+96,D.y+46,{s:27,w:800});
+    const c=qrCol(g.best/N*100);D.box(716,D.y+14,130,44,22,c[1]);D.tx(g.best+' / '+N,781,D.y+46,{s:26,w:900,c:c[0],a:'center'});D.tx(g.T.length,920,D.y+46,{s:26});D.tx(subTm(g.last),1000,D.y+45,{s:21,c:'#5b6478'});D.y+=82}
+  if(miss.length){D.y+=34;D.need(120);D.tx(`Not finished yet (${miss.length})`,D.M,D.y+10,{s:28,w:900,c:'#b4233c'});D.y+=36;miss.forEach((s,i)=>{if(i%2===0&&i)D.y+=46;if(i%2===0)D.need(50);D.tx('•  '+D.fit(s.name,490,25,700),D.M+(i%2)*545,D.y+20,{s:25})});D.y+=50}
+  return D.P}
+async function qrPdfOne(q,g,where){const N=q.qs.length,b=g.T.find(t=>t.sc===g.best),p=Math.round(g.best/N*100),D=qrPages('Quiz result',q.title||'Quiz',`${g.name} · ${where} · ${qrToday()}`);
+  const a=await D.im(g.img),c=qrCol(p);D.box(D.M,D.y,D.W-2*D.M,170,24,'#f1f5fb');if(a)D.x.drawImage(a,D.M+26,D.y+25,120,120);D.tx(D.fit(g.name,600,42,900),D.M+176,D.y+82,{s:42,w:900});D.tx(`Best of ${g.T.length} ${g.T.length>1?'tries':'try'}`,D.M+176,D.y+124,{s:26,c:'#5b6478'});
+  D.box(D.W-D.M-296,D.y+35,266,100,30,c[1]);D.tx(`${g.best} / ${N}`,D.W-D.M-163,D.y+102,{s:50,w:900,c:c[0],a:'center'});D.y+=215;
+  D.tx('Every try',D.M,D.y,{s:28,w:900});D.y+=22;g.T.forEach((t,i)=>{D.need(62);const k=qrCol(t.sc/N*100);D.tx(qrOrd(i+1)+' try',D.M+10,D.y+38,{s:25,w:800});D.tx(subTm(t.t),D.M+170,D.y+38,{s:25,c:'#5b6478'});D.box(D.W-D.M-150,D.y+6,150,46,23,k[1]);D.tx(t.sc+' / '+N,D.W-D.M-75,D.y+39,{s:25,w:900,c:k[0],a:'center'});D.y+=60});
+  D.y+=44;D.need(140);D.tx('Answers in the best try',D.M,D.y,{s:28,w:900});D.y+=24;const w=D.W-2*D.M-120;
+  q.qs.forEach((z,k)=>{const v=b.a[k],no=v==null||v==='-'||v==='',ok=!no&&v===String(z.a),Q=D.wrap(qrTxt(z.q),w,25,800),m=D.wrap('Answer: '+(no?'(skipped)':qrTxt(z.o[+v])),w,24,700),r=ok?[]:D.wrap('Correct: '+qrTxt(z.o[z.a]),w,24,700),H=34+(Q.length+m.length+r.length)*34;
+    D.need(Math.min(H+12,1400));D.box(D.M,D.y,D.W-2*D.M,H,16,ok?'#f2fbf5':'#fef4f5');D.box(D.M+20,D.y+18,48,48,24,ok?'#15803d':'#b4233c');D.tx(k+1,D.M+44,D.y+51,{s:24,w:900,c:'#fff',a:'center'});let Y=D.y+46;
+    Q.forEach(l=>{D.tx(l,D.M+90,Y,{s:25,w:800});Y+=34});m.forEach(l=>{D.tx(l,D.M+90,Y,{s:24,c:ok?'#15803d':'#b4233c'});Y+=34});r.forEach(l=>{D.tx(l,D.M+90,Y,{s:24,c:'#15803d'});Y+=34});D.y+=H+12});
+  return D.P}
+const qrTxt=t=>String(t==null?'':t).replace(/🔊\{([^}]*)\}/g,'Listen: $1').trim();
+/* a PDF button on the screen that shows one student's answers */
+const qrPB=v=>`<div class="row" style="margin:12px 0"><button class="btn pri" data-act="qrPdf1" data-v="${esc(v)}">${ic('file',18)}Share PDF</button></div>`;
+qRevModal=(f=>function(qid){const n=S.modal.rev,h=f(qid);return S.modal.rev==null?h:h.replace('<div class="rv">',qrPB('c|'+qid+'|'+n)+'<div class="rv">')})(qRevModal);
+pvRevModal=(f=>function(){const m=S.modal;return f().replace('<div class="rv">',qrPB('p|'+m.qid+'|'+m.pid)+'<div class="rv">')})(pvRevModal);
+
+{const st=document.createElement('style');st.textContent=`.avbtn{position:relative;flex:none;border:0;background:none;padding:0;cursor:pointer;line-height:0;border-radius:50%}.avbtn>i{position:absolute;right:-5px;bottom:-5px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffc23c;color:#2a1d00;border:2.5px solid #fff}
+.pv2avi{width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.7)}.avbtn:focus-visible,.avgrid button:focus-visible,.avcols button:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+#avp{position:fixed;inset:0;z-index:400;background:rgba(15,20,45,.55);display:grid;place-items:end center}.avbox{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:92dvh;border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.avhead{display:flex;align-items:center;gap:14px;padding:16px 16px 10px}.avhead img{width:84px;height:84px;border-radius:50%}.avhead div{flex:1;min-width:0}.avhead h3{margin:0;font-size:20px}.avhead small{color:var(--mute);font-weight:700}
+.avcols{display:flex;justify-content:space-between;gap:6px;padding:4px 16px 12px;border-bottom:1px solid var(--line)}.avcols button{width:34px;height:34px;border-radius:50%;border:3px solid var(--card);cursor:pointer}.avcols button.on{box-shadow:0 0 0 3px var(--ink)}
+.avlist{overflow:auto;padding:4px 16px 16px;overscroll-behavior:contain}.avlist h4{margin:14px 0 8px;font-size:15px}.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:10px}.avgrid button{border:3px solid transparent;border-radius:50%;padding:2px;background:none;cursor:pointer;line-height:0}.avgrid button.on{border-color:var(--pri)}.avgrid img{width:100%}
+.avfoot{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.avfoot .pri{flex:1;justify-content:center}.avfoot .btn:disabled{opacity:.5}@media(min-width:700px){#avp{place-items:center}.avbox{border-radius:26px}}
+.ptbox{background:var(--soft);border-radius:20px;padding:14px;margin:14px 0;display:grid;gap:10px}.pth{display:grid;gap:2px}.pth b{display:flex;align-items:center;gap:6px;font-size:16.5px}.ptrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ptseg{flex-wrap:wrap}.ptseg button{min-width:46px;min-height:40px}
+.ptmore{justify-self:start;border:0;background:none;color:var(--pri);font:inherit;font-weight:800;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ptlist{display:grid;gap:6px}.ptst{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 10px;flex-wrap:wrap}.ptst img{width:38px;height:38px;border-radius:50%}.ptst>span{flex:1 1 120px;min-width:0;display:grid}.ptst b{font-size:15px}.ptst small{color:var(--mute);font-weight:700}
+.qrf{margin:4px 0 14px}.qrcs{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}.qrc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--sh)}.qrc h3{margin:0;font-size:20px;line-height:1.25}.qrc>p{margin:3px 0 12px;color:var(--mute);font-weight:700}
+.qrb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.qrb .pill{font-size:15px;padding:9px 14px}.qrb .qrm{background:color-mix(in srgb,var(--pri) 14%,var(--card))}.qrl{display:grid;gap:10px}.qrg{background:var(--soft);border-radius:18px;overflow:hidden}
+.qrt2{display:grid;gap:8px;width:100%;text-align:start;border:0;background:none;font:inherit;color:inherit;padding:12px 14px;cursor:pointer}.qrt2+.qrt2{border-top:1px solid var(--line)}.qrn{display:flex;align-items:center;gap:10px}.qrn img{width:34px;height:34px;border-radius:50%}.qrn b{flex:1;min-width:0;font-size:16.5px}.qrn em{flex:none;font-style:normal;font-weight:800;font-size:13px;background:#fff1cc;color:#7a4d00;border-radius:99px;padding:5px 11px}.qrx{display:flex;align-items:center;gap:12px}.qrx small{color:var(--mute);font-weight:700;font-size:13.5px}
+.qrch{border:0;border-top:1px solid var(--line);width:100%;background:none;font:inherit;font-weight:800;color:var(--pri);padding:12px 14px;text-align:start;cursor:pointer}.qrall{width:100%;justify-content:center;margin-top:12px}.qrph{margin:4px 2px 10px;font-size:18px}.qrcs+.pv2card{margin-top:16px}`;document.head.appendChild(st)}
 
 }
 </script>

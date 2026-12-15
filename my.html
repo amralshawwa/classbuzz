@@ -176,6 +176,7 @@ body.pro{background:#f3f5fa!important}body.pro .mstats{display:none}body.pro .mh
 .comp{position:sticky;bottom:10px;display:flex;gap:8px;align-items:flex-end;margin-top:12px;background:#fff;border-radius:22px;padding:8px;box-shadow:0 6px 20px rgba(15,23,42,.12)}.comp textarea{flex:1;border:0;outline:none;resize:none;min-height:46px;max-height:140px;font:inherit;font-weight:700;padding:10px;background:transparent}.comp button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#0f7a80;color:#fff;font-size:20px}
 .nudge{position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.6);display:grid;place-items:center;padding:20px;animation:pop .3s}.nbox{background:#fff;border-radius:26px;max-width:380px;width:100%;padding:24px;text-align:center;color:#0f172a;box-shadow:0 20px 50px rgba(0,0,0,.3)}.nbell{font-size:58px;animation:ring 1s ease-in-out 3}.nbox b{display:block;color:#64748b;margin-top:4px}.nbox p{font-size:19px;font-weight:800;line-height:1.6;margin:8px 0 16px}.nbox button{width:100%;border:0;border-radius:16px;padding:14px;font:inherit;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f472b6,#ec4899);box-shadow:0 5px 0 #be185d}@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-18deg)}}
 .px .pxsk{margin-top:14px;display:grid;gap:8px;text-align:start}.px .pxsk div{display:grid;grid-template-columns:minmax(96px,auto) 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}.px .pxsk i{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}.px .pxsk i b{display:block;height:100%;border-radius:99px}.px .pxsk em{font-style:normal;color:#475569}
+.myav{flex:none;width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.75)}.myav{width:68px;height:68px}.whorow{display:flex;align-items:center;gap:14px;margin-top:10px}.whorow .hi small{display:block}
 </style>
 </head>
 <body>
@@ -184,6 +185,7 @@ body.pro{background:#f3f5fa!important}body.pro .mstats{display:none}body.pro .mh
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="pvsend.js"></script>
+<script src="avatars.js"></script>
 <script>
 (function(){
 'use strict';
@@ -306,12 +308,14 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
    (ios?'<ol style="padding-left:20px;margin:0"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button ⬆️ at the bottom.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>':'<ol style="padding-left:20px;margin:0"><li>Open this page in <b>Chrome</b>.</li><li>Tap the menu <b>⋮</b> at the top.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li></ol>')+
    '<p style="margin:10px 0 0;color:#475569">The ClassBuzz icon appears on your phone. It opens straight to your page, with your code saved.</p><button style="margin-top:14px;width:100%;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:900;background:#0f7a80;color:#fff" id="instx">OK</button></div>';
   d.onclick=function(x){if(x.target===d||x.target.id==='instx')d.remove()};document.body.appendChild(d)});
+/* the avatar the teacher chose for this student (kept on the phone so it shows at once) */
+function myAv(first){if(!window.CBAV)return '';var k=S.code+'|av',a=M.d&&M.d.av;if(a&&CBAV.url(a)&&S.local[k]!==a){S.local[k]=a;saveLocal()}a=S.local[k]||CBAV.auto(first);return '<img class="myav" alt="" src="'+(CBAV.url(a)||CBAV.url(CBAV.auto(first)))+'">'}
 function home(){
   var d=S.d,qz=d.qz||[],tasks=(d.tasks||[]).slice().sort(function(a,b){return a.due<b.due?1:-1});
   var dn=qz.filter(function(q){return done(q.id)}),avg=dn.length?Math.round(dn.reduce(function(m,q){return m+score(q,done(q.id))/Math.max(1,q.qs.length)*100},0)/dn.length):null;
   var todo=tasks.filter(function(t){return t.qid?done(t.qid)==null:!ticked(t.id)}).length;
   var first=String(d.name||'').split(' ')[0];
-  var h='<div class="top"><div class="wrap"><div class="toprow"><img src="icon-192.png" alt="ClassBuzz" class="bee"><div class="hi"><small>Welcome back 👋</small><b>'+esc(first)+'</b></div>'+(isApp()?'':'<button class="out" id="inst" style="margin-right:8px">📲 Get the app</button>')+'<button class="out" id="out">Sign out</button></div><div style="opacity:.8;font-weight:700;margin-top:4px">Teacher: '+esc(d.teacher||'')+'</div></div></div>'+
+  var h='<div class="top"><div class="wrap"><div class="toprow"><img src="icon-192.png" alt="ClassBuzz" class="bee"><span style="flex:1"></span>'+(isApp()?'':'<button class="out" id="inst" style="margin-right:8px">📲 Get the app</button>')+'<button class="out" id="out">Sign out</button></div><div class="whorow">'+myAv(first)+'<div class="hi"><small>Welcome back 👋</small><b>'+esc(first)+'</b><small>Teacher: '+esc(d.teacher||'')+'</small></div></div></div></div>'+
   '<div class="wrap"><div class="stats"><div class="st"><b>'+dn.length+'<small style="font-size:14px;color:var(--mute)">/'+qz.length+'</small></b><span>Quizzes done</span></div><div class="st"><b>'+(avg==null?'–':avg+'%')+'</b><span>Average</span></div><div class="st"><b>'+(mOn()?mOpen().filter(function(m){return !mDone(m)}).length:todo)+'</b><span>'+(mOn()?'Missions to do':'Homework to do')+'</span></div></div>'+
   '<div class="tabs">'+(mOn()?[['mis','🎯 Missions']]:[]).concat(bookOn()?[['book','📘 Book']]:[]).concat(gOn()?[['games','🔤 Phonics']]:[]).concat([['quiz','⚡ Quizzes'],['notes','📝 Notes'],['msg','💬 Messages']]).map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="pane">'+pane()+'</div>'+
   '<div class="foot">ClassBuzz · Webmaster Amr Elshawa</div></div>';
