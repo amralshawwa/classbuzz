@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nour · Surprise Box</title>
+<meta name="theme-color" content="#0b4f45">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="daily.css?v=1">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* word: [English, picture, Arabic, short example]   read: text, then [question, options, right option]
+   gap: [sentence, right word, wrong, wrong]          fact: [picture, English, Arabic] */
+var DAILY={key:'nour',name:'Nour',days:[
+{t:'My phone',e:'📱',g:'ar',w:[['phone','📱','هاتف','This is my phone.'],['message','💬','رسالة','I have a new message.'],['photo','📷','صورة','I take a photo.'],['music','🎵','موسيقى','I like this music.'],['charger','🔌','شاحن','Where is my charger?'],['friend','👭','صديقة','She is my friend.']],
+ r:['This is my phone.','It is new and black.','I send a message to my friend.','I take a photo of my cat.','Then I put my phone on the charger.'],
+ q:[['What colour is the phone?',['black','red','white'],0],['Who gets the message?',['my friend','my mother','my teacher'],0],['What is in the photo?',['a cat','a car','a cake'],0]],
+ o:'I send a message to my friend.',s:['This is my phone.','Can you call me, please?'],f:['🐙','An octopus has three hearts.','للأخطبوط ثلاثة قلوب.']},
+{t:'My morning',e:'⏰',g:'spell',w:[['wake up','⏰','أستيقظ','I wake up at six.'],['wash','🧼','أغسل','I wash my face.'],['breakfast','🍳','فطور','I eat my breakfast.'],['bus','🚌','حافلة','The bus is here.'],['school','🏫','مدرسة','I go to school.'],['bag','🎒','حقيبة','My bag is big.']],
+ r:['I wake up at six.','I wash my face.','I eat eggs and bread for breakfast.','I take my bag.','The bus comes at seven.'],
+ q:[['What time does she wake up?',['at six','at seven','at ten'],0],['What does she eat?',['eggs and bread','rice and fish','cake'],0],['What comes at seven?',['the bus','the teacher','breakfast'],0]],
+ o:'The bus comes at seven.',s:['I wake up at six.','I take the bus.'],f:['🐝','Bees can see some colours that we cannot see.','يرى النحل ألوانًا لا نستطيع نحن رؤيتها.']},
+{t:'At the café',e:'☕',g:'gap',w:[['coffee','☕','قهوة','I want a coffee.'],['juice','🧃','عصير','The juice is cold.'],['cake','🍰','كعكة','I like cake.'],['water','💧','ماء','I drink water.'],['menu','📋','قائمة الطعام','Can I see the menu?'],['chair','🪑','كرسي','Sit on the chair.']],
+ gap:[['I drink hot ___ in the morning.','coffee','chair','menu'],['Please sit on this ___.','chair','water','juice'],['We read the ___ and choose our food.','menu','cake','water']],
+ r:['Sara is at the café with her sister.','Sara wants juice.','Her sister wants coffee.','They share one big cake.','The cake is very good.'],
+ q:[['Who is with Sara?',['her sister','her mother','her teacher'],0],['What does Sara want?',['juice','coffee','water'],0],['What do they share?',['a cake','a chair','a phone'],0]],
+ o:'Sara wants juice and cake.',s:['I want a coffee, please.','Can I see the menu?'],f:['🍯','Honey can stay good for many years.','يمكن أن يبقى العسل صالحًا سنوات كثيرة.']},
+{t:'Shopping',e:'🛍️',g:'pic',w:[['shop','🏪','متجر','The shop is open.'],['dress','👗','فستان','I like this dress.'],['shoes','👟','حذاء','My shoes are new.'],['money','💵','نقود','I have some money.'],['price','🏷️','السعر','What is the price?'],['ring','💍','خاتم','The ring is small.']],
+ r:['Mona goes to the shop.','She sees a blue dress.','The price is fifty riyals.','She has sixty riyals.','She buys the dress. She is happy.'],
+ q:[['What colour is the dress?',['blue','green','black'],0],['What is the price?',['fifty riyals','sixty riyals','ten riyals'],0],['What does Mona buy?',['the dress','the shoes','a ring'],0]],
+ o:'She buys a blue dress.',s:['How much is it?','I like this dress.'],f:['🐋','The blue whale is the biggest animal in the world.','الحوت الأزرق هو أكبر حيوان في العالم.']},
+{t:'My family',e:'🏡',g:'spell',w:[['mother','👩','أم','This is my mother.'],['father','👨','أب','My father is tall.'],['brother','👦','أخ','I have one brother.'],['sister','👧','أخت','My sister is funny.'],['baby','👶','رضيع','The baby is asleep.'],['grandmother','👵','جدة','I love my grandmother.']],
+ r:['I live with my mother and father.','I have one brother and one sister.','My brother is ten.','My sister is a baby. She sleeps a lot.','My grandmother lives near us.'],
+ q:[['How old is the brother?',['ten','two','twenty'],0],['Who is a baby?',['the sister','the brother','the mother'],0],['Where does the grandmother live?',['near us','in a school','in a shop'],0]],
+ o:'My grandmother lives near us.',s:['I have one brother.','She is my sister.'],f:['🐘','Elephants cannot jump.','الفيلة لا تستطيع القفز.']},
+{t:'Food at home',e:'🍲',g:'gap',w:[['rice','🍚','أرز','I cook the rice.'],['chicken','🍗','دجاج','I like chicken.'],['fish','🐟','سمك','We eat fish on Friday.'],['salad','🥗','سلطة','The salad is green.'],['soup','🍲','حساء','The soup is hot.'],['apple','🍎','تفاحة','I eat an apple.']],
+ gap:[['A ___ lives in the sea.','fish','soup','salad'],['An ___ is a fruit.','apple','soup','rice'],['I drink hot ___ when I am cold.','soup','apple','chicken']],
+ r:['Today my mother makes soup.','My father makes a salad.','I cook the rice.','We do not have fish. We have chicken.','Dinner is at eight.'],
+ q:[['Who makes the salad?',['my father','my mother','my sister'],0],['What do they have for dinner?',['chicken','fish','an apple'],0],['What time is dinner?',['at eight','at six','at ten'],0]],
+ o:'I cook the rice today.',s:['The soup is very good.','I like chicken and rice.'],f:['🐈','Cats sleep for most of the day.','تنام القطط معظم اليوم.']},
+{t:'Big surprise quiz',e:'🏆',big:[0,6],
+ r:['Reem is my friend.','She wakes up at six.','She drinks juice and eats cake.','Her mother is not happy.','She says, “Eat eggs and bread, please.”'],
+ q:[['What time does Reem wake up?',['at six','at eight','at seven'],0],['What does Reem drink?',['juice','coffee','water'],0],['Who says “Eat eggs and bread”?',['her mother','her father','her friend'],0]],
+ f:['☀️','The sun is a star.','الشمس نجم.']},
+{t:'The weather',e:'🌦️',g:'ar',w:[['sun','☀️','شمس','The sun is hot.'],['rain','🌧️','مطر','I like the rain.'],['wind','🌬️','رياح','The wind is strong.'],['cloud','☁️','سحابة','I see a big cloud.'],['cold','🥶','بارد','It is cold today.'],['hot','🥵','حار','It is very hot.']],
+ r:['It is cold today.','I see a big cloud.','Then the rain starts.','I wear my coat.','I stay at home and drink tea.'],
+ q:[['How is the weather?',['cold','hot','sunny'],0],['What starts?',['the rain','the bus','the film'],0],['Where does she stay?',['at home','at school','at the shop'],0]],
+ o:'I wear my coat today.',s:['It is very hot today.','I do not like the rain.'],f:['🐧','Penguins cannot fly, but they swim very well.','البطاريق لا تطير، لكنها تسبح جيدًا جدًا.']},
+{t:'Places in the city',e:'🏙️',g:'spell',w:[['hospital','🏥','مستشفى','She works in a hospital.'],['bank','🏦','بنك','The bank is open.'],['park','🌳','حديقة','I walk in the park.'],['airport','✈️','مطار','We are at the airport.'],['mosque','🕌','مسجد','The mosque is near us.'],['restaurant','🍽️','مطعم','We eat in a restaurant.']],
+ r:['Our house is near a park.','My father works in a bank.','My aunt works in a hospital.','On Friday, we go to the mosque.','Then we eat in a restaurant.'],
+ q:[['What is near the house?',['a park','an airport','a school'],0],['Who works in a hospital?',['my aunt','my father','my brother'],0],['Where do they eat on Friday?',['in a restaurant','in the park','in the bank'],0]],
+ o:'My father works in a bank.',s:['Where is the bank?','The park is near my house.'],f:['🐪','A camel can drink a lot of water very fast.','يستطيع الجمل شرب كمية كبيرة من الماء بسرعة.']},
+{t:'How do you feel?',e:'💛',g:'gap',w:[['happy','😊','سعيدة','I am happy today.'],['sad','😢','حزينة','Why are you sad?'],['tired','😴','متعبة','I am very tired.'],['angry','😠','غاضبة','She is angry.'],['scared','😨','خائفة','I am scared of dogs.'],['sick','🤒','مريضة','He is sick today.']],
+ gap:[['I want to sleep. I am very ___.','tired','angry','happy'],['She is ___. She goes to the doctor.','sick','happy','angry'],['It is my birthday! I am ___.','happy','sad','scared']],
+ r:['Layla is sick today.','She is tired and sad.','Her friend comes to her house.','She gives Layla a card and a flower.','Now Layla is happy.'],
+ q:[['How is Layla at the start?',['sick','angry','happy'],0],['What does her friend give her?',['a card and a flower','a dress and a ring','a phone'],0],['How is Layla now?',['happy','sad','scared'],0]],
+ o:'Now Layla is very happy.',s:['I am tired today.','Are you happy?'],f:['🦦','Some sea otters hold hands when they sleep.','بعض ثعالب البحر تمسك أيدي بعضها عند النوم.']},
+{t:'In the classroom',e:'📝',g:'pic',w:[['teacher','👩‍🏫','معلمة','My teacher is kind.'],['book','📘','كتاب','Open your book.'],['pen','🖊️','قلم','I have a blue pen.'],['test','📝','اختبار','We have a test.'],['clock','🕐','ساعة حائط','Look at the clock.'],['computer','💻','حاسوب','I use a computer.']],
+ r:['Today we have an English test.','I have a pen.','My teacher gives me the test.','I look at the clock.','I finish in twenty minutes.'],
+ q:[['What test is it?',['English','maths','science'],0],['Who gives her the test?',['her teacher','her friend','her sister'],0],['When does she finish?',['in twenty minutes','in two hours','at eight'],0]],
+ o:'My teacher gives me the test.',s:['I have a test today.','Can you help me, please?'],f:['🦋','Butterflies taste with their feet.','تتذوق الفراشات بأقدامها.']},
+{t:'A trip',e:'🏖️',g:'spell',w:[['ticket','🎫','تذكرة','I have a ticket.'],['hotel','🏨','فندق','The hotel is nice.'],['beach','🏖️','شاطئ','We go to the beach.'],['car','🚗','سيارة','The car is white.'],['map','🗺️','خريطة','Look at the map.'],['camera','📸','كاميرا','This is my camera.']],
+ r:['We go to Jeddah by car.','Our hotel is near the beach.','I swim in the morning.','My sister has a camera.','She takes many photos of the sea.'],
+ q:[['How do they go to Jeddah?',['by car','by bus','by plane'],0],['Where is the hotel?',['near the beach','near the school','near the airport'],0],['Who takes photos?',['my sister','my father','my mother'],0]],
+ o:'Our hotel is near the beach.',s:['I want one ticket, please.','The beach is beautiful.'],f:['🌙','There is no wind on the moon.','لا توجد رياح على القمر.']},
+{t:'My room',e:'🛏️',g:'gap',w:[['bed','🛏️','سرير','My bed is warm.'],['door','🚪','باب','Close the door, please.'],['key','🔑','مفتاح','Where is my key?'],['window','🪟','نافذة','Open the window.'],['light','💡','ضوء','Turn on the light.'],['television','📺','تلفاز','We watch television.']],
+ gap:[['Open the ___ and come in.','door','bed','television'],['I sleep in my ___.','bed','key','window'],['We watch a film on the ___.','television','door','key']],
+ r:['I am in my room.','My bed is near the window.','I turn on the light.','I read a book in bed.','At ten, I close the door and sleep.'],
+ q:[['Where is the bed?',['near the window','near the door','in the kitchen'],0],['What does she read?',['a book','a message','a menu'],0],['What time does she sleep?',['at ten','at six','at seven'],0]],
+ o:'My bed is near the window.',s:['Where is my key?','Please open the window.'],f:['🦉','Owls fly very quietly.','يطير البوم بهدوء شديد.']},
+{t:'The final surprise',e:'🎓',big:[7,13],
+ r:['Today is Friday. It is hot.','My family goes to the beach by car.','I take my camera.','My brother is tired. He sleeps in the car.','At night, we eat fish in a small restaurant.'],
+ q:[['How do they go to the beach?',['by car','by bus','by plane'],0],['Who sleeps in the car?',['my brother','my father','my sister'],0],['What do they eat at night?',['fish','cake','soup'],0]],
+ f:['🌟','You worked with 72 English words!','تدربتِ على 72 كلمة إنجليزية!']}
+]};
+</script>
+<script src="daily.js?v=1"></script>
+</body>
+</html>

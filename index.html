@@ -4436,6 +4436,7 @@ const RPN={u1:'Unit 1 · Scaling the Heights',u2:'Unit 2 · Like Comment Share',
 G4B.forEach(u=>u[1].forEach(l=>{if(G4K[l[0]])RPN[G4K[l[0]]]=l[1]}));
 function rpKeys(url){const u=String(url||'').split(/[?#]/)[0],f=u.split('/').pop()||'index.html';
   if(/\/g10\//.test(u))return f==='index.html'?Object.values(G10K):(G10K[f]?[G10K[f]]:[]);
+  if(/\/daily\//.test(u))return [f.replace('.html','')];
   if(/\/g4\//.test(u))return f==='index.html'?Object.values(G4K):(G4K[f]?[G4K[f]]:[]);return []}
 function rpAll(p,m){const E=rpEv(p),K=m.url?rpKeys(m.url):[];let view=0;const secs={},quiz=[],words={},maps={},views={};
   E.forEach(g=>{const h=String(g.h||''),k=h.split('~')[0];
@@ -4456,7 +4457,7 @@ const RPI={done:'✅',part:'🟡',view:'👀',none:'⚪',lock:'🔒'};
 pv2Row=(f=>function(p,m,i){let h=f(p,m,i);if(m.qid)return h;const r=rpMis(p,m),V=esc(p.id)+'|'+esc(m.id);
   h=h.replace('</small></div>',`</small><span class="pv2rs ${r.st}">${RPI[r.st]} ${esc(r.txt)}${r.t?' · '+rpT(r.t):''}</span></div>`);
   h=h.replace(/<button data-act="pvPgRep"[\s\S]*?<\/button>/,'').replace('<div class="pv2ac">',`<div class="pv2ac"><button class="pv2rb" data-act="pvMisRep" data-v="${V}">${ic('chart',15)}<span>Report</span></button>`);return h})(pv2Row);
-function rpItems(it){return (it||[]).length?`<ol class="rdit">${it.map(x=>{const l=x.l||'no',wr=!x.r&&x.m&&x.m.length>40;return `<li class="${l}"><b>${l==='ok'?'✓':l==='mid'?'≈':'✗'} ${esc(x.q||'')}</b>${x.m?`<span>${wr?'He wrote':'His answer'}: <em>${esc(x.m)}</em></span>`:''}${l!=='ok'&&x.r?`<span class="rt">Right answer: ${esc(x.r)}</span>`:''}</li>`}).join('')}</ol>`:''}
+function rpItems(it){return (it||[]).length?`<ol class="rdit">${it.map(x=>{const l=x.l||'no',wr=!x.r&&x.m&&x.m.length>40;return `<li class="${l}"><b>${l==='ok'?'✓':l==='mid'?'≈':'✗'} ${esc(x.q||'')}</b>${x.m?`<span>${wr?'Written answer':'Answer given'}: <em>${esc(x.m)}</em></span>`:''}${l!=='ok'&&x.r?`<span class="rt">Right answer: ${esc(x.r)}</span>`:''}</li>`}).join('')}</ol>`:''}
 function rpPage(p,m,A2,k,multi){const map=A2.maps[k]?A2.maps[k].L:[],S2=Object.values(A2.secs).filter(x=>x.pg===k),seen=new Set(),Q=A2.quiz.filter(x=>x.pg===k||(!x.pg&&!multi)),W=A2.words[k]?[...A2.words[k]]:[];
   const opened=A2.views[k]||(!multi&&A2.view)||S2.length||Q.length;
   let h=multi?`<h4 class="rdpg">${esc(RPN[k]||k)} <small>${opened?'opened '+rpT(A2.views[k]||Math.max(0,...S2.map(x=>x.t))):'<b class="rdno">not opened</b>'}</small></h4>`:'';
@@ -4659,6 +4660,16 @@ pvRevModal=(f=>function(){const m=S.modal;return f().replace('<div class="rv">',
 .qrb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.qrb .pill{font-size:15px;padding:9px 14px}.qrb .qrm{background:color-mix(in srgb,var(--pri) 14%,var(--card))}.qrl{display:grid;gap:10px}.qrg{background:var(--soft);border-radius:18px;overflow:hidden}
 .qrt2{display:grid;gap:8px;width:100%;text-align:start;border:0;background:none;font:inherit;color:inherit;padding:12px 14px;cursor:pointer}.qrt2+.qrt2{border-top:1px solid var(--line)}.qrn{display:flex;align-items:center;gap:10px}.qrn img{width:34px;height:34px;border-radius:50%}.qrn b{flex:1;min-width:0;font-size:16.5px}.qrn em{flex:none;font-style:normal;font-weight:800;font-size:13px;background:#fff1cc;color:#7a4d00;border-radius:99px;padding:5px 11px}.qrx{display:flex;align-items:center;gap:12px}.qrx small{color:var(--mute);font-weight:700;font-size:13.5px}
 .qrch{border:0;border-top:1px solid var(--line);width:100%;background:none;font:inherit;font-weight:800;color:var(--pri);padding:12px 14px;text-align:start;cursor:pointer}.qrall{width:100%;justify-content:center;margin-top:12px}.qrph{margin:4px 2px 10px;font-size:18px}.qrcs+.pv2card{margin-top:16px}`;document.head.appendChild(st)}
+
+
+/* ================= Daily Surprise Box: put it on the student's page once (if you delete it, it stays deleted) ================= */
+const DLY={nour:{re:/^(nour|noor|نور)\b|^نور/i,grade:'Grade 10',title:'🎁 Surprise Box · a new one every day',desc:'A short box every day: words, listening, reading and speaking.'}};
+Object.keys(DLY).forEach(k=>{RPN[k]='Surprise Box'});
+function dlyInstall(){if(S.readOnly||!S.pvLoaded||!S.priv)return;Object.keys(DLY).forEach(k=>{const D=DLY[k],p=pvList().find(x=>D.re.test(String(x.name||'').trim()));if(!p||(p.dly||[]).includes(k))return;
+  p.dly=[...(p.dly||[]),k];if(!p.grade)p.grade=D.grade;const u=location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'daily/'+k+'.html';
+  if(!misOf(p).some(m=>String(m.url||'').includes('/daily/'+k+'.html')))misOf(p).unshift({id:'m'+nid(),title:D.title,desc:D.desc,url:u,qid:'',open:true,added:Date.now(),openedAt:Date.now()});
+  pvSave(p.id);pvmPub(p);toast(`🎁 The daily Surprise Box is now on ${first(p.name)}’s page`);soon()})}
+{const tm=setInterval(()=>{if(S.status==='ready'&&S.pvLoaded){clearInterval(tm);if(S.uid&&S.owner)setTimeout(dlyInstall,600)}},700)}
 
 }
 </script>
