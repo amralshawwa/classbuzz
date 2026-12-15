@@ -4253,7 +4253,7 @@ Object.assign(A,{
 
 /* ===== Adnan: 📘 School book (Grade 4 lessons, one page per section) + 🔤 Phonics ===== */
 const G4B=[['Unit 1 · Family Events',[['u1-family.html','My Family Words','pages 10–11','👪'],['u1-how-often.html','How Often? (grammar)','pages 12–13','⏰'],['u1-story.html','Story: The Family Photo','pages 14–15','📸'],['unit1.html','People in My Family','pages 16–20','👨‍👩‍👧‍👦'],['u1-review.html','Unit 1 Review','page 21','🏁']]],
- ['Unit 2 · Chores',[['u2-morning.html','A Visit to Their Grandparents','pages 22–23','🚌'],['u2-grammar.html','Simple Present & Present Progressive','pages 24–25','⏰'],['present-tenses.html','Game: Every Day or Right Now?','pages 24–25','🎮'],['u2-story.html','Story: Helping at the Grandparents’','pages 26–27','🐔'],['u2-chores.html','Chores · Can I …? Can you …?','pages 28–29','🧹']]]];
+ ['Unit 2 · Chores',[['u2-morning.html','A Visit to Their Grandparents','pages 22–23','🚌'],['u2-grammar.html','Simple Present & Present Progressive','pages 24–25','⏰'],['present-tenses.html','Game: Every Day or Right Now?','pages 24–25','🎮'],['u2-story.html','Story: Helping at the Grandparents’','pages 26–27','🐔'],['u2-chores-words.html','Chores Words (new vocabulary)','page 28','🧽'],['u2-chores.html','Chores · Can I …? Can you …?','pages 28–29','🧹']]]];
 const g4Base=()=>location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'g4/';
 const g4Url=(p,f,mid)=>g4Base()+f+'?c='+encodeURIComponent(p.code||'')+(mid?'&m='+encodeURIComponent(mid):'');
 const g4Mis=(p,f)=>misOf(p).find(m=>String(m.url||'').split('?')[0].endsWith('/g4/'+f));
@@ -4308,7 +4308,7 @@ pvDetail=(f=>function(p){let h=f(p);if(p.grade)h=h.replace(/(<button class="pv2c
 A.pvGrade=function(v){const p=S.priv[v];if(!p)return;const e=document.getElementById('pvgr');p.grade=String(e?e.value:'').trim().slice(0,60);pvSave(p.id);pvmPub(p);render();toast('Saved ✅')};EDIT.add('pvGrade');
 
 /* ===== 📊 Report tab: everything a private student viewed, started, finished or skipped ===== */
-const G4K={'u1-family.html':'u1a','u1-how-often.html':'u1b','u1-story.html':'u1c','unit1.html':'u1p','u1-review.html':'u1r','u2-morning.html':'u2a','u2-grammar.html':'u2b','present-tenses.html':'pt','u2-story.html':'u2c','u2-chores.html':'u2d'};
+const G4K={'u2-chores-words.html':'u2v','u1-family.html':'u1a','u1-how-often.html':'u1b','u1-story.html':'u1c','unit1.html':'u1p','u1-review.html':'u1r','u2-morning.html':'u2a','u2-grammar.html':'u2b','present-tenses.html':'pt','u2-story.html':'u2c','u2-chores.html':'u2d'};
 const rpT=t=>t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 function rpEv(p){return (p.got||[]).filter(g=>g.k==='ev').map(g=>{let o={};try{o=JSON.parse(g.a||'{}')}catch(e){}return Object.assign({o},g)})}
 function rpKeyStat(p,key){const E=rpEv(p),secs={};let view=0;E.forEach(g=>{if(g.q==='view'&&g.h===key)view=Math.max(view,g.t);if(g.q==='sec'&&String(g.h).startsWith(key+'~')){const k=String(g.h).slice(key.length+1);if(!secs[k]||secs[k].t<=g.t)secs[k]={t:g.t,o:g.o}}});return {view,secs}}
