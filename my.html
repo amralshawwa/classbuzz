@@ -175,6 +175,7 @@ body.pro{background:#f3f5fa!important}body.pro .mstats{display:none}body.pro .mh
 .chat{display:grid;gap:10px;padding-bottom:6px}.bub{justify-self:start;max-width:85%;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 14px;box-shadow:0 3px 10px rgba(15,23,42,.08)}.bub.me{justify-self:end;background:linear-gradient(135deg,#0f7a80,#14a3a8);color:#fff;border-radius:18px 18px 4px 18px}.bub p{margin:0;font-weight:700;white-space:pre-wrap;line-height:1.6}.bub small{display:block;margin-top:4px;font-size:11px;opacity:.7;font-weight:700}
 .comp{position:sticky;bottom:10px;display:flex;gap:8px;align-items:flex-end;margin-top:12px;background:#fff;border-radius:22px;padding:8px;box-shadow:0 6px 20px rgba(15,23,42,.12)}.comp textarea{flex:1;border:0;outline:none;resize:none;min-height:46px;max-height:140px;font:inherit;font-weight:700;padding:10px;background:transparent}.comp button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#0f7a80;color:#fff;font-size:20px}
 .nudge{position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.6);display:grid;place-items:center;padding:20px;animation:pop .3s}.nbox{background:#fff;border-radius:26px;max-width:380px;width:100%;padding:24px;text-align:center;color:#0f172a;box-shadow:0 20px 50px rgba(0,0,0,.3)}.nbell{font-size:58px;animation:ring 1s ease-in-out 3}.nbox b{display:block;color:#64748b;margin-top:4px}.nbox p{font-size:19px;font-weight:800;line-height:1.6;margin:8px 0 16px}.nbox button{width:100%;border:0;border-radius:16px;padding:14px;font:inherit;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f472b6,#ec4899);box-shadow:0 5px 0 #be185d}@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-18deg)}}
+.px .pxsk{margin-top:14px;display:grid;gap:8px;text-align:start}.px .pxsk div{display:grid;grid-template-columns:minmax(96px,auto) 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}.px .pxsk i{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}.px .pxsk i b{display:block;height:100%;border-radius:99px}.px .pxsk em{font-style:normal;color:#475569}
 </style>
 </head>
 <body>
@@ -377,6 +378,9 @@ function pxDraw(){var Z=Q,q=Z.q,T=Z.T,N=q.qs.length,x=q.qs[Z.i],p=document.query
   var sub=function(){var un=N-Z.sel.filter(function(v){return v!=null}).length;if(un&&!confirm(T.sure.replace('{n}',un)))return;pxFinish()};
   document.getElementById('pxs').onclick=sub;var s2=document.getElementById('pxs2');if(s2)s2.onclick=sub;
   var cur=p.querySelector('.pxsheet .cur');if(cur)try{cur.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
+
+function pxSkills(q,Z){var G={},O=[];q.qs.forEach(function(x,k){if(!x.s)return;if(!G[x.s]){G[x.s]={c:0,n:0};O.push(x.s)}G[x.s].n++;if(Z.sel[k]===+x.a)G[x.s].c++});if(O.length<2)return '';
+  return '<div class="pxsk">'+O.map(function(k){var g=G[k],pc=Math.round(g.c/g.n*100);return '<div><span>'+esc(k)+'</span><i><b style="width:'+pc+'%;background:'+(pc>=80?'#16a34a':pc>=50?'#f59e0b':'#dc2626')+'"></b></i><em>'+g.c+'/'+g.n+'</em></div>'}).join('')+'</div>'}
 function pxFinish(){var Z=Q,q=Z.q,a=q.qs.map(function(x,k){return Z.sel[k]==null?'-':String(Z.sel[k])}).join('');Z.done=true;Z.t1=Date.now();
   S.local[S.code+'|'+q.id]=a;S.local[S.code+'|n|'+q.id]=used(q.id)+1;saveLocal();
   send({k:'quiz',q:q.id,a:a}).then(function(){toast(Z.T.sent)},function(){toast('Saved. It will send when you are online.')});pxRes(false)}
@@ -386,7 +390,7 @@ function pxRes(rev){var Z=Q,q=Z.q,T=Z.T,N=q.qs.length,p=document.querySelector('
   p.innerHTML='<div class="pxh"><button class="x" id="qx">✕</button><div class="pxti"><b>'+esc(q.title||'')+'</b><small>'+T.res+'</small></div></div>'+
    '<div class="pxres"><div class="ring" style="--p:'+pc+'"><div><span><b>'+pc+'%</b><small>'+c+' / '+N+'</small></span></div></div>'+
    '<div class="pxst"><div class="ok"><b>'+c+'</b>'+T.c+'</div><div class="no"><b>'+w+'</b>'+T.w+'</div><div class="sk"><b>'+sk+'</b>'+T.s+'</div>'+(rev?'':'<div><b>'+pxTime((Z.t1||Date.now())-Z.t0)+'</b>'+T.time+'</div>')+'</div>'+
-   (K>1&&left?'<p class="pxleft">'+T.left.replace('{n}',left)+'</p>':'')+'</div>'+
+   (K>1&&left?'<p class="pxleft">'+T.left.replace('{n}',left)+'</p>':'')+pxSkills(q,Z)+'</div>'+
    '<div class="pxfil"><button class="'+(Z.f==='all'?'on':'')+'" data-f="all">'+T.all+' ('+N+')</button><button class="'+(Z.f==='w'?'on':'')+'" data-f="w">'+T.onlyW+' ('+(w+sk)+')</button></div><div class="pxlist">'+list+'</div>'+
    '<div class="pxnav">'+(left?'<button class="pri" id="again">↻ '+T.again+'</button>':'')+'<button id="bk">'+T.back+'</button></div>';
   document.getElementById('qx').onclick=close;document.getElementById('bk').onclick=close;
