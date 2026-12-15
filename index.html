@@ -3048,7 +3048,7 @@ document.addEventListener('keydown',e=>{if(!S.qp)return;if(e.key==='Escape')A.qQ
    Each private student has a code. He opens the student page (my.html), types the code and sees only his own
    homework, quizzes, marks, notes and your messages. Your copy lives in t/<you>/priv/<id>; the student's copy is
    published to pv/<code>, which can only be opened by someone who knows the code. */
-S.priv=S.priv||{};S.pvW={};
+S.priv=S.priv||{};S.pvW={};S.pvSeen={};
 const MYPAGE=new URL('my.html',location.href).href;
 const PVA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const pvRand=()=>{const b=new Uint32Array(6);crypto.getRandomValues(b);return [...b].map(x=>PVA[x%PVA.length]).join('')};
@@ -3067,9 +3067,9 @@ function pvPub(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw||!S.uid||S.readOn
   return S.raw.doc('pv/'+p.code).set({owner:S.uid,teacher:String(S.settings.teacher||(S.me&&S.me.name)||'Your teacher'),name:p.name,tasks:p.tasks||[],notes:p.notes||[],cm:p.cm||[],qz,
     got:(p.got||[]).map(g=>({id:g.id,k:g.k,q:g.q||'',h:g.h||'',v:!!g.v,a:g.a||'',t:g.t})),t:Date.now()}).catch(()=>{})}
 function pvWatch(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw)return;const w=S.pvW[pid];if(w&&w.code===p.code)return;if(w)try{w.u()}catch(e){}
-  const u=S.raw.collection('pv/'+p.code+'/subs').onSnapshot(sn=>{const p=S.priv[pid];if(!p)return;p.got=p.got||[];let add=0;try{pvRecScan(pid,sn)}catch(e){}
+  const ING=(sn,DOCS)=>{const p=S.priv[pid];if(!p)return;p.got=p.got||[];let add=0;if(sn)try{pvRecScan(pid,sn)}catch(e){}const SEEN=S.pvSeen[pid]=S.pvSeen[pid]||new Set();
     const since=p.lastN||(Date.now()-3*864e5),fresh=[];let top=p.lastN||0;
-    for(const d of sn.docs){if(p.got.some(g=>g.id===d.id))continue;let x=d.data()||{};if(String(x.q||'').startsWith('ev|rec|'))continue;if(x.k!=='quiz'&&x.k!=='done')continue;
+    for(const d of DOCS){if(SEEN.has(d.id))continue;SEEN.add(d.id);if(p.got.some(g=>g.id===d.id))continue;let x=d.data()||{};if(String(x.q||'').startsWith('ev|rec|'))continue;if(x.k!=='quiz'&&x.k!=='done')continue;
       /* activity events (views, game plays, quiz opens, lesson reports) arrive as quiz-shaped notes "ev|type|id" */
       if(x.k==='quiz'&&String(x.q||'').startsWith('ev|')){const P=String(x.q).split('|'),g={id:d.id,k:'ev',q:String(P[1]||'').slice(0,12),h:P.slice(2).join('|').slice(0,60),v:false,a:String(x.a||'').slice(0,1200),t:+x.t||Date.now()};p.got.push(g);add++;if(g.t>top)top=g.t;
         if(g.q==='msg'&&g.t>since){let o3={};try{o3=JSON.parse(g.a)}catch(e){}const m=`💬 ${first(p.name)}: ${String(o3.text||'').slice(0,80)}`;toast(m);try{ding()}catch(e){}cbxPush('ClassBuzz · '+first(p.name),m,'pv-msg-'+pid)}
@@ -3082,8 +3082,15 @@ function pvWatch(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw)return;const w=
       if(g.t>since&&((g.k==='done'&&g.v)||g.k==='quiz'))fresh.push(x);if(g.t>top)top=g.t}
     if(fresh.length&&!S.readOnly){if(fresh.length===1||(+fresh[0].t||0)>(window.__cbBoot||0)&&fresh.length<3)fresh.forEach(x=>pvNotify(p,x));else{const m=`${first(p.name)} finished ${fresh.length} things while you were away`;toast('🔔 '+m);try{ding()}catch(e){}cbxPush('ClassBuzz · '+first(p.name),m,'pv-away-'+p.id)}}
     if(top>(p.lastN||0)&&!S.readOnly){p.lastN=top;add++}
-    if(add&&!S.readOnly){pvSave(pid);if(S.view==='priv'||S.view==='quiz')soon();try{cbxBell()}catch(e){}}},()=>{});
-  S.pvW[pid]={code:p.code,u}}
+    if(add){S.pvLast=Date.now();if(!S.readOnly)pvSave(pid);if(S.view==='priv'||S.view==='quiz'||S.view==='activity')soon();try{cbxBell()}catch(e){}}};
+  const u1=S.raw.collection('pv/'+p.code+'/subs').onSnapshot(sn=>ING(sn,sn.docs),()=>{});
+  /* second copy of every report, kept in the teacher's own report box (like class quiz results) */
+  const u2=S.uid?S.raw.collection('pub/'+S.uid+'_pvm-'+p.code+'/subs').onSnapshot(sn=>ING(null,pvJoin(sn.docs)),()=>{}):()=>{};
+  if(S.uid&&!S.readOnly)S.raw.doc('pub/'+S.uid+'_pvm-'+p.code).get().then(s=>{if(!s.exists)pvmPub(S.priv[pid])}).catch(()=>{});
+  S.pvW[pid]={code:p.code,u:()=>{try{u1()}catch(e){}try{u2()}catch(e){}}}}
+/* rebuild reports that arrived in small pieces ("id_part_total") */
+function pvJoin(docs){const G={};docs.forEach(d=>{const m=/^(.+)_(\d+)_(\d+)$/.exec(d.id);if(!m)return;const x=d.data()||{};(G[m[1]]=G[m[1]]||{N:+m[3],P:{}}).P[+m[2]]=String(x.a||'')});
+  const out=[];Object.keys(G).forEach(id=>{const g=G[id];if(Object.keys(g.P).length<g.N)return;let o=null;try{o=JSON.parse(Array.from({length:g.N},(_,i)=>g.P[i]).join(''))}catch(e){}if(o&&o.k)out.push({id,data:()=>o})});return out}
 function pvStats(p){const T=(p.tasks||[]).map(t=>pvTaskSt(p,t)[0]),Q=(p.qz||[]).filter(id=>S.quizzes[id]).map(id=>pvQuizRes(p,id)).filter(Boolean);
   return {todo:T.filter(x=>x==='W').length,miss:T.filter(x=>x==='M').length,on:T.filter(x=>x==='D').length,late:T.filter(x=>x==='L').length,tasks:T.length,qdone:Q.length,qall:(p.qz||[]).filter(id=>S.quizzes[id]).length,avg:Q.length?Math.round(Q.reduce((m,r)=>m+r.sc/Math.max(1,r.N)*100,0)/Q.length):null}}
 function privView(){if(S.pv&&S.priv[S.pv])return pvDetail(S.priv[S.pv]);S.pv=null;const L=pvList();
@@ -4111,6 +4118,7 @@ function actRows(){const R=[];
         R.push({who:nm,grp:'Private',gk,h:g.h,type:'practice',ic:'📝',title:(o.sec||'Section')+(o.u?' — '+o.u:''),t:g.t,sc:o.s,N:o.n,fin:!!o.done,W:(o.it||[]).map(x=>({q:x.q,mine:x.m||'(no answer)',right:x.r,lv:x.l}))})}
       else if(g.q==='play')R.push({who:nm,grp:'Private',gk,type:'play',ic:'🎮',title:o.title||'Game',t:g.t,stars:o.stars,miss:o.miss,n:o.n});
       else if(g.q==='words')R.push({who:nm,grp:'Private',gk,type:'view',ic:'🔎',title:'Checked word meanings in '+(o.u||'a lesson')+': '+(o.w||[]).slice(-15).join(', '),t:g.t});
+      else if(g.q==='msg')R.push({who:nm,grp:'Private',gk,type:'msg',ic:'💬',title:'Message: '+String(o.text||'').slice(0,90),t:g.t});
       else R.push({who:nm,grp:'Private',gk,type:'view',ic:g.q==='open'?'👀':'📖',title:(g.q==='open'?'Opened quiz: ':'Opened: ')+(o.title||'page'),t:g.t})}})});
   return R.sort((a,b)=>b.t-a.t)}
 function actView(){Object.keys(S.quizzes||{}).forEach(id=>{if(!String(id).startsWith('~'))try{qSubs(id)}catch(e){}});
@@ -4340,6 +4348,21 @@ pvDetail=(f=>function(p){let h=f(p);const n=recNew(p.id);
   if(S.pvTab==='voice'){h=h.replace('class="on" data-act="pvTab" data-v="mis"','class="" data-act="pvTab" data-v="mis"');if(pvGamesPanel(p))sbLoad();const i=h.indexOf('<div class="pv2body">');if(i>=0)h=h.slice(0,i)+'<div class="pv2body">'+pv2Voice(p)+'</div>'}
   return h})(pvDetail);
 
+/* ===== private reports: quizzes a private student did from a link count too, and a "Latest reports" box ===== */
+function pvNameKey(n){return String(n||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function pvLinkOwner(r){const cn=new Set(Object.values(S.classes||{}).map(c=>pvNameKey(c&&c.name)));if(r.c&&cn.has(pvNameKey(r.c)))return null;const w=pvNameKey(r.n);if(!w)return null;
+  return pvList().find(p=>{const n=pvNameKey(p.name);return n===w||first(n)===first(w)&&(n.split(' ').length===1||w.split(' ').length===1||n.startsWith(w)||w.startsWith(n))})||null}
+actRows=(f=>function(){const R=f(),X=[];Object.keys(S.quizzes||{}).forEach(qid=>{const q=S.quizzes[qid];if(!q||String(qid).startsWith('~'))return;((S.qres[qid]||{}).rows||[]).forEach(r=>{const p=pvLinkOwner(r);if(!p)return;const z=actScore(q,r.a);X.push({who:p.name,grp:'Private',gk:'p:'+p.id,type:'quiz',ic:'⚡',title:(q.title||'Quiz')+' (link)',t:r.t,sc:z.sc,N:z.N,W:z.W.map(w=>({q:w.q,mine:w.mine,right:w.right}))})})});
+  return X.length?R.concat(X).sort((a,b)=>b.t-a.t):R})(actRows);
+function pvLoadAllQ(){Object.keys(S.quizzes||{}).forEach(id=>{if(!String(id).startsWith('~'))try{qSubs(id)}catch(e){}})}
+pvDetail=(f=>function(p){if(S.pvTab==='report')pvLoadAllQ();return f(p)})(pvDetail);
+function pvFeed(){const R=actRows().filter(r=>r.grp==='Private').slice(0,15);const pc=r=>r.N?Math.round(r.sc/Math.max(1,r.N)*100):null;
+  return `<div class="panel pvfeed"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">📊 Latest reports from private students</h3><button class="btn" data-act="pvFeedAll">See all</button></div>
+  ${R.length?R.map(r=>{const p=pvList().find(x=>'p:'+x.id===r.gk),c=pc(r);return `<button class="pvfrow" data-act="pvFeedOpen" data-v="${esc(p?p.id:'')}"><i>${r.ic}</i><span><b>${esc(first(r.who))} · ${esc(r.title)}</b><small>${rpT(r.t)}${r.type==='practice'&&!r.fin?' · partial':''}${r.stars!=null?' · '+'⭐'.repeat(r.stars||0):''}</small></span>${c!=null?`<em class="${c>=80?'g':c>=50?'a':'r'}">${r.sc}/${r.N}</em>`:''}</button>`}).join(''):`<p class="pv2empty" style="margin:8px 0 0">Nothing yet. When a private student opens, answers or finishes anything, it shows here straight away.</p>`}</div>`}
+privView=(f=>function(){const h=f();if(S.pv&&S.priv[S.pv])return h;pvLoadAllQ();const i=h.indexOf('<div class="panel pvadd');return i<0?h+pvFeed():h.slice(0,i)+pvFeed()+h.slice(i)})(privView);
+A.pvFeedOpen=function(v){if(!S.priv[v])return;S.pvTab='report';A.pvOpen(v)};
+A.pvFeedAll=function(){S.act=S.act||{};S.act.who='priv';S.act.per='all';S.act.type='all';S.act.q=S.act.q||'';S.view='activity';render();scrollTo({top:0})};
+(function(){const st=document.createElement('style');st.textContent=`.pvfeed{margin-bottom:14px}.pvfrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line,#e5e7eb);padding:10px 2px;cursor:pointer;font:inherit;color:inherit}.pvfrow:first-of-type{border-top:0;margin-top:6px}.pvfrow i{font-style:normal;font-size:20px}.pvfrow span{flex:1;min-width:0}.pvfrow b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pvfrow small{opacity:.7;font-size:12px}.pvfrow em{font-style:normal;font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px;background:#eef2ff}.pvfrow em.g{background:#d3f9d8;color:#2b8a3e}.pvfrow em.a{background:#fff3bf;color:#a66a00}.pvfrow em.r{background:#ffe3e3;color:#c92a2a}`;document.head.appendChild(st)})();
 /* floating "asks for another try" bell, on every screen */
 function askAll(){return Object.keys(S.quizzes||{}).map(id=>({id,n:asksOf(id).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
 A.askOpen=function(){const L=askAll();if(!L.length)return;qSubs(L[0].id);S.modal={t:'qres',qid:L[0].id,cid:S.cid,cid0:S.cid};render()};
