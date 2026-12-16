@@ -1,0 +1,252 @@
+{
+ "quizzes": {
+  "qyem-g7-s1": {
+   "title": "Qyem Achievement Test · Grade 7 · Units 1–6",
+   "grade": "7",
+   "tries": 1,
+   "lt": true,
+   "qs": [
+    {
+     "q": "Unit 1 · “Hard Times”: Dickens describes the schoolroom as “plain, bare, monotonous.” What does “monotonous” mean?",
+     "o": [
+      "large and crowded",
+      "noisy and exciting",
+      "dull and never changing",
+      "bright and colorful"
+     ],
+     "a": 2,
+     "e": "Mono- means “one”. Something monotonous stays the same all the time, so it is boring.",
+     "t": 90
+    },
+    {
+     "q": "Unit 1 · “Hard Times”: The speaker’s voice is “inflexible.” What does “inflexible” mean?",
+     "o": [
+      "refusing to change",
+      "soft and quiet",
+      "kind and gentle",
+      "friendly and cheerful"
+     ],
+     "a": 0,
+     "e": "In- means “not” and flexible means “able to bend or change”. An inflexible person will not change.",
+     "t": 90
+    },
+    {
+     "q": "Unit 1 · “Hard Times”: What does Mr. Gradgrind want the children to be taught?",
+     "o": [
+      "music and drawing",
+      "stories and poems",
+      "sports and games",
+      "nothing but facts"
+     ],
+     "a": 3,
+     "e": "Mr. Gradgrind believes that only facts matter. He does not want imagination in the classroom.",
+     "t": 90
+    },
+    {
+     "q": "Unit 2 · “If”: “If you can meet with Triumph and Disaster…” What does “triumph” mean?",
+     "o": [
+      "a sad memory",
+      "a great success or victory",
+      "a terrible accident",
+      "a long journey"
+     ],
+     "a": 1,
+     "e": "Triumph is the opposite of disaster in this line. It means a great success.",
+     "t": 90
+    },
+    {
+     "q": "Unit 2 · “If”: “If you can talk with crowds and keep your virtue…” What does “virtue” mean?",
+     "o": [
+      "a famous name",
+      "goodness and honesty",
+      "a loud voice",
+      "a lot of money"
+     ],
+     "a": 1,
+     "e": "Virtue is good moral character: staying honest and doing what is right, even in a crowd.",
+     "t": 90
+    },
+    {
+     "q": "Unit 2 · “If”: Who is the speaker giving advice to?",
+     "o": [
+      "his teacher",
+      "a king",
+      "his son",
+      "a group of soldiers"
+     ],
+     "a": 2,
+     "e": "The poem ends with the words “my son”, so a father is advising his son.",
+     "t": 90
+    },
+    {
+     "q": "Unit 2 · “If”: Why does the poet begin so many lines with “If”?",
+     "o": [
+      "to make the poem shorter",
+      "to describe a place",
+      "to show that the speaker is confused",
+      "to stress each condition for becoming a good person"
+     ],
+     "a": 3,
+     "e": "Each “If” gives one more condition. The son must meet them all to become a good, strong person.",
+     "t": 90
+    },
+    {
+     "q": "Unit 3 · “Nine Gold Medals”: One runner “stumbled” during the race. What does “stumbled” mean?",
+     "o": [
+      "tripped and almost fell",
+      "stopped to rest",
+      "ran very fast",
+      "won easily"
+     ],
+     "a": 0,
+     "e": "To stumble is to trip and lose your balance.",
+     "t": 90
+    },
+    {
+     "q": "Unit 3 · “Nine Gold Medals”: Why did all nine runners receive gold medals?",
+     "o": [
+      "They all broke a world record.",
+      "The race was cancelled.",
+      "They helped the runner who fell and finished together.",
+      "The judges could not decide who was first."
+     ],
+     "a": 2,
+     "e": "The other runners went back to help, and then all nine crossed the finish line together.",
+     "t": 90
+    },
+    {
+     "q": "Unit 3 · “Nine Gold Medals”: What is the main message?",
+     "o": [
+      "Helping others is more important than winning.",
+      "Winning matters more than anything else.",
+      "Races are unfair to slow runners.",
+      "Athletes need to train harder."
+     ],
+     "a": 0,
+     "e": "The runners gave up the chance to win alone so that they could help someone. Kindness was the real victory.",
+     "t": 90
+    },
+    {
+     "q": "Unit 4 · “Music”: The poet writes about an “enchanted” face. What does “enchanted” mean?",
+     "o": [
+      "old and dirty",
+      "filled with magic and delight",
+      "sad and lonely",
+      "tired and angry"
+     ],
+     "a": 1,
+     "e": "Enchanted means under a magical, delightful feeling. Music has this effect in the poem.",
+     "t": 90
+    },
+    {
+     "q": "Unit 4 · “Music”: What happens to the speaker when music sounds?",
+     "o": [
+      "He gets angry at the noise.",
+      "He falls asleep and forgets everything.",
+      "He decides to learn an instrument.",
+      "The world seems more beautiful and dreamlike."
+     ],
+     "a": 3,
+     "e": "When music sounds, ordinary things become lovelier and the speaker feels as if he is in a dream.",
+     "t": 90
+    },
+    {
+     "q": "Unit 5 · “To Build a Fire”: The dog’s “instinct” tells it that the cold is dangerous. What is “instinct”?",
+     "o": [
+      "advice from a friend",
+      "knowledge learned at school",
+      "a map of the trail",
+      "natural knowledge an animal is born with"
+     ],
+     "a": 3,
+     "e": "Nobody teaches an instinct. The dog simply knows that it is too cold to travel.",
+     "t": 90
+    },
+    {
+     "q": "Unit 5 · “To Build a Fire”: The man is “without imagination.” What does this mean in the story?",
+     "o": [
+      "He cannot picture the dangers ahead.",
+      "He does not like stories.",
+      "He cannot draw pictures.",
+      "He has forgotten his name."
+     ],
+     "a": 0,
+     "e": "He notices the facts, such as the temperature, but he does not think about what they could do to him.",
+     "t": 90
+    },
+    {
+     "q": "Unit 5 · “To Build a Fire”: What is the main type of conflict?",
+     "o": [
+      "man vs. man",
+      "man vs. society",
+      "man vs. nature",
+      "man vs. technology"
+     ],
+     "a": 2,
+     "e": "The man struggles against the extreme cold, which is part of nature.",
+     "t": 90
+    },
+    {
+     "q": "Unit 5 · “To Build a Fire”: Why does the man fail to survive?",
+     "o": [
+      "The dog runs away with his matches.",
+      "He ignores good advice and does not take the cold seriously.",
+      "He loses his way at night.",
+      "He falls into a river and is carried away."
+     ],
+     "a": 1,
+     "e": "The old-timer warned him not to travel alone in such cold, but the man was too sure of himself.",
+     "t": 90
+    },
+    {
+     "q": "Unit 6 · “I Have a Dream”: Dr. King wants the nation to live by its “creed.” What is a “creed”?",
+     "o": [
+      "a set of beliefs or principles",
+      "a very large building",
+      "a kind of song",
+      "a long journey"
+     ],
+     "a": 0,
+     "e": "A creed is what a person or nation believes in. Here it is the belief that all people are created equal.",
+     "t": 90
+    },
+    {
+     "q": "Unit 6 · “I Have a Dream”: What does “oppression” mean?",
+     "o": [
+      "peace and quiet",
+      "a happy celebration",
+      "cruel and unfair treatment",
+      "hard work"
+     ],
+     "a": 2,
+     "e": "Oppression is when people with power treat others cruelly and unfairly.",
+     "t": 90
+    },
+    {
+     "q": "Unit 6 · “I Have a Dream”: What does “justice” mean?",
+     "o": [
+      "a strong army",
+      "a long holiday",
+      "a great deal of money",
+      "fair treatment for all people"
+     ],
+     "a": 3,
+     "e": "Justice means that everyone is treated fairly and has the same rights.",
+     "t": 90
+    },
+    {
+     "q": "Unit 6 · “I Have a Dream”: What is the main purpose of the speech?",
+     "o": [
+      "to celebrate winning a game",
+      "to call for equality and justice",
+      "to tell the story of a trip",
+      "to teach the history of the United States"
+     ],
+     "a": 1,
+     "e": "Dr. King wanted people to act so that everyone would have equal rights.",
+     "t": 90
+    }
+   ]
+  }
+ }
+}
