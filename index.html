@@ -3952,16 +3952,16 @@ const PVG=[['u1','Unit 1','a · am · an'],['u2','Unit 2','ad · ag · ap · at'
 S.pvgSynced=S.pvgSynced||{};
 function pvgPub(p){if(!p||!p.code||!S.raw||!S.uid||S.readOnly)return;const g=p.games||{};S.pvgSynced[p.code]=1;
   return S.raw.doc('pub/'+S.uid+'_pvg-'+p.code).set({owner:S.uid,on:!!g.on,open:(g.open||[]).slice(),t:Date.now()}).catch(()=>{})}
-function pvGamesPanel(p){if(!p.games&&!/adnan|عدنان/i.test(p.name||''))return '';const g=p.games||{},on=!!g.on,open=new Set(g.open||[]);if(on&&!S.pvgSynced[p.code])pvgPub(p);
+function pvGamesPanel(p){if(!p.games&&!/adnan|عدنان|^(nour|noor)\b|^نور/i.test(String(p.name||'').trim()))return '';const g=p.games||{},on=!!g.on,open=new Set(g.open||[]);if(on&&!S.pvgSynced[p.code])pvgPub(p);
   return `<div class="panel cbxpvg"><h3>🎮 Phonics World 2 games</h3>
-  <div class="row" style="align-items:center;justify-content:space-between"><span class="foot" style="margin:0">${on?`Shown on his page in the <b>🎮 Games</b> tab. Tap a unit to open or lock it.`:`Show the Oxford Phonics World 2 games on his page. Each unit stays locked until you open it.`}</span>
-  <button class="btn ${on?'':'pri'} ed" data-act="pvgOn" data-v="${esc(p.id)}">${on?'Hide games':'Show games on his page'}</button></div>
+  <div class="row" style="align-items:center;justify-content:space-between"><span class="foot" style="margin:0">${on?`Shown on ${esc(first(p.name))}’s page in the <b>🔤 Phonics</b> tab. Tap a unit to open or lock it.`:`Show the Oxford Phonics World 2 games on ${esc(first(p.name))}’s page. Each unit stays locked until you open it.`}</span>
+  <button class="btn ${on?'':'pri'} ed" data-act="pvgOn" data-v="${esc(p.id)}">${on?'Hide games':'Show games on '+esc(first(p.name))+'’s page'}</button></div>
   ${on?`<div class="cbxpvgg">${PVG.map(([id,n,t])=>`<button class="cbxpvgu ${open.has(id)?'on':''} ed" data-act="pvgTog" data-v="${esc(p.id)}|${id}"><b>${open.has(id)?'🔓':'🔒'} ${n}</b><small>${t}</small><span>${open.has(id)?'Open':'Locked'}</span></button>`).join('')}</div>`:''}</div>`}
 EDIT.add('pvgOn');EDIT.add('pvgTog');
 Object.assign(A,{
-  pvgOn(v){const p=S.priv[v];if(!p)return;p.games=p.games||{};p.games.on=!p.games.on;if(p.games.on&&!p.games.open)p.games.open=['u1','u2'];pvSave(v);pvgPub(p);render();toast(p.games.on?'🎮 Games are on his page. Units 1 and 2 are open.':'Games hidden from his page')},
+  pvgOn(v){const p=S.priv[v];if(!p)return;p.games=p.games||{};p.games.on=!p.games.on;if(p.games.on&&!p.games.open)p.games.open=['u1','u2'];pvSave(v);pvgPub(p);render();toast(p.games.on?`🔤 Phonics is on ${first(p.name)}’s page. Units 1 and 2 are open.`:`Phonics hidden from ${first(p.name)}’s page`)},
   pvgTog(v){const [pid,id]=pvSplit(v),p=S.priv[pid];if(!p||!p.games)return;const o=new Set(p.games.open||[]);const was=o.has(id);was?o.delete(id):o.add(id);
-    p.games.open=PVG.map(x=>x[0]).filter(x=>o.has(x));pvSave(pid);pvgPub(p);render();const n=(PVG.find(x=>x[0]===id)||[])[1];toast(was?`🔒 ${n} is locked`:`🔓 ${n} is open on his page`)}});
+    p.games.open=PVG.map(x=>x[0]).filter(x=>o.has(x));pvSave(pid);pvgPub(p);render();const n=(PVG.find(x=>x[0]===id)||[])[1];toast(was?`🔒 ${n} is locked`:`🔓 ${n} is open on ${first(p.name)}’s page`)}});
 
 /* ---------- AI quiz: read Claude's answer from the clipboard and add the questions in one tap ---------- */
 Object.assign(A,{async qAiPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}
@@ -4231,7 +4231,7 @@ function pvRecScan(pid,sn){const p=S.priv[pid];if(!p)return;const old=S.pvRec[pi
   if(old.length!==L.length)soon()}
 function recNew(pid){const H=recHeard();return (S.pvRec[pid]||[]).filter(r=>!H[r.id]).length}
 function pv2Voice(p){const L=S.pvRec[p.id]||[],H=recHeard();
-  return `<div class="pv2card"><h4>🎙️ ${esc(first(p.name))}'s recordings</h4>${L.length?L.map(r=>`<div class="pv2rec ${H[r.id]?'':'nw'}"><button class="pv2play" data-act="recPlay" data-v="${esc(p.id)}|${esc(r.id)}" aria-label="Play ${esc(r.w)}">▶</button><span><b>${esc(r.w||'Recording')}</b><small>${esc(String(r.u||'').replace(/^u/,'Unit ').replace(/^r/,'Review '))} · ${pv2d(r.t)} ${new Date(r.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</small></span>${H[r.id]?'<em>✓ heard</em>':'<em class="nw">NEW</em>'}</div>`).join(''):`<p class="pv2empty">When ${esc(first(p.name))} taps 🎙️ “Record & send to my teacher” in the phonics games, his voice appears here.</p>`}</div>
+  return `<div class="pv2card"><h4>🎙️ ${esc(first(p.name))}'s recordings</h4>${L.length?L.map(r=>`<div class="pv2rec ${H[r.id]?'':'nw'}"><button class="pv2play" data-act="recPlay" data-v="${esc(p.id)}|${esc(r.id)}" aria-label="Play ${esc(r.w)}">▶</button><span><b>${esc(r.w||'Recording')}</b><small>${esc(String(r.u||'').replace(/^u/,'Unit ').replace(/^r/,'Review '))} · ${pv2d(r.t)} ${new Date(r.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</small></span>${H[r.id]?'<em>✓ heard</em>':'<em class="nw">NEW</em>'}</div>`).join(''):`<p class="pv2empty">When ${esc(first(p.name))} taps 🎙️ “Record & send to my teacher” in the phonics games, the recording appears here.</p>`}</div>
   ${pvGamesPanel(p)?sbPanel():''}`}
 function sbPanel(){const B=(S.sb&&S.sb.s)||{},L='abcdefghijklmnopqrstuvwxyz'.split(''),n=L.filter(k=>B[k]).length,rec=S.sbRec;
   return `<div class="pv2card"><h4>🔤 Your voice for the letter sounds · ${n}/26</h4><p style="margin:0 0 10px;color:#64748b;font-weight:700;font-size:14px">Tap a letter and say only its sound (/h/, /ɪ/, /p/…). The games then use <b>your</b> voice when they sound out words. Letters you don't record use the computer voice.</p>
@@ -4329,7 +4329,7 @@ function pv2Report(p){const M=misOf(p),S2=M.map(m=>[m,rpMis(p,m)]),cnt=k=>S2.fil
   let h=`<div class="pv2card"><h4>📊 ${esc(first(p.name))}'s report</h4><div class="rpsum"><div class="g"><b>${cnt('done')}</b>Finished</div><div class="a"><b>${cnt('part')}</b>Started</div><div class="b"><b>${cnt('view')}</b>Opened only</div><div class="n"><b>${cnt('none')}</b>Not opened</div></div></div>`;
   const ord={part:0,view:1,none:2,done:3,lock:4};
   h+=`<div class="pv2card"><h4>🎯 Assigned work</h4>${S2.length?S2.sort((a,b)=>ord[a[1].st]-ord[b[1].st]||b[1].t-a[1].t).map(([m,r])=>`<div class="rprow ${r.st}"><i>${ico[r.st]}</i><span><b>${esc(pv2t(m))}</b><small>${esc(r.txt)}${r.t?' · '+rpT(r.t):''}</small>${rpSecs(r.secs)}</span></div>`).join(''):'<p class="pv2empty">Nothing assigned yet.</p>'}</div>`;
-  if(pvGamesPanel(p)){h+=`<div class="pv2card"><h4>📘 School book lessons</h4>`+G4B.map(u=>u[1].map(l=>{const k=G4K[l[0]],st=rpKeyStat(p,k),L=Object.values(st.secs),dn=L.filter(x=>x.o.done).length;const s=L.length?(dn?'part':'part'):st.view?'view':'none';
+  if(pvGamesPanel(p)){if(isAd(p))h+=`<div class="pv2card"><h4>📘 School book lessons</h4>`+G4B.map(u=>u[1].map(l=>{const k=G4K[l[0]],st=rpKeyStat(p,k),L=Object.values(st.secs),dn=L.filter(x=>x.o.done).length;const s=L.length?(dn?'part':'part'):st.view?'view':'none';
       return `<div class="rprow ${L.length?'part':st.view?'view':'none'}"><i>${L.length?'📝':st.view?'👀':'⚪'}</i><span><b>${esc(u[0].replace(/ · .*/,''))} · ${esc(l[1])}</b><small>${L.length?dn+' part'+(dn===1?'':'s')+' finished':st.view?'Opened':'Not opened'}${L.length||st.view?' · '+rpT(Math.max(st.view,...L.map(x=>x.t))):''}</small>${rpSecs(st.secs)}</span></div>`}).join('')).join('')+`</div>`;
     const PL={};E.filter(g=>g.q==='play').forEach(g=>{const k=String(g.h);if(!PL[k]||PL[k].o.stars<(g.o.stars||0)||(PL[k].o.stars===g.o.stars&&PL[k].t<g.t))PL[k]=Object.assign({n:0},g);});E.filter(g=>g.q==='play').forEach(g=>{PL[String(g.h)].n=(PL[String(g.h)].n||0)+1});
     const U={};Object.values(PL).forEach(g=>{const u=String(g.h).split('-')[0];(U[u]=U[u]||[]).push(g)});
@@ -4429,8 +4429,12 @@ window.__cb.cpCheck=cpCheck;
 
 /* ===== Full reports for private students: every lesson, hub and quiz (G10 + G4), with each answer and mistake. Book & Phonics only for Adnan ===== */
 const isAd=p=>/adnan|عدنان/i.test((p&&p.name)||'');
-pvGamesPanel=(f=>function(p){return isAd(p)?f(p):''})(pvGamesPanel);
-pvDetail=(f=>function(p){if(!isAd(p)&&(S.pvTab==='book'||S.pvTab==='gm'))S.pvTab='mis';let h=f(p);if(!isAd(p))h=h.replace(/<button class="[^"]*" data-act="pvTab" data-v="(book|gm)">[\s\S]*?<\/button>/g,'');return h})(pvDetail);
+/* Oxford Phonics World 2 (learn · practice · quiz games): Adnan and Nour */
+const hasPh=p=>isAd(p)||/^(nour|noor)\b|^نور/i.test(String((p&&p.name)||'').trim());
+pvGamesPanel=(f=>function(p){return hasPh(p)?f(p):''})(pvGamesPanel);
+pvDetail=(f=>function(p){if((!isAd(p)&&S.pvTab==='book')||(!hasPh(p)&&S.pvTab==='gm'))S.pvTab='mis';let h=f(p);
+  if(!isAd(p))h=h.replace(/<button class="[^"]*" data-act="pvTab" data-v="book">[\s\S]*?<\/button>/g,'');
+  if(!hasPh(p))h=h.replace(/<button class="[^"]*" data-act="pvTab" data-v="gm">[\s\S]*?<\/button>/g,'');return h})(pvDetail);
 const G10K={'unit1.html':'u1','unit2.html':'u2','play.html':'play','poetry.html':'poem'};
 const RPN={u1:'Unit 1 · Scaling the Heights',u2:'Unit 2 · Like Comment Share',play:'The Play · The Government Inspector',poem:'Poetry · Sonnet 18'};
 G4B.forEach(u=>u[1].forEach(l=>{if(G4K[l[0]])RPN[G4K[l[0]]]=l[1]}));
