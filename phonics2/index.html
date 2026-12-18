@@ -308,7 +308,7 @@ function say(t,rate,cb){try{speechSynthesis.cancel();const u=new SpeechSynthesis
 const sayW=w=>say(w,.7);
 /* teacher's recorded letter sounds (from ClassBuzz); the computer voice is only a fallback */
 const SB={};let SBA=null;
-function sbPlay(k,cb){const src=SB[k];if(!src)return false;try{speechSynthesis.cancel()}catch(e){}try{if(!SBA)SBA=new Audio();SBA.pause();SBA.src=src;SBA.onended=()=>{if(cb)cb()};SBA.play().catch(()=>{if(cb)cb()})}catch(e){if(cb)cb()}return true}
+/* clean letter sounds (pure sounds like the Oxford Phonics videos: c = /k/, a = /æ/, t = /t/; no letter names, no extra 'uh') */ const SF=k=>/^[a-z]$/.test(k)&&k!=='q'?'snd/'+k+'.mp3?v=2':''; try{'abcdefghijklmnoprstuvwxyz'.split('').forEach(k=>{const l=document.createElement('link');l.rel='preload';l.as='audio';l.href=SF(k);document.head.appendChild(l)})}catch(e){} function sbPlay(k,cb){const src=SB[k]||SF(k);if(!src)return false;try{speechSynthesis.cancel()}catch(e){}try{if(!SBA)SBA=new Audio();SBA.pause();SBA.src=src;SBA.onended=()=>{if(cb)cb()};SBA.play().catch(()=>{if(cb)cb()})}catch(e){if(cb)cb()}return true}
 function saySnd(k,rate){if(!sbPlay(k))say(SND[k]||k,rate||.72)}
 document.addEventListener('touchend',function un(){try{if(!SBA){SBA=new Audio();SBA.muted=true;SBA.play().catch(()=>{});SBA.muted=false}}catch(e){}document.removeEventListener('touchend',un)},{once:true});
 const SND={a:'ah',e:'eh',i:'ih',o:'aw',u:'uh',b:'buh',c:'kuh',d:'duh',f:'fff',g:'guh',h:'huh',j:'juh',k:'kuh',l:'lll',m:'mmm',n:'nnn',p:'puh',r:'rrr',s:'sss',t:'tuh',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz'};
@@ -427,12 +427,12 @@ function first(u){const w=G.items[G.i],ans=w[0],rm=w.slice(1),others=u.words.fil
   const opts=shuf([ans,...pick([...new Set([...others,...'bcdfhmnprst'.split('')])].filter(c=>c!==ans),2)]);
   shell('<div class="panel"><div class="inst"><button class="spk" id="sw">🔊</button><span>What is the first sound?</span></div>'+(E[w]?'<div class="pic">'+E[w]+'</div>':'')+'<div class="slots"><div class="slot gap" id="s0">?</div><div class="slot">'+rm[0]+'</div><div class="slot">'+rm[1]+'</div></div><div class="tiles">'+opts.map(c=>'<button class="tile" data-c="'+c+'">'+c+'</button>').join('')+'</div></div>');
   $('#sw').onclick=()=>sayW(w);setTimeout(()=>sayW(w),350);let tried=false;
-  $$('.tile').forEach(t=>t.onclick=()=>{const c=t.dataset.c;say(SND[c]||c,.8);if(c===ans){const s=$('#s0');s.textContent=c;s.classList.remove('gap');s.classList.add('fill');t.classList.add('used');fb(true);if(!tried)G.score++;setTimeout(()=>say(c+', '+rm+', '+w,.7),500);setTimeout(step,2000)}else{tried=true;G.miss++;t.classList.add('no');fb(false);setTimeout(()=>t.classList.remove('no'),420)}})}
+  $$('.tile').forEach(t=>t.onclick=()=>{const c=t.dataset.c;saySnd(c);if(c===ans){const s=$('#s0');s.textContent=c;s.classList.remove('gap');s.classList.add('fill');t.classList.add('used');fb(true);if(!tried)G.score++;setTimeout(()=>soundOut(w),650);setTimeout(step,4200)}else{tried=true;G.miss++;t.classList.add('no');fb(false);setTimeout(()=>t.classList.remove('no'),420)}})}
 /* 7. Circle & Write: build the word from mixed letters (book: "Circle and write") */
 function spell(u){const w=G.items[G.i],L=w.split(''),extra=pick('bcdfgmnprst'.split('').filter(c=>!L.includes(c)),1);let tiles=shuf([...L,...extra]);let got=0,tried=false;
   shell('<div class="panel"><div class="inst"><button class="spk" id="sw">🔊</button><span>Listen. Build the word.</span></div>'+(E[w]?'<div class="pic">'+E[w]+'</div>':'<div class="pic txt">?</div>')+'<div class="slots">'+L.map((c,i)=>'<div class="slot'+(i===0?' gap':'')+'" id="s'+i+'"></div>').join('')+'</div><div class="tiles">'+tiles.map(c=>'<button class="tile" data-c="'+c+'">'+c+'</button>').join('')+'</div><p style="font-weight:700;color:var(--mute);margin-top:10px">One letter is extra!</p></div>');
   $('#sw').onclick=()=>sayW(w);setTimeout(()=>sayW(w),350);
-  $$('.tile').forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;const c=t.dataset.c;say(SND[c]||c,.8);
+  $$('.tile').forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;const c=t.dataset.c;saySnd(c);
     if(c===L[got]){const s=$('#s'+got);s.textContent=c;s.classList.remove('gap');s.classList.add('fill');t.classList.add('used');got++;tone(500+got*120,.1,'triangle',.12);
       if(got<L.length)$('#s'+got).classList.add('gap');else{fb(true);if(!tried)G.score++;setTimeout(()=>sayW(w),400);setTimeout(step,1500)}}
     else{tried=true;G.miss++;t.classList.add('no');oops();setTimeout(()=>t.classList.remove('no'),420)}})}
