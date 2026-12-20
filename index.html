@@ -4702,6 +4702,45 @@ function dlyInstall(){if(S.readOnly||!S.pvLoaded||!S.priv)return;Object.keys(DLY
   if(!misOf(p).some(m=>String(m.url||'').includes('/daily/'+k+'.html')))misOf(p).unshift({id:'m'+nid(),title:D.title,desc:D.desc,url:u,qid:'',open:true,added:Date.now(),openedAt:Date.now()});
   pvSave(p.id);pvmPub(p);toast(`🎁 The daily Surprise Box is now on ${first(p.name)}’s page`);soon()})}
 {const tm=setInterval(()=>{if(S.status==='ready'&&S.pvLoaded){clearInterval(tm);if(S.uid&&S.owner)setTimeout(dlyInstall,600)}},700)}
+/* ===== Oxford Phonics World · Levels 1-5 · Student Book and Workbook (interactive, reported like the other lessons) ===== */
+const OPWL=[[1,'The Alphabet',['Aa · Bb · Cc','Dd · Ee · Ff','Gg · Hh · Ii','Jj · Kk · Ll','Mm · Nn · Oo','Pp · Qq · Rr','Ss · Tt · Uu · Vv','Ww · Xx · Yy · Zz']],
+ [2,'Short Vowels',['a · am · an','ad · ag · ap · at','e · et · en · ed','i · ip · ib · id','in · ig · it · ix','o · ot · op','u · ug · ud · up','ut · ub · um · un']],
+ [3,'Long Vowels',['a_e · ame · ake · ate · ave','i_e · ime · ike · ive · ine','o_e · u_e','ai · ay','ee · ea · y · ey','igh · ie · y','oa · ow','ue · ui · ew · oo']],
+ [4,'Consonant Blends',['bl · cl · br · cr · fl · gl','fr · gr · pl · sl · dr · tr','sm · sn · sp · sw · st','sh · ch · tch · ph · wh','th · th · ck · qu','ng · nk · nd · nt · lt · mp','sk · sc · spr · str · spl · squ','soft c · soft g · voiced s']],
+ [5,'Letter Combinations',['ar · ir · ur · er · or','ou · ow · oi · oy · oo · u','au · aw · all · wa · or · oar','are · air · ea · ear · eer','long a · e · i · o · u','schwa a · e · i · o · u','silent kn · wr · mb · e · rh · st','ture · sure · tion · sion · ous · ful']]];
+const OPWB={sb:['📗','Student Book'],wb:['📒','Workbook']};
+const opwUnits=lv=>{const L=OPWL.find(x=>x[0]===+lv),o=[];L[2].forEach((t,i)=>{o.push(['u'+(i+1),'Unit '+(i+1),t]);if(i%2)o.push(['r'+(i+1)/2,'Review '+(i+1)/2,'Units '+i+' & '+(i+1)])});return o};
+const opwBase=()=>location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'opw/';
+const opwUrl=(p,lv,b,u,mid)=>opwBase()+'?lv='+lv+'&b='+b+'&u='+u+'&c='+encodeURIComponent(p.code||'')+(mid?'&m='+encodeURIComponent(mid):'');
+const opwKey=(lv,b,u)=>'opw'+lv+b+'-'+u;
+const opwMis=(p,lv,b,u)=>misOf(p).find(m=>{const s=String(m.url||'');return /\/opw\//.test(s)&&s.includes('lv='+lv+'&b='+b+'&u='+u+'&')});
+OPWL.forEach(L=>['sb','wb'].forEach(b=>opwUnits(L[0]).forEach(u=>{RPN[opwKey(L[0],b,u[0])]='Oxford Phonics '+L[0]+' '+OPWB[b][1]+' · '+u[1]})));
+rpKeys=(f=>function(url){const s=String(url||'');if(/\/opw\//.test(s)){const q=new URLSearchParams(s.split('?')[1]||''),lv=q.get('lv'),b=q.get('b')||'sb',u=q.get('u');return lv&&u?[opwKey(lv,b,u)]:[]}return f(url)})(rpKeys);
+function pv2Opw(p){const lv=S.opwLv||(isAd(p)?2:1),b=S.opwB||'sb',L=OPWL.find(x=>x[0]===lv);
+  return `<div class="pv2card"><h4>📚 Oxford Phonics World · Levels 1–5</h4><p style="margin:0;color:#64748b;font-weight:700;font-size:14px">Every unit of the <b>📗 Student Book</b> and the <b>📒 Workbook</b> as interactive games with sound. <b>Assign</b> a unit and it opens on ${esc(first(p.name))}'s page; every answer, star and mistake comes back to his Report.</p>
+   <div class="opwlv">${OPWL.map(x=>`<button class="${x[0]===lv?'on':''}" data-act="opwLv" data-v="${x[0]}"><b>Level ${x[0]}</b><small>${esc(x[1])}</small></button>`).join('')}</div>
+   <div class="opwbk">${['sb','wb'].map(k=>`<button class="${k} ${k===b?'on':''}" data-act="opwB" data-v="${k}">${OPWB[k][0]} ${OPWB[k][1]}</button>`).join('')}</div></div>
+  <div class="pv2sec"><h4>${OPWB[b][0]} Level ${lv} · ${esc(L[1])} · ${OPWB[b][1]}</h4>${opwUnits(lv).map((u,i)=>{const m=opwMis(p,lv,b,u[0]),st=rpKeyStat(p,opwKey(lv,b,u[0])),parts=Object.values(st.secs||{}).length,V=`${esc(p.id)}|${lv}|${b}|${u[0]}`;
+    return `<div class="pv2m ${m?(m.open?'on':'off'):'off'}" style="--mc:${b==='wb'?'#f59f00':MCOL[i%MCOL.length]}"><div class="pv2ic">${u[0][0]==='r'?'🏆':b==='wb'?'📒':'📗'}</div><div class="pv2tx"><b>${esc(u[1])} · ${esc(u[2])}</b><small>${OPWB[b][1]} · ${parts?`<span class="pv2sc g">${parts} activit${parts===1?'y':'ies'} done</span>`:st.view?'Opened':m?(m.open?'Assigned · open':'Assigned · locked'):'Not assigned yet'}</small></div>
+     ${m?`<button class="pv2sw ed ${m.open?'on':''}" role="switch" aria-checked="${m.open}" data-act="pvMisTog" data-v="${esc(p.id)}|${esc(m.id)}" aria-label="Open or lock"><i></i></button>`:`<button class="btn pri sm ed" style="grid-area:sw" data-act="opwAssign" data-v="${V}">🚀 Assign</button>`}
+     <div class="pv2ac"><a href="${esc(opwUrl(p,lv,b,u[0]))}" target="_blank" rel="noopener">${ic('play',15)}<span>Preview</span></a><button data-act="opwCopy" data-v="${V}">${ic('copy',15)}<span>Copy link</span></button><button data-act="opwWa" data-v="${V}">📲<span>WhatsApp</span></button></div></div>`}).join('')}</div>`}
+const opwPick=v=>{const a=String(v).split('|');const p=S.priv[a[0]],lv=+a[1],b=a[2],u=opwUnits(lv).find(x=>x[0]===a[3]);return {p,lv,b,u}};
+const opwMsg=(p,lv,b,u,url)=>`Hello ${first(p.name)}! 🐝 Your phonics: Oxford Phonics World ${lv} · ${OPWB[b][1]} · ${u[1]} (${u[2]})\n${url}\nOpen the link and play every activity. Your answers come to me ✅`;
+Object.assign(A,{
+  opwLv(v){S.opwLv=+v;render()},opwB(v){S.opwB=v;render()},
+  opwAssign(v){const {p,lv,b,u}=opwPick(v);if(!p||!u)return;if(opwMis(p,lv,b,u[0]))return toast('Already assigned');const id='m'+nid();
+    const m={id,title:(`Phonics ${lv} ${b==='wb'?'Workbook':'Book'} · ${u[1]} · ${u[2]}`).slice(0,160),url:opwUrl(p,lv,b,u[0],id),qid:'',open:true,added:Date.now(),openedAt:Date.now()};
+    misOf(p).push(m);pvSave(p.id);pvmPub(p);render();toast(`🔓 Phonics ${lv} ${OPWB[b][1]} · ${u[1]} is open on ${first(p.name)}'s page`)},
+  opwCopy(v){const {p,lv,b,u}=opwPick(v);if(!p||!u)return;const m=opwMis(p,lv,b,u[0]);cbCopy(opwMsg(p,lv,b,u,m?m.url:opwUrl(p,lv,b,u[0])),'Link copied. Paste it in WhatsApp.')},
+  opwWa(v){const {p,lv,b,u}=opwPick(v);if(!p||!u)return;const m=opwMis(p,lv,b,u[0]);window.open('https://wa.me/?text='+encodeURIComponent(opwMsg(p,lv,b,u,m?m.url:opwUrl(p,lv,b,u[0]))),'_blank')}});
+EDIT.add('opwAssign');
+pvDetail=(f=>function(p){let h=f(p);if(!hasPh(p))return h;const on=S.pvTab==='opw';
+  h=h.replace(/<button class="[^"]*" data-act="pvTab" data-v="msg">/,m=>`<button class="${on?'on':''}" data-act="pvTab" data-v="opw"><i>📚</i>Oxford</button>`+m);
+  if(on){const i=h.indexOf('<div class="pv2body">');if(i>=0)h=h.slice(0,i)+'<div class="pv2body">'+pv2Opw(p)+'</div>'}
+  return h})(pvDetail);
+(function(){const st=document.createElement('style');st.textContent=`.opwlv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}.opwlv button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;color:inherit;line-height:1.15}.opwlv button b{display:block;font-size:14px}.opwlv button small{display:block;font-size:10.5px;color:var(--mute);font-weight:700}.opwlv button.on{border-color:#10808a;background:#e6fcf5}
+.opwbk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;background:#eef1f7;padding:4px;border-radius:14px}.opwbk button{border:0;background:none;padding:10px;border-radius:11px;font:800 14.5px Nunito,Inter,sans-serif;color:#64748b;cursor:pointer}.opwbk button.on.sb{background:#2f9e44;color:#fff}.opwbk button.on.wb{background:#f59f00;color:#fff}
+@media(max-width:520px){.opwlv{grid-template-columns:repeat(3,1fr)}}`;document.head.appendChild(st)})();
 
 }
 </script>
