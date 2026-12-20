@@ -3626,20 +3626,33 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!S.qe
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.qnf&&S.qe)S.qe[t.dataset.qnf]=t.value});
 qPub=(f=>function(id){const q=S.quizzes&&S.quizzes[id];if(!q||!q.nafs||!S.raw||!S.uid||S.readOnly)return f(id);
   const cl=qClsOf(q).map(c=>S.classes[c].name);return S.raw.doc('pub/'+S.uid+'_'+id).set({owner:S.uid,id,title:String(q.title||'Quiz'),grade:String(q.grade||''),cl,tries:qTries(q),nafs:true,sk:String(q.sk||''),skl:String((NAFS_SK.find(s=>s[0]===q.sk)||[,''])[1]),tm:+q.tm||0,learn:String(q.learn||''),ex:String(q.ex||''),qs:(q.qs||[]).map(x=>({q:x.q,o:x.o,a:x.a,e:x.e||''})),t:Date.now()}).catch(()=>{})})(qPub);
+function DUTY_NEW_WHO(){return {'m|2026-12-27':'Mr. Mohamed Khairy (Secondary Door)','h|2026-12-21':'Mr. Marawan Mahmoud (Secondary Door)'}}
 /* ---------- duty & broadcast alerts (per teacher; Amr's schedule is filled in from the school PDFs) ---------- */
-const DUTY_AMR={morning:['2026-12-06'],home:['2026-11-30'],breakDay:2,broadcast:[{d:'2026-12-27',c:'7A',th:'الإحسان إلى الآخرين'}],lead:'7A'};
-function dutyOf(){const D=S.settings&&S.settings.duty;if(D)return D;const em=String((S.me&&S.me.email)||(window.CLASSBUZZ_ADMIN_EMAIL===((S.me||{}).email)?'':'')).toLowerCase();
+const DUTY_AMR={morning:['2026-12-06','2026-12-27'],home:['2026-11-30','2026-12-21'],who:DUTY_NEW_WHO(),breakWith:'Mr. Mohamed Essam',breakDay:2,broadcast:[{d:'2026-12-27',c:'7A',th:'الإحسان إلى الآخرين'}],lead:'7A'};
+function dutyOf(){const D=S.settings&&S.settings.duty;if(D)return dutyMerge(D);const em=String((S.me&&S.me.email)||(window.CLASSBUZZ_ADMIN_EMAIL===((S.me||{}).email)?'':'')).toLowerCase();
   return S.owner||/amr\.alshawwa@gmail\.com/.test(em)?clone(DUTY_AMR):{morning:[],home:[],breakDay:null,broadcast:[]}}
+const DUTY_NEW={morning:['2026-12-27'],home:['2026-12-21'],who:{'m|2026-12-27':'Mr. Mohamed Khairy (Secondary Door)','h|2026-12-21':'Mr. Marawan Mahmoud (Secondary Door)','m|2026-12-06':'Mr. Mohamed Khairy (Secondary Door)','h|2026-11-30':'Mr. Marawan Mahmoud (Secondary Door)'},breakWith:'Mr. Mohamed Essam'};
+function dutyMerge(D){const amr=S.owner||/amr\.alshawwa@gmail\.com/i.test(String((S.me&&S.me.email)||''));if(!amr||D.v2)return D;const R=clone(D);R.morning=[...new Set([...(R.morning||[]),...DUTY_NEW.morning])];R.home=[...new Set([...(R.home||[]),...DUTY_NEW.home])];R.who=Object.assign({},DUTY_NEW.who,R.who||{});if(R.breakWith==null)R.breakWith=DUTY_NEW.breakWith;if(!(R.broadcast||[]).some(b=>b.d==='2026-12-27'))R.broadcast=[...(R.broadcast||[]),...DUTY_AMR.broadcast];R.v2=1;return R}
 function dutyAlerts(){const D=dutyOf(),B=bells(),t=today(),n=new Date(),nm=n.getHours()*60+n.getMinutes(),out=[],tm=addDays(t,1);
   const p3=hm((B[2]||['','09:45'])[1]),end=hm((B[B.length-1]||['','13:00'])[1]),f=m=>pad(Math.floor(m/60))+':'+pad(m%60);
-  (D.morning||[]).forEach(d=>{if(d===tm)out.push(['🌅','Morning duty tomorrow','Be at the gate before the first bell · '+fmt(d,{weekday:'long',day:'numeric',month:'short'}),'warn']);if(d===t&&nm<hm(B[0][0]))out.push(['🌅','Morning duty today','Before '+B[0][0]+' at your door','now'])});
-  if(D.breakDay!=null&&parse(t).getDay()===+D.breakDay&&isSchool(t)&&nm<=p3+30)out.push(['☕','Break duty today',nm>=p3-15?`Starts at ${f(p3)}, the end of period 3. Time to go!`:`At the end of period 3 (${f(p3)}). Alert 15 minutes before.`,nm>=p3-15?'now':'warn']);
-  (D.home||[]).forEach(d=>{if(d===t&&nm<=end){out.push(['🏠','Home-time duty today',nm>=end-15?`School ends at ${f(end)}. Go to your door now.`:`Alert at ${f(end-15)}, 15 minutes before home time.`,nm>=end-15?'now':'warn'])}if(d===tm)out.push(['🏠','Home-time duty tomorrow',fmt(d,{weekday:'long',day:'numeric',month:'short'}),'info'])});
-  (D.broadcast||[]).forEach(b=>{const days=Math.round((parse(b.d)-parse(t))/864e5);if(days>=0&&days<=4)out.push(['🎙️',days===0?'School broadcast today':`School broadcast in ${days} day${days>1?'s':''}`,`${b.c||''}${b.th?' · '+b.th:''} · ${fmt(b.d,{weekday:'long',day:'numeric',month:'short'})}`,days<=1?'now':'warn'])});
+  const dd=d=>Math.round((parse(d)-parse(t))/864e5),day=d=>fmt(d,{weekday:'long',day:'numeric',month:'short'}),P=(D.who||{});
+  (D.morning||[]).forEach(d=>{const k=dd(d),w=P['m|'+d]?' · with '+P['m|'+d]:'';
+    if(k===7)out.push(['🌅','Morning duty in one week',day(d)+w,'warn']);else if(k>1&&k<7)out.push(['🌅',`Morning duty in ${k} days`,day(d)+w,'info']);
+    if(k===1)out.push(['🌅','Morning duty tomorrow','Be at your door before the first bell · '+day(d)+w,'warn']);
+    if(k===0&&nm<hm(B[0][0]))out.push(['🌅','Morning duty today','Before '+B[0][0]+' at your door'+w,'now'])});
+  if(D.breakDay!=null&&parse(t).getDay()===+D.breakDay&&isSchool(t)&&nm<=p3+30){const w=D.breakWith?' · with '+D.breakWith:'';
+    if(nm>=p3-10)out.push(['☕',nm>=p3?'Break duty now':'Break duty in 10 minutes',`Break starts at ${f(p3)}, the end of period 3${w}. Time to go!`,'now']);
+    else if(nm>=p3-15)out.push(['☕','Break duty in 15 minutes',`Break starts at ${f(p3)}, the end of period 3${w}.`,'now']);
+    else out.push(['☕','Break duty today',`At the end of period 3 (${f(p3)})${w}. Alerts 15 and 10 minutes before.`,'warn'])}
+  (D.home||[]).forEach(d=>{const k=dd(d),w=P['h|'+d]?' · with '+P['h|'+d]:'';if(k===0&&nm<=end){out.push(['🏠',nm>=end-15?'Home-time duty in 15 minutes':'Home-time duty today',nm>=end-15?`School ends at ${f(end)}. Go to your door now${w}.`:`Alert at ${f(end-15)}, 15 minutes before home time${w}.`,nm>=end-15?'now':'warn'])}
+    if(k===1)out.push(['🏠','Home-time duty tomorrow',day(d)+w,'info'])});
+  (D.broadcast||[]).forEach(b=>{const k=dd(b.d),x=`${b.c||''}${b.th?' · '+b.th:''} · ${day(b.d)}`;
+    if(k===7)out.push(['🎙️','School broadcast in one week',x+' · time to prepare the class','warn']);else if(k>1&&k<7)out.push(['🎙️',`School broadcast in ${k} days`,x,'info']);
+    else if(k===1)out.push(['🎙️','School broadcast tomorrow',x,'now']);else if(k===0)out.push(['🎙️','School broadcast today',x,'now'])});
   return out}
 function alertsHTML(){const L=dutyAlerts();if(!L.length)return '';return `<div class="cbxal">${L.map(([i,t,s,k])=>`<div class="cbxa ${k}"><span class="cbxai">${i}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span></div>`).join('')}</div>`}
 function dutyTab(){const D=dutyOf(),B=bells(),list=(a)=>(a||[]).slice().sort().map(d=>`<span class="cbxdt">${fmt(d,{weekday:'short',day:'numeric',month:'short'})}<button class="ib del ed" data-act="dutyRm" data-v="${d}" aria-label="Remove">${ic('x',14)}</button></span>`).join('');
-  return `<div class="sec"><div><h2>My alerts</h2><p>Your own duty and broadcast reminders. Only you see them. ClassBuzz alerts you the day before morning duty, 15 minutes before break duty (end of period 3) and home time, and 4, 3, 2 and 1 days before your broadcast.</p></div><button class="btn" data-act="dutyNotif">${ic('bell',18)}Phone notifications</button></div>
+  return `<div class="sec"><div><h2>My alerts</h2><p>Your own duty and broadcast reminders. Only you see them. Morning duty and the school broadcast: one week before and the day before. Break duty: 15 and 10 minutes before (end of period 3). Home time: 15 minutes before.</p></div><div class="row"><button class="btn" data-act="dutyNotif">${ic('bell',18)}Notifications</button><button class="btn pri" data-act="dutyIcs">📅 Add to my phone calendar</button></div></div><p class="cbxicsn">📲 Tip: <b>Add to my phone calendar</b> puts every duty in your iPhone or Android calendar with the same alerts, so they ring even when ClassBuzz is closed.</p>
   ${alertsHTML()||'<p class="foot">No alerts right now.</p>'}
   <div class="panel ed" style="margin-top:12px"><h3>Morning duty days</h3><div class="row">${list(D.morning).replace(/dutyRm" data-v="/g,'dutyRm" data-v="morning|')}</div><div class="row" style="margin-top:8px"><input class="in" type="date" id="dm-d" style="max-width:200px"><button class="btn" data-act="dutyAdd" data-v="morning">${ic('plus',18)}Add</button></div>
   <h3 style="margin-top:16px">Home-time duty days</h3><div class="row">${list(D.home).replace(/dutyRm" data-v="/g,'dutyRm" data-v="home|')}</div><div class="row" style="margin-top:8px"><input class="in" type="date" id="dh-d" style="max-width:200px"><button class="btn" data-act="dutyAdd" data-v="home">${ic('plus',18)}Add</button></div>
@@ -3653,9 +3666,24 @@ Object.assign(A,{dutyAdd(v){const d=(($(v==='morning'?'#dm-d':'#dh-d')||{}).valu
   dutyBRm(v){const D=dutyOf();D.broadcast=(D.broadcast||[]).filter((_,k)=>k!==+v);dutySave(D)},
   async dutyNotif(){if(!('Notification' in window))return toast('This browser cannot show notifications. Alerts still show in ClassBuzz.');const p=await Notification.requestPermission();toast(p==='granted'?'Notifications on. ClassBuzz alerts you while it is open.':'Notifications are off. Alerts still show on your home page.');cbxNotify()}});
 ['dutyAdd','dutyRm','dutyBAdd','dutyBRm'].forEach(k=>EDIT.add(k));
+/* duties to the phone calendar (.ics with alarms), so alerts ring even when ClassBuzz is closed */
+A.dutyIcs=function(){const D=dutyOf(),B=bells(),p3=(B[2]||['','09:45'])[1],end=(B[B.length-1]||['','13:00'])[1],first=(B[0]||['07:00'])[0],P=D.who||{};
+  const z=n=>String(n).padStart(2,'0'),dt=(d,hmv)=>d.replace(/-/g,'')+'T'+hmv.replace(':','')+'00',add=(hmv,m)=>{const x=hm(hmv)+m;return z(Math.floor(x/60))+':'+z(x%60)},stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const tx=v=>String(v||'').replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const al=(trig,msg)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx(msg),'TRIGGER:'+trig,'END:VALARM'];
+  const ev=(uid,d,st,en,sum,desc,alarms,rr)=>['BEGIN:VEVENT','UID:'+uid+'@classbuzz','DTSTAMP:'+stamp,'DTSTART:'+dt(d,st),'DTEND:'+dt(d,en),'SUMMARY:'+tx(sum),'DESCRIPTION:'+tx(desc)].concat(rr?['RRULE:'+rr]:[],...alarms,['END:VEVENT']);
+  let L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ClassBuzz//Duties//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:ClassBuzz duties'];const ms=add(first,-30);
+  const T0=today();(D.morning||[]).filter(d=>d>=T0).forEach(d=>{L=L.concat(ev('m'+d,d,ms,first,'🌅 Morning duty','Be at your door before the first bell.'+(P['m|'+d]?' With '+P['m|'+d]+'.':''),[al('-P7D','Morning duty in one week'),al('-PT10H30M','Morning duty tomorrow')]))});
+  (D.home||[]).filter(d=>d>=T0).forEach(d=>{L=L.concat(ev('h'+d,d,end,add(end,20),'🏠 Home-time duty','Go to your door.'+(P['h|'+d]?' With '+P['h|'+d]+'.':''),[al('-PT15M','Home-time duty in 15 minutes')]))});
+  (D.broadcast||[]).filter(b=>b.d>=T0).forEach((b,i)=>{L=L.concat(ev('b'+b.d+i,b.d,ms,first,'🎙️ School broadcast'+(b.c?' · '+b.c:''),(b.th||'')+' Prepare the class.',[al('-P7D','School broadcast in one week'),al('-PT10H30M','School broadcast tomorrow')]))});
+  if(D.breakDay!=null){const n=new Date(),x=new Date(n.getFullYear(),n.getMonth(),n.getDate());while(x.getDay()!==+D.breakDay)x.setDate(x.getDate()+1);const d=x.getFullYear()+'-'+z(x.getMonth()+1)+'-'+z(x.getDate());
+    L=L.concat(ev('break'+D.breakDay,d,p3,add(p3,30),'☕ Break duty','End of period 3.'+(D.breakWith?' With '+D.breakWith+'.':''),[al('-PT15M','Break duty in 15 minutes'),al('-PT10M','Break duty in 10 minutes')],'FREQ=WEEKLY;BYDAY='+['SU','MO','TU','WE','TH','FR','SA'][+D.breakDay]))}
+  L.push('END:VCALENDAR');const blob=new Blob([L.join('\r\n')],{type:'text/calendar'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='ClassBuzz-duties.ics';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000);
+  toast('📅 Calendar file ready. Open it and tap "Add all" to put your duties in your phone calendar.')};
+(function(){const st=document.createElement('style');st.textContent='.cbxicsn{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#eef6ff;color:#1c3d6e;font-size:13.5px;line-height:1.5}';document.head.appendChild(st)})();
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='db-d'&&!S.readOnly){const D=dutyOf();D.breakDay=t.value===''?null:+t.value;dutySave(D)}});
 function cbxNotify(){try{if(!('Notification' in window)||Notification.permission!=='granted'||S.readOnly)return;const seen=JSON.parse(LS.get('cbx-notif')||'{}'),t=today();
-  dutyAlerts().forEach(([i,ti,s,k])=>{const key=t+'|'+ti+'|'+k;if(seen[key])return;seen[key]=1;try{new Notification(ti,{body:s,icon:'icon-192.png',tag:key})}catch(e){}});LS.set('cbx-notif',JSON.stringify(seen))}catch(e){}}
+  dutyAlerts().forEach(([i,ti,s,k])=>{if(k==='info')return;const key=t+'|'+ti+'|'+k;if(seen[key])return;seen[key]=1;try{new Notification(ti,{body:s,icon:'icon-192.png',tag:key})}catch(e){}});LS.set('cbx-notif',JSON.stringify(seen))}catch(e){}}
 setInterval(()=>{if(S.status==='ready'){cbxNotify();if(S.view==='home')soon()}},60000);
 const _homeView=homeView;homeView=function(){const h=_homeView(),a=alertsHTML(),i=h.indexOf('<h2 class="hsec">Your classes</h2>');let out=a&&i>=0?h.slice(0,i)+a+h.slice(i):h;
   return out.replace(`<div class="htools">`,`<div class="htools"><button class="htool" data-act="view" data-v="hub"><span class="hti">${ic('star',22)}</span><span><b>Teach hub</b><small>Star of the Week, homework, missions, finals, NAFS</small></span></button>`)};
