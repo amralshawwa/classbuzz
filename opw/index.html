@@ -76,6 +76,12 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
 body.wbk{background:#fffbea repeating-linear-gradient(0deg,transparent 0 31px,#f3e7b8 31px 32px)}
 body.wbk .top{box-shadow:inset 0 -5px 0 #ffd43b,0 6px 20px rgba(0,0,0,.12)}
 body.wbk .card,body.wbk .hero{border:2px dashed #ffd43b}
+.scene{font-size:72px;line-height:1.15;margin:8px 0;letter-spacing:6px}
+.stx{font:800 27px/1.6 'Baloo 2',Nunito,sans-serif;margin:6px 0 4px}.sw{font:inherit;padding:0 2px;border-radius:8px;transition:background .15s,transform .15s}.sw.on{background:#fff3bf}.sw.pop{transform:scale(1.15)}.sw.hl{color:#e8590c;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px}.sq{position:relative;background:#f5f7ff;border:3px solid #e3e8f7;border-radius:16px;padding:6px 2px;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sq .se{font-size:30px}.sq small{font-size:11.5px;color:#66708f;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sq .tk{position:absolute;top:-6px;right:-4px;font-size:24px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.sq.st{background:#d3f9d8;border-color:#8ce99a}.sq.en{background:#fff3bf;border-color:#ffd43b}
+.spin{font-size:46px;margin:4px 0}.spin.spinning{animation:sp .3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:50}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
@@ -83,6 +89,7 @@ body.wbk .card,body.wbk .hero{border:2px dashed #ffd43b}
 <script src="../firebase-config.js" defer></script>
 <script src="../pvsend.js" defer></script>
 <script src="data.js"></script>
+<script src="stories.js"></script>
 </head>
 <body>
 <header class="top" id="top"></header>
@@ -146,12 +153,14 @@ function unit(){const L=LV(),U=units(L).find(x=>x.id===S.u);if(!U)return nav({u:
   const W=allWords(U);
   $('#main').innerHTML=`<div class="hero ${S.b}"><span class="badge ${S.b}">${BK[S.b].ic} ${BK[S.b].n}</span><h1>${esc(uName(U))}: ${esc(U.t)}</h1>
    <div class="words">${U.g.map(([p,l,ws])=>`<span class="wchip"><b>${esc(l)}</b> · ${ws.map(w=>hl(plain(w)===w?w:w,p)).join(', ')}</span>`).join('')}</div></div>
-   <div class="acts">${ACTS[S.b].map(a=>{const st=+P[key()+'~'+a.k]||0;return `<button class="act ${st?'done':''}" data-a="${a.k}"><span class="ic">${a.ic}</span><b>${esc(a.n)}</b><small>${esc(a.s)}</small><span class="st">${st?'⭐'.repeat(st):'☆☆☆'}</span></button>`}).join('')}</div>`;
-  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>play(U,W,ACTS[S.b].find(a=>a.k===b.dataset.a)))}
+   <div class="acts">${actsFor(U).map(a=>{const st=+P[key()+'~'+a.k]||0;return `<button class="act ${st?'done':''}" data-a="${a.k}"><span class="ic">${a.ic}</span><b>${esc(a.n)}</b><small>${esc(a.s)}</small><span class="st">${st?'⭐'.repeat(st):'☆☆☆'}</span></button>`}).join('')}</div>`;
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>play(U,W,actsFor(U).find(a=>a.k===b.dataset.a)))}
 /* ---------- activities ---------- */
 const ACTS={
- sb:[{k:'learn',ic:'👀',n:'Listen & Learn',s:'See, hear and say'},{k:'listen',ic:'👂',n:'Listen & Point',s:'Tap what you hear'},{k:'sound',ic:'🔤',n:'Find the Sound',s:'Which sound is it?'},{k:'read',ic:'📖',n:'Read & Match',s:'Word to picture'},{k:'chant',ic:'🎵',n:'Listen & Chant',s:'Tap and say every word'},{k:'quiz',ic:'🏆',n:'Unit Quiz',s:'Show what you know'}],
- wb:[{k:'circle',ic:'⭕',n:'Circle the Sound',s:'Fill the missing sound'},{k:'build',ic:'🧩',n:'Build the Word',s:'Tap the letters'},{k:'check',ic:'✅',n:'Say & Check',s:'Choose the right spelling'},{k:'write',ic:'✏️',n:'Look & Write',s:'Write the word'},{k:'wtest',ic:'📝',n:'Workbook Check',s:'Mixed test'}]};
+ sb:[{k:'learn',ic:'👀',n:'Listen & Learn',s:'See, hear and say'},{k:'listen',ic:'👂',n:'Listen & Point',s:'Tap what you hear'},{k:'sound',ic:'🔤',n:'Find the Sound',s:'Which sound is it?'},{k:'read',ic:'📖',n:'Read & Match',s:'Word to picture'},{k:'chant',ic:'🎵',n:'Listen & Chant',s:'Tap and say every word'},{k:'story',ic:'📚',n:'Story Time',s:'Read along, then answer'},{k:'game',ic:'🎲',n:'Board Game',s:'Spin, move and say!'},{k:'quiz',ic:'🏆',n:'Unit Quiz',s:'Show what you know'}],
+ wb:[{k:'circle',ic:'⭕',n:'Circle the Sound',s:'Fill the missing sound'},{k:'build',ic:'🧩',n:'Build the Word',s:'Tap the letters'},{k:'check',ic:'✅',n:'Say & Check',s:'Choose the right spelling'},{k:'write',ic:'✏️',n:'Look & Write',s:'Write the word'},{k:'sfill',ic:'📖',n:'Story Words',s:'Finish the story sentences'},{k:'wtest',ic:'📝',n:'Workbook Check',s:'Mixed test'}]};
+const storyOf=U=>U&&!U.rev&&window.OPWS&&OPWS[S.lv]?OPWS[S.lv][U.i-1]:null;
+const actsFor=U=>ACTS[S.b].filter(a=>!((a.k==='story'||a.k==='sfill')&&!storyOf(U)));
 const pats=U=>[...new Set(U.g.map(g=>g[0]))];
 const has=(w,p)=>S.lv===1?plain(w).toLowerCase().startsWith(p):(!w.includes('[')&&segs(w,p).some(z=>z[1]));
 const dis=(U,x)=>{const a=pats(U).filter(p=>p!==x.p&&!has(x.w,p));if(a.length>=2)return a;const all=[...new Set(LV().units.flatMap(u=>u.g.map(g=>g[0])))].filter(p=>p!==x.p&&!has(x.w,p)&&!a.includes(p));return a.concat(pick(all,2-a.length))};
@@ -170,12 +179,15 @@ function rounds(k,U,W){const N=Math.min(8,W.length),items=k==='learn'||k==='chan
    check:x=>{const m=misspell(x,U),o=shuf([x.s].concat(m));return {t:'Say the word. Check the right spelling.',say:x.s,show:`<div class="big">${em(x.w)||'🔊'}</div>`,ops:o.map(y=>({h:esc(y),ok:y===x.s})),ans:x.s,two:o.length<3}},
    build:x=>({t:'Listen and build the word.',say:x.s,auto:1,build:1,x}),
    write:x=>({t:'Look, listen and write the word.',say:x.s,auto:1,write:1,x})};
+  if(k==='sfill'){const st=storyOf(U),T=tgt(W),out=[];if(st)st[1].forEach(([sc,txt])=>{const toks=txt.split(/(\s+)/);const idx=toks.map((t,i)=>T.has(norm(t))?i:-1).filter(i=>i>=0);if(!idx.length)return;const i=idx[Math.floor(Math.random()*idx.length)],ans=norm(toks[i]);
+     const sen=toks.map((t,j)=>j===i?t.replace(/[A-Za-z'-]+/,'<span class="hl blank">_____</span>'):esc(t)).join('');const o=shuf([ans].concat(pick([...new Set(W.map(x=>x.s.toLowerCase()))].filter(w=>w!==ans),2)));
+     out.push({t:'Read the story. Choose the missing word.',say:toks.map((t,j)=>j===i?' … ':t).join(''),show:`<div class="big">${sc}</div><p class="word" style="font-size:26px;line-height:1.4">${sen}</p>`,ops:o.map(y=>({h:esc(y),ok:y===ans})),ans})});return out}
   if(k==='quiz'){return pick(W,Math.min(10,W.length)).map((x,i)=>mk[['listen','sound','read'][i%3]](x))}
   if(k==='wtest'){return pick(W,Math.min(10,W.length)).map((x,i)=>{const t=['circle','check','build','write'][i%4];return (t==='build'||t==='write')&&/[\s-]/.test(x.s)?mk.check(x):mk[t](x)})}
   if(k==='build'||k==='write'){const ok=W.filter(x=>!/[\s-]/.test(x.s));return pick(ok.length?ok:W,Math.min(8,(ok.length||W.length))).map(x=>/[\s-]/.test(x.s)?mk.check(x):mk[k](x))}
   return items.map(x=>mk[k]?mk[k](x):x)}
 let G=null;
-function play(U,W,A){const L=LV();if(A.k==='learn'||A.k==='chant'){return A.k==='learn'?learn(U,W,A):chant(U,W,A)}
+function play(U,W,A){const L=LV();if(A.k==='learn'||A.k==='chant'){return A.k==='learn'?learn(U,W,A):chant(U,W,A)}if(A.k==='story')return story(U,W,A);if(A.k==='game')return board(U,W,A);
   G={U,A,R:rounds(A.k,U,W),i:0,ok:0,miss:[],tries:0};head(A.ic+' '+A.n,uName(U)+' · Level '+L.lv+' · '+BK[S.b].n,()=>{speechSynthesis.cancel();unit()});step()}
 function step(){const r=G.R[G.i];if(!r)return finish();G.tries=0;
   $('#main').innerHTML=`<div class="bar"><i style="width:${G.i/G.R.length*100}%"></i></div><div class="card"><p class="q">${esc(r.t)}</p>${r.show||''}<button class="spk" id="spk" aria-label="Listen">🔊</button>
@@ -204,7 +216,7 @@ function finish(){const s=stars(G.ok,G.R.length),k=key()+'~'+G.A.k,L=LV();if(s>(
   confetti();head(G.A.ic+' '+G.A.n,uName(G.U)+' · done!',()=>unit());
   $('#main').innerHTML=`<div class="card end"><div class="big">${['','👍','🌟','🏆'][s]}</div><h2>${'⭐'.repeat(s)}</h2><p class="q">${G.ok} of ${G.R.length} right the first time</p>${G.miss.length?`<p style="color:#66708f">Practise: ${G.miss.map(esc).join(', ')}</p>`:''}
    <button class="btn" id="again">↺ Play again</button> <button class="btn ghost" id="more">Next activity ›</button><p style="color:#66708f;font-size:14px">${CODE?'✅ Sent to your teacher':''}</p></div>`;
-  const A=G.A,U=G.U,W=allWords(U);$('#again').onclick=()=>play(U,W,A);$('#more').onclick=()=>{const L2=ACTS[S.b],j=L2.findIndex(a=>a.k===A.k)+1;L2[j]?play(U,W,L2[j]):unit()}}
+  const A=G.A,U=G.U,W=allWords(U);$('#again').onclick=()=>play(U,W,A);$('#more').onclick=()=>{const L2=actsFor(U),j=L2.findIndex(a=>a.k===A.k)+1;L2[j]?play(U,W,L2[j]):unit()}}
 function learn(U,W,A){const L=LV();let i=0;head(A.ic+' '+A.n,uName(U)+' · Level '+L.lv+' · '+BK[S.b].n,()=>{speechSynthesis.cancel();unit()});
   const show=()=>{const x=W[i];$('#main').innerHTML=`<div class="bar"><i style="width:${i/W.length*100}%"></i></div><div class="card"><span class="lbl">${esc(x.l)}</span><div class="big">${em(x.w)||'🔤'}</div><div class="word">${hl(plain(x.w)===x.w?x.w:x.w,x.p)}</div><button class="spk" id="spk">🔊</button><p class="q" style="font-size:17px;color:#66708f">Listen and say it 3 times.</p>
    <button class="btn ghost" id="pv" ${i?'':'disabled style="opacity:.4"'}>‹ Back</button> <button class="btn" id="nx">${i<W.length-1?'Next ›':'Finish ✓'}</button></div>`;
@@ -218,7 +230,53 @@ function done(U,A,n,heard){const k=key()+'~'+A.k,L=LV(),s=heard==null?3:stars(he
   send('ev|play|L'+L.lv+' '+(S.b==='wb'?'Workbook':'Book')+' '+uName(U)+'-'+A.k,{title:A.n+' · Level '+L.lv+' '+BK[S.b].n+' '+uName(U),stars:s,miss:[],n});
   send('ev|sec|'+k,{u:'Level '+L.lv+' '+BK[S.b].n+' · '+uName(U)+' · '+U.t,sec:A.n,s:heard==null?n:heard,n,done:true});
   confetti();G={U,A};$('#main').innerHTML=`<div class="card end"><div class="big">🌟</div><h2>${'⭐'.repeat(s)}</h2><p class="q">Well done!</p><button class="btn" id="more">Next activity ›</button><p style="color:#66708f;font-size:14px">${CODE?'✅ Sent to your teacher':''}</p></div>`;
-  $('#more').onclick=()=>{const L2=ACTS[S.b],j=L2.findIndex(a=>a.k===A.k)+1;L2[j]?play(U,allWords(U),L2[j]):unit()}}
+  $('#more').onclick=()=>{const L2=actsFor(U),j=L2.findIndex(a=>a.k===A.k)+1;L2[j]?play(U,allWords(U),L2[j]):unit()}}
+const norm=t=>String(t).toLowerCase().replace(/[^a-z'-]/g,'');
+function tgt(W){const T=new Set();W.forEach(x=>{const w=x.s.toLowerCase();T.add(w);T.add(w+'s');T.add(w+'es');if(/e$/.test(w))T.add(w+'d')});return T}
+function story(U,W,A){const L=LV(),st=storyOf(U);if(!st)return unit();const T=tgt(W);let i=0;G={U,A,R:[],i:0,ok:0,miss:[]};
+  head('📚 '+st[0],uName(U)+' · Level '+L.lv+' · '+BK[S.b].n,()=>{speechSynthesis.cancel();unit()});
+  const page=()=>{const [sc,txt]=st[1][i];const toks=txt.split(/(\s+)/);
+    $('#main').innerHTML=`<div class="bar"><i style="width:${i/st[1].length*100}%"></i></div><div class="card story"><span class="lbl">Page ${i+1} of ${st[1].length}</span><div class="scene">${sc}</div>
+     <p class="stx">${toks.map((t,j)=>/\s/.test(t)?t:`<button class="sw ${T.has(norm(t))?'hl':''}" data-j="${j}">${esc(t)}</button>`).join('')}</p>
+     <button class="btn" id="rd">▶ Read to me</button><p style="color:#66708f;font-size:14px;margin:8px 0 0">Tap any word to hear it.</p>
+     <div><button class="btn ghost" id="pv" ${i?'':'disabled style="opacity:.4"'}>‹ Back</button> <button class="btn" id="nx">${i<st[1].length-1?'Next page ›':'Questions ›'}</button></div></div>`;
+    document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{say(norm(b.textContent),.75);b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),400)});
+    $('#rd').onclick=()=>readAlong(txt);setTimeout(()=>readAlong(txt),350);
+    $('#pv').onclick=()=>{if(i){i--;page()}};$('#nx').onclick=()=>{speechSynthesis.cancel();if(i<st[1].length-1){i++;page()}else{G.R=st[2].map(([q,o,a])=>({t:q,say:q,show:'<div class="big">🤔</div>',ops:shuf(o.map((h,k)=>({h:esc(h),ok:k===a}))),ans:o[a],two:false}));G.i=0;head('📚 '+st[0]+' · Questions',uName(U)+' · Level '+L.lv,()=>{speechSynthesis.cancel();unit()});step()}}};
+  page()}
+function readAlong(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';const v=voice();if(v)u.voice=v;u.rate=.75;
+  const bs=[...document.querySelectorAll('.sw')],starts=[];let pos=0;txt.split(/(\s+)/).forEach(t=>{if(!/\s/.test(t)&&t)starts.push(pos);pos+=t.length});
+  const mark=k=>bs.forEach((b,j)=>b.classList.toggle('on',j===k));let got=false;
+  u.onboundary=e=>{if(e.name&&e.name!=='word')return;got=true;let k=0;starts.forEach((p,j)=>{if(p<=e.charIndex)k=j});mark(k)};
+  u.onend=()=>mark(-1);speechSynthesis.speak(u);
+  let k=0;const tm=setInterval(()=>{if(got||k>=bs.length){clearInterval(tm);if(!got)setTimeout(()=>mark(-1),500);return}mark(k++)},420)}catch(e){}}
+function board(U,W,A){const L=LV(),N=16,pool=shuf(W.filter(x=>x.s.length)),sq=[];for(let k=1;k<N-1;k++)sq.push(pool[(k-1)%pool.length]);
+  let me=0,bot=0,busy=false,ok=0,tries=0;G={U,A,R:[],i:0,ok:0,miss:[]};
+  head('🎲 Board Game',uName(U)+' · Level '+L.lv+' · '+BK[S.b].n,()=>{speechSynthesis.cancel();unit()});
+  const order=k=>{const r=Math.floor(k/4),c=k%4;return r%2?r*4+(3-c):k};
+  const draw=(msg)=>{const cells=Array.from({length:N},(_,k)=>k);const pos=new Array(N);cells.forEach(k=>pos[order(k)]=k);
+    $('#main').innerHTML=`<div class="card"><p class="q">${msg||'Spin, move and say the word! Get to the 🏁 before Bee-Bot 🤖.'}</p>
+     <div class="board">${pos.map(k=>{const x=sq[k-1];return `<div class="sq ${k===0?'st':''} ${k===N-1?'en':''}"><span class="se">${k===0?'🚩':k===N-1?'🏁':(em(x.w)||'🔤')}</span><small>${k===0?'Start':k===N-1?'End':(em(x.w)?'':'?')}</small><span class="tk">${me===k?'🐝':''}${bot===k?'🤖':''}</span></div>`}).join('')}</div>
+     <div class="spin" id="sp">🎡</div><button class="btn" id="go" ${busy?'disabled style="opacity:.5"':''}>🎲 Spin</button><div class="fb" id="fb"></div></div>`;
+    $('#go').onclick=spin};
+  const end=win=>{const s=win?(tries&&ok/tries>=.8?3:2):1;G.ok=ok;G.R=Array.from({length:Math.max(1,tries)});G.miss=G.miss||[];
+    const k=key()+'~game';if(s>(+P[k]||0)){P[k]=s;saveP()}
+    send('ev|play|L'+L.lv+' '+(S.b==='wb'?'Workbook':'Book')+' '+uName(U)+'-game',{title:'Board Game · Level '+L.lv+' '+BK[S.b].n+' '+uName(U),stars:s,miss:G.miss.slice(0,10),n:tries});
+    send('ev|sec|'+k,{u:'Level '+L.lv+' '+BK[S.b].n+' · '+uName(U)+' · '+U.t,sec:'Board Game'+(win?' (won)':' (Bee-Bot won)'),s:ok,n:Math.max(1,tries),done:true});
+    if(win)confetti();$('#main').innerHTML=`<div class="card end"><div class="big">${win?'🏆':'🤖'}</div><h2>${win?'You win!':'Bee-Bot wins this time!'}</h2><h2>${'⭐'.repeat(s)}</h2><p class="q">${ok} of ${tries} words right</p><button class="btn" id="again">↺ Play again</button> <button class="btn ghost" id="bk2">Back to the unit</button><p style="color:#66708f;font-size:14px">${CODE?'✅ Sent to your teacher':''}</p></div>`;
+    $('#again').onclick=()=>board(U,W,A);$('#bk2').onclick=()=>unit()};
+  const spin=()=>{if(busy)return;busy=true;const n=1+Math.floor(Math.random()*3);let f=0;const sp=$('#sp');sp.classList.add('spinning');
+    const t=setInterval(()=>{sp.textContent=['1️⃣','2️⃣','3️⃣'][f++%3];if(f>9){clearInterval(t);sp.classList.remove('spinning');sp.textContent=['1️⃣','2️⃣','3️⃣'][n-1];say(String(n),1);move(n)}},90)};
+  const move=n=>{let k=0;const st=setInterval(()=>{me=Math.min(N-1,me+1);draw('Moving…');$('#sp').textContent=['1️⃣','2️⃣','3️⃣'][n-1];tone(true);if(++k>=n||me===N-1){clearInterval(st);setTimeout(land,350)}},380)};
+  const land=()=>{if(me===N-1)return end(true);const x=sq[me-1];G.cur=x;tries++;const o=shuf([x].concat(pick(W.filter(y=>y.s!==x.s),2)));
+    $('#main').innerHTML=`<div class="card"><p class="q">You landed here! Say it, then tap the word.</p><div class="big">${em(x.w)||'🔤'}</div><button class="spk" id="spk">🔊</button><div class="ops">${o.map((y,i)=>`<button class="op" data-i="${i}">${esc(y.s)}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+    $('#spk').onclick=()=>say(x.s);let done=false;
+    document.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(done)return;done=true;const y=o[+b.dataset.i];
+      if(y.s===x.s){b.classList.add('ok');ok++;tone(true);say(x.s);$('#fb').className='fb ok';$('#fb').textContent='🎉 Yes! Stay there.'}
+      else{b.classList.add('no');tone(false);G.miss.push(x.s);me=Math.max(0,me-1);$('#fb').className='fb no';$('#fb').innerHTML='It is <b>'+esc(x.s)+'</b>. Go back one.';say(x.s);document.querySelectorAll('.op').forEach((c,i)=>{if(o[i].s===x.s)c.classList.add('ok')})}
+      setTimeout(botTurn,1700)})};
+  const botTurn=()=>{const n=1+Math.floor(Math.random()*3);bot=Math.min(N-1,bot+n);busy=false;draw(`Bee-Bot 🤖 spun ${n}.${bot===N-1?'':' Your turn!'}`);if(bot===N-1)setTimeout(()=>end(false),900)};
+  draw()}
 function confetti(){const c=document.createElement('canvas');c.className='conf';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d'),P=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,v:2+Math.random()*4,r:4+Math.random()*5,c:['#ffc83d','#40c057','#4dabf7','#f06595','#845ef7'][Math.floor(Math.random()*5)],a:Math.random()*6}));let f=0;
   (function t(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.a+=.1;x.fillStyle=p.c;x.fillRect(p.x+Math.sin(p.a)*8,p.y,p.r,p.r*1.6)});if(++f<120)requestAnimationFrame(t);else c.remove()})()}
 function render(){document.body.classList.toggle('wbk',S.b==='wb');if(!S.lv||!LV())return home();if(!S.u)return level();unit()}
