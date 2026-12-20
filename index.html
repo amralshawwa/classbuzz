@@ -4705,5 +4705,58 @@ function dlyInstall(){if(S.readOnly||!S.pvLoaded||!S.priv)return;Object.keys(DLY
 
 }
 </script>
+<style id="cbpremium">
+/* ===== Premium polish (Dec 2026): calmer header, grouped "Coming up" card, refined cards and focus ===== */
+html body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+html body :focus-visible{outline:3px solid color-mix(in srgb,#10808a 55%,transparent);outline-offset:2px;border-radius:10px}
+html body .hcard,html body .htool,html body .panel{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){html body .hcard:hover,html body .htool:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(16,24,40,.06),0 18px 40px rgba(16,24,40,.14)}}
+html body .htool{border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.05)}
+html body .hsec{letter-spacing:.12em;font-size:12.5px;opacity:.75}
+html body .cbxal{gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px rgba(16,24,40,.07);margin:16px 0 24px}
+html body .cbxal::before{content:"Coming up";display:block;padding:14px 20px 4px;font:800 12px/1 Nunito,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+html body .cbxa{border:0;border-left:0;border-radius:0;box-shadow:none;background:none;padding:12px 20px;gap:14px;position:relative}
+html body .cbxa+.cbxa{border-top:1px solid var(--line)}
+html body .cbxai{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#e8f0ff}
+html body .cbxa.warn .cbxai{background:#fff3d6}
+html body .cbxa.now .cbxai{background:#ffe1e1;animation:cbpPulse 2s infinite}
+html body .cbxa.now b::after{content:"Now";margin-left:8px;padding:2px 8px;border-radius:99px;background:#ef4444;color:#fff;font-size:10.5px;letter-spacing:.06em;vertical-align:2px}
+html body .cbxa b{font-size:15.5px;font-weight:800;letter-spacing:-.1px}
+html body .cbxa small{display:block;margin-top:2px;font-weight:600;font-size:13px;line-height:1.45}
+@keyframes cbpPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.4)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+@media (max-width:640px){
+  html body .top{flex-wrap:nowrap;padding:8px 12px;gap:8px;min-height:58px}
+  html body .top .logo svg{width:36px;height:36px}
+  html body .top .me{margin-left:auto;flex:none;gap:2px;flex-wrap:nowrap}
+  html body .top .me .sync>span{display:none}
+  html body .top .me .sync{padding:0 6px}
+  html body .top .who{font-size:0;gap:0}
+  html body .top .who img{width:30px;height:30px}
+  html body .top .who em{display:none}
+  html body .top .cbactb{min-height:36px;padding:6px 10px;margin-left:4px}
+  html body .top .cbactb span{display:none}
+  html body .top .classes{min-width:0;overflow-x:auto;scrollbar-width:none}
+  html body .top:has(.classes>*) .me [data-act=lock],html body .top:has(.classes>*) .me #snd{display:none}
+  html body .hhero{padding:22px 16px 20px;border-radius:24px}
+  html body .hbee,html body .hbee svg{width:72px;height:72px}
+  html body .hbee svg{border-radius:20px}
+  html body .hhero h1{font-size:26px}
+  html body .cbxa{padding:11px 16px}
+  html body .cbxal::before{padding:13px 16px 4px}
+}
+@media (min-width:1024px){
+  html body .top{flex-wrap:nowrap;padding:10px 24px;gap:14px}
+  html body .top .nav{margin-left:auto}
+  html body .top .me{order:3;flex:none;flex-wrap:nowrap;gap:4px;padding-left:12px;border-left:1px solid var(--line)}
+  html body .top .cbactb{order:4;margin-left:2px}
+}
+@media (min-width:1024px) and (max-width:1439px){
+  html body .top .me .sync>span,html body .top .who em{display:none}
+  html body .top .who{font-size:0;gap:0}
+  html body .top .who img{width:30px;height:30px}
+  html body .top .cbactb span{display:none}
+}
+@media (prefers-reduced-motion:reduce){html body *{animation:none!important;transition:none!important}}
+</style>
 </body>
 </html>
