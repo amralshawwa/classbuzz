@@ -4469,6 +4469,7 @@ G4B.forEach(u=>u[1].forEach(l=>{if(G4K[l[0]])RPN[G4K[l[0]]]=l[1]}));
 function rpKeys(url){const u=String(url||'').split(/[?#]/)[0],f=u.split('/').pop()||'index.html';
   if(/\/g10\//.test(u))return f==='index.html'?Object.values(G10K):(G10K[f]?[G10K[f]]:[]);
   if(/\/daily\//.test(u))return [f.replace('.html','')];
+  if(/\/talal\/voice-quiz/.test(u))return ['tlvoice'];
   if(/\/g4\//.test(u))return f==='index.html'?Object.values(G4K):(G4K[f]?[G4K[f]]:[]);return []}
 function rpAll(p,m){const E=rpEv(p),K=m.url?rpKeys(m.url):[];let view=0;const secs={},quiz=[],words={},maps={},views={};
   E.forEach(g=>{const h=String(g.h||''),k=h.split('~')[0];

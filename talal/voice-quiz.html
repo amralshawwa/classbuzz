@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz · Active and Passive Voice · ClassBuzz</title>
+<meta name="theme-color" content="#0b0e1f">
+<link rel="icon" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e1f;--ink:#eef0f8;--mut:#a3a9c2;--line:rgba(255,255,255,.12);--card:#151a33;--gold:#f2c94c;--blue:#5b8cff;--orange:#ff8a4c;--ok:#22c55e;--no:#ef4444;--pap:#fbf6ea;--pink:#1f2433}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#24306b 0,transparent 60%),var(--bg);min-height:100vh;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 70% 35%,#fff,transparent),radial-gradient(1px 1px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 88% 75%,#fff,transparent);background-size:380px 380px;opacity:.35}
+.wrap{position:relative;max-width:680px;margin:0 auto;padding:20px 16px 60px}
+h1,h2{font-family:Lora,Georgia,serif;margin:0 0 .3em;line-height:1.15}
+h1{font-size:clamp(26px,6vw,34px);color:var(--gold)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.kick{font-size:14px;font-weight:600;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+.btn{border:0;border-radius:12px;padding:13px 20px;min-height:48px;font-weight:700;background:var(--gold);color:#1b1505;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4}
+.btn.g{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.in{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1.5px solid #d9cfb4;background:var(--pap);color:var(--pink);min-height:50px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:#ff9a9a;font-size:15px;min-height:22px;margin:6px 0}
+.scr{display:none}.scr.on{display:block;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.parts{list-style:none;padding:0;margin:12px 0 0}.parts li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.parts b{color:var(--gold);flex:none;width:68px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.q{background:var(--pap);color:var(--pink);border-radius:18px;padding:20px;margin-top:14px;box-shadow:0 14px 30px -18px #000}
+.q .pt{font-size:13px;font-weight:700;color:#8a6a1c;text-transform:none}
+.q .ins{font-size:15px;color:#5d6273;margin:4px 0 10px}
+.q .tx{font:600 20px/1.45 Lora,Georgia,serif;margin:4px 0 14px}
+.o{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid #e2d7bb;background:#fff;color:var(--pink);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:52px;font-size:17px;transition:border-color .15s,background .15s}
+.o .l{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #b9ae92;display:grid;place-items:center;font-weight:700;font-size:14px}
+.o.sel{border-color:#2d3a8c;background:#eef1ff}.o.sel .l{background:#2d3a8c;border-color:#2d3a8c;color:#fff}
+.w{display:inline-block;border:0;background:transparent;color:var(--pink);font:600 20px Lora,Georgia,serif;padding:3px 4px;margin:2px 0;border-radius:6px;position:relative}
+.w.A,.w.P{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.w.A{text-decoration-color:var(--blue)}.w.P{text-decoration-color:var(--orange)}
+.w.A::after,.w.P::after{position:absolute;top:-9px;right:-3px;font:700 11px Inter;color:#fff;border-radius:5px;padding:0 4px}
+.w.A::after{content:"A";background:var(--blue)}.w.P::after{content:"P";background:var(--orange)}
+.key{font-size:14px;color:#5d6273;margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;justify-content:center}
+.dots button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:transparent;font-size:13px;font-weight:700;color:var(--mut)}
+.dots button.a{background:rgba(242,201,76,.2);border-color:var(--gold);color:var(--gold)}
+.dots button.cur{box-shadow:0 0 0 2px var(--gold)}
+.big{font:700 64px/1 Lora,Georgia,serif;color:var(--gold);text-align:center;margin:10px 0 4px}
+.sk{margin:6px 0}.sk div{display:flex;justify-content:space-between;font-size:15px}.sk i{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}.sk i b{display:block;height:100%;border-radius:4px;transition:width 1s}
+.rv{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.rv .m{color:var(--mut)}.rv .ok{color:var(--ok);font-weight:700}.rv .no{color:#ff8b8b;font-weight:700}
+.rv .r{color:#9fe3b6}
+.sent{font-size:15px;text-align:center;color:var(--mut);margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="kick">Unit 3: Powerful Words · Language Skill · p. 104</div>
+ <h1>Quiz: Active and Passive Voice</h1>
+
+ <section class="scr on" id="s0"><div class="card">
+  <p style="margin-top:0">15 marks · 5 parts, like your book:</p>
+  <ul class="parts">
+   <li><b>Part A</b>Underline the verbs and label them A or P</li>
+   <li><b>Part B</b>Choose the correct passive sentence</li>
+   <li><b>Part C</b>Write the verb in the passive (be + V3)</li>
+   <li><b>Part D</b>Rewrite so all verbs are in the same voice</li>
+   <li><b>Part E</b>Why is the passive voice used?</li>
+  </ul>
+  <label for="nm" style="display:block;font-weight:700;margin:16px 0 6px">Your name</label>
+  <input class="in" id="nm" autocomplete="name" placeholder="Write your name">
+  <div id="codeBox" style="display:none"><label for="cd" style="display:block;font-weight:700;margin:12px 0 6px">Your ClassBuzz code</label><input class="in" id="cd" autocapitalize="characters" placeholder="The code from your teacher"></div>
+  <div class="err" id="e0"></div>
+  <button class="btn" id="go" style="width:100%">Start ▸</button>
+ </div></section>
+
+ <section class="scr" id="s1">
+  <div class="top"><span id="pos"></span><span id="tm"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="q" id="qv"></div>
+  <div class="nav"><button class="btn g" id="bk">◂ Back</button><button class="btn" id="nx">Next ▸</button></div>
+  <div class="dots" id="dots"></div>
+ </section>
+
+ <section class="scr" id="s2">
+  <div class="card" style="text-align:center"><div class="kick" id="rn"></div><div class="big" id="sc"></div><div id="msg"></div><div class="sent" id="sent">Sending to your teacher…</div></div>
+  <div class="card" id="skills"></div>
+  <div class="card"><h2 style="font-size:22px">Your answers</h2><div id="rv"></div></div>
+ </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script src="../pvsend.js"></script>
+<script>
+{
+const PARTS={A:'Part A · Label the verbs',B:'Part B · Choose the passive',C:'Part C · Write the passive',D:'Part D · Rewrite in one voice',E:'Part E · Why the passive?'};
+const INS={A:'Tap each verb: once = A (active), twice = P (passive), three times = clear. Don’t mark the other words.',B:'Choose the correct passive sentence.',C:'Write the correct passive form of the verb in brackets (be + V3).',D:'Rewrite the sentence so all verbs are in the active voice.',E:'Choose the reason.'};
+const Q=[
+{p:'A',t:'tap',w:["Many","students","found","the","British","laws","to","be","unjust,","but","the","laws","were followed","nonetheless."],k:{2:'A',12:'P'},r:'found = A · were followed = P'},
+{p:'A',t:'tap',w:["The","letter","was written","by","Rami,","and","he","posted","it","the","next","day."],k:{2:'P',7:'A'},r:'was written = P · posted = A'},
+{p:'B',t:'mc',q:'The teacher marked the tests.',o:['The tests was marked by the teacher.','The tests were marked by the teacher.','The teacher was marked by the tests.','The tests are marking by the teacher.'],a:1},
+{p:'B',t:'mc',q:'Adam is painting the wall.',o:['The wall was painted by Adam.','The wall is painting by Adam.','The wall is being painted by Adam.','The wall paints Adam.'],a:2},
+{p:'B',t:'mc',q:'I ate the apple.',o:['The apple was eaten by me.','The apple was eaten by I.','The apple was ate by me.','The apple eaten by me.'],a:0},
+{p:'B',t:'mc',q:'The wind broke the window.',o:['The window broke the wind.','The window was broke by the wind.','The window is broken by the wind.','The window was broken by the wind.'],a:3},
+{p:'C',t:'gap',q:'English ______ in many countries. (speak)',acc:['is spoken'],r:'is spoken'},
+{p:'C',t:'gap',q:'The songs ______ by the choir last year. (sing)',acc:['were sung'],r:'were sung'},
+{p:'C',t:'gap',q:'A new school ______ next year. (build)',acc:['will be built'],r:'will be built'},
+{p:'D',t:'rw',q:'Words of protest were chanted by the marchers as they walked down the street.',acc:['The marchers chanted words of protest as they walked down the street.'],r:'The marchers chanted words of protest as they walked down the street.'},
+{p:'D',t:'rw',q:'A speech was given by the principal, and the students clapped.',acc:['The principal gave a speech, and the students clapped.','The principal gave a speech and the students clapped.'],r:'The principal gave a speech, and the students clapped.'},
+{p:'D',t:'rw',q:'The ball was kicked by Sami, and he scored a goal.',acc:['Sami kicked the ball, and he scored a goal.','Sami kicked the ball and scored a goal.','Sami kicked the ball and he scored a goal.','Sami kicked the ball, and scored a goal.'],r:'Sami kicked the ball, and he scored a goal.'},
+{p:'E',t:'mc',q:'My phone was stolen yesterday.',o:['The doer is unknown.','The doer is unimportant.','The writer wants to hide the doer.'],a:0},
+{p:'E',t:'mc',q:'Errors were made.',o:['The doer is unknown.','The doer is unimportant.','The writer wants to hide the doer.'],a:2},
+{p:'E',t:'mc',q:'The museum was opened in 1990.',o:['The doer is unknown.','The doer is unimportant.','The writer wants to hide the doer.'],a:1}];
+const KEYID='tlvoice',TITLE='Quiz · Active and Passive Voice';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let CODE='';try{const p=new URLSearchParams(location.search);CODE=(p.get('c')||localStorage.getItem('cb_my_code')||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase()}catch(e){}
+let fs=null;try{const cfg=window.CLASSBUZZ_FIREBASE;if(window.firebase&&cfg){firebase.initializeApp(cfg);fs=firebase.firestore()}}catch(e){}
+let AC=null;const tone=(f,d)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+const S={name:'',i:0,ans:Q.map(x=>x.t==='tap'?{}:x.t==='mc'?null:''),t0:0,done:false};
+const show=n=>['s0','s1','s2'].forEach((s,k)=>$('#'+s).classList.toggle('on',k===n));
+if(!CODE)$('#codeBox').style.display='block';
+const saved=LS.get('cb-tlvoice-done');
+
+let LAST=-1;
+function answered(i){const x=Q[i],a=S.ans[i];return x.t==='tap'?Object.keys(a).length>0:x.t==='mc'?a!=null:String(a).trim()!==''}
+function draw(){const x=Q[S.i],a=S.ans[S.i],N=Q.length;
+ $('#pos').textContent=`Question ${S.i+1} of ${N}`;$('#pb').style.width=(Q.filter((_,i)=>answered(i)).length/N*100)+'%';
+ let body='';
+ if(x.t==='tap')body=`<div>${x.w.map((w,j)=>`<button class="w ${a[j]||''}" data-j="${j}">${esc(w)}</button>`).join(' ')}</div><div class="key">Blue A = active · Orange P = passive</div>`;
+ if(x.t==='mc')body=`<div class="tx">${esc(x.q)}</div>${x.o.map((o,j)=>`<button class="o ${a===j?'sel':''}" data-o="${j}"><span class="l">${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}`;
+ if(x.t==='gap')body=`<div class="tx">${esc(x.q)}</div><input class="in" id="ta" autocomplete="off" autocapitalize="off" placeholder="Write the verb here" value="${esc(a)}">`;
+ if(x.t==='rw')body=`<div class="tx">${esc(x.q)}</div><input class="in" id="ta" autocomplete="off" placeholder="Write the new sentence here" value="${esc(a)}">`;
+ $('#qv').innerHTML=`<div class="pt">${PARTS[x.p]}</div><div class="ins">${INS[x.p]}</div>${body}`;
+ $('#bk').disabled=S.i===0;$('#nx').textContent=S.i===N-1?'Finish ✓':'Next ▸';
+ $('#dots').innerHTML=Q.map((_,i)=>`<button class="${answered(i)?'a':''} ${i===S.i?'cur':''}" data-d="${i}">${i+1}</button>`).join('');
+ const ta=$('#ta');if(ta)ta.oninput=()=>{S.ans[S.i]=ta.value;$('#pb').style.width=(Q.filter((_,i)=>answered(i)).length/N*100)+'%';$('#dots').children[S.i].classList.toggle('a',answered(S.i))};
+ if(S.i!==LAST){LAST=S.i;$('#qv').animate([{opacity:0,transform:'translateX(12px)'},{opacity:1,transform:'none'}],{duration:250,easing:'ease-out'})}}
+$('#qv').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){const a=S.ans[S.i],j=w.dataset.j,c=a[j]==='A'?'P':a[j]==='P'?'':'A';if(c)a[j]=c;else delete a[j];tone(c?600:320,.06);draw();return}
+ const o=e.target.closest('.o');if(o){S.ans[S.i]=+o.dataset.o;tone(560,.06);draw()}});
+$('#dots').onclick=e=>{const b=e.target.closest('[data-d]');if(b){S.i=+b.dataset.d;draw()}};
+$('#bk').onclick=()=>{if(S.i){S.i--;draw()}};
+let arm=false;
+$('#nx').onclick=()=>{if(S.i<Q.length-1){S.i++;draw();return}const un=Q.filter((_,i)=>!answered(i)).length;
+ if(un&&!arm){arm=true;$('#nx').textContent=`${un} unanswered · tap again to finish`;return}finish()};
+let tick=null;
+$('#go').onclick=()=>{const n=$('#nm').value.trim().replace(/\s+/g,' ');if(n.length<2){$('#e0').textContent='Please write your name.';return}
+ if(!CODE){const c=$('#cd').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){$('#e0').textContent='Please write your ClassBuzz code.';return}CODE=c;try{localStorage.setItem('cb_my_code',c)}catch(e){}}
+ S.name=n;S.t0=Date.now();show(1);draw();sendView();
+ tick=setInterval(()=>{const s=(Date.now()-S.t0)/1000|0;$('#tm').textContent=`⏱ ${s/60|0}:${String(s%60).padStart(2,'0')}`},1000)};
+
+function mark(i){const x=Q[i],a=S.ans[i];
+ if(x.t==='tap'){const ok=x.w.every((_,j)=>(a[j]||'')===(x.k[j]||''));const mine=Object.keys(a).sort((p,q)=>p-q).map(j=>x.w[j]+' = '+a[j]).join(' · ')||'(none)';return {ok,mine,right:x.r,q:x.w.join(' ')}}
+ if(x.t==='mc')return {ok:a===x.a,mine:a==null?'(none)':x.o[a],right:x.o[x.a],q:x.q};
+ const ok=x.acc.some(v=>norm(v)===norm(a));return {ok,mine:String(a).trim()||'(none)',right:x.r,q:x.q}}
+function send(o){if(!fs||!CODE)return Promise.reject(new Error('no code'));return fs.collection('pv/'+CODE+'/subs').add(Object.assign({t:Date.now()},o))}
+function sendView(){send({k:'quiz',q:'ev|view|'+KEYID,a:JSON.stringify({title:TITLE,secs:Object.keys(PARTS).map(p=>[p,PARTS[p],Q.filter(x=>x.p===p).length])})}).catch(()=>{})}
+function finish(){if(S.done)return;S.done=true;clearInterval(tick);const secs=(Date.now()-S.t0)/1000|0;
+ const M=Q.map((_,i)=>mark(i)),tot=M.filter(m=>m.ok).length,N=Q.length,pc=Math.round(tot/N*100);
+ $('#rn').textContent=S.name;$('#sc').textContent=`${tot} / ${N}`;
+ $('#msg').textContent=pc>=85?'Excellent work! 🌟':pc>=65?'Good job. Look at the ones you missed.':'Keep practising. Read the correct answers below.';
+ $('#skills').innerHTML='<h2 style="font-size:22px">Your score in each part</h2>'+Object.keys(PARTS).map(p=>{const ix=Q.map((x,i)=>x.p===p?i:-1).filter(i=>i>=0),c=ix.filter(i=>M[i].ok).length,w=Math.round(c/ix.length*100);
+  return `<div class="sk"><div><span>${PARTS[p]}</span><b>${c}/${ix.length}</b></div><i><b style="width:0;background:${w>=80?'#22c55e':w>=50?'#f2c94c':'#ef4444'}" data-w="${w}"></b></i></div>`}).join('');
+ $('#rv').innerHTML=M.map((m,i)=>`<div class="rv"><b class="${m.ok?'ok':'no'}">${i+1}. ${m.ok?'✓':'✗'}</b> ${esc(m.q)}<br><span class="m">Your answer: ${esc(m.mine)}</span>${m.ok?'':`<br><span class="r">Correct: ${esc(m.right)}</span>`}</div>`).join('');
+ show(2);window.scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.sk i b').forEach(b=>b.style.width=b.dataset.w+'%')));
+ if(pc>=65){tone(660,.15);setTimeout(()=>tone(880,.25),120)}else tone(300,.3);
+ const jobs=Object.keys(PARTS).map(p=>{const ix=Q.map((x,i)=>x.p===p?i:-1).filter(i=>i>=0);
+   const o={u:TITLE+' · '+S.name,sec:PARTS[p],s:ix.filter(i=>M[i].ok).length,n:ix.length,done:true,it:ix.map(i=>({q:M[i].q.slice(0,70),m:M[i].mine.slice(0,90),r:M[i].ok?'':M[i].right.slice(0,90),l:M[i].ok?'ok':'no'}))};
+   let a=JSON.stringify(o);while(a.length>1150&&o.it.length){o.it.forEach(z=>{z.q=z.q.slice(0,40);z.m=z.m.slice(0,50);z.r=z.r.slice(0,50)});a=JSON.stringify(o);if(a.length>1150)o.it.pop();a=JSON.stringify(o)}
+   return send({k:'quiz',q:'ev|sec|'+KEYID+'~'+p,a})});
+ jobs.push(send({k:'quiz',q:'ev|sec|'+KEYID+'~total',a:JSON.stringify({u:TITLE+' · '+S.name,sec:'TOTAL · '+S.name+' · '+Math.floor(secs/60)+' min',s:tot,n:N,done:true,it:[]})}));
+ Promise.all(jobs).then(()=>{$('#sent').textContent='✅ Sent to your teacher';LS.set('cb-tlvoice-done',{t:Date.now(),s:tot})},()=>{$('#sent').innerHTML='Could not send to your teacher. Check your internet, or take a screenshot of this page and send it on WhatsApp.'})}
+}
+</script>
+</body>
+</html>
