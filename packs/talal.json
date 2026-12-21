@@ -1,0 +1,190 @@
+{
+ "quizzes": {
+  "tl-voice-1": {
+   "title": "Talal · Active and Passive Voice",
+   "grade": "",
+   "cls": [],
+   "tries": 1,
+   "sk": "mix",
+   "learn": "Language Skill: Active and Passive Voice (Unit 3: Powerful Words, p. 104). Active: the subject does the action. Passive: the subject receives the action (be + V3). Keep one voice in a sentence. Use the passive when the doer is unknown, unimportant, or hidden.",
+   "qs": [
+    {
+     "q": "In the sentence “Many students found the British laws to be unjust, but the laws were followed nonetheless,” the verb “found” is…",
+     "o": [
+      "Active",
+      "Passive"
+     ],
+     "a": 0,
+     "e": "The students did the finding. The subject does the action → active.",
+     "t": 0
+    },
+    {
+     "q": "In the same sentence, the verb “were followed” is…",
+     "o": [
+      "Active",
+      "Passive"
+     ],
+     "a": 1,
+     "e": "were followed = be + V3. The laws receive the action → passive.",
+     "t": 0
+    },
+    {
+     "q": "“The cake was baked by my aunt.” This sentence is…",
+     "o": [
+      "Active",
+      "Passive"
+     ],
+     "a": 1,
+     "e": "was baked = be + V3. The cake receives the action.",
+     "t": 0
+    },
+    {
+     "q": "“The students are writing a story.” This sentence is…",
+     "o": [
+      "Active",
+      "Passive"
+     ],
+     "a": 0,
+     "e": "The students do the writing. “are writing” is be + -ing, not be + V3.",
+     "t": 0
+    },
+    {
+     "q": "Change to the passive voice: “The teacher marked the tests.”",
+     "o": [
+      "The tests was marked by the teacher.",
+      "The tests were marked by the teacher.",
+      "The teacher was marked by the tests.",
+      "The tests are marking by the teacher."
+     ],
+     "a": 1,
+     "e": "Past tense + plural receiver → were + V3 (marked).",
+     "t": 0
+    },
+    {
+     "q": "Change to the passive voice: “Adam is painting the wall.”",
+     "o": [
+      "The wall was painted by Adam.",
+      "The wall is painting by Adam.",
+      "The wall paints Adam.",
+      "The wall is being painted by Adam."
+     ],
+     "a": 3,
+     "e": "is + -ing → is being + V3, like “The letter is being mailed by my mother.”",
+     "t": 0
+    },
+    {
+     "q": "Change to the passive voice: “I ate the apple.”",
+     "o": [
+      "The apple was eaten by me.",
+      "The apple was eaten by I.",
+      "The apple was ate by me.",
+      "The apple eaten by me."
+     ],
+     "a": 0,
+     "e": "After “by” use me, not I. V3 of eat = eaten.",
+     "t": 0
+    },
+    {
+     "q": "English ______ in many countries. (speak)",
+     "o": [
+      "speaks",
+      "is speaking",
+      "is spoken",
+      "spoke"
+     ],
+     "a": 2,
+     "e": "English receives the action: is + V3 (spoken).",
+     "t": 0
+    },
+    {
+     "q": "The songs ______ by the choir last year. (sing)",
+     "o": [
+      "were sung",
+      "was sung",
+      "were sang",
+      "sung"
+     ],
+     "a": 0,
+     "e": "Plural + past → were + V3 (sung).",
+     "t": 0
+    },
+    {
+     "q": "Rewrite so both verbs are in the same voice: “The ball was kicked by Sami, and he scored a goal.”",
+     "o": [
+      "The ball was kicked, and a goal is scored by Sami.",
+      "Sami was kicked by the ball and scored a goal.",
+      "Sami kicked the ball, and he scored a goal.",
+      "The ball kicked Sami, and he scored a goal."
+     ],
+     "a": 2,
+     "e": "One sentence, one voice: kicked and scored are both active.",
+     "t": 0
+    },
+    {
+     "q": "Rewrite so both verbs are in the same voice: “A speech was given by the principal, and the students clapped.”",
+     "o": [
+      "The principal gave a speech, and the students clapped.",
+      "A speech was given, and the students were clapped.",
+      "The principal was given a speech, and the students clapped.",
+      "The students gave a speech, and the principal clapped."
+     ],
+     "a": 0,
+     "e": "Find the doer of “was given” (the principal) and put him first.",
+     "t": 0
+    },
+    {
+     "q": "Rewrite so both verbs are in the same voice: “The letter was written by Rami as he sat in the garden.”",
+     "o": [
+      "The letter wrote Rami as he sat in the garden.",
+      "Rami was written the letter as he sat in the garden.",
+      "The letter was written as Rami is sitting in the garden.",
+      "Rami wrote the letter as he sat in the garden."
+     ],
+     "a": 3,
+     "e": "Both verbs active: wrote, sat.",
+     "t": 0
+    },
+    {
+     "q": "“My phone was stolen yesterday.” Why is the passive voice used?",
+     "o": [
+      "The doer is unimportant.",
+      "The doer is unknown.",
+      "To hide the doer.",
+      "The phone did the action."
+     ],
+     "a": 1,
+     "e": "We don’t know who stole the phone.",
+     "t": 0
+    },
+    {
+     "q": "“Errors were made.” Why might the writer use the passive here?",
+     "o": [
+      "The writer doesn’t want to say who made the errors.",
+      "The errors were good.",
+      "The passive is always better.",
+      "The writer knows the doer is not important."
+     ],
+     "a": 0,
+     "e": "The passive can leave out or conceal someone’s identity.",
+     "t": 0
+    },
+    {
+     "q": "“Flower pots were arranged around the courtyard.” Why is the passive voice used?",
+     "o": [
+      "To make the sentence longer.",
+      "The flower pots did the action.",
+      "The person who arranged them is unknown.",
+      "To hide a mistake."
+     ],
+     "a": 2,
+     "e": "The book says: the person or people who arranged the flowers are unknown.",
+     "t": 0
+    }
+   ]
+  }
+ },
+ "student": {
+  "name": "Talal",
+  "notes": []
+ }
+}
