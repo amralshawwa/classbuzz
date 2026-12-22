@@ -3958,8 +3958,11 @@ Object.assign(A,{pvTaskWa(v){const [pid,id]=pvSplit(v),p=S.priv[pid];if(!p)retur
 
 const ids0=P=>Object.keys(P.quizzes||{}).length;
 /* ---------- ready-made quiz packs: open ClassBuzz with ?pack=name to add them (adds only; never replaces a quiz you have) ---------- */
-(function(){let name='';try{name=(new URLSearchParams(location.search).get('pack')||'').replace(/[^a-z0-9-]/gi,'')}catch(e){}if(!name)return;
-  let tries=0;const go=async()=>{if(!(S.db&&S.qLoaded&&S.uid)){if(++tries<120)return setTimeout(go,500);return}
+(function(){let name='';try{name=(new URLSearchParams(location.search).get('pack')||'').replace(/[^a-z0-9-]/gi,'')}catch(e){}
+  /* Talal: added to Amr's Private students by itself the first time (no link to open) */
+  let auto=false;if(!name){try{if(localStorage.getItem('cb-auto-talal'))return}catch(e){}name='talal';auto=true}
+  let tries=0;const go=async()=>{if(!(S.db&&S.qLoaded&&S.uid&&(!auto||S.pvLoaded))){if(++tries<120)return setTimeout(go,500);return}
+    if(auto){if(S.uid!=='2GJXvYjGD6cgHptbwwLUzBMKUco2'||S.readOnly)return;try{localStorage.setItem('cb-auto-talal','1')}catch(e){}if(pvList().some(x=>first(String(x.name||'')).toLowerCase()==='talal'))return}
     if(S.readOnly)return toast('Sign in with your own account to add these quizzes');
     try{const r=await fetch('packs/'+name+'.json?'+Date.now());if(!r.ok)throw 0;const P=await r.json();let add=0,have=0;
       for(const [id,q] of Object.entries(P.quizzes||{})){if(S.quizzes[id]){have++;continue}S.quizzes[id]=Object.assign({},q,{created:Date.now(),updated:Date.now()});queue('quizzes/'+id,()=>S.quizzes[id]);try{qPub(id)}catch(e){}add++}
