@@ -4,10 +4,13 @@
   "name": "Talal",
   "notes": [
    {
-    "title": "Quiz: Active and Passive Voice",
+    "title": "⚡ Quiz: Active and Passive Voice",
     "body": "Open the quiz, write your name and answer all 15 questions. Your mark goes to your teacher by itself.",
     "link": "https://amralshawwa.github.io/classbuzz/talal/voice-quiz.html"
    }
+  ],
+  "drop": [
+   "tl-voice-1"
   ]
  }
 }

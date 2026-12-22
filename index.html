@@ -3967,6 +3967,7 @@ const ids0=P=>Object.keys(P.quizzes||{}).length;
         if(P.student.grade&&!p.grade)p.grade=String(P.student.grade).slice(0,40);
         if(made&&!ids0(P)&&!(P.student.notes||[]).length){pvSave(p.id);try{pvmPub(p)}catch(e){}S.view='priv';S.pv=p.id;render();toast(`✅ ${first(p.name)} is added to your Private students. Code: ${p.code}`);return}
         const ids=Object.keys(P.quizzes||{});p.qz=[...(p.qz||[]).filter(x=>!ids.includes(x)),...ids];
+        for(const d of (P.student.drop||[])){p.qz=(p.qz||[]).filter(x=>x!==d);p.mis=misOf(p).filter(m=>m.qid!==d)}
         let nn=0;for(const n of (P.student.notes||[])){p.notes=p.notes||[];if(p.notes.some(x=>x.link&&x.link===n.link))continue;p.notes.push({id:'n'+nid(),t:Date.now()+nn,title:String(n.title||'Notes').slice(0,160),body:String(n.body||'').slice(0,4000),link:String(n.link||'').slice(0,500)});nn++}
         pvSave(p.id);S.view='priv';S.pv=p.id;render();
         toast(`✅ Added to ${first(p.name)}'s page: `+[ids.length?`${ids.length} quizzes`:'',nn?`${nn} lesson link${nn>1?'s':''} (Notes tab)`:''].filter(Boolean).join(' and ')+(made?`. He is new on your Private list: his code is ${p.code}`:''));return}
