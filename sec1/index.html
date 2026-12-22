@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El-Moasser · 1st Secondary · First Term</title>
+<meta name="theme-color" content="#13243a">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css?v=2">
+<style>
+.top{background:#13243a}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.un{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:inherit;border-top:6px solid var(--k);transition:transform .15s,box-shadow .15s}
+a.un:hover{transform:translateY(-3px);box-shadow:0 10px 24px #13243a1a}
+.un .no{font-weight:800;font-size:13px;color:var(--k);letter-spacing:.05em}
+.un h2{font-size:24px}
+.un p{margin:0;color:var(--mute);font-size:14.5px}
+.un .meter{height:8px;background:var(--paper2);border-radius:99px;overflow:hidden;margin-top:auto}.un .meter i{display:block;height:100%;background:var(--k)}
+.un .st{font-size:13px;color:var(--mute)}
+.un.soon{opacity:.55;border-top-color:var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin" style="padding-bottom:16px"><div class="brand"><a class="tback" id="cbBack" href="../my.html">← Back</a><div class="tt"><h1>El-Moasser English · 1st Secondary</h1><p>First Term · six units · words, collocations, prepositions and every book exercise</p></div></div></div></header>
+<main><div class="units" id="units"></div></main>
+<script>
+var UN=[[1,"Egypt's Heritage",'Past simple · used to · wish / would rather · past continuous','#0f5c7a'],[2,'Hands Help, Hearts Care','Modal verbs: suggestion, advice, invitation, prohibition','#7c3aed'],[3,'Truth Vs. Lies','Conditionals: zero, first and second','#b45309'],[4,'Save and Shine','','#15803d'],[5,'Using Technology at Schools','Quantifiers: some, any, much, many, a few, a little','#be185d'],[6,'Job Hunting','','#1d4ed8']];
+var READY=window.READY||[1];
+document.getElementById('units').innerHTML=UN.map(function(u){var on=READY.indexOf(u[0])>=0,p=0,d=0,n=0;try{var s=JSON.parse(localStorage.getItem('cbm-m1-u'+u[0])||'{}');Object.keys(s.ans||{}).forEach(function(k){d+=Object.keys(s.ans[k]).length})}catch(e){}
+  var tag=on?'a':'div',h=on?' href="u'+u[0]+'.html'+location.search+'"':'';
+  return '<'+tag+' class="un'+(on?'':' soon')+'"'+h+' style="--k:'+u[3]+'"><span class="no">UNIT '+u[0]+'</span><h2>'+u[1]+'</h2><p>'+(u[2]||'&nbsp;')+'</p>'+(on?'<span class="st">'+(d?d+' questions answered':'Not started yet')+'</span>':'<span class="st">Coming soon</span>')+'</'+tag+'>'}).join('');
+document.getElementById('cbBack').addEventListener('click',function(e){try{if(/\/my\.html/.test(document.referrer)&&history.length>1){e.preventDefault();history.back()}}catch(x){}});
+try{var c=new URLSearchParams(location.search).get('c');if(c)localStorage.setItem('cb_my_code',c.replace(/[^A-Za-z0-9]/g,''))}catch(e){}
+</script>
+</body>
+</html>
