@@ -3975,6 +3975,16 @@ const ids0=P=>Object.keys(P.quizzes||{}).length;
     catch(e){toast('Could not load the quizzes. Check your internet and open the link again.')}};
   setTimeout(go,800)})();
 
+/* ---------- Grade 7 Skills Practice: added to the Quiz page by itself, for the Grade 7 classes (adds only; never replaces a quiz) ---------- */
+(function(){let tries=0;const go=async()=>{if(!(S.db&&S.qLoaded&&S.uid)){if(++tries<240)return setTimeout(go,500);return}
+  if(S.readOnly)return;try{if(localStorage.getItem('cb-sp-g7')==='1'&&Object.keys(S.quizzes||{}).some(k=>/^sp-g7-/.test(k)))return}catch(e){}
+  try{const r=await fetch('packs/skills-practice-g7.json?'+Date.now());if(!r.ok)return;const P=await r.json();
+    const cl=(S.order||[]).filter(c=>S.classes[c]&&!isPriv(S.classes[c])&&gradeNum(S.classes[c].name)===7);let add=0;
+    Object.entries(P.quizzes||{}).forEach(([id,x],i)=>{if(S.quizzes[id])return;S.quizzes[id]=Object.assign(clone(x),{cls:cl,created:Date.now(),updated:Date.now()-i*1000});queue('quizzes/'+id,()=>S.quizzes[id]);try{qPub(id)}catch(e){}add++});
+    try{localStorage.setItem('cb-sp-g7','1')}catch(e){}
+    if(add){render();toast('✅ Skills Practice added to your Quiz page: '+add+' quizzes for Grade 7')}}catch(e){}};
+  setTimeout(go,1500)})();
+
 /* ---------- private students: Oxford Phonics World 2 games; each unit stays locked until the teacher opens it ---------- */
 const PVG=[['u1','Unit 1','a · am · an'],['u2','Unit 2','ad · ag · ap · at'],['r1','Review 1','Units 1 & 2'],['u3','Unit 3','e · et · en · ed'],['u4','Unit 4','i · ip · ib · id'],['r2','Review 2','Units 3 & 4'],
  ['u5','Unit 5','in · ig · it · ix'],['u6','Unit 6','o · ot · op'],['r3','Review 3','Units 5 & 6'],['u7','Unit 7','u · ug · ud · up'],['u8','Unit 8','ut · ub · um · un'],['r4','Review 4','Units 7 & 8']];
