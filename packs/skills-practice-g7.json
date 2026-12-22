@@ -1,0 +1,598 @@
+{
+"v": 1,
+"quizzes": {
+"sp-g7-1-a": {
+"title": "Skills Practice · Grade 7 · Unseen Reading · “Camels: Champions of the Desert”",
+"grade": "7",
+"tries": 2,
+"qs": [
+{
+"q": "What is the passage mainly about?",
+"o": [
+"how camels are raced in Riyadh",
+"how camels can live and travel in the desert",
+"why camels are afraid of the wind",
+"how people build ships"
+],
+"a": 1,
+"e": "Every paragraph explains how the camel’s body helps it live and travel in the desert.",
+"t": 60
+},
+{
+"q": "What does a camel’s hump store?",
+"o": [
+"water",
+"sand",
+"fat",
+"air"
+],
+"a": 2,
+"e": "Paragraph 2: “The hump stores fat.” Many people think it is water, but it is not.",
+"t": 60
+},
+{
+"q": "The word “harsh” means",
+"o": [
+"very difficult and unpleasant.",
+"very cold and wet.",
+"very green and beautiful.",
+"very small and quiet."
+],
+"a": 0,
+"e": "The desert is hot, dry and windy, so it is a hard, unpleasant place to live.",
+"t": 60
+},
+{
+"q": "“The desert sun beats down on the sand like a hammer.” This sentence compares two things using “like.” It is a",
+"o": [
+"personification.",
+"rhyme.",
+"simile.",
+"alliteration."
+],
+"a": 2,
+"e": "A simile compares two things using “like” or “as.”",
+"t": 60
+},
+{
+"q": "“The wind sings across the dunes.” This sentence gives the wind a human action. It is a",
+"o": [
+"simile.",
+"personification.",
+"rhyme.",
+"title."
+],
+"a": 1,
+"e": "Wind cannot really sing. Giving a human action to a thing is personification.",
+"t": 60
+},
+{
+"q": "Why do camels have long, thick eyelashes?",
+"o": [
+"to look beautiful",
+"to help them drink water",
+"to keep them warm at night",
+"to keep the sand out of their eyes"
+],
+"a": 3,
+"e": "Paragraph 3: the eyelashes “keep the sand out of their eyes.”",
+"t": 60
+}
+],
+"pt": "Camels: Champions of the Desert",
+"psg": [
+"0|For thousands of years, camels have helped people travel across the deserts of Arabia. They can carry heavy loads for many kilometres, and they can walk for days without food or water. That is why people often call the camel “the ship of the desert.”",
+"1|Camels have special bodies that help them live in such a harsh place. Many people think that a camel’s hump is full of water, but it is not. The hump stores fat, which the camel can use for energy when there is no food. When a thirsty camel finally finds water, it can drink more than 100 litres in just a few minutes.",
+"2|The desert sun beats down on the sand like a hammer, and strong winds blow the sand everywhere. Camels have long, thick eyelashes that keep the sand out of their eyes, and they can close their nostrils during a sandstorm. Their wide feet do not sink into the soft sand. As the wind sings across the dunes, the camel keeps walking calmly, step by step."
+]
+},
+"sp-g7-2-b1": {
+"title": "Skills Practice · Grade 7 · Seen Reading · “Hard Times”",
+"grade": "7",
+"tries": 2,
+"qs": [
+{
+"q": "How is the school-room described?",
+"o": [
+"bright and colourful",
+"plain and bare",
+"big and noisy",
+"warm and friendly"
+],
+"a": 1,
+"e": "Dickens calls it “a plain, bare, monotonous vault of a school-room.”",
+"t": 60
+},
+{
+"q": "According to the speaker, what is the most important thing in life?",
+"o": [
+"facts",
+"games",
+"stories",
+"friends"
+],
+"a": 0,
+"e": "“Facts alone are wanted in life.” This is the central idea of the excerpt.",
+"t": 60
+},
+{
+"q": "In “the speaker’s square forefinger emphasized his observations,” the word “emphasized” means",
+"o": [
+"forgot.",
+"hid.",
+"gave special importance to.",
+"laughed at."
+],
+"a": 2,
+"e": "To emphasize something is to make it stand out as important.",
+"t": 60
+},
+{
+"q": "In “swept with their eyes the inclined plane of little vessels,” the words “swept with their eyes” mean",
+"o": [
+"cleaned the floor.",
+"closed their eyes.",
+"cried loudly.",
+"looked quickly over."
+],
+"a": 3,
+"e": "Their eyes moved quickly across the rows of children, like a brush sweeping.",
+"t": 60
+},
+{
+"q": "What is the mood of the school-room scene?",
+"o": [
+"happy and playful",
+"serious and cold",
+"exciting and funny",
+"calm and dreamy"
+],
+"a": 1,
+"e": "A plain, bare room and a strict speaker create a serious, cold mood.",
+"t": 60
+},
+{
+"q": "Which words from the excerpt describe how the speaker looks?",
+"o": [
+"“square coat, square legs, square shoulders”",
+"“plain, bare, monotonous vault”",
+"“little vessels”",
+"“gallons of facts”"
+],
+"a": 0,
+"e": "Characterization: the repeated word “square” shows the speaker is stiff and rigid.",
+"t": 60
+}
+],
+"pt": "Hard Times – Charles Dickens (excerpt)",
+"psg": [
+"0|“NOW, what I want is, Facts. Teach these boys and girls nothing but Facts. Facts alone are wanted in life. Plant nothing else, and root out everything else. You can only form the minds of reasoning animals upon Facts: nothing else will ever be of any service to them. Stick to Facts, sir!”",
+"1|The scene was a plain, bare, monotonous vault of a school-room, and the speaker’s square forefinger emphasized his observations by underscoring every sentence with a line on the schoolmaster’s sleeve. … The speaker’s obstinate carriage, square coat, square legs, square shoulders … all helped the emphasis.",
+"2|The speaker, and the schoolmaster, and the third grown person present, all backed a little, and swept with their eyes the inclined plane of little vessels then and there arranged in order, ready to have impartial gallons of facts poured into them until they were full to the brim."
+]
+},
+"sp-g7-3-b2": {
+"title": "Skills Practice · Grade 7 · Seen Reading · “I Have a Dream”",
+"grade": "7",
+"tries": 2,
+"qs": [
+{
+"q": "In which city did King give his speech?",
+"o": [
+"New York",
+"Washington, D.C.",
+"London",
+"Chicago"
+],
+"a": 1,
+"e": "The text says the speech was given at the Lincoln Memorial in Washington, D.C.",
+"t": 60
+},
+{
+"q": "How many years after slavery ended did King give his speech?",
+"o": [
+"ten years",
+"fifty years",
+"one hundred years",
+"two hundred years"
+],
+"a": 2,
+"e": "“One hundred years after slavery ended, African Americans were still not free or equal.”",
+"t": 60
+},
+{
+"q": "In “a great beacon light of hope,” King compares freedom to",
+"o": [
+"a light.",
+"a bank.",
+"a dream.",
+"a check."
+],
+"a": 0,
+"e": "This is a metaphor: freedom is called a beacon light, a light that guides people.",
+"t": 60
+},
+{
+"q": "Which words did King say again and again?",
+"o": [
+"“Stick to facts”",
+"“Let’s go home”",
+"“We are tired”",
+"“I have a dream”"
+],
+"a": 3,
+"e": "King repeats “I have a dream.” Repetition makes his message strong.",
+"t": 60
+},
+{
+"q": "King asked his people to keep struggling without",
+"o": [
+"books.",
+"hatred or violence.",
+"hope.",
+"friends."
+],
+"a": 1,
+"e": "He asked them to struggle peacefully, “without hatred or violence.”",
+"t": 60
+},
+{
+"q": "What is the main idea of the text?",
+"o": [
+"King wanted a new school.",
+"King wanted to travel.",
+"King hoped all people would be free and equal.",
+"King wanted more money."
+],
+"a": 2,
+"e": "King’s dream is a nation where all people are free and treated equally.",
+"t": 60
+}
+],
+"pt": "I Have a Dream – Martin Luther King Jr.",
+"psg": [
+"0|Martin Luther King Jr. gave his famous speech “I Have a Dream” on August 28, 1963, in front of the Lincoln Memorial in Washington, D.C. About 250,000 people came to listen.",
+"1|King reminded America that, one hundred years after slavery ended, African Americans were still not free or equal. He described freedom as “a great beacon light of hope” and compared America’s promise of equal rights to a bank check that had never been paid.",
+"2|He asked his people to keep struggling peacefully, without hatred or violence. Again and again he said, “I have a dream,” and he shared his hope for a nation where children would be judged by their character, not by the color of their skin."
+]
+},
+"sp-g7-4-c": {
+"title": "Skills Practice · Grade 7 · Grammar · Phrases, Commas, Sentences, Capitalization",
+"grade": "7",
+"tries": 2,
+"qs": [
+{
+"q": "Choose the type of the phrase in [brackets]: “[The tall boy] won the race.”",
+"o": [
+"noun phrase",
+"verb phrase",
+"adjective phrase",
+"adverb phrase"
+],
+"a": 0,
+"e": "“The tall boy” is built around the noun “boy.” It is a noun phrase.",
+"t": 60
+},
+{
+"q": "Choose the type of the phrase in [brackets]: “He [will be travelling] to Abha tomorrow.”",
+"o": [
+"noun phrase",
+"verb phrase",
+"adjective phrase",
+"adverb phrase"
+],
+"a": 1,
+"e": "Helping verbs + main verb (will be travelling) make a verb phrase.",
+"t": 60
+},
+{
+"q": "Choose the type of the phrase in [brackets]: “The juice was [too sweet].”",
+"o": [
+"noun phrase",
+"verb phrase",
+"adjective phrase",
+"adverb phrase"
+],
+"a": 2,
+"e": "“Too sweet” describes the noun “juice,” so it is an adjective phrase.",
+"t": 60
+},
+{
+"q": "Choose the type of the phrase in [brackets]: “He answered the questions [very carefully].”",
+"o": [
+"noun phrase",
+"verb phrase",
+"adjective phrase",
+"adverb phrase"
+],
+"a": 3,
+"e": "“Very carefully” tells how he answered, so it is an adverb phrase.",
+"t": 60
+},
+{
+"q": "Choose the type of the phrase in [brackets]: “We sat [under the big tree].”",
+"o": [
+"noun phrase",
+"verb phrase",
+"adjective phrase",
+"prepositional phrase"
+],
+"a": 3,
+"e": "It begins with the preposition “under,” so it is a prepositional phrase.",
+"t": 60
+},
+{
+"q": "Which sentence uses the comma correctly?",
+"o": [
+"However we, stayed at home.",
+"However, we stayed at home.",
+"However we stayed, at home.",
+"However we stayed at home,"
+],
+"a": 1,
+"e": "Put a comma after an introductory word such as “However.”",
+"t": 60
+},
+{
+"q": "Which sentence uses the commas correctly?",
+"o": [
+"Thank you Yousef, for your help.",
+"Thank, you Yousef for your help.",
+"Thank you, Yousef, for your help.",
+"Thank you Yousef for, your help."
+],
+"a": 2,
+"e": "Direct address: put commas around the name of the person you are talking to.",
+"t": 60
+},
+{
+"q": "Which sentence uses commas correctly in a list?",
+"o": [
+"I bought apples bananas and oranges.",
+"I bought, apples bananas and oranges.",
+"I bought apples bananas, and, oranges.",
+"I bought apples, bananas and oranges."
+],
+"a": 3,
+"e": "Use commas to separate the items in a list.",
+"t": 60
+},
+{
+"q": "Which sentence uses the comma correctly?",
+"o": [
+"It was late, so we went home.",
+"It was, late so we went home.",
+"It was late so, we went home.",
+"It, was late so we went home."
+],
+"a": 0,
+"e": "Put a comma before “and,” “but” or “so” when they join two sentences.",
+"t": 60
+},
+{
+"q": "What type of sentence is this? “The boys played football in the park.”",
+"o": [
+"simple sentence",
+"compound sentence",
+"complex sentence",
+"not a sentence"
+],
+"a": 0,
+"e": "One subject and one verb, one complete idea: a simple sentence.",
+"t": 60
+},
+{
+"q": "What type of sentence is this? “I was tired, but I finished my homework.”",
+"o": [
+"simple sentence",
+"compound sentence",
+"complex sentence",
+"not a sentence"
+],
+"a": 1,
+"e": "Two simple sentences joined by a comma and “but” (FANBOYS): a compound sentence.",
+"t": 60
+},
+{
+"q": "What type of sentence is this? “When the bell rang, the students left the class.”",
+"o": [
+"simple sentence",
+"compound sentence",
+"complex sentence",
+"not a sentence"
+],
+"a": 2,
+"e": "“When the bell rang” cannot stand alone. Dependent + independent clause = complex sentence.",
+"t": 60
+},
+{
+"q": "What type of sentence is this? “Because he was hungry.”",
+"o": [
+"simple sentence",
+"compound sentence",
+"complex sentence",
+"not a sentence"
+],
+"a": 3,
+"e": "It is not a complete idea. We need to know what happened, so it is not a sentence.",
+"t": 60
+},
+{
+"q": "Which sentence is capitalized correctly?",
+"o": [
+"my friend ahmed lives in riyadh.",
+"My friend Ahmed lives in Riyadh.",
+"My friend ahmed lives in Riyadh.",
+"My Friend Ahmed Lives In Riyadh."
+],
+"a": 1,
+"e": "Capitalize the first word, names of people (Ahmed) and names of places (Riyadh).",
+"t": 60
+},
+{
+"q": "Which sentence is capitalized correctly?",
+"o": [
+"We will travel to Makkah in March.",
+"we will travel to makkah in march.",
+"We will travel to makkah in March.",
+"We will travel to Makkah in march."
+],
+"a": 0,
+"e": "Capitalize places (Makkah) and months (March).",
+"t": 60
+},
+{
+"q": "Which sentence is capitalized correctly?",
+"o": [
+"My brother and i went to the market.",
+"my brother and I went to the market.",
+"My Brother And I Went To The Market.",
+"My brother and I went to the market."
+],
+"a": 3,
+"e": "The pronoun “I” is always a capital letter, and the first word is capitalized.",
+"t": 60
+},
+{
+"q": "Which sentence is capitalized correctly?",
+"o": [
+"We read the poem “nine gold medals” in class.",
+"We read the poem “Nine gold medals” in class.",
+"We read the poem “Nine Gold Medals” in class.",
+"we read the poem “Nine Gold Medals” in class."
+],
+"a": 2,
+"e": "Capitalize the important words in a title: “Nine Gold Medals.”",
+"t": 60
+}
+]
+},
+"sp-g7-5-d": {
+"title": "Skills Practice · Grade 7 · Literary Concepts · True or False",
+"grade": "7",
+"tries": 2,
+"qs": [
+{
+"q": "In “Hard Times,” the speaker wants the children to use their imagination.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"e": "False. He wants “nothing but Facts.”",
+"t": 60
+},
+{
+"q": "The tone of the speaker in “Hard Times” is strict.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"e": "True. “Stick to Facts, sir!” sounds firm and strict.",
+"t": 60
+},
+{
+"q": "The mood of the school-room in “Hard Times” is cold and serious.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"e": "True. The room is plain, bare and monotonous.",
+"t": 60
+},
+{
+"q": "In “Nine Gold Medals,” the boy who fell got up and won the race alone.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"e": "False. The other runners went back to help him, and they finished together.",
+"t": 60
+},
+{
+"q": "The theme of “Nine Gold Medals” is kindness and teamwork.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"e": "True. The runners care more about their friend than about winning.",
+"t": 60
+},
+{
+"q": "In “Nine Gold Medals,” the word “stumbled” means jumped very high.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"e": "False. “Stumbled” means tripped and nearly fell.",
+"t": 60
+},
+{
+"q": "Personification gives human actions or feelings to things that are not human.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"e": "True. Example from “Music”: the forest trees “lift” their branches.",
+"t": 60
+},
+{
+"q": "Imagery is language that helps the reader see, hear or feel what the poet describes.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"e": "True. Imagery paints a picture with words.",
+"t": 60
+},
+{
+"q": "In the poem “Music,” “swift-winged hours” shows that time passes slowly.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"e": "False. “Swift” means fast. The hours fly by quickly.",
+"t": 60
+},
+{
+"q": "In “I Have a Dream,” “a great beacon light of hope” is a simile.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"e": "False. There is no “like” or “as.” It is a metaphor.",
+"t": 60
+},
+{
+"q": "King repeats “I have a dream” to make his message strong.",
+"o": [
+"True",
+"False"
+],
+"a": 0,
+"e": "True. Repetition helps listeners remember the message.",
+"t": 60
+},
+{
+"q": "King hoped that children would be judged by the colour of their skin.",
+"o": [
+"True",
+"False"
+],
+"a": 1,
+"e": "False. He hoped they would be judged by their character.",
+"t": 60
+}
+]
+}
+}
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English skills caravan</title>
+<meta name="claude:search" content="An interactive Grade 7 English skills practice page for Units 1, 3, 4 and 6, set as a desert caravan journey. Students answer reading, grammar and true or false questions, check each answer for an explanation, and see a score for every skill. It works like an online quiz or practice test.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e2,#1c130b);--card:light-dark(#fffaf0,#2a1d12);--ink:light-dark(#2e1c0e,#f6ead6);--soft:light-dark(#7a5a3c,#c9ae8c);--sand:light-dark(#efd29a,#6b4a24);--dune:light-dark(#e0b46a,#8a5d2c);--acc:light-dark(#0e7c86,#4fd1c5);--ok:light-dark(#1f7a3a,#6ee39a);--bad:light-dark(#b3261e,#ff8a80);--line:light-dark(#e6d2ad,#4a3420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(var(--sand),var(--sand));position:relative;overflow:hidden}
+.hero .wrap{padding-top:22px;padding-bottom:0}
+.hero h1{font-size:clamp(32px,6vw,50px);color:var(--ink)}
+.hero p{margin:6px 0 0;color:var(--soft);font-weight:600}
+.scene{display:block;width:100%;height:auto;margin-top:8px}
+#camel{transition:transform .8s ease}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;padding:10px 0 14px;font-weight:800}
+.stats span b{color:var(--acc);font-size:20px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>The English Skills Caravan</h1>
+    <p>Grade 7 English · Skills practice · Units 1, 3, 4 and 6</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1000 190" preserveAspectRatio="xMidYMax meet" aria-label="A camel walking across the desert. It moves forward as you answer questions.">
+    <circle cx="860" cy="48" r="30" fill="#f8b84e"/>
+    <path d="M0 120 Q160 70 330 112 T660 104 T1000 96 V190 H0Z" fill="var(--dune)" opacity=".55"/>
+    <path d="M0 150 Q200 110 420 146 T820 138 T1000 130 V190 H0Z" fill="var(--dune)"/>
+    <g fill="#2f7d4f"><rect x="938" y="112" width="6" height="34" rx="3"/><path d="M941 112 q-26 -6 -34 6 q20 -4 34 -2 q-10 -22 -2 -30 q2 18 8 26 q16 -18 30 -14 q-22 6 -30 18 q24 -2 32 10 q-22 -6 -38 -2Z"/></g>
+    <text x="912" y="182" font-size="15" font-weight="800" fill="var(--ink)" font-family="Nunito">Finish</text>
+    <g id="camel" transform="translate(20,0)">
+      <g transform="translate(0,62)">
+        <path d="M18 66 l4 40 M34 66 l2 40 M70 66 l-2 40 M84 66 l4 40" stroke="#7a4a1e" stroke-width="7" stroke-linecap="round"/>
+        <path d="M10 70 q-6 -30 18 -38 q12 -26 26 -2 q10 -22 26 0 q22 4 24 24 q2 14 -8 18 q-40 8 -86 -2Z" fill="#c98b45"/>
+        <path d="M96 52 q16 -6 14 -34 q-2 -10 10 -12 q14 0 14 10 q0 6 -8 6 q-6 18 -16 34Z" fill="#c98b45"/>
+        <circle cx="124" cy="12" r="2.4" fill="#2e1c0e"/>
+        <path d="M36 30 q18 -6 40 2 l-4 12 q-16 -6 -32 0Z" fill="#b3261e"/>
+      </g>
+    </g>
+  </svg>
+  <div class="wrap"><div class="stats" aria-live="polite">
+    <span>Answered <b id="sAns">0</b>/47</span><span>Correct <b id="sOk">0</b></span>
+    <span>Timer <b id="sTime">00:00</b> <button id="tBtn" class="mini">Start</button></span>
+  </div></div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink);}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+nav button{flex:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:transparent;color:var(--bg);font-weight:800}
+nav button[aria-selected=true]{background:var(--acc);color:#fff}
+.mini{border:2px solid var(--acc);background:transparent;border-radius:999px;padding:2px 12px;font-weight:800;color:var(--acc)}
+</style>
+<nav><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<style>
+main{padding:22px 0 60px}
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view h2{font-size:clamp(28px,4.5vw,38px);margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 16px;font-weight:600}
+.pass{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.pass h3{font-size:22px;margin-bottom:6px}.pass p{margin:0 0 10px}.pass p:last-child{margin:0}
+.q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.q.right{border-color:var(--ok)}.q.wrong{border-color:var(--bad)}
+.stem{font-weight:800;margin:0 0 10px}.stem .n{color:var(--acc);margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:transparent;border-radius:12px;padding:10px 12px;min-height:44px;transition:background .2s,border-color .2s}
+.opt:hover{border-color:var(--acc)}
+.opt .l{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;font-weight:800}
+.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.opt.sel .l{background:var(--acc);color:#fff;border-color:var(--acc)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.chk{border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:var(--acc);color:#fff;font-weight:800}
+.chk[disabled]{opacity:.45;cursor:default}
+.err{color:var(--bad);font-size:14px;font-weight:700}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:600;animation:fade .3s ease}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}.fb.ko{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+u{text-decoration-thickness:2px;text-underline-offset:3px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.big{border:0;border-radius:999px;padding:12px 22px;min-height:48px;font-weight:800;background:var(--ink);color:var(--bg)}
+.big.alt{background:var(--acc);color:#fff}
+</style>
+<main><div class="wrap" id="views"></div></main>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:14px 0 18px}
+.how div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.how b{display:block;font-family:"Baloo 2";font-size:22px;color:var(--acc)}
+.bars{display:grid;gap:12px;margin:14px 0 20px}
+.bar{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.bar .t{display:flex;justify-content:space-between;font-weight:800}
+.track{height:14px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}
+.fill{height:100%;background:var(--acc);border-radius:99px;transition:width .8s ease}
+.total{font-family:"Baloo 2";font-size:clamp(40px,8vw,64px);color:var(--acc);line-height:1}
+.rev{background:var(--card);border-left:5px solid var(--bad);border-radius:0;padding:10px 14px;margin:0 0 10px}
+</style>
+
+<script>
+{
+const P = {
+ A: {title:'Camels: Champions of the Desert', paras:[
+  'For thousands of years, camels have helped people travel across the deserts of Arabia. They can carry heavy loads for many kilometres, and they can walk for days without food or water. That is why people often call the camel \u201cthe ship of the desert.\u201d',
+  'Camels have special bodies that help them live in such a [[harsh]] place. Many people think that a camel\u2019s hump is full of water, but it is not. The hump stores fat, which the camel can use for energy when there is no food. When a thirsty camel finally finds water, it can drink more than 100 litres in just a few minutes.',
+  'The desert sun beats down on the sand like a hammer, and strong winds blow the sand everywhere. Camels have long, thick eyelashes that keep the sand out of their eyes, and they can close their nostrils during a sandstorm. Their wide feet do not sink into the soft sand. As the wind sings across the dunes, the camel keeps walking calmly, step by step.']},
+ HT: {title:'Hard Times \u2013 Charles Dickens (excerpt)', paras:[
+  '\u201cNOW, what I want is, Facts. Teach these boys and girls nothing but Facts. Facts alone are wanted in life. Plant nothing else, and root out everything else. You can only form the minds of reasoning animals upon Facts: nothing else will ever be of any service to them. Stick to Facts, sir!\u201d',
+  'The scene was a plain, bare, monotonous vault of a school-room, and the speaker\u2019s square forefinger emphasized his observations by underscoring every sentence with a line on the schoolmaster\u2019s sleeve. \u2026 The speaker\u2019s obstinate carriage, square coat, square legs, square shoulders \u2026 all helped the emphasis.',
+  'The speaker, and the schoolmaster, and the third grown person present, all backed a little, and swept with their eyes the inclined plane of little vessels then and there arranged in order, ready to have impartial gallons of facts poured into them until they were full to the brim.']},
+ MLK: {title:'I Have a Dream \u2013 Martin Luther King Jr.', paras:[
+  'Martin Luther King Jr. gave his famous speech \u201cI Have a Dream\u201d on August 28, 1963, in front of the Lincoln Memorial in Washington, D.C. About 250,000 people came to listen.',
+  'King reminded America that, one hundred years after slavery ended, African Americans were still not free or equal. He described freedom as \u201ca great beacon light of hope\u201d and compared America\u2019s promise of equal rights to a bank check that had never been paid.',
+  'He asked his people to keep struggling peacefully, without hatred or violence. Again and again he said, \u201cI have a dream,\u201d and he shared his hope for a nation where children would be judged by their character, not by the color of their skin.']}
+};
+const TF = ['True','False'], PH = ['noun phrase','verb phrase','adjective phrase','adverb phrase'], ST = ['simple sentence','compound sentence','complex sentence','not a sentence'];
+// [section, stem, options, answer index, explanation]
+const Q = [
+ ['a','What is the passage mainly about?',['how camels are raced in Riyadh','how camels can live and travel in the desert','why camels are afraid of the wind','how people build ships'],1,'Every paragraph explains how the camel\u2019s body helps it live and travel in the desert.'],
+ ['a','What does a camel\u2019s hump store?',['water','sand','fat','air'],2,'Paragraph 2: \u201cThe hump stores fat.\u201d Many people think it is water, but it is not.'],
+ ['a','The underlined word \u201charsh\u201d means',['very difficult and unpleasant.','very cold and wet.','very green and beautiful.','very small and quiet.'],0,'The desert is hot, dry and windy, so it is a hard, unpleasant place to live.'],
+ ['a','\u201cThe desert sun beats down on the sand like a hammer.\u201d This sentence compares two things using \u201clike.\u201d It is a',['personification.','rhyme.','simile.','alliteration.'],2,'A simile compares two things using \u201clike\u201d or \u201cas.\u201d'],
+ ['a','\u201cThe wind sings across the dunes.\u201d This sentence gives the wind a human action. It is a',['simile.','personification.','rhyme.','title.'],1,'Wind cannot really sing. Giving a human action to a thing is personification.'],
+ ['a','Why do camels have long, thick eyelashes?',['to look beautiful','to help them drink water','to keep them warm at night','to keep the sand out of their eyes'],3,'Paragraph 3: the eyelashes \u201ckeep the sand out of their eyes.\u201d'],
+ ['b1','How is the school-room described?',['bright and colourful','plain and bare','big and noisy','warm and friendly'],1,'Dickens calls it \u201ca plain, bare, monotonous vault of a school-room.\u201d'],
+ ['b1','According to the speaker, what is the most important thing in life?',['facts','games','stories','friends'],0,'\u201cFacts alone are wanted in life.\u201d This is the central idea of the excerpt.'],
+ ['b1','In \u201cthe speaker\u2019s square forefinger emphasized his observations,\u201d the word \u201cemphasized\u201d means',['forgot.','hid.','gave special importance to.','laughed at.'],2,'To emphasize something is to make it stand out as important.'],
+ ['b1','In \u201cswept with their eyes the inclined plane of little vessels,\u201d the words \u201cswept with their eyes\u201d mean',['cleaned the floor.','closed their eyes.','cried loudly.','looked quickly over.'],3,'Their eyes moved quickly across the rows of children, like a brush sweeping.'],
+ ['b1','What is the mood of the school-room scene?',['happy and playful','serious and cold','exciting and funny','calm and dreamy'],1,'A plain, bare room and a strict speaker create a serious, cold mood.'],
+ ['b1','Which words from the excerpt describe how the speaker looks?',['\u201csquare coat, square legs, square shoulders\u201d','\u201cplain, bare, monotonous vault\u201d','\u201clittle vessels\u201d','\u201cgallons of facts\u201d'],0,'Characterization: the repeated word \u201csquare\u201d shows the speaker is stiff and rigid.'],
+ ['b2','In which city did King give his speech?',['New York','Washington, D.C.','London','Chicago'],1,'The text says the speech was given at the Lincoln Memorial in Washington, D.C.'],
+ ['b2','How many years after slavery ended did King give his speech?',['ten years','fifty years','one hundred years','two hundred years'],2,'\u201cOne hundred years after slavery ended, African Americans were still not free or equal.\u201d'],
+ ['b2','In \u201ca great beacon light of hope,\u201d King compares freedom to',['a light.','a bank.','a dream.','a check.'],0,'This is a metaphor: freedom is called a beacon light, a light that guides people.'],
+ ['b2','Which words did King say again and again?',['\u201cStick to facts\u201d','\u201cLet\u2019s go home\u201d','\u201cWe are tired\u201d','\u201cI have a dream\u201d'],3,'King repeats \u201cI have a dream.\u201d Repetition makes his message strong.'],
+ ['b2','King asked his people to keep struggling without',['books.','hatred or violence.','hope.','friends.'],1,'He asked them to struggle peacefully, \u201cwithout hatred or violence.\u201d'],
+ ['b2','What is the main idea of the text?',['King wanted a new school.','King wanted to travel.','King hoped all people would be free and equal.','King wanted more money.'],2,'King\u2019s dream is a nation where all people are free and treated equally.'],
+ ['c','Choose the type of the underlined phrase: \u201c[[The tall boy]] won the race.\u201d',PH,0,'\u201cThe tall boy\u201d is built around the noun \u201cboy.\u201d It is a noun phrase.'],
+ ['c','Choose the type of the underlined phrase: \u201cHe [[will be travelling]] to Abha tomorrow.\u201d',PH,1,'Helping verbs + main verb (will be travelling) make a verb phrase.'],
+ ['c','Choose the type of the underlined phrase: \u201cThe juice was [[too sweet]].\u201d',PH,2,'\u201cToo sweet\u201d describes the noun \u201cjuice,\u201d so it is an adjective phrase.'],
+ ['c','Choose the type of the underlined phrase: \u201cHe answered the questions [[very carefully]].\u201d',PH,3,'\u201cVery carefully\u201d tells how he answered, so it is an adverb phrase.'],
+ ['c','Choose the type of the underlined phrase: \u201cWe sat [[under the big tree]].\u201d',['noun phrase','verb phrase','adjective phrase','prepositional phrase'],3,'It begins with the preposition \u201cunder,\u201d so it is a prepositional phrase.'],
+ ['c','Which sentence uses the comma correctly?',['However we, stayed at home.','However, we stayed at home.','However we stayed, at home.','However we stayed at home,'],1,'Put a comma after an introductory word such as \u201cHowever.\u201d'],
+ ['c','Which sentence uses the commas correctly?',['Thank you Yousef, for your help.','Thank, you Yousef for your help.','Thank you, Yousef, for your help.','Thank you Yousef for, your help.'],2,'Direct address: put commas around the name of the person you are talking to.'],
+ ['c','Which sentence uses commas correctly in a list?',['I bought apples bananas and oranges.','I bought, apples bananas and oranges.','I bought apples bananas, and, oranges.','I bought apples, bananas and oranges.'],3,'Use commas to separate the items in a list.'],
+ ['c','Which sentence uses the comma correctly?',['It was late, so we went home.','It was, late so we went home.','It was late so, we went home.','It, was late so we went home.'],0,'Put a comma before \u201cand,\u201d \u201cbut\u201d or \u201cso\u201d when they join two sentences.'],
+ ['c','What type of sentence is this? \u201cThe boys played football in the park.\u201d',ST,0,'One subject and one verb, one complete idea: a simple sentence.'],
+ ['c','What type of sentence is this? \u201cI was tired, but I finished my homework.\u201d',ST,1,'Two simple sentences joined by a comma and \u201cbut\u201d (FANBOYS): a compound sentence.'],
+ ['c','What type of sentence is this? \u201cWhen the bell rang, the students left the class.\u201d',ST,2,'\u201cWhen the bell rang\u201d cannot stand alone. Dependent + independent clause = complex sentence.'],
+ ['c','What type of sentence is this? \u201cBecause he was hungry.\u201d',ST,3,'It is not a complete idea. We need to know what happened, so it is not a sentence.'],
+ ['c','Which sentence is capitalized correctly?',['my friend ahmed lives in riyadh.','My friend Ahmed lives in Riyadh.','My friend ahmed lives in Riyadh.','My Friend Ahmed Lives In Riyadh.'],1,'Capitalize the first word, names of people (Ahmed) and names of places (Riyadh).'],
+ ['c','Which sentence is capitalized correctly?',['We will travel to Makkah in March.','we will travel to makkah in march.','We will travel to makkah in March.','We will travel to Makkah in march.'],0,'Capitalize places (Makkah) and months (March).'],
+ ['c','Which sentence is capitalized correctly?',['My brother and i went to the market.','my brother and I went to the market.','My Brother And I Went To The Market.','My brother and I went to the market.'],3,'The pronoun \u201cI\u201d is always a capital letter, and the first word is capitalized.'],
+ ['c','Which sentence is capitalized correctly?',['We read the poem \u201cnine gold medals\u201d in class.','We read the poem \u201cNine gold medals\u201d in class.','We read the poem \u201cNine Gold Medals\u201d in class.','we read the poem \u201cNine Gold Medals\u201d in class.'],2,'Capitalize the important words in a title: \u201cNine Gold Medals.\u201d'],
+ ['d','In \u201cHard Times,\u201d the speaker wants the children to use their imagination.',TF,1,'False. He wants \u201cnothing but Facts.\u201d'],
+ ['d','The tone of the speaker in \u201cHard Times\u201d is strict.',TF,0,'True. \u201cStick to Facts, sir!\u201d sounds firm and strict.'],
+ ['d','The mood of the school-room in \u201cHard Times\u201d is cold and serious.',TF,0,'True. The room is plain, bare and monotonous.'],
+ ['d','In \u201cNine Gold Medals,\u201d the boy who fell got up and won the race alone.',TF,1,'False. The other runners went back to help him, and they finished together.'],
+ ['d','The theme of \u201cNine Gold Medals\u201d is kindness and teamwork.',TF,0,'True. The runners care more about their friend than about winning.'],
+ ['d','In \u201cNine Gold Medals,\u201d the word \u201cstumbled\u201d means jumped very high.',TF,1,'False. \u201cStumbled\u201d means tripped and nearly fell.'],
+ ['d','Personification gives human actions or feelings to things that are not human.',TF,0,'True. Example from \u201cMusic\u201d: the forest trees \u201clift\u201d their branches.'],
+ ['d','Imagery is language that helps the reader see, hear or feel what the poet describes.',TF,0,'True. Imagery paints a picture with words.'],
+ ['d','In the poem \u201cMusic,\u201d \u201cswift-winged hours\u201d shows that time passes slowly.',TF,1,'False. \u201cSwift\u201d means fast. The hours fly by quickly.'],
+ ['d','In \u201cI Have a Dream,\u201d \u201ca great beacon light of hope\u201d is a simile.',TF,1,'False. There is no \u201clike\u201d or \u201cas.\u201d It is a metaphor.'],
+ ['d','King repeats \u201cI have a dream\u201d to make his message strong.',TF,0,'True. Repetition helps listeners remember the message.'],
+ ['d','King hoped that children would be judged by the colour of their skin.',TF,1,'False. He hoped they would be judged by their character.'],
+];
+const SEC = {
+ a:{tab:'Unseen reading',name:'Section A: Unseen reading',lead:'Read the passage, then answer questions 1\u20136.',pass:['A']},
+ b1:{tab:'Hard Times',name:'Section B, Part 1: Hard Times',lead:'Read the excerpt, then answer questions 7\u201312.',pass:['HT']},
+ b2:{tab:'I Have a Dream',name:'Section B, Part 2: I Have a Dream',lead:'Read the text, then answer questions 13\u201318.',pass:['MLK']},
+ c:{tab:'Grammar',name:'Section C: Grammar and language use',lead:'Phrases, commas, types of sentences and capitalization. Questions 19\u201335.',pass:[]},
+ d:{tab:'True or False',name:'Section D: Literary concepts',lead:'Decide if each statement is True or False. Questions 36\u201347.',pass:[]}
+};
+const ORDER = ['start','a','b1','b2','c','d','res'];
+const TABNAME = {start:'Start',res:'Results'};
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<u>$1</u>');
+
+let S = {sel:{}, done:{}, tab:'start', t:0};
+const load = d => { if (d && d.sel) S = Object.assign(S, d); };
+try { load(JSON.parse(localStorage.getItem('g7caravan') || 'null')); } catch(e) {}
+const save = () => { try { localStorage.setItem('g7caravan', JSON.stringify(S)); } catch(e) {} };
+window.claude?.hot?.snapshot?.(() => S);
+
+const qHTML = (q, i) => `<div class="q" id="q${i}"><p class="stem"><span class="n">${i+1}.</span>${fmt(q[1])}</p>
+ <div class="opts">${q[2].map((o,k)=>`<button class="opt" data-q="${i}" data-k="${k}"><span class="l">${q[0]==='d'?(k?'F':'T'):'ABCD'[k]}</span><span>${fmt(o)}</span></button>`).join('')}</div>
+ <div class="row"><button class="chk" data-c="${i}">Check answer</button><span class="err" id="e${i}"></span></div><div id="f${i}"></div></div>`;
+const passHTML = k => `<div class="pass"><h3>${esc(P[k].title)}</h3>${P[k].paras.map(p=>`<p>${fmt(p)}</p>`).join('')}</div>`;
+const nav = i => `<div class="pager">${i>0?`<button class="big" data-go="${ORDER[i-1]}">\u2190 Back</button>`:'<span></span>'}<button class="big alt" data-go="${ORDER[i+1]}">${ORDER[i+1]==='res'?'See my results':'Next section'} \u2192</button></div>`;
+
+document.getElementById('tabs').innerHTML = ORDER.map(k=>`<button role="tab" data-go="${k}" aria-selected="false">${TABNAME[k]||SEC[k].tab}</button>`).join('');
+document.getElementById('views').innerHTML =
+ `<section class="view" id="v-start"><h2>Ready for the journey?</h2><p class="lead">47 practice questions on reading, grammar and literary concepts from Units 1, 3, 4 and 6. Each answer moves your camel closer to the oasis.</p>
+  <div class="how"><div><b>1. Read</b>Read each passage carefully before the questions.</div><div><b>2. Choose</b>Tap the answer you think is correct.</div><div><b>3. Check</b>Press Check answer to see if you are right and why.</div><div><b>4. Results</b>See your score for every skill and what to practise.</div></div>
+  <p class="lead">Your answers are kept on this device, so you can stop and come back later. Use the timer if you want to practise working against the clock.</p>
+  <div class="pager"><span></span><button class="big alt" data-go="a">Start the journey \u2192</button></div></section>` +
+ ['a','b1','b2','c','d'].map((s,j)=>`<section class="view" id="v-${s}"><h2>${SEC[s].name}</h2><p class="lead">${SEC[s].lead}</p>${SEC[s].pass.map(passHTML).join('')}${Q.map((q,i)=>q[0]===s?qHTML(q,i):'').join('')}${nav(j+1)}</section>`).join('') +
+ `<section class="view" id="v-res"><h2>Your results</h2><p class="lead" id="rLead"></p><div class="total" id="rTot"></div><div class="bars" id="rBars"></div><h3 style="font-size:24px;margin:8px 0 10px">Questions to look at again</h3><div id="rRev"></div>
+  <div class="pager"><button class="big" data-go="d">\u2190 Back</button><button class="big alt" id="reset">Start again</button></div></section>`;
+
+const paint = i => {
+ const q = Q[i], el = document.getElementById('q'+i), sel = S.sel[i], done = S.done[i];
+ el.querySelectorAll('.opt').forEach(b => { const k = +b.dataset.k;
+  b.className = 'opt' + (done ? (k===q[3]?' good':(k===sel?' no':'')) : (k===sel?' sel':'')); b.disabled = !!done; });
+ el.className = 'q' + (done ? (sel===q[3]?' right':' wrong') : '');
+ el.querySelector('.chk').disabled = !!done;
+ document.getElementById('f'+i).innerHTML = done ? `<div class="fb ${sel===q[3]?'ok':'ko'}">${sel===q[3]?'Correct! ':'Not quite. The answer is '+(q[0]==='d'?q[2][q[3]]:'ABCD'[q[3]])+'. '}${fmt(q[4])}</div>` : '';
+};
+const stats = () => {
+ const n = Object.keys(S.done).length, ok = Object.keys(S.done).filter(i=>S.sel[i]===Q[i][3]).length;
+ document.getElementById('sAns').textContent = n; document.getElementById('sOk').textContent = ok;
+ document.getElementById('camel').setAttribute('transform', `translate(${20 + n/Q.length*760},0)`);
+};
+const results = () => {
+ const groups = [['Unseen reading','a'],['Hard Times','b1'],['I Have a Dream','b2'],['Phrases',19,23],['Commas',24,27],['Types of sentences',28,31],['Capitalization',32,35],['Literary concepts (T/F)','d']];
+ let tot = 0;
+ document.getElementById('rBars').innerHTML = groups.map(g => {
+  const ids = Q.map((q,i)=>i).filter(i => typeof g[1]==='string' ? Q[i][0]===g[1] : (i+1>=g[1] && i+1<=g[2]));
+  const ok = ids.filter(i=>S.done[i] && S.sel[i]===Q[i][3]).length; tot += ok;
+  return `<div class="bar"><div class="t"><span>${g[0]}</span><span>${ok}/${ids.length}</span></div><div class="track"><div class="fill" style="width:${Math.round(ok/ids.length*100)}%"></div></div></div>`;
+ }).join('');
+ const n = Object.keys(S.done).length;
+ document.getElementById('rTot').textContent = `${tot} / ${Q.length}`;
+ document.getElementById('rLead').textContent = n < Q.length ? `You have checked ${n} of ${Q.length} questions. Unchecked questions count as not yet correct.` : (tot >= 40 ? 'Excellent work! You reached the oasis.' : tot >= 30 ? 'Good job! Look at the questions below and try them again.' : 'Keep going! Read the explanations below, then try again.');
+ const wrong = Q.map((q,i)=>i).filter(i=>S.done[i] && S.sel[i]!==Q[i][3]);
+ document.getElementById('rRev').innerHTML = wrong.length ? wrong.map(i=>`<div class="rev"><b>${i+1}.</b> ${fmt(Q[i][1])}<br>Correct answer: <b>${Q[i][0]==='d'?Q[i][2][Q[i][3]]:'ABCD'[Q[i][3]]+') '+fmt(Q[i][2][Q[i][3]])}</b> \u2013 ${fmt(Q[i][4])}</div>`).join('') : '<p class="lead">No mistakes in the questions you checked.</p>';
+};
+const show = (k, go = true) => {
+ if (!ORDER.includes(k)) k = 'start';
+ S.tab = k; save();
+ document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-'+k));
+ document.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.go === k));
+ if (k === 'res') results();
+ if (go) window.scrollTo({top: document.querySelector('nav').offsetTop, behavior:'smooth'});
+};
+
+document.addEventListener('click', e => {
+ const o = e.target.closest('.opt'), c = e.target.closest('.chk'), g = e.target.closest('[data-go]');
+ if (o && !o.disabled) { const i = +o.dataset.q; S.sel[i] = +o.dataset.k; document.getElementById('e'+i).textContent=''; paint(i); save(); }
+ if (c) { const i = +c.dataset.c; if (S.sel[i] === undefined) { document.getElementById('e'+i).textContent = 'Choose an answer first.'; return; } S.done[i] = 1; paint(i); stats(); save(); }
+ if (g) show(g.dataset.go);
+ if (e.target.id === 'reset') { S.sel = {}; S.done = {}; Q.forEach((q,i)=>paint(i)); stats(); save(); show('a'); }
+});
+
+let tick = null;
+const tShow = () => { const m = Math.floor(S.t/60), s = S.t%60; document.getElementById('sTime').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; };
+document.getElementById('tBtn').addEventListener('click', e => {
+ if (tick) { clearInterval(tick); tick = null; e.target.textContent = 'Start'; }
+ else { tick = setInterval(() => { S.t++; tShow(); if (S.t % 10 === 0) save(); }, 1000); e.target.textContent = 'Pause'; }
+});
+
+const start = d => { load(d); Q.forEach((q,i)=>paint(i)); stats(); tShow(); show(S.tab, false); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
