@@ -127,7 +127,7 @@ let fs=null;try{const cfg=window.CLASSBUZZ_FIREBASE;if(window.firebase&&cfg){fir
 let AC=null;const tone=(f,d)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
 const S={name:'',i:0,ans:Q.map(x=>x.t==='tap'?{}:x.t==='mc'?null:''),t0:0,done:false};
 const show=n=>['s0','s1','s2'].forEach((s,k)=>$('#'+s).classList.toggle('on',k===n));
-if(!CODE)$('#codeBox').style.display='block';
+/* no code needed: without one, answers go to the teacher's report box for Talal */
 const saved=LS.get('cb-tlvoice-done');
 
 let LAST=-1;
@@ -153,7 +153,7 @@ $('#nx').onclick=()=>{if(S.i<Q.length-1){S.i++;draw();return}const un=Q.filter((
  if(un&&!arm){arm=true;$('#nx').textContent=`${un} unanswered · tap again to finish`;return}finish()};
 let tick=null;
 $('#go').onclick=()=>{const n=$('#nm').value.trim().replace(/\s+/g,' ');if(n.length<2){$('#e0').textContent='Please write your name.';return}
- if(!CODE){const c=$('#cd').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){$('#e0').textContent='Please write your ClassBuzz code.';return}CODE=c;try{localStorage.setItem('cb_my_code',c)}catch(e){}}
+ 
  S.name=n;S.t0=Date.now();show(1);draw();sendView();
  tick=setInterval(()=>{const s=(Date.now()-S.t0)/1000|0;$('#tm').textContent=`⏱ ${s/60|0}:${String(s%60).padStart(2,'0')}`},1000)};
 
@@ -161,7 +161,11 @@ function mark(i){const x=Q[i],a=S.ans[i];
  if(x.t==='tap'){const ok=x.w.every((_,j)=>(a[j]||'')===(x.k[j]||''));const mine=Object.keys(a).sort((p,q)=>p-q).map(j=>x.w[j]+' = '+a[j]).join(' · ')||'(none)';return {ok,mine,right:x.r,q:x.w.join(' ')}}
  if(x.t==='mc')return {ok:a===x.a,mine:a==null?'(none)':x.o[a],right:x.o[x.a],q:x.q};
  const ok=x.acc.some(v=>norm(v)===norm(a));return {ok,mine:String(a).trim()||'(none)',right:x.r,q:x.q}}
-function send(o){if(!fs||!CODE)return Promise.reject(new Error('no code'));return fs.collection('pv/'+CODE+'/subs').add(Object.assign({t:Date.now()},o))}
+function send(o){if(!fs)return Promise.reject(new Error('offline'));o=Object.assign({t:Date.now()},o);
+ if(CODE)return fs.collection('pv/'+CODE+'/subs').add(o);
+ const OWN='2GJXvYjGD6cgHptbwwLUzBMKUco2',id='e'+o.t.toString(36)+Math.random().toString(36).slice(2,8),txt=JSON.stringify({k:o.k||'quiz',q:o.q||'',h:o.h||'',v:!!o.v,a:o.a||'',t:o.t}),Z=280,N=Math.max(1,Math.ceil(txt.length/Z)),P=[];
+ for(let i=0;i<N;i++)P.push(fs.doc('pub/'+OWN+'_pvbox-talal/subs/'+id+'_'+i+'_'+N).set({n:(S.name||'Talal').slice(0,80),c:'pv',a:txt.slice(i*Z,(i+1)*Z),t:o.t}));
+ return Promise.all(P)}
 function sendView(){send({k:'quiz',q:'ev|view|'+KEYID,a:JSON.stringify({title:TITLE,secs:Object.keys(PARTS).map(p=>[p,PARTS[p],Q.filter(x=>x.p===p).length])})}).catch(()=>{})}
 function finish(){if(S.done)return;S.done=true;clearInterval(tick);const secs=(Date.now()-S.t0)/1000|0;
  const M=Q.map((_,i)=>mark(i)),tot=M.filter(m=>m.ok).length,N=Q.length,pc=Math.round(tot/N*100);
