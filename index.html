@@ -3092,7 +3092,7 @@ function pvWatch(pid){const p=S.priv[pid];if(!p||!p.code||!S.raw)return;const w=
   if(S.uid&&!S.readOnly)S.raw.doc('pub/'+S.uid+'_pvm-'+p.code).get().then(s=>{if(!s.exists)pvmPub(S.priv[pid])}).catch(()=>{});
   /* a no-code report box for this student (used by pages that open without a code, e.g. talal/voice-quiz.html); it holds no code */
   const sl=String(p.name||'').trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g,'');let u3=()=>{};
-  if(S.uid&&sl){const bx='pub/'+S.uid+'_pvbox-'+sl;if(!S.readOnly)S.raw.doc(bx).get().then(d=>{if(!d.exists)return S.raw.doc(bx).set({owner:S.uid,box:sl,t:Date.now()})}).catch(()=>{});
+  if(S.uid&&sl){const bx='pub/'+S.uid+'_pvbox-'+sl;if(!S.readOnly)S.raw.doc(bx).get().then(d=>{if(!d.exists||!(d.data()||{}).kind)return S.raw.doc(bx).set({owner:S.uid,id:'pvbox-'+sl,kind:'html',title:'Reports · '+(p.name||sl),html:'',cl:[],box:sl,t:Date.now()})}).catch(()=>{});
     u3=S.raw.collection(bx+'/subs').onSnapshot(sn=>ING(null,pvJoin(sn.docs)),()=>{})}
   S.pvW[pid]={code:p.code,u:()=>{try{u1()}catch(e){}try{u2()}catch(e){}try{u3()}catch(e){}}}}
 /* rebuild reports that arrived in small pieces ("id_part_total") */

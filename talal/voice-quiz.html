@@ -161,7 +161,12 @@ function mark(i){const x=Q[i],a=S.ans[i];
  if(x.t==='tap'){const ok=x.w.every((_,j)=>(a[j]||'')===(x.k[j]||''));const mine=Object.keys(a).sort((p,q)=>p-q).map(j=>x.w[j]+' = '+a[j]).join(' · ')||'(none)';return {ok,mine,right:x.r,q:x.w.join(' ')}}
  if(x.t==='mc')return {ok:a===x.a,mine:a==null?'(none)':x.o[a],right:x.o[x.a],q:x.q};
  const ok=x.acc.some(v=>norm(v)===norm(a));return {ok,mine:String(a).trim()||'(none)',right:x.r,q:x.q}}
-function send(o){if(!fs)return Promise.reject(new Error('offline'));o=Object.assign({t:Date.now()},o);
+/* anything that could not be sent is kept on this phone and sent again later */
+const QK='cb-tlvoice-q';function qGet(){return LS.get(QK)||[]}
+function send(o){o=Object.assign({t:Date.now()},o);return send0(o).catch(e=>{const q=qGet();if(!q.some(x=>x.t===o.t&&x.q===o.q))q.push(o);LS.set(QK,q);throw e})}
+function flush(){const q=qGet();if(!q.length)return Promise.resolve(0);return Promise.all(q.map(o=>send0(o).then(()=>o,()=>null))).then(r=>{const left=q.filter((o,i)=>!r[i]);LS.set(QK,left);return q.length-left.length})}
+setTimeout(()=>flush().then(n=>{if(n&&$('#sent'))$('#sent').textContent='✅ Your earlier answers were sent to your teacher'}).catch(()=>{}),1500);
+function send0(o){if(!fs)return Promise.reject(new Error('offline'));
  if(CODE)return fs.collection('pv/'+CODE+'/subs').add(o);
  const OWN='2GJXvYjGD6cgHptbwwLUzBMKUco2',id='e'+o.t.toString(36)+Math.random().toString(36).slice(2,8),txt=JSON.stringify({k:o.k||'quiz',q:o.q||'',h:o.h||'',v:!!o.v,a:o.a||'',t:o.t}),Z=280,N=Math.max(1,Math.ceil(txt.length/Z)),P=[];
  for(let i=0;i<N;i++)P.push(fs.doc('pub/'+OWN+'_pvbox-talal/subs/'+id+'_'+i+'_'+N).set({n:(S.name||'Talal').slice(0,80),c:'pv',a:txt.slice(i*Z,(i+1)*Z),t:o.t}));
@@ -181,7 +186,7 @@ function finish(){if(S.done)return;S.done=true;clearInterval(tick);const secs=(D
    let a=JSON.stringify(o);while(a.length>1150&&o.it.length){o.it.forEach(z=>{z.q=z.q.slice(0,40);z.m=z.m.slice(0,50);z.r=z.r.slice(0,50)});a=JSON.stringify(o);if(a.length>1150)o.it.pop();a=JSON.stringify(o)}
    return send({k:'quiz',q:'ev|sec|'+KEYID+'~'+p,a})});
  jobs.push(send({k:'quiz',q:'ev|sec|'+KEYID+'~total',a:JSON.stringify({u:TITLE+' · '+S.name,sec:'TOTAL · '+S.name+' · '+Math.floor(secs/60)+' min',s:tot,n:N,done:true,it:[]})}));
- Promise.all(jobs).then(()=>{$('#sent').textContent='✅ Sent to your teacher';LS.set('cb-tlvoice-done',{t:Date.now(),s:tot})},()=>{$('#sent').innerHTML='Could not send to your teacher. Check your internet, or take a screenshot of this page and send it on WhatsApp.'})}
+ Promise.all(jobs).then(()=>{$('#sent').textContent='✅ Sent to your teacher';LS.set('cb-tlvoice-done',{t:Date.now(),s:tot})},()=>{$('#sent').innerHTML='Could not send yet. <button id="rs" style="font:inherit;font-weight:800;padding:8px 14px;border-radius:10px;border:0;background:#1971c2;color:#fff;margin-top:6px">↻ Send again</button>';$('#rs').onclick=()=>{$('#sent').textContent='Sending…';flush().then(()=>{$('#sent').textContent=qGet().length?'Still not sent. Try again in a minute.':'✅ Sent to your teacher'})};setTimeout(()=>$('#rs')&&$('#rs').click(),20000)})}
 }
 </script>
 </body>
