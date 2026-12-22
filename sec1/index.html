@@ -24,8 +24,8 @@ a.un:hover{transform:translateY(-3px);box-shadow:0 10px 24px #13243a1a}
 <header class="top"><div class="topin" style="padding-bottom:16px"><div class="brand"><a class="tback" id="cbBack" href="../my.html">← Back</a><div class="tt"><h1>El-Moasser English · 1st Secondary</h1><p>First Term · six units · words, collocations, prepositions and every book exercise</p></div></div></div></header>
 <main><div class="units" id="units"></div></main>
 <script>
-var UN=[[1,"Egypt's Heritage",'Past simple · used to · wish / would rather · past continuous','#0f5c7a'],[2,'Hands Help, Hearts Care','Modal verbs: suggestion, advice, invitation, prohibition','#7c3aed'],[3,'Truth Vs. Lies','Conditionals: zero, first and second','#b45309'],[4,'Save and Shine','Verbs + infinitive or -ing · formal email','#15803d'],[5,'Using Technology at Schools','Quantifiers: some, any, much, many, a few, a little','#be185d'],[6,'Job Hunting','','#1d4ed8']];
-var READY=window.READY||[1,2,3,4];
+var UN=[[1,"Egypt's Heritage",'Past simple · used to · wish / would rather · past continuous','#0f5c7a'],[2,'Hands Help, Hearts Care','Modal verbs: suggestion, advice, invitation, prohibition','#7c3aed'],[3,'Truth Vs. Lies','Conditionals: zero, first and second','#b45309'],[4,'Save and Shine','Verbs + infinitive or -ing · formal email','#15803d'],[5,'Using Technology at Schools','Quantifiers: some, any, much, many, a few, a little · informal email','#be185d'],[6,'Job Hunting','','#1d4ed8']];
+var READY=window.READY||[1,2,3,4,5];
 document.getElementById('units').innerHTML=UN.map(function(u){var on=READY.indexOf(u[0])>=0,p=0,d=0,n=0;try{var s=JSON.parse(localStorage.getItem('cbm-m1-u'+u[0])||'{}');Object.keys(s.ans||{}).forEach(function(k){d+=Object.keys(s.ans[k]).length})}catch(e){}
   var tag=on?'a':'div',h=on?' href="u'+u[0]+'.html'+location.search+'"':'';
   return '<'+tag+' class="un'+(on?'':' soon')+'"'+h+' style="--k:'+u[3]+'"><span class="no">UNIT '+u[0]+'</span><h2>'+u[1]+'</h2><p>'+(u[2]||'&nbsp;')+'</p>'+(on?'<span class="st">'+(d?d+' questions answered':'Not started yet')+'</span>':'<span class="st">Coming soon</span>')+'</'+tag+'>'}).join('');
