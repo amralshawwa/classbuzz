@@ -30,6 +30,8 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 .ex{display:block;width:100%;margin-top:10px;border:0;border-radius:16px;background:#fff7e6;padding:12px 14px;font-size:18px;font-weight:700;color:#3d3a63;text-align:left;line-height:1.4}
 .rd{text-align:left}.rd .ins{font-weight:800;color:#5d5a85;font-size:17px;margin-bottom:8px}.rd h3{font-family:'Baloo 2',sans-serif;margin:14px 0 4px}
 .rd p{font-size:21px;line-height:1.75;margin:12px 0}.sn{border-radius:8px;padding:2px 2px;cursor:pointer}.sn.lit{background:#fde68a}
+.rmode{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.rm{border:0;border-radius:16px;min-height:50px;font-size:16px;font-weight:900;color:#4c3ca8;background:#efeaff;box-shadow:0 4px 0 #d6ccff;cursor:pointer}.rm.on{background:#7c5cff;color:#fff;box-shadow:0 4px 0 #5b3fd6}
+.wd2{font-style:normal;border-radius:6px}.wmode .wd2{border-bottom:2px dotted #c4b5fd}.wd2.lit{background:#c4f1e9;outline:2px solid #19c9b8}
 .tip{margin-top:10px;color:#7a77a0;font-weight:800;font-size:15px;text-align:center}
 .rl{text-align:left}.intro{font-size:18px;font-weight:700;color:#4b4870;line-height:1.5}
 .form{background:#f6f3ff;border-radius:18px;padding:12px;margin:12px 0;display:grid;gap:8px;font-size:19px;font-weight:700;line-height:1.9}
