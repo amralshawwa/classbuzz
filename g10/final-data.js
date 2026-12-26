@@ -1,0 +1,4 @@
+window.U={key:'g10-al-final',n:'AL',badge:'G10',ut:'G10 English AL · Exam practice (Units 1–2)',title:'English AL · Exam Practice',brand:'Grade 10 · English AL · First Term',sub:'Units 1 & 2 · from the booklet’s final tests',back:'index.html',c:'#0e7490',a:'#f59e0b',
+intro:'The booklet’s 10 final tests, with only the parts on Units 1 and 2 (Scaling the Heights and Like Comment Share). Unit 3 questions, essays and dialogues are left out, and questions that repeat in later tests appear only once.',
+steps:[['📖','Reading','Read each passage, then answer. For open questions, write your answer and compare it with the model answer.'],['🧩','Vocabulary & structure','Choose the answer. Every answer tells you why it is right or wrong.'],['✍️','Rewrite','Write the sentence with the word in brackets, then check it against the model answer.'],['📊','Results','See your score for each skill and redo the ones you got wrong.']],
+sets:[]};

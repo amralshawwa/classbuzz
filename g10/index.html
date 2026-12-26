@@ -24,10 +24,11 @@
 const U=[['unit1.html','u1','Unit 1','Scaling the Heights','🏔️','#7c5cff',['Record breakers','Character words','Present & past tenses','Writing a reference']],
 ['unit2.html','u2','Unit 2','Like Comment Share','💬','#19c9b8',['Blogs & Facebook','Animal idioms','Future forms','Essay writing']],
 ['play.html','play','The Play · Act 1','The Government Inspector','🎭','#ff9f1c',['Drama terms','Plot & characters','23 quotations','Critical questions']],
-['poetry.html','poem','Poetry','Sonnet 18 · Shakespeare','🌹','#ff5d8f',['Old words','Paraphrase','Figures of speech','Theme & form']]];
+['poetry.html','poem','Poetry','Sonnet 18 · Shakespeare','🌹','#ff5d8f',['Old words','Paraphrase','Figures of speech','Theme & form']],
+['final.html','final','Exam practice','English AL · Units 1 & 2','📝','#0e7490',['10 booklet tests','Reading','Vocabulary & grammar','Rewriting']]];
 const best=k=>{try{const s=JSON.parse(localStorage.getItem('cbg10-'+k)||'{}');return s.best||0}catch(e){return 0}};
 let sum=0;document.getElementById('units').innerHTML=U.map(u=>{const b=best(u[1]);sum+=b;return `<a class="sec unit" href="${u[0]}" style="--c:${u[5]}"><div class="ic">${u[4]}</div><small style="font-weight:700;color:${u[5]}">${u[2]}</small><h3>${u[3]}</h3><div class="tags">${u[6].map(t=>`<span>${t}</span>`).join('')}</div><small>Best quiz score: ${b}%</small><div class="bar"><i style="width:${b}%"></i></div></a>`}).join('');
-const p=Math.round(sum/U.length);document.getElementById('pc').textContent=p+'%';document.getElementById('ring').style.setProperty('--p',p);
+const p=Math.round(sum/4);document.getElementById('pc').textContent=p+'%';document.getElementById('ring').style.setProperty('--p',p);
 }
 </script>
 </body>

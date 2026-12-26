@@ -24,7 +24,7 @@ function loadJs(s){return new Promise(function(ok,no){var x=document.createEleme
 var FS=null;function fsReady(){if(FS)return Promise.resolve(FS);var b='https://www.gstatic.com/firebasejs/10.14.1/';
   return (window.firebase?Promise.resolve():loadJs(b+'firebase-app-compat.js').then(function(){return loadJs(b+'firebase-firestore-compat.js')})).then(function(){return window.CLASSBUZZ_FIREBASE?0:loadJs('../firebase-config.js')}).then(function(){if(!(firebase.apps&&firebase.apps.length))firebase.initializeApp(window.CLASSBUZZ_FIREBASE);FS=firebase.firestore();return FS})}
 function subAdd(q,a){if(!LINK)return Promise.reject();return fsReady().then(function(db){return db.collection('pv/'+LINK.c+'/subs').add({k:'quiz',q:q,a:a,t:Date.now()})})}
-var UT='Unit '+U.n+' · '+U.title;
+var UT=U.ut||('Unit '+U.n+' · '+U.title);
 function fit(o,list){var a=JSON.stringify(o);while(a.length>1150&&o[list].length){var z=o[list][o[list].length-1];if(z&&z.m&&z.m.length>30)z.m=z.m.slice(0,30)+'…';else if(z&&z.q&&z.q.length>45)z.q=z.q.slice(0,45)+'…';else o[list].pop();a=JSON.stringify(o)}return a}
 var SECT={};
 function sendSet(si){if(!LINK)return;clearTimeout(SECT[si]);SECT[si]=setTimeout(function(){var S=U.sets[si],A=ST.ans[S.id]||{},it=[],ok=0,n=0;
@@ -52,18 +52,19 @@ function isM(q){return Array.isArray(q[2])}
 function isW(q){return q[1]==='w'}
 function norm(x){return String(x||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/\bi'm\b/g,'i am').replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/\bcan not\b/g,'cannot').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function wScore(m,q){var best=0,a=norm(m).split(' ');String(q[2]).split('|').forEach(function(mod){var b=norm(mod).split(' ');if(norm(mod)===norm(m)){best=1;return}var B={};b.forEach(function(w){B[w]=(B[w]||0)+1});var hit=0;a.forEach(function(w){if(B[w]){B[w]--;hit++}});var s=2*hit/(a.length+b.length);if(s>best)best=s});return best}
-function right(q,m){if(!m)return false;if(isW(q))return wScore(m[0],q)>=0.92;if(isM(q)){return m.length===q[2].length&&q[2].every(function(k){return m.indexOf(k)>=0})}return m[0]===q[2]}
+function isO(q){return isW(q)&&q[4]==='o'}
+function right(q,m){if(!m)return false;if(isO(q))return wScore(m[0],q)>=0.4;if(isW(q))return wScore(m[0],q)>=0.92;if(isM(q)){return m.length===q[2].length&&q[2].every(function(k){return m.indexOf(k)>=0})}return m[0]===q[2]}
 function ansTxt(q){if(isW(q))return String(q[2]).split('|')[0];return isM(q)?q[2].map(function(k){return q[1][k]}).join(' + '):q[1][q[2]]}
 function mineTxt(q,m){return isW(q)?String(m[0]):m.map(function(k){return q[1][k]}).join(' + ')}
 function totals(){var R={N:0,d:0,ok:0,sk:{},wrong:[]};U.sets.forEach(function(S){var A=ST.ans[S.id]||{};S.qs.forEach(function(q,i){R.N++;var k=S.sk||'Exam',x=R.sk[k]=R.sk[k]||{n:0,d:0,ok:0};x.n++;var m=A[i];if(!m)return;R.d++;x.d++;if(right(q,m)){R.ok++;x.ok++}else R.wrong.push({S:S,i:i,q:q,mine:mineTxt(q,m)})})});return R}
 function setStat(S){var A=ST.ans[S.id]||{},d=0,ok=0;S.qs.forEach(function(q,i){if(A[i]){d++;if(right(q,A[i]))ok++}});return {d:d,ok:ok,n:S.qs.length}}
 /* ---------- views ---------- */
 var TABS=[['start','🏠 Start'],['words','📖 Words'],['pairs','🔗 Collocations'],['preps','🧲 Prepositions'],['fam','🌳 Word families'],['gram','📐 Grammar'],['ex','📝 Book exercises'],['res','📊 Results']].filter(function(t){
-  if(t[0]==='pairs')return (U.coll||[]).length||(U.expr||[]).length;if(t[0]==='preps')return (U.preps||[]).length;if(t[0]==='fam')return (U.fam||[]).length||(U.conf||[]).length;if(t[0]==='gram')return (U.gram||[]).length;return true});
+  if(t[0]==='words')return nWords()>0;if(t[0]==='pairs')return (U.coll||[]).length||(U.expr||[]).length;if(t[0]==='preps')return (U.preps||[]).length;if(t[0]==='fam')return (U.fam||[]).length||(U.conf||[]).length;if(t[0]==='gram')return (U.gram||[]).length;return true});
 var V={tab:'start',wv:'key',wi:0,flip:false,set:-1,qi:0,sel:[]};
 try{var h=(location.hash||'').slice(1);if(TABS.some(function(t){return t[0]===h}))V.tab=h}catch(e){}
-function backHref(){try{if(/\/my\.html/.test(document.referrer))return '../my.html'}catch(e){}return 'index.html'}
-function shell(){document.body.innerHTML='<header class="top"><div class="topin"><div class="brand"><a class="tback" id="cbBack" href="'+backHref()+'" aria-label="Back">← Back</a><div class="tt"><h1>'+esc(U.title)+'</h1><p>El-Moasser · 1st Secondary · First Term · '+esc(U.sub||'')+'</p></div><div class="ubadge">UNIT<b>'+U.n+'</b></div></div>'+
+function backHref(){try{if(/\/my\.html/.test(document.referrer))return '../my.html'}catch(e){}return U.back||'index.html'}
+function shell(){document.body.innerHTML='<header class="top"><div class="topin"><div class="brand"><a class="tback" id="cbBack" href="'+backHref()+'" aria-label="Back">← Back</a><div class="tt"><h1>'+esc(U.title)+'</h1><p>'+esc(U.brand||'El-Moasser · 1st Secondary · First Term')+' · '+esc(U.sub||'')+'</p></div><div class="ubadge">'+esc(U.badge||'UNIT')+'<b>'+U.n+'</b></div></div>'+
   '<nav class="tabs" role="tablist">'+TABS.map(function(t){return '<button class="tab" role="tab" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</nav></div></header><main id="main"></main>';
   $('#cbBack').addEventListener('click',function(e){try{if(/\/my\.html/.test(document.referrer)&&history.length>1){e.preventDefault();history.back()}}catch(x){}})}
 function render(){document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===V.tab)});var m=$('#main'),f={start:vStart,words:vWords,pairs:vPairs,preps:vPreps,fam:vFam,gram:vGram,ex:vEx,res:vRes}[V.tab];m.innerHTML='<div class="view">'+f()+'</div>';
@@ -72,10 +73,11 @@ function go(t){V.tab=t;if(t!=='ex')V.set=-1;try{history.replaceState(null,'','#'
 function nWords(){return (U.key_||[]).length+(U.acc||[]).length}
 function vStart(){var R=totals(),pc=R.N?Math.round(100*R.d/R.N):0;
   var steps=[['📖','Learn the words','Flip the cards: word, Arabic meaning, definition, synonyms and opposites.'],['🔗','Collocations & expressions','Tap a card to snap the words together.'],['🧲','Prepositions','Guess the preposition, then tap to check.'],['🌳','Word families','Every form of the word: noun, verb, adjective, adverb.'],['📝','Book exercises','Every question from the book. Check each answer to see why it is right or wrong.']];
+  if(U.steps)steps=U.steps;
   return '<div class="hero"><div class="card"><span class="skill">'+esc(U.sub||'')+'</span><h2 style="margin-top:10px">'+esc(U.title)+'</h2><p class="lead" style="margin-top:8px">'+esc(U.intro||'')+'</p>'+
     '<div class="steps">'+steps.map(function(s,i){return '<div class="step"><i>'+(i+1)+'</i><div><b>'+s[0]+' '+s[1]+'</b><div class="mute" style="font-size:14px">'+s[2]+'</div></div></div>'}).join('')+'</div>'+
-    '<div class="row"><button class="btn" data-tab="words">Start with the words →</button><button class="btn g" data-tab="ex">Go to the exercises</button></div></div>'+
-    '<div class="card"><h3 style="font-size:20px;margin-bottom:12px">Your progress</h3><div class="stats"><div class="stat"><b>'+nWords()+'</b><span>words to learn</span></div><div class="stat"><b>'+Object.keys(ST.kn).length+'</b><span>words you know</span></div><div class="stat"><b>'+R.N+'</b><span>book questions</span></div><div class="stat"><b>'+pc+'%</b><span>questions done'+(R.d?' · '+Math.round(100*R.ok/R.d)+'% right':'')+'</span></div></div>'+
+    (nWords()?'<div class="row"><button class="btn" data-tab="words">Start with the words →</button>':'<div class="row">')+'<button class="btn g" data-tab="ex">Go to the exercises</button></div></div>'+
+    '<div class="card"><h3 style="font-size:20px;margin-bottom:12px">Your progress</h3><div class="stats">'+(nWords()?'<div class="stat"><b>'+nWords()+'</b><span>words to learn</span></div><div class="stat"><b>'+Object.keys(ST.kn).length+'</b><span>words you know</span></div>':'')+'<div class="stat"><b>'+R.N+'</b><span>book questions</span></div><div class="stat"><b>'+pc+'%</b><span>questions done'+(R.d?' · '+Math.round(100*R.ok/R.d)+'% right':'')+'</span></div></div>'+
     (LINK?'<p class="mute" style="font-size:14px;margin-top:14px">📨 Your answers go to your teacher automatically.</p>':'<p class="mute" style="font-size:14px;margin-top:14px">📨 To send your work to your teacher, open this page from your ClassBuzz page or <button class="btn g sm" data-code="1">type your code</button></p>')+'</div></div>'}
 /* words */
 function deckList(){if(V.wv==='acc')return U.acc||[];return U.key_||[]}
@@ -109,7 +111,7 @@ function vTest(){var S=U.sets[V.set],q=S.qs[V.qi],A=ST.ans[S.id]=ST.ans[S.id]||{
   var sel=m||V.sel,done=!!m;
   var opts=isW(q)?'<textarea class="wa" id="wa" rows="3" placeholder="Write your answer here"'+(done?' disabled':'')+'>'+esc(done?m[0]:(V.wt||''))+'</textarea>':q[1].map(function(o,k){var c='';if(done){if((multi?q[2].indexOf(k)>=0:q[2]===k))c=' ok';else if(m.indexOf(k)>=0)c=' no'}else if(sel.indexOf(k)>=0)c=' sel';
     return '<button class="opt'+c+'" data-opt="'+k+'"'+(done?' disabled':'')+'><span class="l">'+L[k].toUpperCase()+'</span><span class="tx"'+(AR.test(o)?' dir="rtl" lang="ar"':'')+'>'+esc(o)+'</span></button>'}).join('');
-  var fb='';if(done){var ok=right(q,m);fb='<div class="fb '+(ok?'ok':'no')+'" role="status"><div class="h">'+(ok?'✅ Correct! '+esc(praise()):(isW(q)&&wScore(m[0],q)>=.75?'🟡 Nearly there. Compare with the model answer.':'❌ Not quite.'))+'</div>'+(isW(q)?'<div>Model answer: <b>“'+esc(ansTxt(q))+'”</b></div>':(ok?'':'<div>You chose <b>“'+esc(mineTxt(q,m))+'”</b>. The right answer is <b>“'+esc(ansTxt(q))+'”</b>.</div>'))+(q[3]?'<div class="why"><b>Why?</b> '+esc(q[3])+'</div>':'')+'</div>'}
+  var fb='';if(done){var ok=right(q,m);fb='<div class="fb '+(ok?'ok':'no')+'" role="status"><div class="h">'+(ok?(isO(q)?'✅ Good answer! You have the key points.':'✅ Correct! '+esc(praise())):isO(q)?'🟡 Check your answer against the model answer below.':(isW(q)&&wScore(m[0],q)>=.75?'🟡 Nearly there. Compare with the model answer.':'❌ Not quite.'))+'</div>'+(isW(q)?(isO(q)?'<div>Model answer:':'<div>Model answer:')+' <b>“'+esc(ansTxt(q))+'”</b></div>':(ok?'':'<div>You chose <b>“'+esc(mineTxt(q,m))+'”</b>. The right answer is <b>“'+esc(ansTxt(q))+'”</b>.</div>'))+(q[3]?'<div class="why"><b>Why?</b> '+esc(q[3])+'</div>':'')+'</div>'}
   var s=setStat(S),last=V.qi===S.qs.length-1;
   var bubbles=S.qs.map(function(x,i){var a=A[i],c=a?(right(x,a)?' ok':' no'):'';return '<button class="bub'+c+(i===V.qi?' cur':'')+(ST.mk[S.id+':'+i]?' mk':'')+'" data-qi="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>'}).join('');
   var pass=S.pass?'<details class="passage" open><summary>📄 '+esc(S.passT||'Read the passage')+'</summary><div style="margin-top:8px">'+S.pass.split(/\n+/).map(function(p){return '<p style="margin:0 0 10px">'+esc(p)+'</p>'}).join('')+'</div></details>':'';
