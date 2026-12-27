@@ -4834,6 +4834,10 @@ html body .cbxa small{display:block;margin-top:2px;font-weight:600;font-size:13p
   html body .top .cbactb span{display:none}
 }
 @media (min-width:641px) and (max-width:1023px){html body .top{padding-top:calc(10px + env(safe-area-inset-top,0px))}}
+/* Results circle: circle and its list side by side, never on top of each other */
+html body .dwrap{display:flex!important;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}
+html body .dwrap>svg.donut{width:150px!important;height:150px!important;max-width:150px;flex:0 0 150px;position:static!important}
+html body .dwrap>.dleg{flex:1 1 170px;min-width:0;position:static!important}
 @media (prefers-reduced-motion:reduce){html body *{animation:none!important;transition:none!important}}
 </style>
 </body>
