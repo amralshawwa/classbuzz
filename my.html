@@ -321,7 +321,7 @@ function home(){
   var first=String(d.name||'').split(' ')[0];
   var h='<div class="top"><div class="wrap"><div class="toprow"><img src="icon-192.png" alt="ClassBuzz" class="bee"><span style="flex:1"></span>'+(isApp()?'':'<button class="out" id="inst" style="margin-right:8px">📲 Get the app</button>')+'<button class="out" id="out">Sign out</button></div><div class="whorow">'+myAv(first)+'<div class="hi"><small>Welcome back 👋</small><b>'+esc(first)+'</b><small>Teacher: '+esc(d.teacher||'')+'</small></div></div></div></div>'+
   '<div class="wrap"><div class="stats"><div class="st"><b>'+dn.length+'<small style="font-size:14px;color:var(--mute)">/'+qz.length+'</small></b><span>Quizzes done</span></div><div class="st"><b>'+(avg==null?'–':avg+'%')+'</b><span>Average</span></div><div class="st"><b>'+(mOn()?mOpen().filter(function(m){return !mDone(m)}).length:todo)+'</b><span>'+(mOn()?'Missions to do':'Homework to do')+'</span></div></div>'+
-  '<div class="tabs">'+(mOn()?[['mis','🎯 Missions']]:[]).concat(bookOn()?[['book','📘 Book']]:[]).concat(gOn()?[['games','🔤 Phonics']]:[]).concat([['quiz','⚡ Quizzes'],['notes','📝 Notes'],['msg','💬 Messages']]).map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="pane">'+pane()+'</div>'+
+  '<div class="tabs">'+(mOn()?[['mis','🎯 Missions']]:[]).concat(bookOn()?[['book','📘 Book']]:[]).concat(gOn()?[['games','🔤 Phonics']]:[]).concat([['skills','🎓 Skills'],['quiz','⚡ Quizzes'],['notes','📝 Notes'],['msg','💬 Messages']]).map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="pane">'+pane()+'</div>'+
   '<div class="foot">ClassBuzz · Webmaster Amr Elshawa</div></div>';
   app.innerHTML=h;afterHome();
   document.getElementById('out').onclick=function(){if(!confirm('Sign out of your page?'))return;try{localStorage.removeItem(KEY)}catch(e){}if(S.unsub)S.unsub();S.d=null;gate()};
@@ -329,10 +329,15 @@ function home(){
   [].forEach.call(document.querySelectorAll('[data-q]'),function(b){b.onclick=function(){startQuiz(b.getAttribute('data-q'))}});
   [].forEach.call(document.querySelectorAll('[data-h]'),function(b){b.onclick=function(){tick(b.getAttribute('data-h'))}});
 }
+/* English Skills Academy: every skill in one place, reported to the teacher */
+function skillsPane(){var u='skills/?c='+encodeURIComponent(S.code||'');var T=[['journey','🗺️','My Journey','#4263eb'],['vocab','🧩','Vocabulary','#2f9e44'],['grammar','🏛️','Grammar','#7048e8'],['reading','📖','Reading','#1c7ed6'],['listening','🎧','Listening','#0ca678'],['speaking','🗣️','Speaking','#e64980'],['writing','✏️','Writing','#f76707'],['pron','👄','Pronunciation','#d6336c'],['phonics','🔤','Phonics','#15aabf'],['games','🎮','Games','#ae3ec9'],['daily','⚡','Daily Challenge','#fab005'],['progress','📊','My Progress','#495057']];
+  return '<a class="card" href="'+u+'" style="display:block;text-decoration:none;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#2b5a8a,#13263b 45%,#0d1b2a);border:0;padding:20px"><div style="font-size:40px">🐝🎓</div><b style="font:800 24px/1.15 \'Baloo 2\',Nunito,sans-serif;display:block;margin:6px 0">English Skills Academy</b><span style="color:#cbd5e1;font-size:15px">Every skill you need: words, grammar, reading, listening, speaking, writing, pronunciation and games. Tap to start ›</span></a>'+
+  '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:12px">'+T.map(function(t){return '<a href="'+u+'&s='+t[0]+'" style="text-decoration:none;color:#fff;border-radius:18px;padding:14px 8px;text-align:center;background:'+t[3]+';box-shadow:0 6px 14px rgba(0,0,0,.12);font-weight:800;font-size:13.5px"><span style="display:block;font-size:30px">'+t[1]+'</span>'+t[2]+'</a>'}).join('')+'</div>'}
 function pane(){
   var d=S.d;
   if(S.tab==='mis')return misPane();
   if(S.tab==='games')return gamesPane();
+  if(S.tab==='skills')return skillsPane();
   if(S.tab==='book')return bookPane();
   if(S.tab==='quiz'){var qz=d.qz||[];if(!qz.length)return '<div class="card empty"><i>🎯</i>No quizzes yet. Your teacher will add some soon!</div>';
     return qz.map(function(q){var a=done(q.id),s=a!=null?score(q,a):null,N=q.qs.length,p=s!=null?s/N:0;
