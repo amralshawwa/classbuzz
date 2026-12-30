@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing · Compare and Contrast · ClassBuzz</title>
+<meta name="theme-color" content="#0b0e1f">
+<link rel="icon" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e1f;--ink:#eef0f8;--mut:#a3a9c2;--line:rgba(255,255,255,.12);--card:#151a33;--gold:#f2c94c;--ok:#22c55e;--no:#ef4444;--pap:#fbf6ea;--pink:#1f2433;--alike:#22c55e;--diff:#f87171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#24306b 0,transparent 60%),var(--bg);min-height:100vh;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 70% 35%,#fff,transparent),radial-gradient(1px 1px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 88% 75%,#fff,transparent);background-size:380px 380px;opacity:.35}
+.wrap{position:relative;max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:Lora,Georgia,serif;margin:0 0 .35em;line-height:1.2}
+h1{font-size:clamp(24px,5.5vw,32px);color:var(--gold)}h2{font-size:21px;color:var(--gold)}h3{font-size:18px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.kick{font-size:14px;font-weight:600;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.pap{background:var(--pap);color:var(--pink);border-radius:16px;padding:16px;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:700;background:var(--gold);color:#1b1505;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4}
+.btn.g{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.s{background:rgba(242,201,76,.16);color:var(--gold);border:1px solid rgba(242,201,76,.45);min-height:40px;padding:8px 12px;font-size:15px}
+.in,textarea{width:100%;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid #d9cfb4;background:var(--pap);color:var(--pink)}
+textarea{min-height:96px;resize:vertical;line-height:1.5}textarea::placeholder,.in::placeholder{color:#8b8471}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.err{color:#ff9a9a;font-size:15px;min-height:22px;margin:6px 0}
+.task{border:1px solid rgba(242,201,76,.45);background:rgba(242,201,76,.08);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px}.task b{color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:14px 0 4px}
+.steps button{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);background:transparent;border-radius:12px;padding:7px 2px;min-height:60px;font-size:11.5px;color:var(--mut);line-height:1.15;text-align:center}
+.steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor}
+.steps button.on{background:var(--gold);border-color:var(--gold);color:#1b1505}.steps button.dn{color:var(--gold)}
+.scr{display:none}.scr.on{display:block;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.cc{border:1.5px solid var(--k);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--k) 10%,transparent);margin-top:10px}
+.cc b{display:block;font:700 22px Lora,serif;color:var(--k)}.cc em{display:block;margin-top:6px;color:var(--mut);font-size:15px}
+.teach{border-left:4px solid var(--gold);background:rgba(242,201,76,.08);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:16px}
+.it{background:var(--pap);color:var(--pink);border-radius:14px;padding:12px 14px;margin-top:10px;border:2px solid transparent;transition:border-color .2s}
+.it.good{border-color:var(--ok)}.it.bad{border-color:var(--no)}
+.it .w{font:600 19px Lora,Georgia,serif;margin-bottom:8px}
+.it .row button{border:1.5px solid #e2d7bb;background:#fff;color:var(--pink);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:600}
+.it .row button.r{background:var(--ok);border-color:var(--ok);color:#fff}.it .row button.x{background:var(--no);border-color:var(--no);color:#fff}
+.why{font-size:15px;margin-top:8px;color:#3b4150}
+.score{font-weight:700;color:var(--gold);margin-top:10px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pick button{border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:12px;min-height:56px;font-weight:700;color:var(--ink)}
+.pick button.on{background:var(--gold);border-color:var(--gold);color:#1b1505}
+.vq{margin-top:16px}.vq h3{color:var(--gold)}
+.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(max-width:640px){.vg{grid-template-columns:1fr}}
+.vg label b{display:block;font-size:13px;margin-bottom:4px;color:var(--k)}
+.vg textarea{min-height:84px;font-size:16px;border-color:var(--k)}
+details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.wc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wc button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:42px;font-weight:600;color:var(--ink)}
+.wc button.on{background:var(--gold);color:#1b1505;border-color:var(--gold)}
+.ex{font:600 20px Lora,Georgia,serif;background:var(--pap);color:var(--pink);border-radius:12px;padding:12px 14px;margin-top:10px}.ex span{background:#fde68a;border-radius:6px;padding:0 6px}
+.ob{border-left:5px solid var(--k);background:rgba(255,255,255,.04);border-radius:10px;padding:10px 14px;margin-top:8px;animation:in .4s both}.ob b{display:block;color:var(--gold)}
+.frame{background:rgba(242,201,76,.07);border:1px dashed rgba(242,201,76,.5);border-radius:12px;padding:12px;margin:8px 0}
+.frame p{margin:0 0 8px;font-size:17px}
+.notes{font-size:14px;color:var(--mut);margin-bottom:8px}.notes:empty{display:none}.notes b{color:var(--gold)}
+.para textarea{min-height:130px}
+.tr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chk{list-style:none;padding:0;margin:10px 0 0}.chk li{padding:5px 0;font-size:16px}
+.essay{white-space:pre-wrap;line-height:1.7;font-size:17px;min-height:60px}
+.sent{font-size:15px;color:var(--mut);margin-top:10px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="kick">Unit 1: Face to Face · Writing Skill</div>
+ <h1>Write a Literary Analysis: Compare and Contrast</h1>
+
+ <section class="scr on" id="gate"><div class="card">
+  <div class="task"><b>Assignment:</b> Compare and contrast the mother and daughter in “In Line” with the mother and daughter in “Two Kinds” or the father and son in “LOL!” How are the conflicts between the parents and children similar or different?</div>
+  <p>You will write your essay in 6 small steps. Your work is saved on this phone, and when you finish you send it to your teacher.</p>
+  <label for="nm" style="display:block;font-weight:700;margin:12px 0 6px">Your name</label>
+  <input class="in" id="nm" autocomplete="name" placeholder="Write your name">
+  <div class="err" id="e0"></div>
+  <button class="btn" id="go" style="width:100%">Start ▸</button>
+ </div></section>
+
+ <section class="scr" id="work">
+  <div class="steps" id="steps">
+   <button data-s="1" class="on"><b>1</b>Compare or contrast</button><button data-s="2"><b>2</b>Venn diagram</button><button data-s="3"><b>3</b>Word choice</button><button data-s="4"><b>4</b>Organize</button><button data-s="5"><b>5</b>Write</button><button data-s="6"><b>6</b>Check &amp; send</button>
+  </div>
+
+  <div class="scr on" data-p="1"><div class="card">
+   <h2>Step 1 · Compare or contrast?</h2>
+   <div class="cc" style="--k:var(--alike)"><b>Compare</b>= how two things are <u>alike</u><em>Both · Similarly · Likewise · In the same way · Also</em></div>
+   <div class="cc" style="--k:var(--diff)"><b>Contrast</b>= how two things are <u>different</u><em>However · In contrast · Unlike · But · Whereas · On the other hand</em></div>
+   <div class="teach">In this essay you do <b>both</b>: what is the same and what is different about the parent and child in two stories.</div>
+   <h3 style="margin-top:16px">Practice: alike or different?</h3>
+   <div id="sort"></div><div class="score" id="sortSc"></div>
+  </div><div class="nav"><span></span><button class="btn" data-go="2">Next ▸</button></div></div>
+
+  <div class="scr" data-p="2"><div class="card">
+   <h2>Step 2 · Prewriting: Venn diagram</h2>
+   <p style="margin:0">Which story will you compare with “In Line”?</p>
+   <div class="pick" id="story"><button data-st="“Two Kinds”">“Two Kinds”<br><small>mother &amp; daughter</small></button><button data-st="“LOL!”">“LOL!”<br><small>father &amp; son</small></button></div>
+   <svg viewBox="0 0 600 200" style="width:100%;max-width:520px;display:block;margin:14px auto 0" aria-hidden="true">
+    <circle cx="230" cy="100" r="92" fill="rgba(242,201,76,.13)" stroke="#f2c94c" stroke-width="2"/><circle cx="370" cy="100" r="92" fill="rgba(248,113,113,.13)" stroke="#f87171" stroke-width="2"/>
+    <text x="180" y="98" text-anchor="middle" font-family="Lora,serif" font-size="18" fill="#f2c94c">“In Line”</text><text x="180" y="120" text-anchor="middle" font-size="12" fill="#a3a9c2">different</text>
+    <text x="300" y="98" text-anchor="middle" font-family="Lora,serif" font-size="16" fill="#fff">Both</text><text x="300" y="120" text-anchor="middle" font-size="12" fill="#a3a9c2">alike</text>
+    <text id="vR" x="420" y="98" text-anchor="middle" font-family="Lora,serif" font-size="18" fill="#f87171">“Two Kinds”</text><text x="420" y="120" text-anchor="middle" font-size="12" fill="#a3a9c2">different</text>
+   </svg>
+   <p>Answer the book’s three questions with short notes. The grey words help you start.</p>
+   <div id="venn"></div>
+   <details id="tk"><summary>💡 Remember “Two Kinds”</summary><ul>
+    <li>Jing-mei’s mother wants her to become a prodigy, so she makes her take piano lessons.</li>
+    <li>Jing-mei does not want to be someone she is not. They argue, and she says hurtful words to her mother.</li>
+    <li>Years later her mother offers her the piano, and Jing-mei understands her mother better.</li></ul></details>
+   <p class="kick" style="margin-top:10px">For “In Line” and “LOL!”, look back at the story in your book.</p>
+  </div><div class="nav"><button class="btn g" data-go="1">◂ Back</button><button class="btn" data-go="3">Next ▸</button></div></div>
+
+  <div class="scr" data-p="3"><div class="card">
+   <h2>Step 3 · Word choice</h2>
+   <p>Choose precise words. When Rania “talks” to her mother, which word shows <i>how</i> she talks? Tap a word.</p>
+   <div class="ex">Rania <span id="wcW">talks</span> to her mother.</div>
+   <div class="wc" id="wc"></div>
+   <div class="teach" id="wcO">Each word gives a different shade of meaning.</div>
+   <p class="kick">Use precise verbs like these in your essay when you describe how each parent and child talk.</p>
+  </div><div class="nav"><button class="btn g" data-go="2">◂ Back</button><button class="btn" data-go="4">Next ▸</button></div></div>
+
+  <div class="scr" data-p="4"><div class="card">
+   <h2>Step 4 · Organize your essay</h2>
+   <p style="margin:0">Choose <b>one</b> method:</p>
+   <div class="pick" id="method"><button data-m="block">Block method</button><button data-m="point">Point-by-point method</button></div>
+   <p class="kick" id="mD" style="margin-top:10px"></p>
+   <div id="outline"></div>
+  </div><div class="nav"><button class="btn g" data-go="3">◂ Back</button><button class="btn" data-go="5">Next ▸</button></div></div>
+
+  <div class="scr" data-p="5">
+   <div class="card"><h2>Step 5 · Write, one paragraph at a time</h2>
+    <p class="kick" style="margin:0">Tap <b>Use this starter</b>, then change every ____ to your own ideas. Tap a linking word to add it where you are typing.</p>
+    <div class="tr" id="tr"></div></div>
+   <div class="card para"><h3 id="l1"></h3><div class="frame" id="f1"></div><div class="notes" id="n1"></div><textarea id="d1"></textarea></div>
+   <div class="card para"><h3 id="l2"></h3><div class="frame" id="f2"></div><div class="notes" id="n2"></div><textarea id="d2"></textarea></div>
+   <div class="card para"><h3 id="l3"></h3><div class="frame" id="f3"></div><div class="notes" id="n3"></div><textarea id="d3"></textarea></div>
+   <div class="card para"><h3 id="l4"></h3><div class="frame" id="f4"></div><div class="notes" id="n4"></div><textarea id="d4"></textarea></div>
+   <div class="nav"><button class="btn g" data-go="4">◂ Back</button><button class="btn" data-go="6">Next ▸</button></div>
+  </div>
+
+  <div class="scr" data-p="6">
+   <div class="card"><h2>Step 6 · Check and send</h2>
+    <button class="btn s" id="chk">Check my essay</button> <span class="kick" id="wcount"></span>
+    <ul class="chk" id="chkL"></ul></div>
+   <div class="card"><h2>Your essay</h2><div class="pap essay" id="essay"></div></div>
+   <div class="card" style="text-align:center"><button class="btn" id="send" style="width:100%">📨 Send my essay to my teacher</button><div class="sent" id="sent"></div></div>
+   <div class="nav"><button class="btn g" data-go="5">◂ Back to writing</button><span></span></div>
+  </div>
+ </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script src="../pvsend.js"></script>
+<script src="../cbback.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SK='cb-tlwrite',ST=Object.assign({name:'',step:'1',story:'“Two Kinds”',method:'block',sort:{},f:{},wc:''},LS.get(SK)||{});
+const save=()=>LS.set(SK,ST);
+let AC=null;const tone=(f,d)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+const wcnt=t=>String(t||'').trim()?String(t).trim().split(/\s+/).length:0;
+
+/* ---- Step 1: sort ---- */
+const SORT=[["Both",0,"“Both” is true for the two pairs, so it shows they are alike."],["However,",1,"“However” starts a different idea, so it shows contrast."],["Similarly,",0,"“Similarly” means in the same way, so it compares."],["Unlike",1,"“Unlike” means not the same, so it contrasts."],["In the same way,",0,"“In the same way” shows they are alike."],["In contrast,",1,"The word “contrast” is inside it: it shows a difference."],["whereas",1,"“whereas” joins two different ideas in one sentence."],["Likewise,",0,"“Likewise” means also, in the same way."],["“Both parents want the best for their children.”",0,"It shows something the two parents share, so it compares."],["“One parent shouts, but the other parent stays calm.”",1,"“but” shows two different ways of acting, so it contrasts."]];
+const OPT=['Alike (compare)','Different (contrast)'];
+function drawSort(){$('#sort').innerHTML=SORT.map(([w,a,why],i)=>{const s=ST.sort[i];return `<div class="it ${s?s.ok?'good':'bad':''}" data-i="${i}"><div class="w">${esc(w)}</div><div class="row">${OPT.map((o,j)=>`<button data-j="${j}" class="${s&&s.last===j?(j===a?'r':'x'):''}">${o}</button>`).join('')}</div>${s?`<div class="why">${s.ok?'✓ Right. ':'✗ Not quite. '}${s.ok?why:(s.tries>1?why:'Think again: does it show the same, or a difference?')}</div>`:''}</div>`}).join('');
+ const ok=Object.values(ST.sort).filter(s=>s.first).length,done=Object.values(ST.sort).filter(s=>s.ok).length;$('#sortSc').textContent=`Right the first time: ${ok} / ${SORT.length}`+(done<SORT.length?` · ${SORT.length-done} left`:'')}
+$('#sort').onclick=e=>{const b=e.target.closest('button[data-j]');if(!b)return;const i=+b.closest('.it').dataset.i,j=+b.dataset.j,s=ST.sort[i]||{tries:0};if(s.ok)return;s.tries++;s.last=j;s.ok=j===SORT[i][1];if(s.tries===1)s.first=s.ok;ST.sort[i]=s;save();tone(s.ok?760:220,.15);drawSort()};
+
+/* ---- Step 2: Venn ---- */
+const VQ=[['c','1. How does each parent-and-child pair communicate?'],['r','2. How do they resolve problems?'],['g','3. In what ways do they change or grow?']];
+const pairOf=()=>ST.story.includes('LOL')?'father and son':'mother and daughter',kid=()=>ST.story.includes('LOL')?'son':'daughter';
+const PH={c:['The mother and daughter talk by…','Both pairs talk…','The {p} talk by…'],r:['When they have a problem, they…','In both stories, they…','When they have a problem, they…'],g:['At the end, the daughter learns…','Both children learn…','At the end, the {k} learns…']};
+$('#venn').innerHTML=VQ.map(([k,q])=>`<div class="vq"><h3>${q}</h3><div class="vg">
+ <label style="--k:#f2c94c"><b>Only “In Line”</b><textarea data-f="v${k}L"></textarea></label>
+ <label style="--k:#ffffff"><b>Both (alike)</b><textarea data-f="v${k}M"></textarea></label>
+ <label style="--k:#f87171"><b class="vRl">Only “Two Kinds”</b><textarea data-f="v${k}R"></textarea></label></div></div>`).join('');
+function setStory(s){ST.story=s;save();$('#vR').textContent=s;$$('.vRl').forEach(b=>b.textContent='Only '+s);$('#tk').style.display=s.includes('Two')?'':'none';
+ $$('#story button').forEach(b=>b.classList.toggle('on',b.dataset.st===s));
+ VQ.forEach(([k])=>['L','M','R'].forEach((c,j)=>{$(`[data-f="v${k}${c}"]`).placeholder=PH[k][j].replace('{p}',pairOf()).replace('{k}',kid())}));plan()}
+$('#story').onclick=e=>{const b=e.target.closest('button');if(b){setStory(b.dataset.st);tone(520,.08)}};
+
+/* ---- Step 3: word choice ---- */
+const WC={talks:"Neutral. It tells us she speaks, but not how she feels.",whispers:"Very quietly. Maybe she is shy, scared, or telling a secret.",shouts:"Loudly. She is angry or upset: there is conflict.",cries:"With tears. She is sad or hurt.",babbles:"Quickly and without stopping. Maybe she is nervous or excited."};
+$('#wc').innerHTML=Object.keys(WC).map(w=>`<button data-w="${w}">${w}</button>`).join('');
+$('#wc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.w;ST.wc=w;save();$('#wcW').textContent=w;$('#wcO').innerHTML=`<b>${w}:</b> ${WC[w]}`;$$('#wc button').forEach(x=>x.classList.toggle('on',x===b));
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`Rania ${w} to her mother.`);u.lang='en-US';speechSynthesis.speak(u)}catch(x){}};
+
+/* ---- Step 4/5: plan ---- */
+const NL={L:'In Line',M:'Both',R:'Other story'};
+function P(){const S2=ST.story,PR=pairOf();
+ const intro=['Introduction',`In “In Line” and ${S2}, a parent and a child have a conflict. In this essay, I will compare and contrast the mother and daughter in “In Line” with the ${PR} in ${S2}. Their conflicts are similar because ____, but they are different because ____.`,'Name both stories and both pairs. Say what is similar and what is different.',[],25];
+ const concl=['Conclusion',`In conclusion, the parents and children in “In Line” and ${S2} are alike because ____. However, they are different because ____. These two stories show that ____.`,'Sum up the most important similarity and difference. What do the stories teach us?',['cM','gM'],20];
+ return ST.method==='block'?[intro,
+  ['Body 1 · Comparing (alike)','The two pairs are alike in some ways. First, both ____. Also, in both stories, ____. Similarly, ____.','Only similarities here: the middle of your Venn diagram.',['cM','rM','gM'],40],
+  ['Body 2 · Contrasting (different)',`However, the two pairs are also different. In “In Line”, ____. In contrast, in ${S2}, ____. Another difference is that ____, whereas ____.`,'Only differences here: the two sides of your Venn diagram.',['cL','cR','rL','rR','gL','gR'],40],concl]:[intro,
+  ['Body 1 · Communication',`First, the two pairs communicate in different ways. In “In Line”, ____. In ${S2}, ____. Both pairs ____, but ____.`,'How does each pair communicate? Give similarities and differences.',['cL','cM','cR'],40],
+  ['Body 2 · Resolving problems',`Next, the pairs solve their problems in different ways. In “In Line”, ____. However, in ${S2}, ____. In the end, both ____.`,'How does each pair solve problems, and how do they change or grow?',['rL','rM','rR','gL','gM','gR'],40],concl]}
+function plan(){const O=P(),col=['#f2c94c',ST.method==='block'?'#22c55e':'#5b8cff',ST.method==='block'?'#f87171':'#ff8a4c','#f2c94c'];
+ $$('#method button').forEach(b=>b.classList.toggle('on',b.dataset.m===ST.method));
+ $('#mD').textContent=ST.method==='block'?'Block method: first ALL the similarities, then ALL the differences.':'Point-by-point method: one point at a time (communication, then resolving problems), with similarities and differences for each.';
+ $('#outline').innerHTML=O.map((o,i)=>`<div class="ob" style="--k:${col[i]};animation-delay:${i*.07}s"><b>${i+1}. ${o[0]}</b>${o[2]}</div>`).join('');
+ O.forEach((o,i)=>{const n=i+1;$('#l'+n).textContent=o[0];$('#f'+n).innerHTML=`<p>${esc(o[1]).replace(/____/g,'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</p><button class="btn s" data-fr="${n}">Use this starter</button>`;$('#d'+n).placeholder=o[2];
+  const nt=o[3].map(id=>{const v=(ST.f['v'+id]||'').trim();return v?`<div><b>${NL[id[1]]}:</b> ${esc(v)}</div>`:''}).join('');$('#n'+n).innerHTML=nt?'📋 <b>Your Venn notes:</b>'+nt:''})}
+$('#method').onclick=e=>{const b=e.target.closest('button');if(b){ST.method=b.dataset.m;save();plan();tone(520,.08)}};
+document.addEventListener('click',e=>{const f=e.target.closest('[data-fr]');if(!f)return;const n=+f.dataset.fr,t=$('#d'+n),fr=P()[n-1][1];
+ t.value=t.value.trim()?t.value.trim()+' '+fr:fr;ST.f['d'+n]=t.value;save();t.focus();tone(560,.08)});
+const TR=['Both','Similarly,','Likewise,','Also,','However,','In contrast,','Unlike','but','whereas','On the other hand,','For example,','In conclusion,'];
+let last=null;document.addEventListener('focusin',e=>{if(e.target.id&&/^d\d$/.test(e.target.id))last=e.target});
+$('#tr').innerHTML=TR.map(t=>`<button class="btn s" data-t="${t}">${t}</button>`).join('');
+$('#tr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=last||$('#d2'),p=t.selectionStart??t.value.length,ins=(p&&!/\s$/.test(t.value.slice(0,p))?' ':'')+b.dataset.t+' ';
+ t.value=t.value.slice(0,p)+ins+t.value.slice(p);t.focus();t.selectionStart=t.selectionEnd=p+ins.length;ST.f[t.id]=t.value;save()};
+
+/* fields: restore + autosave */
+function bindFields(){$$('textarea').forEach(t=>{const k=t.dataset.f||t.id;if(ST.f[k])t.value=ST.f[k];t.addEventListener('input',()=>{ST.f[k]=t.value;save()})})}
+
+/* ---- Step 6: check ---- */
+const ess=()=>[1,2,3,4].map(n=>(ST.f['d'+n]||'').trim()).filter(Boolean);
+function checks(){const v=n=>ST.f['d'+n]||'',all=[1,2,3,4].map(v).join(' '),S2=ST.story.replace(/[“”]/g,'').replace('!','\\!'),O=P();
+ return [[/in line/i.test(all),'You name “In Line”.','Name “In Line” in your introduction.'],
+ [new RegExp(S2,'i').test(all),`You name ${ST.story}.`,`Name ${ST.story} in your introduction.`],
+ [all.trim()&&!/____/.test(all),'You filled in all the blanks.','Some blanks ( ____ ) are still empty. Write your ideas there.'],
+ [/\b(both|similarly|likewise|alike|same|also)\b/i.test(all),'You use comparing words.','Add comparing words: both, similarly, likewise, also.'],
+ [/\b(however|in contrast|unlike|whereas|on the other hand|but|different)\b/i.test(all),'You use contrasting words.','Add contrasting words: however, unlike, in contrast, whereas.'],
+ [/conflict|problem|argue|disagree|fight/i.test(all),'You write about the conflict.','Write about the conflict (the problem) between the parent and child.'],
+ [wcnt(v(1))>=O[0][4],'Your introduction is complete.',`Your introduction is short (write at least ${O[0][4]} words).`],
+ [wcnt(v(2))>=40&&wcnt(v(3))>=40,'Your body paragraphs are developed.','Each body paragraph needs at least 40 words with examples from the stories.'],
+ [wcnt(v(4))>=O[3][4],'Your conclusion is complete.',`Your conclusion is short (write at least ${O[3][4]} words).`]]}
+function showCheck(){const L=checks();$('#chkL').innerHTML=L.map(([ok,y,n])=>`<li>${ok?'✓ '+y:'✗ '+n}</li>`).join('');$('#wcount').textContent='Words: '+ess().join(' ').split(/\s+/).filter(Boolean).length;
+ $('#essay').textContent=ess().length?ess().join('\n\n'):'Your paragraphs will appear here when you write them in Step 5.';return L}
+$('#chk').onclick=()=>{const L=showCheck();tone(L.every(x=>x[0])?760:400,.2)};
+
+/* ---- steps ---- */
+function go(n){n=String(n);ST.step=n;save();$$('#steps button').forEach(b=>{b.classList.toggle('on',b.dataset.s===n);b.classList.toggle('dn',+b.dataset.s<+n)});$$('[data-p]').forEach(p=>p.classList.toggle('on',p.dataset.p===n));
+ if(n==='4'||n==='5')plan();if(n==='6')showCheck();window.scrollTo({top:0,behavior:'smooth'})}
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.s)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+/* ---- sending (same report box as Talal's quiz) ---- */
+const KEYID='tlwrite',TITLE='Writing · Compare and Contrast';
+let CODE='';try{const p=new URLSearchParams(location.search);CODE=(p.get('c')||localStorage.getItem('cb_my_code')||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase()}catch(e){}
+let fs=null;try{const cfg=window.CLASSBUZZ_FIREBASE;if(window.firebase&&cfg){firebase.initializeApp(cfg);fs=firebase.firestore()}}catch(e){}
+const QK='cb-tlwrite-q';const qGet=()=>LS.get(QK)||[];
+function send0(o){if(!fs)return Promise.reject(new Error('offline'));
+ if(CODE)return fs.collection('pv/'+CODE+'/subs').add(o);
+ const OWN='2GJXvYjGD6cgHptbwwLUzBMKUco2',id='e'+o.t.toString(36)+Math.random().toString(36).slice(2,8),txt=JSON.stringify({k:o.k||'quiz',q:o.q||'',h:o.h||'',v:!!o.v,a:o.a||'',t:o.t}),Z=280,N=Math.max(1,Math.ceil(txt.length/Z)),Pr=[];
+ for(let i=0;i<N;i++)Pr.push(fs.doc('pub/'+OWN+'_pvbox-talal/subs/'+id+'_'+i+'_'+N).set({n:(ST.name||'Talal').slice(0,80),c:'pv',a:txt.slice(i*Z,(i+1)*Z),t:o.t}));
+ return Promise.all(Pr)}
+function send(o){o=Object.assign({t:Date.now()},o);return send0(o).catch(e=>{const q=qGet();if(!q.some(x=>x.t===o.t&&x.q===o.q))q.push(o);LS.set(QK,q);throw e})}
+function flush(){const q=qGet();if(!q.length)return Promise.resolve(0);return Promise.all(q.map(o=>send0(o).then(()=>o,()=>null))).then(r=>{const left=q.filter((o,i)=>!r[i]);LS.set(QK,left);return q.length-left.length})}
+setTimeout(()=>flush().catch(()=>{}),1500);
+const sec=(p,name,s,n,it)=>{const o={u:TITLE+' · '+ST.name,sec:name,s,n,done:true,it};let a=JSON.stringify(o);
+ while(a.length>1150&&o.it.some(z=>z.m.length>60)){o.it.forEach(z=>{z.m=z.m.slice(0,Math.floor(z.m.length*.8))});a=JSON.stringify(o)}
+ return send({k:'quiz',q:'ev|sec|'+KEYID+'~'+p,a})};
+$('#send').onclick=()=>{const L=showCheck();if(!ess().length){$('#sent').textContent='Write your essay in Step 5 first.';return}
+ $('#send').disabled=true;$('#sent').textContent='Sending…';
+ const so=SORT.map(([w,a],i)=>{const s=ST.sort[i];return {q:w.slice(0,70),m:s?OPT[s.last]:'(not done)',r:s&&s.first?'':OPT[a],l:s&&s.first?'ok':'no'}});
+ const vn=[];VQ.forEach(([k,q])=>['L','M','R'].forEach(c=>{vn.push({q:(q.slice(3,30)+'… · '+(c==='L'?'In Line':c==='M'?'Both':ST.story.replace(/[“”]/g,''))).slice(0,70),m:(ST.f['v'+k+c]||'').trim().slice(0,200)||'(empty)',r:'',l:(ST.f['v'+k+c]||'').trim()?'ok':'no'})}));
+ const O=P(),jobs=[sec('sort','Step 1 · Compare or contrast (first try)',so.filter(x=>x.l==='ok').length,SORT.length,so),
+  sec('venn','Step 2 · Venn notes · '+ST.story,vn.filter(x=>x.l==='ok').length,9,vn)];
+ O.forEach((o,i)=>{const t=(ST.f['d'+(i+1)]||'').trim(),ok=wcnt(t)>=o[4]&&!/____/.test(t);jobs.push(sec('p'+(i+1),'Essay · '+o[0]+' ('+wcnt(t)+' words)',ok?1:0,1,[{q:o[0],m:(t||'(empty)').slice(0,1000),r:'',l:ok?'ok':t?'mid':'no'}]))});
+ jobs.push(sec('total','TOTAL · '+ST.name+' · '+(ST.method==='block'?'Block':'Point-by-point')+' · '+ST.story,L.filter(x=>x[0]).length,L.length,L.map(([ok,y,n])=>({q:ok?y:n,m:'',r:'',l:ok?'ok':'no'}))));
+ Promise.all(jobs).then(()=>{$('#sent').textContent='✅ Sent to your teacher. You can still improve it and send again.';$('#send').disabled=false;tone(760,.2)},()=>{$('#send').disabled=false;
+  $('#sent').innerHTML='Could not send yet. Your essay is saved on this phone. <button class="btn s" id="rs">↻ Send again</button>';$('#rs').onclick=()=>{$('#sent').textContent='Sending…';flush().then(()=>{$('#sent').textContent=qGet().length?'Still not sent. Try again in a minute.':'✅ Sent to your teacher'})}})};
+
+/* ---- start ---- */
+function start(){$('#gate').classList.remove('on');$('#work').classList.add('on');bindFields();drawSort();setStory(ST.story);go(ST.step||'1');if(ST.wc){const b=$(`#wc [data-w="${ST.wc}"]`);if(b){b.classList.add('on');$('#wcW').textContent=ST.wc;$('#wcO').innerHTML=`<b>${ST.wc}:</b> ${WC[ST.wc]}`}}
+ send({k:'quiz',q:'ev|view|'+KEYID,a:JSON.stringify({title:TITLE,secs:[['sort','Step 1 · Compare or contrast',10],['venn','Step 2 · Venn notes',9],['p1','Introduction',1],['p2','Body 1',1],['p3','Body 2',1],['p4','Conclusion',1]]})}).catch(()=>{})}
+if(ST.name){$('#nm').value=ST.name}
+$('#go').onclick=()=>{const n=$('#nm').value.trim().replace(/\s+/g,' ');if(n.length<2){$('#e0').textContent='Please write your name.';return}ST.name=n;save();start()};
+}
+</script>
+</body>
+</html>
