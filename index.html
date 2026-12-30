@@ -3853,7 +3853,7 @@ qresRows=(f=>function(qid){const q=S.quizzes[qid];if(!q||!q.ex)return f(qid);con
 qPub=(f=>function(id){const q=S.quizzes&&S.quizzes[id];return Promise.resolve(f(id)).then(()=>{if(q&&q.ex&&S.raw&&S.uid&&!S.readOnly&&!String(id).startsWith('~'))return S.raw.doc('pub/'+S.uid+'_'+id).update({ex:q.ex}).catch(()=>{})})})(qPub);
 /* ================= HTML pages: share any HTML file by link, see who opened, how long, who submitted ================= */
 S.hub.html=S.hub.html||{};S.hsubs=S.hsubs||{};
-const pageLink=id=>new URL('page.html?t='+encodeURIComponent(S.uid)+'#'+encodeURIComponent(id),location.href).href;
+const pageLink=id=>{const x=S.hub&&S.hub.html&&S.hub.html[id];if(x&&x.game)return new URL(x.game+'?t='+encodeURIComponent(S.uid)+'&p='+encodeURIComponent(id),location.href.split('#')[0].split('?')[0]).href;return new URL('page.html?t='+encodeURIComponent(S.uid)+'#'+encodeURIComponent(id),location.href).href};
 function hStats(id){const L=S.hsubs[id]||[],P={};L.forEach(x=>{const m=String(x.a||'').split('|'),sid=String(x.id).replace(/^[a-z0-9]+_/,''),p=P[sid]=P[sid]||{n:x.n,c:x.c,open:0,secs:0,sub:0,ans:''};
   if(m[0]==='open')p.open=x.t;else if(m[0]==='stay')p.secs=Math.max(p.secs,+m[1]||0);else if(m[0]==='submit'){p.sub=x.t;p.secs=Math.max(p.secs,+m[1]||0);p.ans=m.slice(2).join('|')}});return Object.values(P).sort((a,b)=>(b.sub||b.open)-(a.sub||a.open))}
 function hLoad(id){if(!S.raw||!S.uid)return;S.raw.collection('pub/'+S.uid+'_'+id+'/subs').get().then(sn=>{S.hsubs[id]=sn.docs.map(d=>({id:d.id,...(d.data()||{})}));render()}).catch(()=>{})}
@@ -3889,7 +3889,7 @@ modalView=(f=>function(){const m=S.modal;if(!m||(m.t!=='hshare'&&m.t!=='hres'))r
   return `<div class="dlg wide" role="dialog" aria-modal="true" aria-label="Page results"><div class="dhead"><span class="gi">${ic('chart',30)}</span><div><h3>${esc(x.title)}</h3><span class="foot">Who opened, how long, who submitted</span></div><button class="iconbtn x" data-act="close" aria-label="Close">${ic('x',22)}</button></div>
     <div class="kpis"><div class="kpi" style="--kc:#3b5bdb"><span class="kh">Opened</span><b>${st.length}</b></div><div class="kpi" style="--kc:#0fa89b"><span class="kh">Submitted</span><b>${sub.length}</b></div><div class="kpi" style="--kc:#7048e8"><span class="kh">Average time</span><b>${st.length?dur(Math.round(st.reduce((a,p)=>a+p.secs,0)/st.length)):'–'}</b></div></div>
     <div class="row" style="margin-top:10px"><button class="btn" data-act="hRes" data-v="${esc(m.id)}">${ic('refresh',18)}Refresh</button></div>
-    ${st.length?`<div class="sublist" style="margin-top:12px">${st.map(p=>`<div class="subrow"><span><b>${esc(p.n)}</b><small>${esc(p.c||'')} · opened ${subTm(p.open||p.sub)} · stayed ${dur(p.secs)}${p.ans?' · '+esc(p.ans.slice(0,140)):''}</small></span><span class="pill ${p.sub?'p-g':'p-a'}">${p.sub?'Submitted':'Opened only'}</span></div>`).join('')}</div>`:'<p class="foot" style="margin-top:12px">Nobody has opened it yet.</p>'}</div>`})(modalView);
+    ${st.length?`<div class="sublist" style="margin-top:12px">${st.map(p=>`<div class="subrow"><span><b>${esc(p.n)}</b><small>${esc(p.c||'')} · opened ${subTm(p.open||p.sub)} · stayed ${dur(p.secs)}${p.ans?' · '+esc(p.ans.slice(0,300)):''}</small></span><span class="pill ${p.sub?'p-g':'p-a'}">${p.sub?'Submitted':'Opened only'}</span></div>`).join('')}</div>`:'<p class="foot" style="margin-top:12px">Nobody has opened it yet.</p>'}</div>`})(modalView);
 /* keep page list in sync */
 setInterval(()=>{if(S.cbxHSub||!S.db||S.status!=='ready')return;S.cbxHSub=true;try{S.db.collection('html').onSnapshot(sn=>{let ch=false;sn.docs.forEach(d=>{if(dirty.has('html/'+d.id))return;const v=d.data();if(JSON.stringify(v)!==JSON.stringify(S.hub.html[d.id])){S.hub.html[d.id]=clone(v);ch=true}});if(ch&&S.view==='quiz')soon()},()=>{})}catch(e){}},900);
 window.__cbx={cbxReportCanvas,certCanvas};
@@ -4009,12 +4009,25 @@ quizView=(f=>function(){const h=f();if(S.qe||S.qTab==='wb'||!wbOK())return h;con
   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn pri" href="${esc(EQURL())}" target="_blank" rel="noopener">Open the game</a><button class="btn" data-act="eqWa">Send on WhatsApp</button></div></div></div>`;
   return h.slice(0,i+6)+card+h.slice(i+6)})(quizView);
 
-/* ---------- Grade 7 Winter Wizard Grammar: phrases, commas, capitals, sentence types (card on the Grade 7 Quiz page) ---------- */
-const WGURL=()=>new URL('g7/winter-grammar.html',location.href.split('#')[0].split('?')[0]).href;
-Object.assign(A,{wgWa(){const msg='Grade 7 English ❄️ English Practice\n87 practice questions: unseen and seen reading, phrases, commas, capital letters, types of sentences and literary True/False, plus an Exam Practice in the exam order.\nOpen the rule if you get stuck.\n(Practice only: these questions will not come in the exam.)\n\n'+WGURL();window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}});
+/* ---------- Grade 7 English Practice (winter game): shared with a name + class gate; every score is reported to the teacher ---------- */
+const WGID='wg7',WGPATH='g7/winter-grammar.html';
+const WGURL=()=>new URL(WGPATH,location.href.split('#')[0].split('?')[0]).href;
+async function wgInstall(){if(!(S.db&&S.uid&&S.raw)||S.readOnly)return false;S.hub=S.hub||{};S.hub.html=S.hub.html||{};
+  const cl=(S.order||[]).filter(c=>S.classes[c]&&!isPriv(S.classes[c])&&gradeNum(S.classes[c].name)===7);
+  const title='Grade 7 English Practice (reading, grammar, literary concepts)';
+  try{await S.raw.doc('pub/'+S.uid+'_'+WGID).set({owner:S.uid,id:WGID,kind:'game',title,url:WGPATH,cl:cl.map(c=>S.classes[c].name),t:Date.now()})}catch(e){return false}
+  if(!S.hub.html[WGID]){S.hub.html[WGID]={title,size:0,added:Date.now(),cls:cl,game:WGPATH};queue('html/'+WGID,()=>S.hub.html[WGID]);S.hsubs[WGID]=[]}
+  return true}
+(function(){let tries=0;const go=()=>{if(!(S.db&&S.uid&&S.raw&&S.status==='ready')){if(++tries<240)return setTimeout(go,500);return}
+  if(!(S.hub&&S.hub.html&&S.hub.html[WGID]))wgInstall().then(ok=>{if(ok)render()})};setTimeout(go,2500)})();
+async function wgReady(){if(S.hub&&S.hub.html&&S.hub.html[WGID])return true;const ok=await wgInstall();if(!ok)toast('Could not set up the report. Check your internet and try again.');else render();return ok}
+Object.assign(A,{
+  async wgWa(){if(!await wgReady())return;const msg='Grade 7 English ❄️ English Practice\nReading, grammar and literary concepts (practice only, not the exam questions).\nOpen the link, write your name, choose your class and play. Your scores come to me.\n\n'+pageLink(WGID);window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')},
+  async wgCopy(){if(!await wgReady())return;cbCopy('Grade 7 English ❄️ English Practice\n'+pageLink(WGID)+'\nOpen the link, write your name, choose your class and play.','Link copied. Paste it in WhatsApp.')},
+  async wgRes(){if(!await wgReady())return;A.hRes(WGID)}});
 quizView=(f=>function(){const h=f();if(S.qe||S.qTab==='wb'||!wbOK())return h;const i=h.indexOf('</nav>');if(i<0)return h;
-  const card=`<div class="panel wbint"><span class="wbic">❄️</span><div><b>Grade 7 English Practice (reading, grammar, literary concepts)</b><p>87 questions: unseen and seen reading, phrases, commas, capitals, sentence types and literary True/False, plus a 35-question Exam Practice in the exam order. Rule tab, timer, points and badges.</p>
-  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn pri" href="${esc(WGURL())}" target="_blank" rel="noopener">Open the game</a><button class="btn" data-act="wgWa">Send on WhatsApp</button></div></div></div>`;
+  const card=`<div class="panel wbint"><span class="wbic">❄️</span><div><b>Grade 7 English Practice (reading, grammar, literary concepts)</b><p>87 questions plus a 35-question Exam Practice in the exam order. Students write their name and choose 7A or 7B; every score they finish comes to your Results.</p>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn pri" data-act="wgWa">Send on WhatsApp</button><button class="btn" data-act="wgCopy">Copy link</button><button class="btn" data-act="wgRes">Results</button><a class="btn" href="${esc(WGURL())}" target="_blank" rel="noopener">Open (no report)</a></div></div></div>`;
   return h.slice(0,i+6)+card+h.slice(i+6)})(quizView);
 
 /* ---------- private students: Oxford Phonics World 2 games; each unit stays locked until the teacher opens it ---------- */

@@ -30,11 +30,14 @@ h1,h2,h3,.disp{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.1}
 .screen.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
 /* top bar */
-.brand{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:14px;flex-wrap:wrap}
+.logo{flex:none}
+@media (max-width:640px){.topbtns{width:100%;justify-content:flex-start;margin-left:0}}
 .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--c2),var(--c1));box-shadow:0 8px 20px #ff5d8f55}
 .brand b{font-family:'Baloo 2';font-size:22px;letter-spacing:.3px}
 .brand small{display:block;opacity:.75;font-size:12.5px;font-weight:700}
-.sound{white-space:nowrap;margin-left:auto;background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;cursor:pointer;transition:.2s}
+.topbtns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sound{white-space:nowrap;text-decoration:none;background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;cursor:pointer;transition:.2s}
 .sound:hover{background:#ffffff33}
 /* hero */
 .hero{background:linear-gradient(135deg,#ffffff,#f3f0ff);border-radius:30px;padding:26px 24px;box-shadow:0 24px 60px #0006;position:relative;overflow:hidden}
@@ -195,7 +198,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 
 <div class="wrap">
   <div class="brand"><div class="logo">🚀</div><div><b>English Quest</b><small>Grade 7 · Reading & Grammar practice</small></div>
-    <button class="sound" id="soundBtn" aria-label="Toggle sound">🔊 Sound on</button></div>
+    <div class="topbtns"><a class="sound" id="backBtn" href="../" style="display:none;text-decoration:none">← Back to ClassBuzz</a><a class="sound" id="waBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">📲 Share on WhatsApp</a><button class="sound" id="soundBtn" aria-label="Toggle sound">🔊 Sound on</button></div></div>
 
   <!-- HOME -->
   <section class="screen on" id="home">
@@ -493,6 +496,10 @@ function confetti(){
   })();
 }
 renderWorlds();
+const inCB = /\/classbuzz\//i.test(location.pathname);
+if(inCB) $('backBtn').style.display = '';
+const shareURL = inCB ? location.href.split('#')[0].split('?')[0] : 'https://amralshawwa.github.io/classbuzz/g7/english-quest.html';
+$('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent('Grade 7 English Quest 🚀\nReading and grammar practice game (practice only, not the exam questions).\n\n' + shareURL);
 </script>
 </body>
 </html>
