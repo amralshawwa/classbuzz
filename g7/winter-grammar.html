@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Wizard Grammar · Grade 7</title>
+<meta name="claude:search" content="A magical winter wizard-school grammar practice game for Grade 7 on phrases, commas, capital letters and types of sentences. Students pick an icy world, answer multiple-choice questions and tap tasks (place the commas, tap words that need capitals) against a timer, open a rule tab, build streaks and earn badges, then see results and an answer review. Snowy night, castle, wands and owls, with a candle-gold quiz-game look.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
+<style>
+:root{--ink:#0f2a44;--muted:#5d7591;--ice:#e8f6ff;--ice2:#d3eeff;--deep:#0b2447;--blue:#2f80ed;--cyan:#22b8e8;--teal:#16b3a3;--pink:#ff6b9a;--ok:#16a66b;--bad:#e5485d;--gold:#ffc93c}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:clip;
+ background:radial-gradient(900px 500px at 80% 0%,#3b2d8a66,transparent 70%),linear-gradient(180deg,#07061a 0%,#141039 45%,#2a2161 80%,#4b3f8f 100%) fixed}
+.wiz{font-family:Cinzel,Georgia,serif;letter-spacing:.3px}
+h1,h2,h3,h4,.disp{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;font-weight:700}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.hills{position:fixed;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none}
+.hills svg{width:100%;height:100%;display:block}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:18px 16px 140px}
+.screen{display:none;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas><div class="hills"><svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice"><g fill="#0b0920"><rect x="430" y="70" width="340" height="100"/><rect x="470" y="30" width="40" height="140"/><polygon points="465,32 490,-10 515,32"/><rect x="690" y="20" width="44" height="150"/><polygon points="685,22 712,-25 739,22"/><rect x="580" y="45" width="56" height="125"/><polygon points="574,47 608,-5 642,47"/><rect x="380" y="95" width="60" height="75"/><polygon points="376,97 410,60 444,97"/><rect x="770" y="90" width="58" height="80"/><polygon points="766,92 799,52 832,92"/></g>
+<g fill="#ffd76e"><rect x="484" y="60" width="10" height="14" rx="5"/><rect x="603" y="70" width="10" height="16" rx="5"/><rect x="705" y="52" width="10" height="14" rx="5"/><rect x="520" y="110" width="9" height="13" rx="4"/><rect x="560" y="110" width="9" height="13" rx="4"/><rect x="650" y="110" width="9" height="13" rx="4"/><rect x="740" y="112" width="9" height="13" rx="4"/><rect x="404" y="115" width="9" height="12" rx="4"/><rect x="793" y="112" width="9" height="12" rx="4"/></g>
+<path d="M0,170 L0,140 C200,110 380,150 600,138 C820,126 1000,108 1200,132 L1200,170 Z" fill="#f4f7ff"/><path d="M0,170 L0,156 C260,140 520,166 760,152 C960,142 1100,150 1200,148 L1200,170 Z" fill="#dfe8ff"/></svg></div>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:60"></canvas>
+
+<style>
+.brand{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:14px}
+.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#ffe7a6,#c9932b);box-shadow:0 0 24px #ffd76e66}
+.brand b{font-family:Cinzel,Georgia,serif;font-size:21px;color:#f3e3b5}
+.brand small{display:block;opacity:.8;font-size:12.5px;font-weight:800}
+.sound{margin-left:auto;white-space:nowrap;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;font-family:inherit}
+.sound:hover{background:#ffffff33}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:26px 24px 22px;background:linear-gradient(160deg,#211b52ee,#2e2668ee);box-shadow:0 26px 60px #000a,0 0 0 1px #e8c37255 inset;border:2px solid #e8c37266;color:#f6efe0}
+.hero:after{content:"❄";position:absolute;right:-20px;top:-40px;font-size:220px;color:#ffd76e;opacity:.12;transform:rotate(12deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(372deg)}}
+.hero h1{font-family:Cinzel,Georgia,serif;font-size:clamp(28px,5vw,46px);color:#f3e3b5;position:relative;z-index:1;text-shadow:0 0 22px #ffd76e44}
+.hero h1 span{color:#ffd76e}
+.lead{color:#d9d1f5;font-size:16.5px;margin:8px 0 14px;max-width:640px;position:relative;z-index:1}
+.note{position:relative;z-index:1;display:flex;gap:12px;align-items:flex-start;color:var(--ink);background:#fff8e1;border:2px solid #ffd666;border-radius:16px;padding:11px 14px;font-size:14.5px;margin:4px 0 18px}
+.note .i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#5a3d00;font-weight:800;display:grid;place-items:center}
+.worlds{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.world{position:relative;overflow:hidden;border:none;text-align:left;cursor:pointer;border-radius:22px;padding:16px;color:#fff;font-family:inherit;min-height:150px;box-shadow:0 12px 26px #0b244744;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.world:before{content:"";position:absolute;left:0;right:0;bottom:-18px;height:44px;background:radial-gradient(40% 30px at 30% 100%,#ffffffcc 98%,transparent),radial-gradient(45% 34px at 80% 100%,#ffffffaa 98%,transparent)}
+.world:hover{transform:translateY(-5px);box-shadow:0 20px 36px #0b244766}
+.world:active{transform:scale(.97)}
+.world .em{font-size:32px}
+.world h3{font-family:Cinzel,Georgia,serif;font-size:19px;margin:6px 0 2px}
+.world p{font-size:13.2px;opacity:.95;position:relative}
+.world .pill{position:absolute;top:12px;right:12px;background:#ffffff33;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
+.world .best{margin-top:8px;font-size:12.5px;font-weight:800;position:relative}
+.world{border:1.5px solid #e8c37266!important}
+.w-phrase{background:linear-gradient(140deg,#6d1a24,#b0413a)}
+.w-comma{background:linear-gradient(140deg,#0f4a33,#1f8a5b)}
+.w-caps{background:linear-gradient(140deg,#1b2f78,#3b5bd6)}
+.w-sentences{background:linear-gradient(140deg,#6b3d02,#c98a1c)}
+.w-mix{background:linear-gradient(140deg,#160d33,#4b2a86)}
+.rules{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rules span{background:#ffffff14;color:#f3e3b5;border:1px solid #e8c37244;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px}
+</style>
+<div class="wrap">
+  <div class="brand"><div class="logo">🪄</div><div><b>Winter Wizard Grammar</b><small>Grade 7 · Phrases, commas, capitals and sentences</small></div><button class="sound" id="soundBtn">🔊 Sound on</button></div>
+
+  <section class="screen on" id="home">
+    <div class="hero">
+      <h1>Cast your <span>grammar spells</span> in the snow!</h1>
+      <p class="lead">Welcome to the winter school of grammar, young wizard. Choose a classroom, beat the timer and earn magic points. Some spells ask you to choose; others ask you to tap and fix the sentence. Stuck? Open the spellbook rule. 🦉</p>
+      <div class="note"><div class="i">!</div><div><b>Please note:</b> these are <b>practice questions only</b>. They will <b>not</b> come in the exam. This game is a <b>simulation</b> to help you practise the same kinds of skills.</div></div>
+      <div class="worlds" id="worlds"></div>
+      <div class="rules"><span>⏱️ Beat the timer</span><span>✨ 100 magic points + speed bonus</span><span>🔥 Streaks multiply points</span><span>📖 Spellbook rule on every question</span><span>🏅 6 badges</span></div>
+    </div>
+  </section>
+
+<style>
+.hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;color:#fff;margin-bottom:12px}
+.back{background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:14px;width:44px;height:44px;font-size:18px;cursor:pointer}
+.prog{height:14px;background:#ffffff26;border-radius:999px;overflow:hidden;position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:linear-gradient(90deg,#c9932b,#ffd76e,#fff3c4);transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px #ffd76e}
+.qcount{font-weight:800;font-size:13px;opacity:.92;margin-top:5px;display:flex;justify-content:space-between;gap:8px}
+.stats{display:flex;gap:8px}
+.chip{background:#ffffff1f;border:1px solid #ffffff38;border-radius:14px;padding:6px 11px;text-align:center;min-width:64px}
+.chip b{display:block;font-family:Fredoka;font-size:20px;line-height:1}
+.chip small{font-size:10.5px;font-weight:800;opacity:.85}
+.chip.fire b{color:var(--gold)}
+.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.25)}}
+.qcard{position:relative;background:linear-gradient(180deg,#fffaf0,#f6ecd6);border-radius:28px;padding:20px;box-shadow:0 26px 60px #000a,0 0 30px #ffd76e22;border:2px solid #e8c372}
+.qcard:before{content:"";position:absolute;left:18px;right:18px;top:-9px;height:18px;border-radius:12px 12px 0 0;background:repeating-radial-gradient(circle at 10px 0,#fff 0 9px,transparent 9px 20px);opacity:.9}
+.qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{border-radius:999px;padding:5px 12px;font-weight:800;font-size:12.5px;color:#fff}
+.kind{font-size:12.5px;font-weight:800;color:var(--muted)}
+.rulebtn{border:0;background:transparent;color:#5b3fb0;font-weight:800;font-size:13px;cursor:pointer;padding:7px 10px;border-radius:12px;font-family:inherit}
+.rulebtn:hover,.rulebtn.on{background:#ece4ff}
+.timer{margin-left:auto;position:relative;width:58px;height:58px;flex:none}
+.timer svg{transform:rotate(-90deg)}
+.timer .t{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka;font-size:20px}
+.timer.low .t{color:var(--bad);animation:pulse .6s infinite alternate}@keyframes pulse{to{transform:scale(1.15)}}
+.rule{display:none;margin:2px 0 12px;background:#f3eefe;border:2px solid #cdbdf5;border-radius:16px;padding:12px 15px;font-size:14.5px}
+.rule.on{display:block;animation:in .35s}
+.rule h4{color:#3a2a86;font-size:17px;margin-bottom:3px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2px 12px;padding:6px 0;border-top:1px dashed #b9dcf5}
+.rr i{grid-column:1/-1;color:#4a6a8a}
+.rr.hl{background:#fff7d6;border-radius:10px;padding:6px 8px;border-top-color:transparent}
+.qtext{font-family:Fredoka;font-weight:600;color:#2a1f4a;font-size:clamp(20px,3vw,26px);margin:4px 2px 14px}
+.qtext u{text-decoration-color:var(--cyan);text-decoration-thickness:3px;text-underline-offset:4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:12px;border:none;cursor:pointer;text-align:left;font-family:inherit;font-size:15.5px;font-weight:800;color:var(--ink);background:#fff;border-radius:18px;padding:13px 14px;min-height:62px;
+ box-shadow:0 0 0 2.5px var(--oc) inset,0 6px 0 var(--oc);transition:transform .15s,box-shadow .15s,background .2s}
+.opt:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 0 0 2.5px var(--oc) inset,0 9px 0 var(--oc);background:var(--ol)}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 2.5px var(--oc) inset,0 2px 0 var(--oc)}
+.opt .L{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--oc);font-family:Fredoka;font-size:18px}
+.opt:nth-child(1){--oc:#2f80ed;--ol:#eaf3ff}.opt:nth-child(2){--oc:#16b3a3;--ol:#e4fbf7}.opt:nth-child(3){--oc:#7b61ff;--ol:#f1edff}.opt:nth-child(4){--oc:#ff6b9a;--ol:#fff0f5}
+.opt.right{--oc:var(--ok);background:#e7f9f0;animation:bounce .5s}.opt.wrong{--oc:var(--bad);background:#fff0f2;animation:shake .45s}.opt.dim{opacity:.45}.opt:disabled{cursor:default}
+@keyframes bounce{40%{transform:scale(1.04)}}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.tapbox{background:#fffdf7;border:2px dashed #d9b866;border-radius:18px;padding:16px 12px;font-size:20px;line-height:2.4;display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}
+.w{border:none;background:#fff;border-radius:12px;padding:4px 10px;font-family:Fredoka;font-weight:600;font-size:19px;color:var(--ink);box-shadow:0 3px 0 #bcd9ee;cursor:pointer;transition:.15s}
+.w.static{cursor:default;box-shadow:none;background:transparent;padding:4px 3px}
+.w.on{background:#7b61ff;color:#fff;box-shadow:0 3px 0 #4b35c7}
+.w.good{background:var(--ok);color:#fff;box-shadow:0 3px 0 #0c7a4e}
+.w.miss{background:#fff3c4;box-shadow:0 0 0 2px var(--gold) inset}
+.w.bad{background:var(--bad);color:#fff;box-shadow:0 3px 0 #a5283a}
+.gap{border:none;cursor:pointer;width:22px;height:34px;margin:0 1px;border-radius:9px;background:transparent;position:relative;font-family:Fredoka;font-size:26px;color:#16b3a3;line-height:20px;vertical-align:bottom}
+.gap:before{content:"";position:absolute;left:9px;top:8px;width:4px;height:18px;border-radius:3px;background:#cfe6f5}
+.gap:hover:before{background:#7fd2ff}
+.gap.on:before,.gap.good:before,.gap.miss:before,.gap.bad:before{display:none}
+.gap.on{color:#16b3a3}.gap.good{color:var(--ok)}.gap.bad{color:var(--bad)}.gap.miss{color:#c98a00;background:#fff3c4}
+.gap:disabled,.w:disabled{cursor:default}
+.check{display:block;margin:14px 0 0 auto;border:none;cursor:pointer;font-family:Fredoka;font-weight:700;font-size:18px;color:#2a1a00;border-radius:16px;padding:11px 22px;background:linear-gradient(135deg,#e8c372,#c9932b);box-shadow:0 8px 20px #c9932b55}
+.hint{font-size:13.5px;color:var(--muted);font-weight:800;margin:-4px 2px 10px}
+.fb{display:none;margin-top:14px;border-radius:18px;padding:13px 15px;font-size:15px;line-height:1.5}
+.fb.on{display:block;animation:in .35s}
+.fb.ok{background:#e7f9f0;border:2px solid #92dfb9}.fb.no{background:#fff0f2;border:2px solid #ffb5bf}
+.fb h4{font-size:19px;margin-bottom:3px}.fb.ok h4{color:#0c8a57}.fb.no h4{color:#c92f44}
+.fb .pts{float:right;font-family:Fredoka;font-size:18px;color:#0c8a57}
+.fb .rl{margin-top:8px;padding-top:8px;border-top:1px dashed #0002}
+.next{display:none;margin:14px 0 0 auto;border:none;cursor:pointer;font-family:Fredoka;font-weight:700;font-size:18px;color:#fff;border-radius:16px;padding:11px 22px;background:linear-gradient(135deg,#3a2a86,#6a3fb8);box-shadow:0 8px 20px #3a2a8666}
+.next.on{display:block;animation:in .35s}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);z-index:50;background:#fff;border-radius:18px;padding:10px 16px 10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px #0007;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.toast.on{transform:translate(-50%,0)}
+.toast .bi{font-size:28px}.toast b{font-family:Fredoka;font-size:17px;display:block}.toast small{color:var(--muted);font-weight:800}
+.float{position:fixed;font-family:Fredoka;font-weight:700;font-size:26px;color:#fff;text-shadow:0 2px 10px #56ccf2;pointer-events:none;z-index:45;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+@media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}.hud{grid-template-columns:auto minmax(0,1fr)}.stats{grid-column:1/-1}.chip{flex:1}.brand small{display:none}.qcard,.hero{border-radius:22px;padding:16px}.tapbox{font-size:17px}.w{font-size:17px;padding:3px 8px}}
+</style>
+  <section class="screen" id="game">
+    <div class="hud">
+      <button class="back" id="quit" aria-label="Back to worlds">←</button>
+      <div><div class="prog"><i id="progBar"></i></div><div class="qcount"><span id="qNum"></span><span id="worldName"></span></div></div>
+      <div class="stats"><div class="chip"><b id="sScore">0</b><small>✨ Magic</small></div><div class="chip fire"><b id="sStreak">0</b><small>🔥 Streak</small></div><div class="chip"><b id="sRight">0</b><small>✓ Correct</small></div></div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qtop"><span class="tag" id="qTag"></span><span class="kind" id="qKind"></span><button class="rulebtn" id="ruleBtn">📖 See the rule</button>
+        <div class="timer" id="timer"><svg width="58" height="58"><circle cx="29" cy="29" r="24" stroke="#dcefff" stroke-width="7" fill="none"/><circle id="tArc" cx="29" cy="29" r="24" stroke="#22b8e8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="150.8"/></svg><div class="t" id="tNum"></div></div></div>
+      <div class="rule" id="rule"></div>
+      <div class="qtext" id="qText"></div>
+      <div id="area"></div>
+      <div class="fb" id="fb"></div>
+      <button class="next" id="nextBtn">Next →</button>
+    </div>
+  </section>
+
+<style>
+.res{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffaf0,#f6ecd6);border:2px solid #e8c372;border-radius:30px;padding:24px 22px;box-shadow:0 26px 60px #00122a88;text-align:center}
+.stars{font-size:38px;letter-spacing:6px}
+.stars span{display:inline-block;opacity:.18;transform:scale(.6);transition:.4s}.stars span.on{opacity:1;transform:scale(1)}
+.res h2{font-family:Cinzel,Georgia,serif;font-size:30px;color:#2a1f4a}
+.msg{color:var(--muted);margin:4px 0 12px}
+.ring{width:170px;height:170px;margin:4px auto 8px;position:relative}.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka}.ring .v b{font-size:44px;display:block;line-height:1}.ring .v small{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.kpi{background:#efe6cf;border-radius:16px;padding:10px 6px}.kpi b{font-family:Fredoka;font-size:24px;display:block;color:#3a2a86}.kpi small{font-weight:800;color:var(--muted);font-size:12px}
+.bars{text-align:left;margin:6px 0 14px}.bar{margin:8px 0}.bar .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:4px}
+.bar .tr{height:12px;border-radius:999px;background:#dcefff;overflow:hidden}.bar .tr i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 16px}
+.bdg{display:flex;align-items:center;gap:6px;background:#fff8e1;border:2px solid #ffd666;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px}
+.bdg.off{background:#f1f4f8;border-color:#dfe5ee;color:#9aa8bb;filter:grayscale(1)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:none;cursor:pointer;font-family:Fredoka;font-weight:700;font-size:17px;border-radius:16px;padding:11px 20px;min-height:44px}
+.btn.p{color:#2a1a00;background:linear-gradient(135deg,#e8c372,#c9932b)}.btn.s{background:#ece4ff;color:#3a2a86}
+.review{text-align:left;margin-top:16px;display:none}.review.on{display:block}
+.ri{border-radius:16px;padding:10px 13px;margin:8px 0;font-size:14.5px;border-left:6px solid}
+.ri.ok{background:#effcf6;border-color:var(--ok)}.ri.no{background:#fff3f4;border-color:var(--bad)}
+.ri b{font-family:Fredoka;font-weight:600;font-size:15.5px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.res{padding:16px;border-radius:22px}}
+</style>
+  <section class="screen" id="results">
+    <div class="res">
+      <div class="stars" id="stars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <h2 id="rTitle"></h2><p class="msg" id="rMsg"></p>
+      <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="72" stroke="#dcefff" stroke-width="14" fill="none"/><circle id="rArc" cx="85" cy="85" r="72" stroke="url(#g)" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" style="transition:stroke-dashoffset 1.4s"/><defs><linearGradient id="g"><stop offset="0" stop-color="#e8c372"/><stop offset="1" stop-color="#7b61ff"/></linearGradient></defs></svg><div class="v"><div><b id="rPct"></b><small id="rFrac"></small></div></div></div>
+      <div class="kpis"><div class="kpi"><b id="kPts">0</b><small>Magic points</small></div><div class="kpi"><b id="kStreak">0</b><small>Best streak</small></div><div class="kpi"><b id="kTime">0s</b><small>Avg. time</small></div><div class="kpi"><b id="kBadges">0</b><small>Badges</small></div></div>
+      <div class="bars" id="bars"></div>
+      <div class="badges" id="badges"></div>
+      <div class="btns"><button class="btn p" id="again">↻ Play again</button><button class="btn s" id="reviewBtn">🔍 Review answers</button><button class="btn s" id="homeBtn">🏰 Choose a classroom</button></div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"><div class="bi" id="tIcon"></div><div><b id="tTitle"></b><small id="tText"></small></div></div>
+
+<script>
+{
+const BANK = {"R": {"phrase": {"t": "Types of phrases", "i": "A <b>phrase</b> is a group of words without its own subject + verb. Name it by its <b>main word</b>:", "rows": [["Noun phrase", "built around a noun (person, place, thing)", "a huge black cloud"], ["Verb phrase", "helping verb(s) + main verb", "will arrive, should have called"], ["Adjective phrase", "describes a noun", "surprisingly easy, full of water"], ["Adverb phrase", "tells how, when or where an action happens", "quite slowly, too softly"], ["Prepositional phrase", "starts with a preposition (in, on, under, behind, after, with...)", "behind the sofa"]]}, "comma": {"t": "Using commas", "i": "A comma shows a short pause. Use it:", "rows": [["After an introductory word or phrase", "Yes, However, After the match, ...", "After the match, we went home."], ["Around a name in direct address", "when you talk to someone", "Saad, please close the window."], ["Between items in a list", "three or more things", "pens, pencils, rulers and paper"], ["Before FANBOYS joining two sentences", "for, and, nor, but, or, yet, so", "I wanted to play, but it was raining."], ["After a dependent clause at the start", "When..., If..., Because..., Although...", "When the bell rang, we left."], ["Between a city and a country", "", "Jeddah, Saudi Arabia"], ["Before a quotation", "after said, asked, shouted", "Khalid said, \"I am ready.\""]]}, "sentences": {"t": "Types of sentences", "i": "An <b>independent clause</b> has a subject + verb and makes sense alone. A <b>dependent clause</b> starts with <i>because, when, if, although, after...</i> and cannot stand alone.", "rows": [["Simple", "one independent clause (it can have two subjects or two verbs)", "Khalid and Sami walked to the park."], ["Compound", "two independent clauses joined by a comma + FANBOYS", "The sun rose, and the birds sang."], ["Complex", "one independent + one dependent clause", "Although it was late, we kept studying."], ["Not a sentence (fragment)", "the idea is not complete", "If you study hard."]]}, "caps": {"t": "Capital letters", "i": "Use a capital letter for:", "rows": [["The first word of a sentence", "", "Last summer we travelled."], ["The pronoun I", "always", "Khalid and I"], ["Names of people, titles and places", "proper nouns", "Mr. Saad, Abha, King Fahd Road, the Red Sea"], ["Days, months and special days", "but NOT seasons (summer, winter)", "Friday, July, National Day"], ["Languages and nationalities", "", "English, Arabic, Saudi"], ["Important words in titles", "not small words (a, and, of, the) unless first", "The Boy and the Sea"]]}}, "Q": [{"t": "mc", "k": "phrase", "q": "Choose the type of the underlined phrase: “[[A huge black cloud]] covered the sun.”", "o": ["noun phrase", "verb phrase", "adjective phrase", "prepositional phrase"], "a": 0, "why": "The main word is the noun “cloud”; “huge” and “black” describe it.", "wx": ["", "There is no verb in it.", "It has adjectives, but the main word is the noun “cloud”.", "It does not start with a preposition."], "r": [0]}, {"t": "mc", "k": "phrase", "q": "Choose the type of the underlined phrase: “My cousins [[will arrive]] tomorrow.”", "o": ["noun phrase", "verb phrase", "adverb phrase", "prepositional phrase"], "a": 1, "why": "“Will” (helping verb) + “arrive” (main verb) = a verb phrase.", "wx": ["It is an action, not a person or thing.", "", "“Tomorrow” tells when, but the underlined words are the verb.", "It does not start with a preposition."], "r": [1]}, {"t": "mc", "k": "phrase", "q": "Choose the type of the underlined phrase: “The test was [[surprisingly easy]].”", "o": ["noun phrase", "verb phrase", "adjective phrase", "adverb phrase"], "a": 2, "why": "“Surprisingly easy” describes the noun “test”, so it is an adjective phrase.", "wx": ["There is no noun in it.", "There is no verb in it.", "", "“Surprisingly” is an adverb, but the whole phrase describes the noun “test”."], "r": [2]}, {"t": "mc", "k": "phrase", "q": "Choose the type of the underlined phrase: “Khalid read the letter [[quite slowly]].”", "o": ["adjective phrase", "adverb phrase", "noun phrase", "prepositional phrase"], "a": 1, "why": "“Quite slowly” tells <i>how</i> he read, so it is an adverb phrase.", "wx": ["It describes the verb “read”, not a noun.", "", "There is no noun in it.", "It does not start with a preposition."], "r": [3]}, {"t": "mc", "k": "phrase", "q": "Choose the type of the underlined phrase: “The keys are [[behind the sofa]].”", "o": ["noun phrase", "verb phrase", "adjective phrase", "prepositional phrase"], "a": 3, "why": "It starts with the preposition “behind”, so it is a prepositional phrase.", "wx": ["“Sofa” is a noun, but the phrase starts with a preposition.", "There is no verb in it.", "It tells where, not what the keys are like.", ""], "r": [4]}, {"t": "mc", "k": "phrase", "q": "Choose the type of the underlined phrase: “She [[should have called]] her mother.”", "o": ["noun phrase", "verb phrase", "adjective phrase", "adverb phrase"], "a": 1, "why": "“Should have” (helping verbs) + “called” (main verb) = a verb phrase.", "wx": ["It is an action, not a person or thing.", "", "It does not describe a noun.", "It does not tell how, when or where; it is the verb itself."], "r": [1]}, {"t": "mc", "k": "phrase", "q": "Choose the type of the underlined phrase: “We will meet [[after the lesson]].”", "o": ["adverb phrase", "noun phrase", "verb phrase", "prepositional phrase"], "a": 3, "why": "It tells when, but it starts with the preposition “after”, so we call it a prepositional phrase.", "wx": ["Careful! It tells when, but it begins with a preposition, so it is a prepositional phrase.", "“Lesson” is a noun, but the phrase begins with a preposition.", "There is no verb in it.", ""], "r": [4]}, {"t": "mc", "k": "phrase", "q": "Choose the type of the underlined phrase: “The bottle is [[full of water]].”", "o": ["adjective phrase", "prepositional phrase", "noun phrase", "verb phrase"], "a": 0, "why": "“Full of water” describes the noun “bottle”; its main word is the adjective “full”.", "wx": ["", "It contains “of water”, but the main word is the adjective “full”, which describes the bottle.", "Its main word is not a noun.", "There is no verb in it."], "r": [2]}, {"t": "mc", "k": "phrase", "q": "Which group of words is a prepositional phrase?", "o": ["in the morning", "very slowly", "is running", "a tall tree"], "a": 0, "why": "“In the morning” starts with the preposition “in”.", "wx": ["", "“Very slowly” is an adverb phrase.", "“Is running” is a verb phrase.", "“A tall tree” is a noun phrase."], "r": [4]}, {"t": "mc", "k": "phrase", "q": "What is the main word (head) of the noun phrase “the three noisy boys”?", "o": ["the", "three", "noisy", "boys"], "a": 3, "why": "The noun “boys” is the main word; the other words describe it.", "wx": ["“The” is an article.", "“Three” tells how many.", "“Noisy” is an adjective that describes the boys.", ""], "r": [0]}, {"t": "mc", "k": "phrase", "q": "Which sentence has an adjective phrase?", "o": ["The soup is extremely hot.", "The soup is in the pot.", "The soup will be ready.", "The soup boiled quickly."], "a": 0, "why": "“Extremely hot” describes the noun “soup”.", "wx": ["", "“In the pot” is a prepositional phrase.", "“Will be” is a verb phrase.", "“Quickly” describes the verb “boiled”."], "r": [2]}, {"t": "mc", "k": "phrase", "q": "Choose the type of the underlined phrase: “He spoke [[too softly]] for us to hear.”", "o": ["adjective phrase", "adverb phrase", "verb phrase", "noun phrase"], "a": 1, "why": "“Too softly” tells <i>how</i> he spoke, so it is an adverb phrase.", "wx": ["It describes the verb “spoke”, not a noun.", "", "There is no verb in it.", "There is no noun in it."], "r": [3]}, {"t": "mc", "k": "comma", "q": "Which sentence uses the comma correctly?", "o": ["Yes I, will help you.", "Yes, I will help you.", "Yes I will, help you.", "Yes I will help, you."], "a": 1, "why": "Put a comma after an introductory word like “Yes”.", "wx": ["The comma must come right after “Yes”.", "", "A comma should not split “will help”.", "A comma should not split “help you”."], "r": [0]}, {"t": "mc", "k": "comma", "q": "Which sentence uses commas correctly in a list?", "o": ["We need pens pencils rulers and paper.", "We need, pens, pencils, rulers and paper.", "We need pens, pencils, rulers and paper.", "We need pens, pencils rulers, and paper."], "a": 2, "why": "Separate the items in a list with commas.", "wx": ["The list needs commas between the items.", "No comma after “need”; commas go between the items.", "", "A comma is missing between “pencils” and “rulers”."], "r": [2]}, {"t": "mc", "k": "comma", "q": "Which sentence uses the comma correctly?", "o": ["Saad please, close the window.", "Saad, please close the window.", "Saad please close, the window.", "Saad please close the window,"], "a": 1, "why": "Direct address: put a comma after the name of the person you are talking to.", "wx": ["The comma goes right after the name “Saad”.", "", "A comma should not split “close the window”.", "A sentence ends with a full stop, not a comma."], "r": [1]}, {"t": "mc", "k": "comma", "q": "Which sentence is punctuated correctly?", "o": ["I wanted to play but, it was raining.", "I wanted, to play but it was raining.", "I wanted to play, but it was raining.", "I wanted to play but it, was raining."], "a": 2, "why": "Put a comma before “but” when it joins two sentences.", "wx": ["The comma goes before “but”, not after it.", "A comma should not split “wanted to play”.", "", "A comma should not split “it was”."], "r": [3]}, {"t": "mc", "k": "comma", "q": "Which sentence uses the comma correctly?", "o": ["After the match we, went home.", "After, the match we went home.", "After the match, we went home.", "After the match we went, home."], "a": 2, "why": "Put a comma after an introductory phrase like “After the match”.", "wx": ["The comma goes after the whole phrase “After the match”.", "Do not split the phrase “After the match”.", "", "A comma should not split “went home”."], "r": [0]}, {"t": "mc", "k": "comma", "q": "Which sentence does NOT need a comma?", "o": ["I like apples and bananas.", "Sami do you like apples?", "However I like bananas.", "I like apples so I bought some."], "a": 0, "why": "Two items joined by “and” need no comma. A list needs commas only with three or more items.", "wx": ["", "It needs a comma after “Sami” (direct address).", "It needs a comma after “However”.", "It needs a comma before “so” (two sentences)."], "r": [2]}, {"t": "mc", "k": "comma", "q": "Which sentence is punctuated correctly?", "o": ["We live in Jeddah Saudi Arabia.", "We live in, Jeddah Saudi Arabia.", "We live in Jeddah, Saudi Arabia.", "We live, in Jeddah Saudi Arabia."], "a": 2, "why": "Put a comma between a city and its country.", "wx": ["A comma is needed between “Jeddah” and “Saudi Arabia”.", "No comma after “in”.", "", "No comma after “live”."], "r": [5]}, {"t": "mc", "k": "comma", "q": "Which sentence is punctuated correctly?", "o": ["Khalid said \"I am ready.\"", "Khalid, said \"I am ready.\"", "Khalid said, \"I am ready.\"", "Khalid said \"I am, ready.\""], "a": 2, "why": "Put a comma after “said”, before the quotation.", "wx": ["A comma is missing after “said”.", "Do not put a comma between the subject and the verb.", "", "A comma should not split “am ready”."], "r": [6]}, {"t": "mc", "k": "comma", "q": "Why is there a comma in this sentence? “Sami, do you have my book?”", "o": ["to separate items in a list", "because Sami is being spoken to (direct address)", "because it is a compound sentence", "after an introductory word"], "a": 1, "why": "We are talking to Sami, so his name is separated with a comma.", "wx": ["There is no list here.", "", "There is only one clause.", "“Sami” is a name, not an introductory word like “However”."], "r": [1]}, {"t": "mc", "k": "comma", "q": "Why is there a comma in this sentence? “It was cold, so we wore jackets.”", "o": ["to separate items in a list", "for direct address", "to join two sentences with FANBOYS", "before a quotation"], "a": 2, "why": "“It was cold” and “we wore jackets” are both sentences, joined by the comma + “so”.", "wx": ["There is no list.", "No one is being spoken to.", "", "There is no quotation."], "r": [3]}, {"t": "comma", "k": "comma", "q": "Tap where the comma should go.", "w": "However we finished the project on time.", "a": [0], "why": "Put a comma after the introductory word “However”.", "r": [0]}, {"t": "comma", "k": "comma", "q": "Tap where the commas should go (two commas).", "w": "I bought milk eggs bread and cheese.", "a": [2, 3], "why": "In a list, put a comma after each item before “and”: milk, eggs, bread and cheese.", "r": [2]}, {"t": "comma", "k": "comma", "q": "Tap where the comma should go.", "w": "Yousef can you hear me?", "a": [0], "why": "We are talking to Yousef, so put a comma after his name.", "r": [1]}, {"t": "comma", "k": "comma", "q": "Tap where the comma should go.", "w": "The bus was late so we walked to school.", "a": [3], "why": "Two sentences joined by “so”: put the comma before “so”.", "r": [3]}, {"t": "comma", "k": "comma", "q": "Tap where the comma should go.", "w": "When the rain stopped the children played outside.", "a": [3], "why": "The dependent clause “When the rain stopped” comes first, so put a comma after it.", "r": [4]}, {"t": "mc", "k": "caps", "q": "Which sentence is capitalized correctly?", "o": ["my family visited abha in july.", "My family visited Abha in July.", "My Family Visited Abha In July.", "My family visited abha in July."], "a": 1, "why": "Capitalize the first word, places (Abha) and months (July).", "wx": ["The first word, Abha and July need capitals.", "", "Only names and the first word need capitals, not every word.", "Abha is a place, so it needs a capital."], "r": [0, 2, 3]}, {"t": "mc", "k": "caps", "q": "Which words need capital letters? “we play football every friday.”", "o": ["we and friday", "play and football", "football and friday", "only we"], "a": 0, "why": "“We” is the first word and “Friday” is a day.", "wx": ["", "These are normal words.", "“Football” is a normal word.", "Days of the week also need capitals."], "r": [0, 3]}, {"t": "mc", "k": "caps", "q": "Which title is capitalized correctly?", "o": ["the boy and the sea", "The Boy And The Sea", "The Boy and the Sea", "The boy and the sea"], "a": 2, "why": "Capitalize the first word and the important words; small words like “and” and “the” stay small.", "wx": ["The first word and important words need capitals.", "Small words like “and” and “the” stay small in the middle of a title.", "", "The important words “Boy” and “Sea” need capitals."], "r": [5]}, {"t": "mc", "k": "caps", "q": "Which sentence is capitalized correctly?", "o": ["Khalid and i are best friends.", "Khalid and I are best friends.", "khalid and I are best friends.", "Khalid And I Are Best Friends."], "a": 1, "why": "The pronoun “I” is always a capital, and names start with a capital.", "wx": ["The pronoun “I” is always a capital.", "", "Khalid is a name and the first word.", "Normal words do not need capitals."], "r": [1, 2]}, {"t": "mc", "k": "caps", "q": "Which sentence is capitalized correctly?", "o": ["She speaks english and arabic.", "She speaks English and arabic.", "She speaks English and Arabic.", "she speaks English and Arabic."], "a": 2, "why": "Languages always start with a capital letter.", "wx": ["Languages need capitals: English, Arabic.", "Arabic is a language, so it needs a capital.", "", "The first word needs a capital."], "r": [4]}, {"t": "mc", "k": "caps", "q": "Which sentence is capitalized correctly?", "o": ["We go camping in Winter, usually in january.", "We go camping in winter, usually in January.", "We go camping in Winter, usually in January.", "we go camping in winter, usually in January."], "a": 1, "why": "Months (January) need a capital, but seasons (winter) do not.", "wx": ["Seasons stay small, and months need a capital.", "", "Seasons like “winter” do not need a capital.", "The first word needs a capital."], "r": [3]}, {"t": "mc", "k": "caps", "q": "Which sentence is capitalized correctly?", "o": ["My teacher, mr. saad, lives in Riyadh.", "My teacher, Mr. Saad, lives in riyadh.", "My Teacher, Mr. Saad, Lives in Riyadh.", "My teacher, Mr. Saad, lives in Riyadh."], "a": 3, "why": "Titles with names (Mr. Saad) and places (Riyadh) need capitals.", "wx": ["“Mr. Saad” needs capitals.", "Riyadh is a place.", "“Teacher” and “lives” are normal words.", ""], "r": [2]}, {"t": "mc", "k": "caps", "q": "Which sentence is capitalized correctly?", "o": ["We celebrate national day in september.", "We celebrate National Day in September.", "We celebrate National day in september.", "we celebrate National Day in September."], "a": 1, "why": "Special days (National Day) and months (September) need capitals.", "wx": ["Special days and months need capitals.", "", "Both words of “National Day” and the month need capitals.", "The first word needs a capital."], "r": [3]}, {"t": "cap", "k": "caps", "q": "Tap every word that needs a capital letter.", "w": "last summer my brother and i visited the red sea.", "a": [0, 5, 8, 9], "why": "Last (first word), I (pronoun), Red Sea (a place). “Summer” is a season, so it stays small.", "r": [0, 1, 2]}, {"t": "cap", "k": "caps", "q": "Tap every word that needs a capital letter.", "w": "sami lives on king fahd road in jeddah.", "a": [0, 3, 4, 5, 7], "why": "Sami (name), King Fahd Road (a street name) and Jeddah (a city).", "r": [2]}, {"t": "cap", "k": "caps", "q": "Tap every word that needs a capital letter.", "w": "our class read the poem music on monday.", "a": [0, 5, 7], "why": "Our (first word), Music (a title) and Monday (a day).", "r": [0, 3, 5]}, {"t": "cap", "k": "caps", "q": "Tap every word that needs a capital letter.", "w": "did you watch the game with khalid on saturday?", "a": [0, 6, 8], "why": "Did (first word), Khalid (name) and Saturday (a day).", "r": [0, 2, 3]}, {"t": "mc", "k": "sentences", "q": "What type of sentence is this? “The sun rose, and the birds began to sing.”", "o": ["simple sentence", "compound sentence", "complex sentence", "not a sentence"], "a": 1, "why": "Two independent clauses joined by a comma + “and”.", "wx": ["There are two independent clauses, not one.", "", "Both parts can stand alone; neither is dependent.", "It is a complete idea."], "r": [1]}, {"t": "mc", "k": "sentences", "q": "What type of sentence is this? “Although it was late, we kept studying.”", "o": ["simple sentence", "compound sentence", "complex sentence", "not a sentence"], "a": 2, "why": "“Although it was late” cannot stand alone (dependent) + “we kept studying” (independent).", "wx": ["There are two clauses, not one.", "“Although” starts a dependent clause, so it is not compound.", "", "It is complete: it says what happened."], "r": [2]}, {"t": "mc", "k": "sentences", "q": "What type of sentence is this? “Khalid and Sami walked to the park.”", "o": ["simple sentence", "compound sentence", "complex sentence", "not a sentence"], "a": 0, "why": "Two subjects, but only one clause with one verb (walked): a simple sentence.", "wx": ["", "Careful! “and” joins two names, not two sentences.", "There is no dependent clause.", "It is a complete idea."], "r": [0]}, {"t": "mc", "k": "sentences", "q": "What type of sentence is this? “If you study hard.”", "o": ["simple sentence", "compound sentence", "complex sentence", "not a sentence"], "a": 3, "why": "“If you study hard” leaves us waiting: what will happen? It is not complete.", "wx": ["A simple sentence must be a complete idea.", "There are not two independent clauses.", "A complex sentence also needs an independent clause.", ""], "r": [3]}, {"t": "mc", "k": "sentences", "q": "What type of sentence is this? “The students listened carefully and took notes.”", "o": ["simple sentence", "compound sentence", "complex sentence", "not a sentence"], "a": 0, "why": "One subject with two verbs (listened, took) is still one clause: a simple sentence.", "wx": ["", "“and” joins two verbs, not two sentences; there is no comma + second subject.", "There is no dependent clause.", "It is a complete idea."], "r": [0]}, {"t": "mc", "k": "sentences", "q": "Which word can join two independent clauses to make a compound sentence?", "o": ["because", "but", "when", "although"], "a": 1, "why": "“But” is one of the FANBOYS, which join two independent clauses.", "wx": ["“Because” starts a dependent clause (complex sentence).", "", "“When” starts a dependent clause (complex sentence).", "“Although” starts a dependent clause (complex sentence)."], "r": [1]}, {"t": "mc", "k": "sentences", "q": "Which sentence is complex?", "o": ["I was tired, so I went to bed.", "I went to bed early.", "I went to bed because I was tired.", "Tired and sleepy."], "a": 2, "why": "“because I was tired” is a dependent clause joined to an independent clause.", "wx": ["This is compound (comma + so).", "This is simple.", "", "This is not a sentence."], "r": [2]}, {"t": "mc", "k": "sentences", "q": "Combine into a compound sentence: “I was hungry. I ate a sandwich.”", "o": ["I was hungry, I ate a sandwich.", "I was hungry, so I ate a sandwich.", "I was hungry so, I ate a sandwich.", "I was hungry because I ate a sandwich."], "a": 1, "why": "Join two sentences with a comma + a FANBOYS word (so).", "wx": ["A comma alone cannot join two sentences; add a FANBOYS word.", "", "The comma goes before “so”, not after it.", "This changes the meaning and makes a complex sentence."], "r": [1]}, {"t": "mc", "k": "sentences", "q": "Which group of words is NOT a complete sentence?", "o": ["Running down the street.", "The dog ran down the street.", "Run!", "The dog ran, and the cat hid."], "a": 0, "why": "There is no subject: who is running? It is a fragment.", "wx": ["", "It has a subject and a verb.", "A command is a complete sentence; the subject (you) is understood.", "It is a compound sentence."], "r": [3]}, {"t": "mc", "k": "sentences", "q": "Fix the fragment: “Because the road was closed.”", "o": ["Because the road was closed.", "Because the road, was closed.", "Because the road was closed, we took another way.", "Because, the road was closed."], "a": 2, "why": "Add an independent clause to finish the idea; this makes a complex sentence.", "wx": ["It is still not complete.", "A comma does not fix it, and it splits the subject and verb.", "", "A comma does not fix it."], "r": [2, 3]}, {"t": "mc", "k": "sentences", "q": "In “We cancelled the trip because the bus broke down,” which part is the dependent clause?", "o": ["We cancelled the trip", "because the bus broke down", "the trip", "We cancelled"], "a": 1, "why": "It starts with “because” and cannot stand alone.", "wx": ["This part can stand alone, so it is independent.", "", "This is a noun phrase, not a clause.", "This is not a full clause."], "r": [2]}, {"t": "mc", "k": "sentences", "q": "Choose the best word: “I wanted to go out, ___ I was too tired.”", "o": ["and", "but", "or", "so"], "a": 1, "why": "“But” shows a contrast: I wanted to go, but I couldn’t.", "wx": ["“And” adds an idea; it does not show contrast.", "", "“Or” gives a choice.", "“So” shows a result, which does not make sense here."], "r": [1]}]};
+const W = {
+  phrase:{name:'The Phrase Spellbook', em:'🪄', cls:'w-phrase', color:'#2f80ed', tag:'Phrases', desc:'Noun, verb, adjective, adverb and prepositional phrases'},
+  comma:{name:'The Frozen Comma Lake', em:'❄️', cls:'w-comma', color:'#16b3a3', tag:'Commas', desc:'Lists, names, FANBOYS, intro words, quotations'},
+  caps:{name:'Capital Castle Tower', em:'🏰', cls:'w-caps', color:'#7b61ff', tag:'Capital letters', desc:'Names, places, days, months, titles, I'},
+  sentences:{name:'Sentence Charms Class', em:'✨', cls:'w-sentences', color:'#ff6b9a', tag:'Types of sentences', desc:'Simple, compound, complex and fragments'},
+  mix:{name:'The Great Winter Duel', em:'⚡', cls:'w-mix', color:'#0b2447', tag:'Mixed', desc:'20 mixed spells: the final challenge'}
+};
+const KIND = {mc:'Choose the answer', comma:'Tap to add commas', cap:'Tap to add capitals'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt = s => esc(s).replace(/\[\[(.+?)\]\]/g,'<u>$1</u>').replace(/&lt;(\/?)(b|i)&gt;/g,'<$1$2>');
+let store = {}; try{ store = JSON.parse(localStorage.getItem('wgq7')||'{}'); }catch(e){}
+const save = () => { try{ localStorage.setItem('wgq7', JSON.stringify(store)); }catch(e){} };
+
+/* snow */
+const sc = $('snow'), sx = sc.getContext('2d'); let flakes = [];
+function sizeSnow(){ sc.width = innerWidth; sc.height = innerHeight; flakes = Array.from({length: Math.min(140, innerWidth/8|0)}, () => ({x:Math.random()*sc.width, y:Math.random()*sc.height, r:1+Math.random()*3, s:.3+Math.random()*1.1, d:Math.random()*6})); }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function snow(){ sx.clearRect(0,0,sc.width,sc.height); sx.fillStyle='rgba(255,255,255,.85)';
+  flakes.forEach(f => { f.y += f.s; f.d += .01; f.x += Math.sin(f.d)*.4; if(f.y > sc.height){ f.y = -5; f.x = Math.random()*sc.width; } sx.beginPath(); sx.arc(f.x,f.y,f.r,0,7); sx.fill(); });
+  if(!still) requestAnimationFrame(snow); }
+addEventListener('resize', sizeSnow); sizeSnow(); snow();
+
+/* sound */
+let soundOn = store.sound !== false, actx = null;
+function tone(f,d,type='sine',v=.07,delay=0){ if(!soundOn) return; try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime+delay; o.type=type; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d); }catch(e){} }
+const sfx = { ok(){ tone(988,.12,'triangle'); tone(1319,.2,'triangle',.06,.09); }, no(){ tone(196,.28,'sawtooth',.04); }, tick(){ tone(1500,.04,'square',.025); },
+  badge(){ [784,988,1175,1568].forEach((f,i)=>tone(f,.2,'triangle',.06,i*.09)); }, win(){ [659,784,988,1319,1568].forEach((f,i)=>tone(f,.22,'sine',.07,i*.12)); } };
+const setSound = () => $('soundBtn').textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off';
+$('soundBtn').onclick = () => { soundOn = !soundOn; store.sound = soundOn; save(); setSound(); }; setSound();
+
+/* home */
+const count = k => k === 'mix' ? 20 : BANK.Q.filter(q => q.k === k).length;
+function renderWorlds(){
+  $('worlds').innerHTML = Object.entries(W).map(([k,w]) => { const b = store['best_'+k];
+    return `<button class="world ${w.cls}" data-k="${k}"><span class="pill">${count(k)} Qs</span><div class="em">${w.em}</div><h3>${w.name}</h3><p>${w.desc}</p><div class="best">${b != null ? '🏆 Best: '+b+'%' : '✨ New'}</div></button>`; }).join('');
+  document.querySelectorAll('.world').forEach(b => b.onclick = () => start(b.dataset.k));
+}
+function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); scrollTo({top:0, behavior:'smooth'}); }
+
+/* game */
+let G = null, timerId = null;
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function start(k){
+  const qs = k === 'mix' ? shuffle(BANK.Q).slice(0,20) : shuffle(BANK.Q.filter(q => q.k === k));
+  G = {k, qs, i:0, score:0, streak:0, best:0, right:0, times:[], log:[], badges:new Set(), fast:0, noHelp:0};
+  $('worldName').textContent = W[k].em + ' ' + W[k].name;
+  ['sScore','sStreak','sRight'].forEach(id => $(id).textContent = '0');
+  show('game'); load();
+}
+function ruleHTML(q){ const R = BANK.R[q.k];
+  return `<h4>📖 Spellbook: ${R.t}</h4><div>${R.i}</div>` + R.rows.map((r,k) => `<div class="rr ${q.r.includes(k)?'hl':''}"><b>${r[0]}</b><span>${r[1]}</span><i>e.g. ${esc(r[2])}</i></div>`).join(''); }
+function load(){
+  const q = G.qs[G.i], w = W[q.k];
+  G.help = false;
+  $('qNum').textContent = `Question ${G.i+1} of ${G.qs.length}`;
+  $('progBar').style.width = (G.i/G.qs.length*100) + '%';
+  $('qTag').textContent = w.tag; $('qTag').style.background = w.color;
+  $('qKind').textContent = KIND[q.t];
+  $('rule').innerHTML = ruleHTML(q); $('rule').classList.remove('on'); $('ruleBtn').classList.remove('on'); $('ruleBtn').textContent = '📖 See the rule';
+  $('qText').innerHTML = fmt(q.q);
+  $('fb').className = 'fb'; $('nextBtn').className = 'next';
+  if(q.t === 'mc'){
+    $('area').innerHTML = `<div class="opts">${q.o.map((o,j) => `<button class="opt" data-j="${j}"><span class="L">${'ABCD'[j]}</span><span>${fmt(o)}</span></button>`).join('')}</div>`;
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => answerMC(+b.dataset.j));
+  } else {
+    const words = q.w.split(' ');
+    G.sel = new Set();
+    let h = '';
+    if(q.t === 'cap'){
+      h = words.map((x,j) => `<button class="w" data-j="${j}">${esc(x)}</button>`).join(' ');
+      $('area').innerHTML = `<div class="hint">Tap a word to give it a capital letter. Tap again to undo.</div><div class="tapbox" id="tb">${h}</div><button class="check" id="checkBtn">Check ✓</button>`;
+      document.querySelectorAll('.w').forEach(b => b.onclick = () => { const j = +b.dataset.j; if(G.sel.has(j)){ G.sel.delete(j); b.classList.remove('on'); b.textContent = words[j]; } else { G.sel.add(j); b.classList.add('on'); b.textContent = cap(words[j]); } tone(700,.05,'sine',.03); });
+    } else {
+      h = words.map((x,j) => `<span class="w static">${esc(x)}</span>` + (j < words.length-1 ? `<button class="gap" data-j="${j}" aria-label="comma after ${esc(x)}"></button>` : '')).join('');
+      $('area').innerHTML = `<div class="hint">Tap the space between two words to add a comma. Tap again to remove it.</div><div class="tapbox" id="tb">${h}</div><button class="check" id="checkBtn">Check ✓</button>`;
+      document.querySelectorAll('.gap').forEach(b => b.onclick = () => { const j = +b.dataset.j; if(G.sel.has(j)){ G.sel.delete(j); b.classList.remove('on'); b.textContent = ''; } else { G.sel.add(j); b.classList.add('on'); b.textContent = ','; } tone(900,.05,'sine',.03); });
+    }
+    $('checkBtn').onclick = () => answerTap();
+  }
+  $('qcard').style.animation = 'none'; void $('qcard').offsetWidth; $('qcard').style.animation = 'in .45s cubic-bezier(.2,.8,.2,1)';
+  startTimer(q.t === 'mc' ? 35 : 50);
+}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+$('ruleBtn').onclick = () => { const on = $('rule').classList.toggle('on'); $('ruleBtn').classList.toggle('on', on); $('ruleBtn').textContent = on ? '📖 Close the spellbook' : '📖 See the rule'; if(on) G.help = true; };
+function startTimer(T){
+  clearInterval(timerId); G.T = T; G.left = T; G.t0 = Date.now(); drawTimer();
+  timerId = setInterval(() => { G.left = Math.max(0, T - (Date.now()-G.t0)/1000); drawTimer();
+    if(G.left <= 5 && G.left > 0 && Math.abs(G.left - Math.round(G.left)) < .06) sfx.tick();
+    if(G.left <= 0){ const q = G.qs[G.i]; q.t === 'mc' ? answerMC(-1) : answerTap(); } }, 100);
+}
+function drawTimer(){ const f = G.left / G.T; $('tArc').style.strokeDashoffset = 150.8*(1-f); $('tArc').style.stroke = f > .5 ? '#22b8e8' : f > .2 ? '#ffc93c' : '#e5485d'; $('tNum').textContent = Math.ceil(G.left); $('timer').classList.toggle('low', G.left <= 5); }
+function score(ok){
+  const used = Math.min(G.T, (Date.now()-G.t0)/1000); G.times.push(used);
+  let pts = 0;
+  if(ok){ G.streak++; G.right++; G.best = Math.max(G.best, G.streak); if(!G.help) G.noHelp++;
+    const mult = G.streak >= 5 ? 2 : G.streak >= 3 ? 1.5 : 1;
+    pts = Math.round((100 + Math.round(G.left*2)) * mult); G.score += pts; if(used < 10) G.fast++;
+    sfx.ok(); floatText('+'+pts+(mult > 1 ? ' ×'+mult : '')); }
+  else { G.streak = 0; sfx.no(); }
+  return pts;
+}
+function ruleBox(q){ const R = BANK.R[q.k]; return `<div class="rl"><b>📘 The rule (${R.t}):</b><br>` + q.r.map(k => { const r = R.rows[k]; return `<b>${r[0]}</b>${r[1] ? ' = '+r[1] : ''} <i>(e.g. ${esc(r[2])})</i>`; }).join('<br>') + `</div>`; }
+function finishQ(q, ok, pts, body, mine){
+  const head = ok ? ['Brilliant!','Magical!','Spot on!','Spell-tastic!','Wonderful!'][Math.random()*5|0] : (G.left <= 0 ? "Time's up!" : 'Not quite!');
+  $('fb').innerHTML = `${ok ? `<span class="pts">+${pts} ✨</span>` : ''}<h4>${ok ? '✅' : '❌'} ${head}</h4><div>${body}</div>` + (ok ? '' : ruleBox(q));
+  $('fb').className = 'fb on ' + (ok ? 'ok' : 'no');
+  $('nextBtn').textContent = G.i === G.qs.length-1 ? 'See results 🏁' : 'Next →'; $('nextBtn').className = 'next on';
+  G.log.push({q, ok, mine});
+  ['sScore','sStreak','sRight'].forEach(id => { const el = $(id); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); });
+  $('sScore').textContent = G.score; $('sStreak').textContent = G.streak; $('sRight').textContent = G.right;
+  $('progBar').style.width = ((G.i+1)/G.qs.length*100) + '%';
+  checkBadges();
+}
+function answerMC(j){
+  clearInterval(timerId); const q = G.qs[G.i], ok = j === q.a, pts = score(ok);
+  document.querySelectorAll('.opt').forEach((b,k) => { b.disabled = true; b.classList.add(k === q.a ? 'right' : k === j ? 'wrong' : 'dim'); });
+  let body;
+  if(ok) body = `<b>Why it is right:</b> ${fmt(q.why)}`;
+  else body = (j >= 0 ? `<b>You chose:</b> ${fmt(q.o[j])}<br><b>Why it is wrong:</b> ${fmt(q.wx[j])}<br>` : '') + `<b>✅ The right answer:</b> ${fmt(q.o[q.a])}<br><b>Why:</b> ${fmt(q.why)}`;
+  finishQ(q, ok, pts, body, j >= 0 ? q.o[j] : 'No answer');
+}
+function correctText(q){ const w = q.w.split(' '); return q.t === 'cap' ? w.map((x,j) => q.a.includes(j) ? cap(x) : x).join(' ') : w.map((x,j) => q.a.includes(j) ? x+',' : x).join(' '); }
+function answerTap(){
+  clearInterval(timerId); const q = G.qs[G.i], A = new Set(q.a);
+  const ok = A.size === G.sel.size && [...A].every(x => G.sel.has(x)), pts = score(ok);
+  const words = q.w.split(' ');
+  if(q.t === 'cap') document.querySelectorAll('.w').forEach(b => { const j = +b.dataset.j; b.disabled = true; b.classList.remove('on');
+      if(A.has(j)){ b.textContent = cap(words[j]); b.classList.add(G.sel.has(j) ? 'good' : 'miss'); } else if(G.sel.has(j)){ b.classList.add('bad'); } });
+  else document.querySelectorAll('.gap').forEach(b => { const j = +b.dataset.j; b.disabled = true; b.classList.remove('on');
+      if(A.has(j)){ b.textContent = ','; b.classList.add(G.sel.has(j) ? 'good' : 'miss'); } else if(G.sel.has(j)){ b.textContent = ','; b.classList.add('bad'); } });
+  $('checkBtn').style.display = 'none';
+  const miss = [...A].filter(x => !G.sel.has(x)).length, extra = [...G.sel].filter(x => !A.has(x)).length;
+  const mineText = q.t === 'cap' ? words.map((x,j) => G.sel.has(j) ? cap(x) : x).join(' ') : words.map((x,j) => G.sel.has(j) ? x+',' : x).join(' ');
+  let body = ok ? `<b>Why it is right:</b> ${fmt(q.why)}`
+    : `${G.sel.size ? `<b>You wrote:</b> ${esc(mineText)}<br>` : ''}<b>Why it is wrong:</b> ${[miss ? `you missed ${miss} ${q.t === 'cap' ? 'capital'+(miss>1?'s':'') : 'comma'+(miss>1?'s':'')} (shown in yellow)` : '', extra ? `${extra} ${q.t === 'cap' ? 'word'+(extra>1?'s do':' does') + ' not need a capital' : 'comma'+(extra>1?'s are':' is') + ' not needed'} (shown in red)` : ''].filter(Boolean).join(', and ') || 'no answer'}.<br><b>✅ The right answer:</b> ${esc(correctText(q))}<br><b>Why:</b> ${fmt(q.why)}`;
+  finishQ(q, ok, pts, body, mineText);
+}
+$('nextBtn').onclick = () => { G.i++; G.i < G.qs.length ? load() : finish(); };
+$('quit').onclick = () => { clearInterval(timerId); renderWorlds(); show('home'); };
+document.addEventListener('keydown', e => { if(!$('game').classList.contains('on')) return; const q = G.qs[G.i];
+  const m = {a:0,b:1,c:2,d:3}[e.key.toLowerCase()]; const btns = document.querySelectorAll('.opt');
+  if(q.t === 'mc' && m != null && btns[m] && !btns[m].disabled) answerMC(m);
+  else if(e.key === 'Enter'){ if($('nextBtn').classList.contains('on')) $('nextBtn').click(); else if($('checkBtn')) $('checkBtn').click(); } });
+function floatText(t){ const r = $('sScore').getBoundingClientRect(), d = document.createElement('div'); d.className = 'float'; d.textContent = t; d.style.left = (r.left-10)+'px'; d.style.top = (r.bottom+4)+'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1000); }
+
+/* badges */
+const BADGES = [
+  {id:'first', i:'✨', n:'First Spark', d:'Your first correct answer'},
+  {id:'s3', i:'🔥', n:'Burning Wand', d:'3 correct in a row'},
+  {id:'s5', i:'🌨️', n:'Blizzard Wizard', d:'5 correct in a row'},
+  {id:'fast', i:'🧹', n:'Swift Broom', d:'3 correct answers in under 10 seconds'},
+  {id:'solo', i:'🦉', n:'Wise Owl', d:'5 correct answers without opening the rule'},
+  {id:'perfect', i:'👑', n:'Grand Wizard', d:'Every answer correct'}
+];
+function award(id){ if(G.badges.has(id)) return; G.badges.add(id); const b = BADGES.find(x => x.id === id);
+  $('tIcon').textContent = b.i; $('tTitle').textContent = 'Badge unlocked: ' + b.n; $('tText').textContent = b.d; $('toast').classList.add('on'); sfx.badge(); setTimeout(() => $('toast').classList.remove('on'), 2300); }
+function checkBadges(){ if(G.right >= 1) award('first'); if(G.streak >= 3) award('s3'); if(G.streak >= 5) award('s5'); if(G.fast >= 3) award('fast'); if(G.noHelp >= 5) award('solo'); }
+
+/* results */
+function finish(){
+  const n = G.qs.length, pct = Math.round(G.right/n*100);
+  if(G.right === n) award('perfect');
+  const prev = store['best_'+G.k]; if(prev == null || pct > prev){ store['best_'+G.k] = pct; save(); }
+  show('results');
+  const st = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+  document.querySelectorAll('#stars span').forEach((s,i) => setTimeout(() => s.classList.toggle('on', i < st), 300 + i*250));
+  $('rTitle').textContent = ['Keep practising, young wizard!','Good effort!','Great spell work!','Grand Wizard!'][st];
+  $('rMsg').textContent = ['Every snowflake counts. Read the rules and try again.','You are getting there. Review the questions you missed.','Well done! A little more practice and you will master it.','Amazing! Your grammar magic is powerful.'][st];
+  $('rPct').textContent = pct + '%'; $('rFrac').textContent = `${G.right} / ${n} correct`;
+  setTimeout(() => $('rArc').style.strokeDashoffset = 452.4*(1-pct/100), 100);
+  let v = 0; const step = Math.max(1, Math.round(G.score/40)); const t = setInterval(() => { v = Math.min(G.score, v+step); $('kPts').textContent = v; if(v >= G.score) clearInterval(t); }, 25);
+  $('kStreak').textContent = G.best; $('kTime').textContent = Math.round(G.times.reduce((a,b) => a+b, 0)/n) + 's'; $('kBadges').textContent = G.badges.size + '/' + BADGES.length;
+  const by = {}; G.log.forEach(l => { const k = l.q.k; by[k] = by[k] || {r:0, n:0}; by[k].n++; if(l.ok) by[k].r++; });
+  $('bars').innerHTML = '<h3 style="font-size:19px;margin-bottom:4px">Your skills</h3>' + Object.entries(by).map(([k,v]) => `<div class="bar"><div class="lbl"><span>${W[k].em} ${W[k].tag}</span><span>${v.r}/${v.n}</span></div><div class="tr"><i style="background:${W[k].color}" data-w="${Math.round(v.r/v.n*100)}"></i></div></div>`).join('');
+  setTimeout(() => document.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%'), 150);
+  $('badges').innerHTML = BADGES.map(b => `<span class="bdg ${G.badges.has(b.id) ? '' : 'off'}" title="${b.d}">${b.i} ${b.n}</span>`).join('');
+  $('review').className = 'review';
+  $('review').innerHTML = '<h3 style="font-size:19px">Review your answers</h3>' + G.log.map((l,i) => { const q = l.q, right = q.t === 'mc' ? q.o[q.a] : correctText(q);
+    return `<div class="ri ${l.ok ? 'ok' : 'no'}"><b>${i+1}. ${fmt(q.q)}${q.t !== 'mc' ? ' <i>' + esc(q.w) + '</i>' : ''}</b><div>${l.ok ? '✅ ' + fmt(right) : '❌ Your answer: ' + esc(l.mine) + '<br>✅ Correct: ' + fmt(right)}</div><div style="color:#4a6a8a">💡 ${fmt(q.why)}</div></div>`; }).join('');
+  if(pct >= 70){ sfx.win(); confetti(); }
+}
+$('again').onclick = () => start(G.k);
+$('homeBtn').onclick = () => { renderWorlds(); show('home'); };
+$('reviewBtn').onclick = () => { const on = $('review').classList.toggle('on'); if(on) $('review').scrollIntoView({behavior:'smooth', block:'start'}); };
+function confetti(){ const c = $('confetti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const ps = Array.from({length:150}, () => ({x:Math.random()*c.width, y:-20-Math.random()*c.height*.5, r:3+Math.random()*5, vx:-1.5+Math.random()*3, vy:2+Math.random()*3, a:Math.random()*6, c:['#ffffff','#ffd76e','#e8c372','#b39dff','#fff3c4'][Math.random()*5|0]}));
+  let f = 0; (function d(){ x.clearRect(0,0,c.width,c.height); ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += .1; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle = p.c; x.font = (p.r*4)+'px serif'; x.fillText(p.r > 5 ? '❄' : '•', 0, 0); x.restore(); }); if(++f < 220) requestAnimationFrame(d); else x.clearRect(0,0,c.width,c.height); })(); }
+renderWorlds();
+
+}
+</script>
+</body>
+</html>
