@@ -4011,9 +4011,9 @@ quizView=(f=>function(){const h=f();if(S.qe||S.qTab==='wb'||!wbOK())return h;con
 
 /* ---------- Grade 7 Winter Wizard Grammar: phrases, commas, capitals, sentence types (card on the Grade 7 Quiz page) ---------- */
 const WGURL=()=>new URL('g7/winter-grammar.html',location.href.split('#')[0].split('?')[0]).href;
-Object.assign(A,{wgWa(){const msg='Grade 7 English 🪄 Winter Wizard English\n87 practice questions: unseen and seen reading, phrases, commas, capital letters, types of sentences and literary True/False, plus a Final Winter Trial in the exam order.\nOpen the rule if you get stuck.\n(Practice only: these questions will not come in the exam.)\n\n'+WGURL();window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}});
+Object.assign(A,{wgWa(){const msg='Grade 7 English ❄️ English Practice\n87 practice questions: unseen and seen reading, phrases, commas, capital letters, types of sentences and literary True/False, plus an Exam Practice in the exam order.\nOpen the rule if you get stuck.\n(Practice only: these questions will not come in the exam.)\n\n'+WGURL();window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}});
 quizView=(f=>function(){const h=f();if(S.qe||S.qTab==='wb'||!wbOK())return h;const i=h.indexOf('</nav>');if(i<0)return h;
-  const card=`<div class="panel wbint"><span class="wbic">🪄</span><div><b>Winter Wizard English · Grade 7 practice game</b><p>87 questions: unseen and seen reading, phrases, commas, capitals, sentence types and literary True/False, plus a 35-question Final Winter Trial in the exam order. Rule tab, timer, points and badges.</p>
+  const card=`<div class="panel wbint"><span class="wbic">❄️</span><div><b>Grade 7 English Practice (reading, grammar, literary concepts)</b><p>87 questions: unseen and seen reading, phrases, commas, capitals, sentence types and literary True/False, plus a 35-question Exam Practice in the exam order. Rule tab, timer, points and badges.</p>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn pri" href="${esc(WGURL())}" target="_blank" rel="noopener">Open the game</a><button class="btn" data-act="wgWa">Send on WhatsApp</button></div></div></div>`;
   return h.slice(0,i+6)+card+h.slice(i+6)})(quizView);
 
