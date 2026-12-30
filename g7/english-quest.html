@@ -198,7 +198,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 
 <div class="wrap">
   <div class="brand"><div class="logo">🚀</div><div><b>English Quest</b><small>Grade 7 · Reading & Grammar practice</small></div>
-    <div class="topbtns"><a class="sound" id="backBtn" href="../" style="display:none;text-decoration:none">← Back to ClassBuzz</a><a class="sound" id="waBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">📲 Share on WhatsApp</a><button class="sound" id="soundBtn" aria-label="Toggle sound">🔊 Sound on</button></div></div>
+    <div class="topbtns"><a class="sound" id="waBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">📲 Share on WhatsApp</a><button class="sound" id="soundBtn" aria-label="Toggle sound">🔊 Sound on</button></div></div>
 
   <!-- HOME -->
   <section class="screen on" id="home">
@@ -497,9 +497,10 @@ function confetti(){
 }
 renderWorlds();
 const inCB = /\/classbuzz\//i.test(location.pathname);
-if(inCB) $('backBtn').style.display = '';
+
 const shareURL = inCB ? location.href.split('#')[0].split('?')[0] : 'https://amralshawwa.github.io/classbuzz/g7/english-quest.html';
 $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent('Grade 7 English Quest 🚀\nReading and grammar practice game (practice only, not the exam questions).\n\n' + shareURL);
 </script>
+<script src="../cbback.js"></script>
 </body>
 </html>

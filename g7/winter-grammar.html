@@ -84,7 +84,7 @@ h1,h2,h3,h4,.disp{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;font-wei
 .rules span{background:#ffffff14;color:#f3e3b5;border:1px solid #e8c37244;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px}
 </style>
 <div class="wrap">
-  <div class="brand"><div class="logo">❄️</div><div><b>Grade 7 English Practice</b><small>Reading, grammar and literary concepts</small></div><div class="topbtns"><a class="sound" id="backBtn" href="../" style="display:none;text-decoration:none">← Back to ClassBuzz</a><a class="sound" id="waBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">📲 Share on WhatsApp</a><button class="sound" id="soundBtn">🔊 Sound on</button></div></div>
+  <div class="brand"><div class="logo">❄️</div><div><b>Grade 7 English Practice</b><small>Reading, grammar and literary concepts</small></div><div class="topbtns"><a class="sound" id="waBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">📲 Share on WhatsApp</a><button class="sound" id="soundBtn">🔊 Sound on</button></div></div>
 
   <style>
 .gate{max-width:520px;margin:30px auto;background:linear-gradient(180deg,#fffaf0,#f6ecd6);border:2px solid #e8c372;border-radius:26px;padding:24px 22px;box-shadow:0 26px 60px #000a}
@@ -494,11 +494,12 @@ window.cbReport = function(part, right, n){ const el = $('sent');
   rsend('sub' + Date.now().toString(36), 'submit|' + Math.round((Date.now()-T0)/1000) + '|' + sum).then(ok => {
     el.className = 'sent ' + (ok ? 'ok' : 'err'); el.textContent = ok ? '✅ Your score was sent to your teacher.' : (PREV ? 'Preview: nothing is recorded.' : '⚠️ Could not send your score. Check your internet, then play again.'); });
 };
-if(inCB && !TT) $('backBtn').style.display = '';
+
 const shareURL = inCB ? location.href.split('#')[0].split('?')[0] + (TT && PID ? '?t=' + encodeURIComponent(TT) + '&p=' + encodeURIComponent(PID) : '') : 'https://amralshawwa.github.io/classbuzz/g7/winter-grammar.html';
 $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent('Grade 7 English Practice ❄️\nReading, grammar and literary concepts (practice only, not the exam questions).\n\n' + shareURL);
 
 }
 </script>
+<script src="../cbback.js"></script>
 </body>
 </html>
