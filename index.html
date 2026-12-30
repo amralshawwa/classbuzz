@@ -4001,6 +4001,14 @@ quizView=(f=>function(){const h=f();if(S.qe||S.qTab==='wb'||!wbOK())return h;con
   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn pri" href="${esc(SPURL())}" target="_blank" rel="noopener">Open the page</a><button class="btn" data-act="spWa">Send on WhatsApp</button>${S.readOnly?'':'<button class="btn ed" data-act="spAdd">Add the 5 Skills Practice quizzes</button>'}</div></div></div>`;
   return h.slice(0,i+6)+card+h.slice(i+6)})(quizView);
 
+/* ---------- Grade 7 English Quest: a gamified reading + grammar practice game, as a card on the Grade 7 Quiz page ---------- */
+const EQURL=()=>new URL('g7/english-quest.html',location.href.split('#')[0].split('?')[0]).href;
+Object.assign(A,{eqWa(){const msg='Grade 7 English 🚀 English Quest\nA practice game: seen reading (Hard Times, I Have a Dream), grammar and literary concepts.\nBeat the timer, build a streak and collect badges. Tap "See the rule" if you need help.\n(Practice only: these questions will not come in the exam.)\n\n'+EQURL();window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}});
+quizView=(f=>function(){const h=f();if(S.qe||S.qTab==='wb'||!wbOK())return h;const i=h.indexOf('</nav>');if(i<0)return h;
+  const card=`<div class="panel wbint"><span class="wbic">🚀</span><div><b>English Quest · Grade 7 practice game</b><p>41 questions on seen reading, grammar and literary concepts, with a timer, points, streaks, badges, a rule tab for every grammar question and a full answer review.</p>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn pri" href="${esc(EQURL())}" target="_blank" rel="noopener">Open the game</a><button class="btn" data-act="eqWa">Send on WhatsApp</button></div></div></div>`;
+  return h.slice(0,i+6)+card+h.slice(i+6)})(quizView);
+
 /* ---------- private students: Oxford Phonics World 2 games; each unit stays locked until the teacher opens it ---------- */
 const PVG=[['u1','Unit 1','a · am · an'],['u2','Unit 2','ad · ag · ap · at'],['r1','Review 1','Units 1 & 2'],['u3','Unit 3','e · et · en · ed'],['u4','Unit 4','i · ip · ib · id'],['r2','Review 2','Units 3 & 4'],
  ['u5','Unit 5','in · ig · it · ix'],['u6','Unit 6','o · ot · op'],['r3','Review 3','Units 5 & 6'],['u7','Unit 7','u · ug · ud · up'],['u8','Unit 8','ut · ub · um · un'],['r4','Review 4','Units 7 & 8']];

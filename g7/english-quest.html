@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Quest · Grade 7 Reading & Grammar</title>
+<meta name="claude:search" content="A gamified English practice game for Grade 7 with reading and grammar multiple-choice questions. Players pick a world, answer against a countdown timer, open an optional rule tab, build streaks, earn points and badges, and see a results screen with skill bars and an answer review. Bright, colourful quiz-show style, like a Kahoot or Duolingo practice round.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
+<style>
+:root{
+  --bg1:#1b1446;--bg2:#2a1d6e;--ink:#1e2240;--muted:#6b7194;--card:#ffffff;
+  --c1:#ff5d8f;--c2:#ffb020;--c3:#22c1a4;--c4:#4f7dff;--c5:#a25cff;
+  --ok:#1fbf75;--bad:#ff4d5e;--r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(1200px 700px at 10% -10%,#4b2fd1 0,transparent 60%),radial-gradient(900px 600px at 110% 10%,#ff4f9a55 0,transparent 60%),radial-gradient(900px 700px at 50% 120%,#18c7b055 0,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2))}
+.blob{position:fixed;border-radius:50%;filter:blur(2px);opacity:.18;z-index:0;animation:float 14s ease-in-out infinite}
+.blob.a{width:220px;height:220px;background:var(--c2);top:12%;left:-60px}
+.blob.b{width:160px;height:160px;background:var(--c3);bottom:8%;right:-40px;animation-delay:-5s}
+.blob.c{width:110px;height:110px;background:var(--c1);top:55%;left:8%;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.06)}}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 16px 40px}
+h1,h2,h3,.disp{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.1}
+.screen{display:none;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+/* top bar */
+.brand{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:14px}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--c2),var(--c1));box-shadow:0 8px 20px #ff5d8f55}
+.brand b{font-family:'Baloo 2';font-size:22px;letter-spacing:.3px}
+.brand small{display:block;opacity:.75;font-size:12.5px;font-weight:700}
+.sound{white-space:nowrap;margin-left:auto;background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;cursor:pointer;transition:.2s}
+.sound:hover{background:#ffffff33}
+/* hero */
+.hero{background:linear-gradient(135deg,#ffffff,#f3f0ff);border-radius:30px;padding:26px 24px;box-shadow:0 24px 60px #0006;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c1));opacity:.16;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(30px,5vw,46px);background:linear-gradient(90deg,var(--c5),var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:16px;margin:6px 0 14px;max-width:620px}
+.note{display:flex;gap:12px;align-items:flex-start;background:#fff7e0;border:2px solid #ffcd4d;border-radius:16px;padding:11px 14px;font-size:14.5px;margin:10px 0 18px}
+.note .i{flex:none;width:30px;height:30px;border-radius:50%;background:#ffb020;color:#fff;font-weight:800;display:grid;place-items:center}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.world{position:relative;border:none;text-align:left;cursor:pointer;border-radius:var(--r);padding:16px 16px 14px;color:#fff;font-family:inherit;
+  box-shadow:0 10px 24px #2a1d6e33;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;overflow:hidden}
+.world:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 18px 34px #2a1d6e55}
+.world:active{transform:scale(.97)}
+.world .em{font-size:30px}
+.world h3{font-size:21px;margin:6px 0 2px}
+.world p{font-size:13px;opacity:.92}
+.world .pill{position:absolute;top:12px;right:12px;background:#ffffff33;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
+.world .best{margin-top:8px;font-size:12px;font-weight:800;opacity:.95}
+.w1{background:linear-gradient(135deg,#4f7dff,#7a5cff)}
+.w2{background:linear-gradient(135deg,#a25cff,#ff5d8f)}
+.w3{background:linear-gradient(135deg,#ff8a3d,#ffb020)}
+.w4{background:linear-gradient(135deg,#14b8a6,#22c1a4)}
+.w5{background:linear-gradient(135deg,#1e2240,#4b2fd1)}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rules span{background:#efeafe;color:#4b2fd1;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px}
+/* game hud */
+.hud{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;color:#fff;margin-bottom:12px}
+.back{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:14px;width:42px;height:42px;font-size:18px;cursor:pointer;transition:.2s}
+.back:hover{background:#ffffff33}
+.prog{height:14px;background:#ffffff22;border-radius:999px;overflow:hidden;position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:linear-gradient(90deg,var(--c3),var(--c4),var(--c5),var(--c1));background-size:200% 100%;animation:shine 3s linear infinite;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes shine{to{background-position:200% 0}}
+.qcount{font-weight:800;font-size:13px;opacity:.9;margin-top:5px;display:flex;justify-content:space-between}
+.stats{display:flex;gap:8px}
+.chip{background:#ffffff1f;border:1px solid #ffffff2e;border-radius:14px;padding:6px 11px;text-align:center;min-width:62px}
+.chip b{display:block;font-family:'Baloo 2';font-size:20px;line-height:1}
+.chip small{font-size:10.5px;font-weight:800;opacity:.8;text-transform:uppercase;letter-spacing:.6px}
+.chip.fire b{color:#ffcd4d}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* card */
+.qcard{background:var(--card);border-radius:28px;padding:20px 20px 18px;box-shadow:0 24px 60px #0007;position:relative}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.tag{border-radius:999px;padding:5px 12px;font-weight:800;font-size:12.5px;color:#fff}
+.timer{margin-left:auto;position:relative;width:58px;height:58px;flex:none}
+.timer svg{transform:rotate(-90deg)}
+.timer .t{position:absolute;inset:0;display:grid;place-items:center;font-family:'Baloo 2';font-size:20px;font-weight:800}
+.timer.low .t{color:var(--bad);animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.15)}}
+.passbtn{border:2px dashed #c9bdfc;background:#f6f3ff;color:#4b2fd1;border-radius:14px;padding:8px 12px;font-weight:800;font-size:13.5px;cursor:pointer;transition:.2s}
+.passbtn:hover{background:#ece6ff}
+.rulebtn{border:0;background:transparent;color:#8a6d00;font-weight:800;font-size:13px;cursor:pointer;padding:7px 10px;border-radius:12px;transition:.2s}
+.rulebtn:hover,.rulebtn.on{background:#fff4cc}
+.rule{display:none;margin:2px 0 12px;background:#fffbea;border:2px solid #ffe08a;border-radius:16px;padding:12px 15px;font-size:14.5px;animation:in .35s}
+.rule.on{display:block}
+.rule h4{font-family:'Baloo 2';color:#8a5a00;font-size:17px;margin-bottom:3px}
+.rule .ri2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2px 12px;padding:6px 0;border-top:1px dashed #f1d77a}
+.rule .ri2 b{color:#3b2a00}
+.rule .ri2 span{color:#5d4a10}
+.rule .ri2 i{grid-column:1/-1;color:#7a6320}
+.fb .rl{margin-top:8px;padding-top:8px;border-top:1px dashed #0002;color:#3b4060}
+.passage{display:none;margin:4px 0 12px;background:#f6f3ff;border-radius:16px;padding:12px 15px;max-height:260px;overflow:auto;font-size:14.5px;line-height:1.6}
+.passage.on{display:block;animation:in .35s}
+.passage h4{font-family:'Baloo 2';color:#4b2fd1;font-size:16px;margin-bottom:4px}
+.passage p{margin-bottom:8px}
+.qtext{font-family:'Baloo 2';font-size:clamp(20px,3vw,26px);font-weight:700;margin:4px 2px 14px}
+.qtext u{text-decoration-color:var(--c1);text-decoration-thickness:3px;text-underline-offset:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{position:relative;display:flex;align-items:center;gap:12px;border:none;cursor:pointer;text-align:left;font-family:inherit;font-size:15.5px;font-weight:700;color:var(--ink);
+  background:#fff;border-radius:18px;padding:14px 14px;box-shadow:0 0 0 2.5px var(--oc) inset,0 6px 0 var(--oc);transition:transform .15s,box-shadow .15s,background .2s;min-height:64px}
+.opt:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 0 0 2.5px var(--oc) inset,0 9px 0 var(--oc);background:var(--ol)}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 2.5px var(--oc) inset,0 2px 0 var(--oc)}
+.opt .L{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--oc);font-family:'Baloo 2';font-size:18px}
+.opt:nth-child(1){--oc:#4f7dff;--ol:#eef2ff}.opt:nth-child(2){--oc:#ff5d8f;--ol:#fff0f5}
+.opt:nth-child(3){--oc:#ffb020;--ol:#fff7e6}.opt:nth-child(4){--oc:#22c1a4;--ol:#e8fbf7}
+.opt.right{--oc:var(--ok);background:#e9fbf2;animation:bounce .5s}
+.opt.wrong{--oc:var(--bad);background:#fff0f1;animation:shake .45s}
+.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+@keyframes bounce{40%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fb{display:none;margin-top:14px;border-radius:18px;padding:13px 15px;font-size:15px;animation:in .35s}
+.fb.on{display:block}
+.fb.ok{background:#e9fbf2;border:2px solid #8fe3bb}
+.fb.no{background:#fff0f1;border:2px solid #ffb3ba}
+.fb h4{font-family:'Baloo 2';font-size:19px;margin-bottom:3px}
+.fb.ok h4{color:#0f9a5c}.fb.no h4{color:#d92c3d}
+.fb .why{color:#3b4060}
+.fb .pts{float:right;font-family:'Baloo 2';font-weight:800;font-size:18px;color:#0f9a5c}
+.next{display:none;margin:14px 0 0 auto;border:none;cursor:pointer;font-family:'Baloo 2';font-weight:800;font-size:18px;color:#fff;border-radius:16px;padding:11px 22px;
+  background:linear-gradient(135deg,var(--c5),var(--c1));box-shadow:0 8px 20px #a25cff66;transition:transform .2s}
+.next.on{display:block;animation:in .35s}
+.next:hover{transform:translateY(-2px) scale(1.02)}
+/* toast badge */
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);z-index:50;background:#fff;border-radius:18px;padding:10px 16px 10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px #0006;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.toast.on{transform:translate(-50%,0)}
+.toast .bi{font-size:28px}
+.toast b{font-family:'Baloo 2';font-size:17px;display:block}
+.toast small{color:var(--muted);font-weight:700}
+.streakfx{position:fixed;inset:0;pointer-events:none;z-index:40}
+.float{position:fixed;font-family:'Baloo 2';font-weight:800;font-size:26px;color:#ffcd4d;text-shadow:0 3px 0 #b87400;pointer-events:none;z-index:45;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+/* results */
+.res{background:#fff;border-radius:30px;padding:24px 22px;box-shadow:0 24px 60px #0007;text-align:center;position:relative;overflow:hidden}
+.ring{width:170px;height:170px;margin:4px auto 8px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font-family:'Baloo 2'}
+.ring .v b{font-size:44px;display:block;line-height:1}
+.ring .v small{font-size:13px;color:var(--muted);font-weight:800}
+.stars{font-size:36px;letter-spacing:6px;margin:2px 0 4px}
+.stars span{display:inline-block;opacity:.18;transform:scale(.6);transition:.4s}
+.stars span.on{opacity:1;transform:scale(1)}
+.res h2{font-size:30px}
+.res .msg{color:var(--muted);margin:4px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 16px}
+.kpi{background:#f6f3ff;border-radius:16px;padding:10px 6px}
+.kpi b{font-family:'Baloo 2';font-size:24px;display:block;color:#4b2fd1}
+.kpi small{font-weight:800;color:var(--muted);font-size:12px}
+.bars{text-align:left;margin:6px 0 14px}
+.bar{margin:8px 0}
+.bar .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:4px}
+.bar .tr{height:12px;border-radius:999px;background:#eeeaf9;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 16px}
+.bdg{display:flex;align-items:center;gap:6px;background:#fff7e0;border:2px solid #ffd666;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;animation:in .5s both}
+.bdg.off{background:#f2f2f5;border-color:#e2e2ea;color:#a4a8bd;filter:grayscale(1)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:none;cursor:pointer;font-family:'Baloo 2';font-weight:800;font-size:17px;border-radius:16px;padding:11px 20px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{color:#fff;background:linear-gradient(135deg,var(--c5),var(--c1));box-shadow:0 8px 20px #a25cff55}
+.btn.s{background:#efeafe;color:#4b2fd1}
+.review{text-align:left;margin-top:16px;display:none}
+.review.on{display:block}
+.ri{border-radius:16px;padding:10px 13px;margin:8px 0;font-size:14.5px;border-left:6px solid}
+.ri.ok{background:#effcf6;border-color:var(--ok)}.ri.no{background:#fff3f4;border-color:var(--bad)}
+.ri b{font-family:'Baloo 2';font-size:15.5px}
+.ri .a{margin-top:3px;font-weight:700}
+.ri .w{color:#4a5072;margin-top:2px}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (max-width:640px){
+  .brand small{display:none}
+  .opts{grid-template-columns:1fr}
+  .hud{grid-template-columns:auto 1fr}
+  .stats{grid-column:1/-1;justify-content:space-between}
+  .chip{flex:1}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .qcard,.hero,.res{border-radius:22px;padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"><div class="bi" id="tIcon">🏅</div><div><b id="tTitle">Badge</b><small id="tText"></small></div></div>
+
+<div class="wrap">
+  <div class="brand"><div class="logo">🚀</div><div><b>English Quest</b><small>Grade 7 · Reading & Grammar practice</small></div>
+    <button class="sound" id="soundBtn" aria-label="Toggle sound">🔊 Sound on</button></div>
+
+  <!-- HOME -->
+  <section class="screen on" id="home">
+    <div class="hero">
+      <h1>Ready for the quest?</h1>
+      <p class="lead">Choose a world, beat the timer, build a streak and collect badges. Every answer comes with a short explanation, so you learn as you play.</p>
+      <div class="note"><div class="i">!</div><div><b>Please note:</b> these are <b>practice questions only</b>. They will <b>not</b> come in the exam. This game is a <b>simulation</b> to help you practise the same kinds of skills.</div></div>
+      <div class="worlds" id="worlds"></div>
+      <div class="rules"><span>⏱️ 30 seconds per question</span><span>⭐ 100 points + speed bonus</span><span>🔥 Streaks multiply your points</span><span>🏅 6 badges to unlock</span></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="game">
+    <div class="hud">
+      <button class="back" id="quit" aria-label="Back to worlds">←</button>
+      <div><div class="prog"><i id="progBar"></i></div><div class="qcount"><span id="qNum">Question 1 of 10</span><span id="worldName"></span></div></div>
+      <div class="stats">
+        <div class="chip"><b id="sScore">0</b><small>Points</small></div>
+        <div class="chip fire"><b id="sStreak">0</b><small>🔥 Streak</small></div>
+        <div class="chip"><b id="sRight">0</b><small>Correct</small></div>
+      </div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qtop">
+        <span class="tag" id="qTag">Grammar</span>
+        <button class="passbtn" id="passBtn">📖 Show the text</button>
+        <button class="rulebtn" id="ruleBtn">💡 See the rule</button>
+        <div class="timer" id="timer"><svg width="58" height="58"><circle cx="29" cy="29" r="24" stroke="#eee9fb" stroke-width="7" fill="none"/><circle id="tArc" cx="29" cy="29" r="24" stroke="#4f7dff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="0"/></svg><div class="t" id="tNum">30</div></div>
+      </div>
+      <div class="passage" id="passage"></div>
+      <div class="rule" id="rule"></div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="next" id="nextBtn">Next →</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="results">
+    <div class="res">
+      <div class="stars" id="stars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <h2 id="rTitle">Great job!</h2>
+      <p class="msg" id="rMsg"></p>
+      <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="72" stroke="#eee9fb" stroke-width="14" fill="none"/><circle id="rArc" cx="85" cy="85" r="72" stroke="url(#g)" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#22c1a4"/><stop offset=".5" stop-color="#4f7dff"/><stop offset="1" stop-color="#ff5d8f"/></linearGradient></defs></svg>
+        <div class="v"><div><b id="rPct">0%</b><small id="rFrac">0 / 0 correct</small></div></div></div>
+      <div class="kpis">
+        <div class="kpi"><b id="kPts">0</b><small>Points</small></div>
+        <div class="kpi"><b id="kStreak">0</b><small>Best streak</small></div>
+        <div class="kpi"><b id="kTime">0s</b><small>Avg. time</small></div>
+        <div class="kpi"><b id="kBadges">0</b><small>Badges</small></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="badges" id="badges"></div>
+      <div class="btns">
+        <button class="btn p" id="again">↻ Play again</button>
+        <button class="btn s" id="reviewBtn">🔍 Review answers</button>
+        <button class="btn s" id="homeBtn">🌍 Choose a world</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const BANK = {"P": {"HT": {"title": "Hard Times – Charles Dickens (excerpt)", "paras": ["“NOW, what I want is, Facts. Teach these boys and girls nothing but Facts. Facts alone are wanted in life. Plant nothing else, and root out everything else. You can only form the minds of reasoning animals upon Facts: nothing else will ever be of any service to them. Stick to Facts, sir!”", "The scene was a plain, bare, monotonous vault of a school-room, and the speaker’s square forefinger emphasized his observations by underscoring every sentence with a line on the schoolmaster’s sleeve. … The speaker’s obstinate carriage, square coat, square legs, square shoulders … all helped the emphasis.", "The speaker, and the schoolmaster, and the third grown person present, all backed a little, and swept with their eyes the inclined plane of little vessels then and there arranged in order, ready to have impartial gallons of facts poured into them until they were full to the brim."]}, "MLK": {"title": "I Have a Dream – Martin Luther King Jr.", "paras": ["Martin Luther King Jr. gave his famous speech “I Have a Dream” on August 28, 1963, in front of the Lincoln Memorial in Washington, D.C. About 250,000 people came to listen.", "King reminded America that, one hundred years after slavery ended, African Americans were still not free or equal. He described freedom as “a great beacon light of hope” and compared America’s promise of equal rights to a bank check that had never been paid.", "He asked his people to keep struggling peacefully, without hatred or violence. Again and again he said, “I have a dream,” and he shared his hope for a nation where children would be judged by their character, not by the color of their skin."]}}, "Q": [["b1", "How is the school-room described?", ["bright and colourful", "plain and bare", "big and noisy", "warm and friendly"], 1, "Dickens calls it “a plain, bare, monotonous vault of a school-room.”", "", [], []], ["b1", "According to the speaker, what is the most important thing in life?", ["facts", "games", "stories", "friends"], 0, "“Facts alone are wanted in life.” This is the central idea of the excerpt.", "", [], []], ["b1", "In “the speaker’s square forefinger emphasized his observations,” the word “emphasized” means", ["forgot.", "hid.", "gave special importance to.", "laughed at."], 2, "To emphasize something is to make it stand out as important.", "", [], []], ["b1", "In “swept with their eyes the inclined plane of little vessels,” the words “swept with their eyes” mean", ["cleaned the floor.", "closed their eyes.", "cried loudly.", "looked quickly over."], 3, "Their eyes moved quickly across the rows of children, like a brush sweeping.", "", [], []], ["b1", "What is the mood of the school-room scene?", ["happy and playful", "serious and cold", "exciting and funny", "calm and dreamy"], 1, "A plain, bare room and a strict speaker create a serious, cold mood.", "", [], []], ["b1", "Which words from the excerpt describe how the speaker looks?", ["“square coat, square legs, square shoulders”", "“plain, bare, monotonous vault”", "“little vessels”", "“gallons of facts”"], 0, "Characterization: the repeated word “square” shows the speaker is stiff and rigid.", "", [], []], ["b2", "In which city did King give his speech?", ["New York", "Washington, D.C.", "London", "Chicago"], 1, "The text says the speech was given at the Lincoln Memorial in Washington, D.C.", "", [], []], ["b2", "How many years after slavery ended did King give his speech?", ["ten years", "fifty years", "one hundred years", "two hundred years"], 2, "“One hundred years after slavery ended, African Americans were still not free or equal.”", "", [], []], ["b2", "In “a great beacon light of hope,” King compares freedom to", ["a light.", "a bank.", "a dream.", "a check."], 0, "This is a metaphor: freedom is called a beacon light, a light that guides people.", "", [], []], ["b2", "Which words did King say again and again?", ["“Stick to facts”", "“Let’s go home”", "“We are tired”", "“I have a dream”"], 3, "King repeats “I have a dream.” Repetition makes his message strong.", "", [], []], ["b2", "King asked his people to keep struggling without", ["books.", "hatred or violence.", "hope.", "friends."], 1, "He asked them to struggle peacefully, “without hatred or violence.”", "", [], []], ["b2", "What is the main idea of the text?", ["King wanted a new school.", "King wanted to travel.", "King hoped all people would be free and equal.", "King wanted more money."], 2, "King’s dream is a nation where all people are free and treated equally.", "", [], []], ["c", "Choose the type of the underlined phrase: “[[The tall boy]] won the race.”", ["noun phrase", "verb phrase", "adjective phrase", "adverb phrase"], 0, "“The tall boy” is built around the noun “boy.” It is a noun phrase.", "phrase", ["", "There is no verb in “The tall boy”.", "“Tall” is an adjective, but the main word is the noun “boy”.", "It does not tell how, when or where."], [0]], ["c", "Choose the type of the underlined phrase: “He [[will be travelling]] to Abha tomorrow.”", ["noun phrase", "verb phrase", "adjective phrase", "adverb phrase"], 1, "Helping verbs + main verb (will be travelling) make a verb phrase.", "phrase", ["“Will be travelling” is an action, not a person or thing.", "", "It does not describe a noun.", "It does not tell how, when or where; it is the verb itself."], [1]], ["c", "Choose the type of the underlined phrase: “The juice was [[too sweet]].”", ["noun phrase", "verb phrase", "adjective phrase", "adverb phrase"], 2, "“Too sweet” describes the noun “juice,” so it is an adjective phrase.", "phrase", ["There is no noun in “too sweet”.", "There is no verb in “too sweet”.", "", "It describes the noun “juice”, not a verb."], [2]], ["c", "Choose the type of the underlined phrase: “He answered the questions [[very carefully]].”", ["noun phrase", "verb phrase", "adjective phrase", "adverb phrase"], 3, "“Very carefully” tells how he answered, so it is an adverb phrase.", "phrase", ["There is no noun in “very carefully”.", "There is no verb in “very carefully”.", "It describes a verb (answered), not a noun.", ""], [3]], ["c", "Choose the type of the underlined phrase: “We sat [[under the big tree]].”", ["noun phrase", "verb phrase", "adjective phrase", "prepositional phrase"], 3, "It begins with the preposition “under,” so it is a prepositional phrase.", "phrase", ["It starts with a preposition, so we do not call it a noun phrase.", "There is no verb in it.", "It does not describe a noun.", ""], [4]], ["c", "Which sentence uses the comma correctly?", ["However we, stayed at home.", "However, we stayed at home.", "However we stayed, at home.", "However we stayed at home,"], 1, "Put a comma after an introductory word such as “However.”", "comma", ["The comma must come right after “However”, not after “we”.", "", "A comma should not split “stayed at home”.", "A sentence ends with a full stop, not a comma."], [0]], ["c", "Which sentence uses the commas correctly?", ["Thank you Yousef, for your help.", "Thank, you Yousef for your help.", "Thank you, Yousef, for your help.", "Thank you Yousef for, your help."], 2, "Direct address: put commas around the name of the person you are talking to.", "comma", ["We need commas on both sides of the name Yousef.", "The comma cannot go between “Thank” and “you”.", "", "The comma should be around the name, not after “for”."], [1]], ["c", "Which sentence uses commas correctly in a list?", ["I bought apples bananas and oranges.", "I bought, apples bananas and oranges.", "I bought apples bananas, and, oranges.", "I bought apples, bananas and oranges."], 3, "Use commas to separate the items in a list.", "comma", ["The items in the list need commas between them.", "No comma after “bought”; the commas go between the items.", "The commas are in the wrong places.", ""], [2]], ["c", "Which sentence uses the comma correctly?", ["It was late, so we went home.", "It was, late so we went home.", "It was late so, we went home.", "It, was late so we went home."], 0, "Put a comma before “and,” “but” or “so” when they join two sentences.", "comma", ["", "The comma should not split “was late”.", "The comma goes before “so”, not after it.", "The comma should not split “It was”."], [3]], ["c", "What type of sentence is this? “The boys played football in the park.”", ["simple sentence", "compound sentence", "complex sentence", "not a sentence"], 0, "One subject and one verb, one complete idea: a simple sentence.", "sentences", ["", "There is only one independent clause and no FANBOYS joining two sentences.", "There is no dependent clause (no because, when, if...).", "It is a complete idea with a subject (boys) and a verb (played)."], [0]], ["c", "What type of sentence is this? “I was tired, but I finished my homework.”", ["simple sentence", "compound sentence", "complex sentence", "not a sentence"], 1, "Two simple sentences joined by a comma and “but” (FANBOYS): a compound sentence.", "sentences", ["There are two independent clauses, not one.", "", "Both parts can stand alone; neither is dependent.", "It is a complete idea."], [1]], ["c", "What type of sentence is this? “When the bell rang, the students left the class.”", ["simple sentence", "compound sentence", "complex sentence", "not a sentence"], 2, "“When the bell rang” cannot stand alone. Dependent + independent clause = complex sentence.", "sentences", ["There are two clauses, not one.", "“When the bell rang” cannot stand alone, so it is not compound.", "", "It is complete: it says what happened."], [2]], ["c", "What type of sentence is this? “Because he was hungry.”", ["simple sentence", "compound sentence", "complex sentence", "not a sentence"], 3, "It is not a complete idea. We need to know what happened, so it is not a sentence.", "sentences", ["A simple sentence must be a complete idea.", "There are not two independent clauses.", "A complex sentence also needs an independent clause.", ""], [3]], ["c", "Which sentence is capitalized correctly?", ["my friend ahmed lives in riyadh.", "My friend Ahmed lives in Riyadh.", "My friend ahmed lives in Riyadh.", "My Friend Ahmed Lives In Riyadh."], 1, "Capitalize the first word, names of people (Ahmed) and names of places (Riyadh).", "caps", ["The first word and the names need capitals.", "", "Ahmed is a name, so it needs a capital.", "Only names and the first word need capitals, not every word."], [0, 2]], ["c", "Which sentence is capitalized correctly?", ["We will travel to Makkah in March.", "we will travel to makkah in march.", "We will travel to makkah in March.", "We will travel to Makkah in march."], 0, "Capitalize places (Makkah) and months (March).", "caps", ["", "The first word, Makkah and March need capitals.", "Makkah is a place, so it needs a capital.", "Months need a capital: March."], [2, 3]], ["c", "Which sentence is capitalized correctly?", ["My brother and i went to the market.", "my brother and I went to the market.", "My Brother And I Went To The Market.", "My brother and I went to the market."], 3, "The pronoun “I” is always a capital letter, and the first word is capitalized.", "caps", ["The pronoun “I” is always a capital.", "The first word “my” needs a capital.", "Normal words like brother, went, market do not need capitals.", ""], [0, 1]], ["c", "Which sentence is capitalized correctly?", ["We read the poem “nine gold medals” in class.", "We read the poem “Nine gold medals” in class.", "We read the poem “Nine Gold Medals” in class.", "we read the poem “Nine Gold Medals” in class."], 2, "Capitalize the important words in a title: “Nine Gold Medals.”", "caps", ["The important words in the title need capitals.", "All the important words need capitals, not just the first one.", "", "The first word “we” needs a capital."], [4]], ["d", "In “Hard Times,” the speaker wants the children to use their imagination.", ["True", "False"], 1, "False. He wants “nothing but Facts.”", "", [], []], ["d", "The tone of the speaker in “Hard Times” is strict.", ["True", "False"], 0, "True. “Stick to Facts, sir!” sounds firm and strict.", "tone", [], [0]], ["d", "The mood of the school-room in “Hard Times” is cold and serious.", ["True", "False"], 0, "True. The room is plain, bare and monotonous.", "tone", [], [1]], ["d", "In “Nine Gold Medals,” the boy who fell got up and won the race alone.", ["True", "False"], 1, "False. The other runners went back to help him, and they finished together.", "", [], []], ["d", "The theme of “Nine Gold Medals” is kindness and teamwork.", ["True", "False"], 0, "True. The runners care more about their friend than about winning.", "theme", [], [0]], ["d", "In “Nine Gold Medals,” the word “stumbled” means jumped very high.", ["True", "False"], 1, "False. “Stumbled” means tripped and nearly fell.", "vocab", [], [0]], ["d", "Personification gives human actions or feelings to things that are not human.", ["True", "False"], 0, "True. Example from “Music”: the forest trees “lift” their branches.", "figures", [], [0]], ["d", "Imagery is language that helps the reader see, hear or feel what the poet describes.", ["True", "False"], 0, "True. Imagery paints a picture with words.", "figures", [], [1]], ["d", "In the poem “Music,” “swift-winged hours” shows that time passes slowly.", ["True", "False"], 1, "False. “Swift” means fast. The hours fly by quickly.", "figures", [], [1]], ["d", "In “I Have a Dream,” “a great beacon light of hope” is a simile.", ["True", "False"], 1, "False. There is no “like” or “as.” It is a metaphor.", "figures", [], [2, 3]], ["d", "King repeats “I have a dream” to make his message strong.", ["True", "False"], 0, "True. Repetition helps listeners remember the message.", "figures", [], [4]], ["d", "King hoped that children would be judged by the colour of their skin.", ["True", "False"], 1, "False. He hoped they would be judged by their character.", "", [], []]], "R": {"phrase": {"t": "Types of phrases", "i": "A <b>phrase</b> is a group of words without a subject + verb. Name it by its <b>main word</b>:", "rows": [["Noun phrase", "built around a noun", "the tall boy"], ["Verb phrase", "helping verb(s) + main verb", "will be travelling"], ["Adjective phrase", "describes a noun", "too sweet"], ["Adverb phrase", "tells how, when or where something happens", "very carefully"], ["Prepositional phrase", "starts with a preposition (in, on, under, with...)", "under the big tree"]]}, "comma": {"t": "Using commas", "i": "A comma shows a short pause. Use it:", "rows": [["After an introductory word", "However, Firstly, Yes, ...", "However, we stayed at home."], ["Around a name in direct address", "when you talk to someone", "Thank you, Yousef, for your help."], ["Between items in a list", "three or more things", "apples, bananas and oranges"], ["Before FANBOYS joining two sentences", "for, and, nor, but, or, yet, so", "It was late, so we went home."]]}, "sentences": {"t": "Types of sentences", "i": "An <b>independent clause</b> has a subject + verb and makes sense alone. A <b>dependent clause</b> starts with a word like <i>because, when, if, although</i> and cannot stand alone.", "rows": [["Simple", "one independent clause", "The boys played football."], ["Compound", "two independent clauses joined by a comma + FANBOYS", "I was tired, but I finished my homework."], ["Complex", "one independent + one dependent clause", "When the bell rang, the students left."], ["Not a sentence (fragment)", "a dependent clause alone: the idea is not complete", "Because he was hungry."]]}, "caps": {"t": "Capital letters", "i": "Use a capital letter for:", "rows": [["The first word of a sentence", "", "My friend is here."], ["The pronoun I", "always", "My brother and I ..."], ["Names of people and places", "proper nouns", "Ahmed, Riyadh, Makkah"], ["Days and months", "", "Friday, March"], ["Important words in titles", "not small words like a, of, the (unless first)", "“Nine Gold Medals”"]]}, "tone": {"t": "Tone and mood", "i": "Two different ideas:", "rows": [["Tone", "the writer’s or speaker’s attitude", "strict, angry, hopeful"], ["Mood", "the feeling the reader gets", "cold, serious, happy, scary"]]}, "theme": {"t": "Theme", "i": "The <b>theme</b> is the main lesson or message of a story or poem, usually about life.", "rows": [["Example", "“Nine Gold Medals”", "kindness and teamwork are more important than winning"]]}, "vocab": {"t": "Meaning from context", "i": "Find the meaning of a word from the words around it.", "rows": [["Ask", "What is happening in the sentence?", "the runner “stumbled” and fell → tripped"]]}, "figures": {"t": "Figures of speech", "i": "Writers use these to make writing powerful:", "rows": [["Personification", "gives human actions or feelings to non-human things", "the trees “lift” their branches"], ["Imagery", "words that help us see, hear, smell, taste or feel", "swift-winged hours"], ["Simile", "compares using <i>like</i> or <i>as</i>", "as brave as a lion"], ["Metaphor", "compares without <i>like</i> or <i>as</i>", "a great beacon light of hope"], ["Repetition", "repeats words to make a message strong", "“I have a dream”"]]}}};
+const SECS = {
+  b1:{name:'Hard Times', tag:'Seen reading', em:'📚', cls:'w1', color:'#4f7dff', pass:'HT', desc:'The school-room and Mr Gradgrind'},
+  b2:{name:'I Have a Dream', tag:'Seen reading', em:'🕊️', cls:'w2', color:'#a25cff', pass:'MLK', desc:'The famous speech by Martin Luther King Jr.'},
+  c:{name:'Grammar Galaxy', tag:'Grammar', em:'🪐', cls:'w3', color:'#ff8a3d', desc:'Phrases, commas, sentence types, capitals'},
+  d:{name:'Literary Labs', tag:'True or False', em:'🧪', cls:'w4', color:'#14b8a6', desc:'Literary ideas from the poems and stories'},
+  mix:{name:'Grand Quest', tag:'Mixed', em:'🏆', cls:'w5', color:'#4b2fd1', desc:'15 questions from every world'}
+};
+const TIME = 30;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt = s => esc(s).replace(/\[\[(.+?)\]\]/g,'<u>$1</u>');
+let store = {}; try{ store = JSON.parse(localStorage.getItem('eq7')||'{}'); }catch(e){}
+const save = () => { try{ localStorage.setItem('eq7', JSON.stringify(store)); }catch(e){} };
+
+/* ---------- sound ---------- */
+let soundOn = store.sound !== false, actx = null;
+function tone(f, d, type='sine', v=.08, delay=0){
+  if(!soundOn) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + delay;
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d);
+  }catch(e){}
+}
+const sfx = {
+  ok(){ tone(660,.12,'triangle'); tone(880,.18,'triangle',.08,.1); },
+  no(){ tone(220,.25,'sawtooth',.05); },
+  tick(){ tone(1200,.04,'square',.03); },
+  badge(){ [523,659,784,1046].forEach((f,i)=>tone(f,.18,'triangle',.07,i*.09)); },
+  win(){ [523,659,784,659,1046].forEach((f,i)=>tone(f,.2,'triangle',.07,i*.12)); }
+};
+function setSoundBtn(){ $('soundBtn').textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off'; }
+$('soundBtn').onclick = () => { soundOn = !soundOn; store.sound = soundOn; save(); setSoundBtn(); };
+setSoundBtn();
+
+/* ---------- home ---------- */
+function count(k){ return k==='mix' ? 15 : BANK.Q.filter(q=>q[0]===k).length; }
+function renderWorlds(){
+  $('worlds').innerHTML = Object.entries(SECS).map(([k,s]) => {
+    const best = store['best_'+k];
+    return `<button class="world ${s.cls}" data-k="${k}"><span class="pill">${count(k)} Qs</span>
+      <div class="em">${s.em}</div><h3>${s.name}</h3><p>${s.tag} · ${s.desc}</p>
+      <div class="best">${best!=null ? '🏆 Best: '+best+'%' : '✨ New'}</div></button>`;
+  }).join('');
+  document.querySelectorAll('.world').forEach(b => b.onclick = () => start(b.dataset.k));
+}
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo({top:0,behavior:'smooth'}); }
+
+/* ---------- game ---------- */
+let G = null, timerId = null;
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function start(k){
+  let qs = k==='mix' ? shuffle(BANK.Q).slice(0,15) : BANK.Q.filter(q=>q[0]===k);
+  if(k!=='mix') qs = shuffle(qs);
+  G = { k, qs, i:0, score:0, streak:0, best:0, right:0, times:[], log:[], badges:new Set(), fast:0 };
+  $('worldName').textContent = SECS[k].em+' '+SECS[k].name;
+  ['sScore','sStreak','sRight'].forEach(id=>$(id).textContent='0');
+  show('game'); load();
+}
+function load(){
+  const q = G.qs[G.i], s = SECS[q[0]];
+  $('qNum').textContent = `Question ${G.i+1} of ${G.qs.length}`;
+  $('progBar').style.width = (G.i/G.qs.length*100)+'%';
+  $('qTag').textContent = s.tag + (q[0]==='b1'||q[0]==='b2' ? ' · '+s.name : '');
+  $('qTag').style.background = s.color;
+  const p = s.pass ? BANK.P[s.pass] : null;
+  $('passBtn').style.display = p ? '' : 'none';
+  $('passage').classList.remove('on'); $('passBtn').textContent = '📖 Show the text';
+  if(p) $('passage').innerHTML = `<h4>${esc(p.title)}</h4>` + p.paras.map(x=>`<p>${fmt(x)}</p>`).join('');
+  const R = q[5] ? BANK.R[q[5]] : null;
+  $('ruleBtn').style.display = R ? '' : 'none'; $('ruleBtn').textContent = '💡 See the rule';
+  $('ruleBtn').classList.remove('on'); $('rule').classList.remove('on');
+  if(R) $('rule').innerHTML = ruleHTML(R);
+  $('qText').innerHTML = fmt(q[1]);
+  const tf = q[2].length === 2;
+  $('opts').className = 'opts' + (tf ? ' tf' : '');
+  $('opts').innerHTML = q[2].map((o,j) => `<button class="opt" data-j="${j}"><span class="L">${tf ? (j?'F':'T') : 'ABCD'[j]}</span><span>${fmt(o)}</span></button>`).join('');
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.j));
+  $('fb').className = 'fb'; $('nextBtn').className = 'next';
+  $('qcard').style.animation = 'none'; void $('qcard').offsetWidth; $('qcard').style.animation = 'in .45s cubic-bezier(.2,.8,.2,1)';
+  startTimer();
+}
+function ruleHTML(R){
+  return `<h4>💡 ${R.t}</h4><div>${R.i}</div>` + R.rows.map(r=>`<div class="ri2"><b>${r[0]}</b><span>${r[1]}</span><i>e.g. ${esc(r[2])}</i></div>`).join('');
+}
+$('ruleBtn').onclick = () => { const on = $('rule').classList.toggle('on'); $('ruleBtn').classList.toggle('on', on); $('ruleBtn').textContent = on ? '💡 Hide the rule' : '💡 See the rule'; };
+$('passBtn').onclick = () => { const on = $('passage').classList.toggle('on'); $('passBtn').textContent = on ? '🙈 Hide the text' : '📖 Show the text'; };
+function startTimer(){
+  clearInterval(timerId);
+  G.left = TIME; G.t0 = Date.now(); drawTimer();
+  timerId = setInterval(() => {
+    G.left = Math.max(0, TIME - (Date.now()-G.t0)/1000);
+    drawTimer();
+    if(G.left <= 5 && G.left > 0 && Math.abs(G.left - Math.round(G.left)) < .06) sfx.tick();
+    if(G.left <= 0) answer(-1);
+  }, 100);
+}
+function drawTimer(){
+  const f = G.left / TIME;
+  $('tArc').style.strokeDashoffset = 150.8 * (1 - f);
+  $('tArc').style.stroke = f > .5 ? '#22c1a4' : f > .2 ? '#ffb020' : '#ff4d5e';
+  $('tNum').textContent = Math.ceil(G.left);
+  $('timer').classList.toggle('low', G.left <= 5);
+}
+function answer(j){
+  clearInterval(timerId);
+  const q = G.qs[G.i], ok = j === q[3], used = Math.min(TIME, (Date.now()-G.t0)/1000);
+  G.times.push(used);
+  document.querySelectorAll('.opt').forEach((b,k) => {
+    b.disabled = true;
+    if(k === q[3]) b.classList.add('right');
+    else if(k === j) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  let pts = 0;
+  if(ok){
+    G.streak++; G.right++; G.best = Math.max(G.best, G.streak);
+    const mult = G.streak >= 5 ? 2 : G.streak >= 3 ? 1.5 : 1;
+    pts = Math.round((100 + Math.round(G.left*3)) * mult);
+    G.score += pts; if(used < 8) G.fast++;
+    sfx.ok(); floatText('+'+pts + (mult>1 ? ' ×'+mult : ''));
+  } else { G.streak = 0; sfx.no(); }
+  const correct = q[2][q[3]];
+  const head = ok ? pick(['Brilliant!','Spot on!','Nailed it!','Great thinking!','Correct!'])
+                  : j < 0 ? "Time's up!" : 'Not quite!';
+  const R = q[5] ? BANK.R[q[5]] : null, wx = (q[6]||[])[j];
+  let why;
+  if(ok) why = `<b>Why it is right:</b> ${fmt(q[4])}`;
+  else {
+    why = j >= 0 ? `<b>You chose:</b> ${fmt(q[2][j])}<br>` : '';
+    if(j >= 0 && wx) why += `<b>Why it is wrong:</b> ${fmt(wx)}<br>`;
+    why += `<b>✅ The right answer:</b> ${fmt(correct)}<br><b>Why:</b> ${fmt(q[4])}`;
+  }
+  if(R && !ok) why += `<div class="rl"><b>📘 The rule (${R.t}):</b><br>` + (q[7]&&q[7].length ? q[7] : R.rows.map((_,k)=>k)).map(k=>{const r=R.rows[k]; return `<b>${r[0]}</b>${r[1]?' = '+r[1]:''} <i>(e.g. ${esc(r[2])})</i>`;}).join('<br>') + `</div>`;
+  $('fb').innerHTML = `${ok ? `<span class="pts">+${pts}</span>` : ''}<h4>${ok?'✅':'❌'} ${head}</h4><div class="why">${why}</div>`;
+  $('fb').className = 'fb on ' + (ok ? 'ok' : 'no');
+  $('nextBtn').textContent = G.i === G.qs.length-1 ? 'See results 🏁' : 'Next →';
+  $('nextBtn').className = 'next on';
+  G.log.push({ q, j, ok });
+  ['sScore','sStreak','sRight'].forEach(id => { const el=$(id); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); });
+  $('sScore').textContent = G.score; $('sStreak').textContent = G.streak; $('sRight').textContent = G.right;
+  checkBadges();
+  $('progBar').style.width = ((G.i+1)/G.qs.length*100)+'%';
+}
+function pick(a){ return a[Math.random()*a.length|0]; }
+$('nextBtn').onclick = () => { G.i++; if(G.i < G.qs.length) load(); else finish(); };
+$('quit').onclick = () => { clearInterval(timerId); renderWorlds(); show('home'); };
+document.addEventListener('keydown', e => {
+  if(!$('game').classList.contains('on')) return;
+  const m = {a:0,b:1,c:2,d:3,'1':0,'2':1,'3':2,'4':3,t:0,f:1}[e.key.toLowerCase()];
+  const btns = document.querySelectorAll('.opt');
+  if(m != null && btns[m] && !btns[m].disabled) answer(m);
+  else if(e.key === 'Enter' && $('nextBtn').classList.contains('on')) $('nextBtn').click();
+});
+function floatText(t){
+  const r = $('sScore').getBoundingClientRect(), d = document.createElement('div');
+  d.className = 'float'; d.textContent = t; d.style.left = (r.left - 10)+'px'; d.style.top = (r.bottom + 4)+'px';
+  document.body.appendChild(d); setTimeout(()=>d.remove(), 1000);
+}
+
+/* ---------- badges ---------- */
+const BADGES = [
+  {id:'first', i:'🎯', n:'First Hit', d:'Your first correct answer'},
+  {id:'s3', i:'🔥', n:'On Fire', d:'3 correct in a row'},
+  {id:'s5', i:'⚡', n:'Unstoppable', d:'5 correct in a row'},
+  {id:'fast', i:'🚀', n:'Speedster', d:'3 correct answers in under 8 seconds'},
+  {id:'half', i:'🧠', n:'Big Brain', d:'Score 1,000 points'},
+  {id:'perfect', i:'👑', n:'Perfect Run', d:'Every answer correct'}
+];
+function award(id){
+  if(G.badges.has(id)) return; G.badges.add(id);
+  const b = BADGES.find(x=>x.id===id);
+  $('tIcon').textContent = b.i; $('tTitle').textContent = 'Badge unlocked: '+b.n; $('tText').textContent = b.d;
+  $('toast').classList.add('on'); sfx.badge(); setTimeout(()=>$('toast').classList.remove('on'), 2300);
+}
+function checkBadges(){
+  if(G.right >= 1) award('first');
+  if(G.streak >= 3) award('s3');
+  if(G.streak >= 5) award('s5');
+  if(G.fast >= 3) award('fast');
+  if(G.score >= 1000) award('half');
+}
+
+/* ---------- results ---------- */
+function finish(){
+  const n = G.qs.length, pct = Math.round(G.right/n*100);
+  if(G.right === n) award('perfect');
+  const prev = store['best_'+G.k]; if(prev == null || pct > prev){ store['best_'+G.k] = pct; save(); }
+  show('results');
+  const st = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+  document.querySelectorAll('#stars span').forEach((s,i)=> setTimeout(()=>s.classList.toggle('on', i<st), 300+i*250));
+  $('rTitle').textContent = ['Keep going!','Good effort!','Great job!','Superstar!'][st];
+  $('rMsg').textContent = ['Every quest makes you stronger. Read the explanations and try again.','You are getting there. Review the questions you missed.','Well done! A little more practice and you will master it.','Amazing work! You really know this.'][st];
+  $('rPct').textContent = pct+'%'; $('rFrac').textContent = `${G.right} / ${n} correct`;
+  setTimeout(()=> $('rArc').style.strokeDashoffset = 452.4*(1-pct/100), 100);
+  countUp('kPts', G.score); $('kStreak').textContent = G.best;
+  $('kTime').textContent = Math.round(G.times.reduce((a,b)=>a+b,0)/n)+'s';
+  $('kBadges').textContent = G.badges.size + '/' + BADGES.length;
+  const by = {}; G.log.forEach(l => { const k=l.q[0]; by[k] = by[k] || {r:0,n:0}; by[k].n++; if(l.ok) by[k].r++; });
+  $('bars').innerHTML = '<h3 style="font-size:19px;margin-bottom:4px">Your skills</h3>' + Object.entries(by).map(([k,v]) =>
+    `<div class="bar"><div class="lbl"><span>${SECS[k].em} ${SECS[k].name}</span><span>${v.r}/${v.n}</span></div><div class="tr"><i style="background:${SECS[k].color}" data-w="${Math.round(v.r/v.n*100)}"></i></div></div>`).join('');
+  setTimeout(()=> document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'), 150);
+  $('badges').innerHTML = BADGES.map((b,i)=>`<span class="bdg ${G.badges.has(b.id)?'':'off'}" style="animation-delay:${i*.08}s" title="${b.d}">${b.i} ${b.n}</span>`).join('');
+  $('review').className = 'review';
+  $('review').innerHTML = '<h3 style="font-size:19px">Review your answers</h3>' + G.log.map((l,i) =>
+    `<div class="ri ${l.ok?'ok':'no'}"><b>${i+1}. ${fmt(l.q[1])}</b>
+     <div class="a">${l.ok ? '✅ Your answer: '+fmt(l.q[2][l.q[3]]) : (l.j>=0 ? '❌ Your answer: '+fmt(l.q[2][l.j])+' · ' : '⏱️ No answer · ')+'✅ Correct: '+fmt(l.q[2][l.q[3]])}</div>
+     <div class="w">💡 ${fmt(l.q[4])}</div></div>`).join('');
+  if(pct >= 70){ sfx.win(); confetti(); }
+}
+function countUp(id, to){ let v=0; const step=Math.max(1,Math.round(to/40)); const t=setInterval(()=>{ v=Math.min(to,v+step); $(id).textContent=v; if(v>=to) clearInterval(t); }, 25); }
+$('again').onclick = () => start(G.k);
+$('homeBtn').onclick = () => { renderWorlds(); show('home'); };
+$('reviewBtn').onclick = () => { const on = $('review').classList.toggle('on'); if(on) $('review').scrollIntoView({behavior:'smooth', block:'start'}); };
+
+/* ---------- confetti ---------- */
+function confetti(){
+  const c = $('confetti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#ff5d8f','#ffb020','#22c1a4','#4f7dff','#a25cff'];
+  const ps = Array.from({length:160}, () => ({x:Math.random()*c.width, y:-20-Math.random()*c.height*.5, r:4+Math.random()*6, c:cols[Math.random()*5|0], vx:-2+Math.random()*4, vy:2+Math.random()*4, a:Math.random()*6, va:-.2+Math.random()*.4}));
+  let f = 0;
+  (function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.a+=p.va; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c; x.fillRect(-p.r,-p.r/2,p.r*2,p.r); x.restore(); });
+    if(++f < 220) requestAnimationFrame(draw); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+renderWorlds();
+</script>
+</body>
+</html>
