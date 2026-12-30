@@ -291,7 +291,7 @@ function gate(cl){ let pick = cl.length === 1 ? cl[0] : '';
   $('gGo').onclick = () => { const n = $('gName').value.trim().replace(/\s+/g,' ');
     if(n.split(' ').length < 2){ $('gErr').textContent = 'Write your first name and family name.'; return; }
     if(!pick){ $('gErr').textContent = 'Choose your class.'; return; }
-    ME = {name: n, cls: pick, sid: rid(), best: null}; meSave(); rsend('open', 'open'); whoLine(); show('how'); };
+    ME = {name: n, cls: pick, sid: rid(), best: null, tries: 0}; meSave(); rsend('open', 'open'); whoLine(); watchGrant(); updStart(); show('how'); };
 }
 
 /* ---------- views ---------- */
@@ -312,9 +312,24 @@ $('partRows').innerHTML = PARTS.map(p => '<tr><td>' + esc(p.name) + '</td><td>' 
   '<tr><td><b>Total</b></td><td><b>' + N + ' questions · 45 minutes</b></td></tr>';
 $('useTimer').checked = !!st.timer;
 $('useTimer').onchange = e => { st.timer = e.target.checked; save(); tick(); };
-if(st.start && !st.done){ $('startBtn').textContent = 'Continue the test'; $('resumeNote').textContent = 'Your answers are saved on this device.'; }
-if(st.done){ $('startBtn').textContent = 'Start again'; $('resumeNote').textContent = 'You already submitted. See Results and review.'; }
-$('startBtn').onclick = () => { if(needGateNow()) return; if(st.done) return confirmRestart(); startTest(); };
+/* tries: one try; the teacher can give more from ClassBuzz */
+let GR = 0;
+const reported = () => !!(TT && PID) && !PREV;
+const triesUsed = () => ME ? (ME.tries != null ? ME.tries : (st.done ? 1 : 0)) : 0;
+const canRetry = () => !reported() || !ME || triesUsed() < 1 + GR;
+function updStart(){ const b = $('startBtn'), n = $('resumeNote');
+  if(st.start && !st.done){ b.textContent = 'Continue the test'; n.textContent = 'Your answers are saved on this device.'; }
+  else if(st.done && canRetry()){ b.textContent = 'Start a new try'; n.textContent = GR ? 'Your teacher gave you a new try.' : 'You already submitted. See Results and review.'; }
+  else if(st.done){ b.textContent = ME && ME.asked ? '⏳ Waiting for your teacher' : '🙋 Ask my teacher for a new try'; n.textContent = ME && ME.asked ? 'You asked your teacher. When he says yes, this button changes to Start a new try.' : 'You used your try. Your teacher can give you a new one.'; }
+  const r = $('askRes'); if(r) r.innerHTML = askHtml(); }
+function askHtml(){ if(!st.done || canRetry() || !reported()) return st.done && reported() ? '<button class="btn pri" onclick="document.getElementById(\'startBtn\').click()">Start a new try</button>' : '';
+  return ME && ME.asked ? '<p style="margin:0;font-weight:700">🙋 You asked for a new try. Wait for your teacher.</p>' : '<button class="btn pri" id="askB" onclick="window.cbAsk()">🙋 Ask my teacher for a new try</button>'; }
+window.cbAsk = () => { if(!ME) return; rsend('ask', 'ask'); ME.asked = Date.now(); meSave(); updStart();
+  modal('Request sent', 'Your teacher will see your request. When he says yes, open this link again and tap Start a new try.', [{t:'OK', pri:true}]); };
+function watchGrant(){ if(!fsdb || !ME) return; fsdb.doc('pub/' + TT + '_' + PID).onSnapshot(d => { const x = d.exists ? d.data() : {}, g = +((x.gr || {})[ME.sid]) || 0;
+  if(g !== GR){ const more = g > GR; GR = g; if(more && ME.asked){ ME.asked = 0; meSave(); } updStart(); } }, () => {}); }
+updStart(); watchGrant();
+$('startBtn').onclick = () => { if(needGateNow()) return; if(st.done){ if(canRetry()) return confirmRestart(); if(ME && ME.asked) return modal('Please wait', 'You already asked your teacher for a new try. When he says yes, this button changes to Start a new try.', [{t:'OK', pri:true}]); return window.cbAsk(); } startTest(); };
 function startTest(){ if(!st.start){ st.start = Date.now(); st.used = 0; save(); } show('test'); }
 
 /* ---------- timer ---------- */
@@ -396,8 +411,9 @@ function submit(auto){ if(st.done) return; tick();
   const secs = Math.round(elapsed()), by = {}; SKILLS.forEach(s => by[s] = {r:0, n:0});
   let right = 0; Q.forEach((q, i) => { by[q.s].n++; if(st.ans[i] === q.a){ right++; by[q.s].r++; } });
   st.done = true; st.res = {right, secs, by, t: Date.now(), auto}; save();
+  if(ME){ ME.tries = (ME.tries != null ? ME.tries : 0) + 1; meSave(); }
   report(right, secs, by);
-  $('startBtn').textContent = 'Start again'; $('resumeNote').textContent = 'You already submitted. See Results and review.';
+  updStart();
   show('res');
   if(auto) modal('Time is up', 'The 45 minutes are over, so your test was submitted. Look at your results and review your answers.', [{t:'OK', pri:true}]); }
 
@@ -408,7 +424,7 @@ function renderRes(){ const r = st.res, c = $('rcard');
   const msg = pc >= 90 ? 'Excellent work!' : pc >= 75 ? 'Very good. Review the few mistakes below.' : pc >= 50 ? 'Good effort. Study the explanations for your mistakes.' : 'Keep practising. Read every explanation and study your materials again.';
   let h = '<div class="score"><div class="ring" style="--p:' + pc + ';background:conic-gradient(' + col + ' ' + pc + '%,#e8ecf3 0)"><div><span><b>' + r.right + '</b><br><small>out of ' + N + '</small></span></div></div>' +
     '<div><h1>' + pc + '%</h1><p style="font-weight:700;color:' + col + '">' + msg + '</p><p style="color:var(--ink2);margin:0">Time: <b>' + fmt(r.secs).replace(':', ' min ') + ' s</b>' + (r.auto ? ' (time ran out)' : '') + '</p>' + (ME ? '<p style="color:var(--mut);margin:4px 0 0;font-size:14px">' + esc(ME.name) + ' · ' + esc(ME.cls) + '</p>' : '') + '</div></div>';
-  h += '<div id="sent" class="sent" style="display:none"></div>';
+  h += '<div id="sent" class="sent" style="display:none"></div><div id="askRes" style="margin-top:10px">' + askHtml() + '</div>';
   h += '<h2 style="margin-top:20px">Score for each skill</h2><div class="skills">' + SKILLS.map(s => { const x = r.by[s]; if(!x || !x.n) return ''; const p = Math.round(x.r/x.n*100);
     return '<div class="sk"><div class="t"><span>' + esc(s) + '</span><span>' + x.r + ' / ' + x.n + '</span></div><div class="bar"><i style="width:' + p + '%;background:' + (p>=80?'#18794e':p>=50?'#1f4e8c':'#b42318') + '"></i></div></div>'; }).join('') + '</div>';
   const wrong = Q.map((q,i) => i).filter(i => st.ans[i] !== Q[i].a);
