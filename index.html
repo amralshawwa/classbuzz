@@ -1092,6 +1092,8 @@ body.sz-ramadan .hhero,body.sz-eid .hhero,body.sz-founding .hhero,body.sz-nation
 .cbxtr em{margin-left:auto;font-style:normal;font-weight:900;font-size:13px;padding:4px 10px;border-radius:99px;background:#dcf5e6;color:#15803d}.cbxtr em.re{background:#fff1cc;color:#9a6200}
 .cbxhh{background:linear-gradient(135deg,#3b3fc9,#2f6fe0)!important;color:#fff}
 .cbxhh h1,.cbxhh p{color:#fff}
+.cbxhh .btn,.cbxhh a.btn{background:#fff!important;color:#14323a!important;border:0!important;text-decoration:none!important;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.18)}.cbxhh .btn.pri,.cbxhh a.btn.pri{background:#10808a!important;color:#fff!important}.cbxhh .btn svg{stroke:currentColor}
+a.btn{text-decoration:none}
 .cbxhl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .cbxhc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh);display:grid;gap:10px}
 .cbxhc h3{margin:0;font-size:20px}.cbxhc small{color:var(--mute);font-weight:700}
@@ -4069,7 +4071,7 @@ function pracMis(p){const A=(p.att||[]).slice().sort((a,b)=>b.t-a.t);if(!A.lengt
 function pracTab(){const PID9=(S.pracId===G9ID)||(S.pracId!==WGID&&g9OK()),PID=PID9?G9ID:WGID;const st=hStats(PID),loaded=!!S.hsubs[PID];
   const rows=st.map(p=>{const m=String(p.ans||''),last=(m.match(/Last: ([^·]+)/)||[])[1]||'',best=(m.match(/Best: (.+)$/)||[])[1]||'';return{p,last:last.trim(),best:best.trim()}});
   const byC={};rows.forEach(r=>{const c=r.p.c||'–';byC[c]=(byC[c]||0)+1});
-  return `<section class="hero qhero cbxhh" style="margin-top:16px"><div><h1 style="font-size:30px">Practice results</h1><p class="qsub">${PID9?'Grade 9 English Practice Test':'Grade 7 English Practice'}: every student who wrote his name, his class, the time he spent, his last score${PID9?', his score in each skill and his mistakes (his answer and the correct answer).':' and his best score in each part.'}</p>
+  return `<section class="hero qhero cbxhh" style="margin-top:16px"><div><h1 style="font-size:30px">Practice results</h1><p class="qsub" style="font-size:16px">Each student's score, time and mistakes. Choose the test:</p>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ${PID9?'':'pri'}" data-act="pracPick" data-v="${WGID}">Grade 7 English Practice</button><button class="btn ${PID9?'pri':''}" data-act="pracPick" data-v="${G9ID}">Grade 9 Practice Test</button></div></div>
   <div class="row ed" style="gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(PID9?G9PREV():WGPREV())}">👁️ Preview</a><button class="btn pri" data-act="${PID9?'g9Wa':'wgWa'}">📲 Send on WhatsApp</button><button class="btn" data-act="${PID9?'g9Copy':'wgCopy'}">🔗 Copy link</button><button class="btn" data-act="pracRef">${ic('refresh',18)}Refresh results</button></div></section>
   <div class="kpis" style="margin-top:12px"><div class="kpi" style="--kc:#3b5bdb"><span class="kh">Students</span><b>${st.length}</b></div><div class="kpi" style="--kc:#0fa89b"><span class="kh">Finished a part</span><b>${st.filter(p=>p.sub).length}</b></div>${Object.entries(byC).map(([c,n])=>`<div class="kpi" style="--kc:#7048e8"><span class="kh">${esc(c)}</span><b>${n}</b></div>`).join('')}</div>
