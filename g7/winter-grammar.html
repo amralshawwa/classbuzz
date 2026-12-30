@@ -445,7 +445,10 @@ function finish(){
   $('review').className = 'review';
   $('review').innerHTML = '<h3 style="font-size:19px">Review your answers</h3>' + G.log.map((l,i) => { const q = l.q, right = q.t === 'mc' ? q.o[q.a] : correctText(q);
     return `<div class="ri ${l.ok ? 'ok' : 'no'}"><b>${i+1}. ${fmt(q.q)}${q.t !== 'mc' ? ' <i>' + esc(q.w) + '</i>' : ''}</b><div>${l.ok ? '✅ ' + fmt(right) : '❌ Your answer: ' + esc(l.mine) + '<br>✅ Correct: ' + fmt(right)}</div><div style="color:#4a6a8a">💡 ${fmt(q.why)}</div></div>`; }).join('');
-  if(window.cbReport) window.cbReport(W[G.k].name, G.right, n);
+  if(window.cbReport){ const plain = h => String(h||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+    const mis = G.log.filter(l => !l.ok).map(l => { const q = l.q, right = q.t === 'mc' ? q.o[q.a] : correctText(q);
+      return [plain(q.q + (q.t !== 'mc' && q.w ? ' — ' + q.w : '')).slice(0,110), plain(l.mine).slice(0,70) || '(no answer)', plain(right).slice(0,90)]; });
+    window.cbReport(W[G.k].name, G.right, n, mis); }
   if(pct >= 70){ sfx.win(); confetti(); }
 }
 $('again').onclick = () => start(G.k);
@@ -464,7 +467,7 @@ let ME = null; try{ ME = JSON.parse(localStorage.getItem(RK) || 'null'); }catch(
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 const T0 = Date.now();
 function rsend(prefix, a){ if(!fsdb || PREV || !ME) return Promise.resolve(false);
-  return fsdb.doc('pub/' + TT + '_' + PID + '/subs/' + prefix + '_' + ME.sid).set({n: ME.name.slice(0,80), c: String(ME.cls||'').slice(0,40), a: String(a).slice(0,300), t: Date.now()}).then(() => true, () => false); }
+  return fsdb.doc('pub/' + TT + '_' + PID + '/subs/' + prefix + '_' + ME.sid).set({n: ME.name.slice(0,80), c: String(ME.cls||'').slice(0,40), a: String(a).slice(0,1500), t: Date.now()}).then(() => true, () => false); }
 function meSave(){ try{ localStorage.setItem(RK, JSON.stringify(ME)); }catch(e){} }
 function gate(cl){ show('gate'); let pick = '';
   const draw = () => { $('gCls').innerHTML = cl.map(c => `<button class="clb ${pick===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join(''); document.querySelectorAll('.clb').forEach(b => b.onclick = () => { pick = b.dataset.c; draw(); }); };
@@ -475,7 +478,8 @@ function gate(cl){ show('gate'); let pick = '';
     ME = {name: n, cls: pick, sid: rid(), best: {}}; meSave(); rsend('open', 'open'); whoLine(); renderWorlds(); show('home'); };
 }
 function whoLine(){ if(ME) $('who').textContent = '👤 ' + ME.name + ' · ' + ME.cls + (fsdb ? ' · your scores go to your teacher' : ''); }
-if(TT && PID){
+if(PREV){ setTimeout(() => { const w = $('who'); if(w){ w.textContent = '👁️ Preview: this is what your students see. Nothing is recorded.'; w.style.cssText += ';background:#ffe08a;color:#3a2a00;padding:6px 12px;border-radius:12px;font-weight:800;display:inline-block'; } }, 0); }
+else if(TT && PID){
   if(ME){ whoLine(); }
   else {
     const go = cl => gate(cl && cl.length ? cl : ['7A','7B']);
@@ -483,14 +487,16 @@ if(TT && PID){
     else go();
   }
 }
-window.cbReport = function(part, right, n){ const el = $('sent');
-  if(!(TT && PID)){ el.style.display = 'none'; return; }
+window.cbReport = function(part, right, n, mis){ const el = $('sent');
+  if(!(TT && PID) || PREV){ if(PREV){ el.style.display = ''; el.className = 'sent'; el.textContent = 'Preview: nothing is recorded.'; } else el.style.display = 'none'; return; }
   if(!ME){ el.style.display = 'none'; return; }
   const p = Math.round(right/n*100), prev = ME.best[part];
   if(!prev || p >= prev.p) ME.best[part] = {r: right, n, p};
   ME.last = part + ' ' + right + '/' + n; meSave();
   const sum = 'Last: ' + ME.last + ' · Best: ' + Object.entries(ME.best).map(([k,v]) => k + ' ' + v.r + '/' + v.n).join(', ');
   el.style.display = ''; el.className = 'sent wait'; el.textContent = 'Sending your score to your teacher…';
+  const misTxt = () => { let L = (mis || []).slice(); let j = JSON.stringify(L); while(j.length > 1300 && L.length){ L.pop(); j = JSON.stringify(L); } return 'miss|' + part + '|' + right + '/' + n + '|' + ((mis||[]).length - L.length) + '|' + j; };
+  rsend('mis' + Date.now().toString(36), misTxt());
   rsend('sub' + Date.now().toString(36), 'submit|' + Math.round((Date.now()-T0)/1000) + '|' + sum).then(ok => {
     el.className = 'sent ' + (ok ? 'ok' : 'err'); el.textContent = ok ? '✅ Your score was sent to your teacher.' : (PREV ? 'Preview: nothing is recorded.' : '⚠️ Could not send your score. Check your internet, then play again.'); });
 };

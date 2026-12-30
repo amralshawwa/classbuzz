@@ -390,7 +390,7 @@ function toast(m){const t=document.createElement('div');t.className='toast';t.te
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Press and hold to copy')}}
 
 /* ----- where the quiz lives: quiz.html?t=<teacher>#<quiz id> ----- */
-const T=new URLSearchParams(location.search).get('t')||'';
+const T=new URLSearchParams(location.search).get('t')||'',PREV=new URLSearchParams(location.search).get('preview')==='1';
 let fs=null;
 try{const cfg=window.CLASSBUZZ_FIREBASE||{};if(window.firebase&&cfg.apiKey&&!/PASTE/.test(cfg.apiKey)){firebase.initializeApp(cfg);fs=firebase.firestore()}}catch(e){}
 let Q=null,QID='',V={scr:'load'};
@@ -409,7 +409,7 @@ async function load(){
     if(!s.exists){V={scr:'gone'};return draw()}
     const d=s.data()||{};Q={psg:Array.isArray(d.psg)?d.psg.map(String).slice(0,40):[],pt:String(d.pt||''),tn:String(d.tn||'').slice(0,60),sch:String(d.sch||'').slice(0,80),title:String(d.title||'Quiz'),grade:String(d.grade||''),cl:(d.cl||[]).map(String),tries:Math.min(3,Math.max(1,+d.tries||1)),nafs:!!d.nafs,skl:String(d.skl||''),tm:+d.tm||0,learn:String(d.learn||''),ex:String(d.ex||''),lt:!!d.lt,ex:(d.ex&&typeof d.ex==='object')?d.ex:{},qs:(d.qs||[]).map(x=>({q:String(x.q),o:(x.o||[]).map(String).slice(0,4),a:+x.a,e:String(x.e||''),t:+x.t||20,ty:String(x.ty||''),pr:(x.pr||[]).map(p=>({w:String(p.w),m:String(p.m)})).slice(0,8)}))};
   }catch(e){V={scr:'neterr'};return draw()}
-  const done=LS.get(LK()+'-done');
+  const done=PREV?null:LS.get(LK()+'-done');
   if(done&&done.ans&&done.ans.length===Q.qs.length){V={scr:'done',...done,sent:LS.get(LK()+'-sent')?'ok':null};draw();return sendDb()}
   const me=LS.get('cbq-me')||{};
   V={scr:'start',name:me.name||'',cls:CLS().length===1?CLS()[0]:(CLS().includes(me.cls)?me.cls:''),ans:[],i:0,err:''};draw();
@@ -459,8 +459,8 @@ function psgH(){return (Q.psg||[]).map(l=>{const k=l.indexOf('|'),n=l.slice(0,k)
 function readV(){return brand+`<div class="card psc"><span class="tag">Read first</span><h1 style="font-size:clamp(22px,5.4vw,30px)">${esc(Q.pt||Q.title)}</h1><p class="note" style="margin:4px 0 14px">Read the passage carefully. The paragraphs are numbered. You can open it again during the quiz with the 📖 button.</p><div class="psb">${psgH()}</div><button class="btn" data-a="rdgo">I have read it · start the questions ▶</button></div>`}
 function psgSheet(){return Q.psg&&Q.psg.length&&V.psgOpen?`<div class="pss" data-a="psgx"><div class="pssi" data-a="noop"><button class="btn sm lite pssx" data-a="psgx">Close ✕</button><h3>${esc(Q.pt||Q.title)}</h3><div class="psb">${psgH()}</div></div></div>`:''}
 function done(){const r=result(),p=Math.round(r.sc/r.N*100),ok=V.sent==='ok',first=esc(String(V.name).split(/\s+/)[0]||''),left=Math.max(0,MAXT()-TRY());
-  const head=ok?'Submitted!':V.sent==='err'?'Not sent yet':'Sending…';
-  const msg=ok?`${p>=50?'Well done':'Thank you'}, ${first}. Your teacher can see your result. You can close this page.`:V.sent==='err'?'Your answers did not reach your teacher. Check your internet and press Try again. If it still does not send, copy your result and send it to your teacher on WhatsApp.':'Please wait a moment while your answers are sent to your teacher.';
+  const head=V.sent==='prev'?'Preview finished':ok?'Submitted!':V.sent==='err'?'Not sent yet':'Sending…';
+  const msg=V.sent==='prev'?'This was a preview. Nothing was sent or recorded, and the student link is not changed.':ok?`${p>=50?'Well done':'Thank you'}, ${first}. Your teacher can see your result. You can close this page.`:V.sent==='err'?'Your answers did not reach your teacher. Check your internet and press Try again. If it still does not send, copy your result and send it to your teacher on WhatsApp.':'Please wait a moment while your answers are sent to your teacher.';
   const err=V.sent==='err'?`<div class="sent err">Could not send your answers. <button class="btn sm lite" data-a="resend">Try again</button></div>`:'';
   const tn=Q.tn?String(Q.tn):'',ini=esc((tn.replace(/^(mr|mrs|ms|miss|dr)\.?\s+/i,'')[0]||'T').toUpperCase());
   return brand+`<div class="card center fin"><div class="medal">${MEDAL}</div><h1 class="fin-h${ok?'':' wait'}">${head}</h1>${Q.nafs?`<p class="note" style="margin:0 0 6px">NAFS skill: <b>${esc(Q.skl||'Reading')}</b></p>`:''}
@@ -481,7 +481,7 @@ function wrap(){const L=Q.qs.map((x,i)=>{const a=V.ans[i],sk=a==null||a<0,ok=!sk
 
 
 
-async function sendDb(){if(V.scr!=='done'||V.sent==='ok'||V.sent==='sending')return;
+async function sendDb(){if(PREV){V.sent='prev';if(V.scr==='done')draw();return}if(V.scr!=='done'||V.sent==='ok'||V.sent==='sending')return;
   V.sent='sending';draw();const r=result();
   try{await fs.doc('pub/'+key()+'/subs/'+V.sid).set({n:String(V.name).slice(0,80),c:String(V.cls||'').slice(0,40),a:r.a,t:V.t});
     V.sent='ok';LS.set(LK()+'-sent',1)}
@@ -505,7 +505,7 @@ const ACT={
   back(){if(V.i>0){V.i--;draw()}},
   jump(v){V.i=+v;V.review=true;V.scr='q';draw()},
   submit(){const miss=Q.qs.filter((_,i)=>V.ans[i]==null).length;if(miss&&!V.sure){V.sure=true;toast(`You skipped ${miss}. Tap Submit again to send anyway.`);return}
-    V.t=Date.now();V.sid=rid();LS.set(LK()+'-n',TRY()+1);LS.set(LK()+'-done',{name:V.name,cls:V.cls,ans:V.ans,t:V.t,sid:V.sid});V.sent=null;V.scr='done';draw();scrollTo(0,0);confetti();fanfare();sendDb()},
+    V.t=Date.now();V.sid=rid();if(!PREV){LS.set(LK()+'-n',TRY()+1);LS.set(LK()+'-done',{name:V.name,cls:V.cls,ans:V.ans,t:V.t,sid:V.sid})}V.sent=null;V.scr='done';draw();scrollTo(0,0);confetti();fanfare();sendDb()},
   resend(){V.sent=null;sendDb()},
   copyres(){copy(result().msg)},
   flt(v){V.flt=v;const y=scrollY;draw();scrollTo(0,y)}
@@ -637,5 +637,6 @@ load();
 }
 </script>
 <script src="cbback.js"></script>
+<script>if(new URLSearchParams(location.search).get('preview')==='1'){var pb=document.createElement('div');pb.textContent='👁️ Preview: this is what your students see. Nothing is recorded.';pb.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99998;background:#ffe08a;color:#3a2a00;font:800 14px system-ui,sans-serif;text-align:center;padding:7px 10px;box-shadow:0 2px 8px #0003');document.body.appendChild(pb);document.body.style.paddingTop='34px'}</script>
 </body>
 </html>
