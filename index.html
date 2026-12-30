@@ -4033,27 +4033,53 @@ async function wgReady(){if(S.hub&&S.hub.html&&S.hub.html[WGID])return true;cons
 Object.assign(A,{
   async wgWa(){if(!await wgReady())return;const msg='Grade 7 English ❄️ English Practice\nReading, grammar and literary concepts (practice only, not the exam questions).\nOpen the link, write your name, choose your class and play. Your scores come to me.\n\n'+pageLink(WGID);window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')},
   async wgCopy(){if(!await wgReady())return;cbCopy('Grade 7 English ❄️ English Practice\n'+pageLink(WGID)+'\nOpen the link, write your name, choose your class and play.','Link copied. Paste it in WhatsApp.')},
-  wgRes(){if(S.view!=='quiz'){S.view='quiz';LS.set('ch.view','quiz')}S.modal=null;A.qArena('prac')}});
+  wgRes(){S.pracId=WGID;if(S.view!=='quiz'){S.view='quiz';LS.set('ch.view','quiz')}S.modal=null;A.qArena('prac')}});
 quizView=(f=>function(){const h=f();if(S.qe||S.qTab==='wb'||!wbOK())return h;const i=h.indexOf('</nav>');if(i<0)return h;
   const card=`<div class="panel wbint"><span class="wbic">❄️</span><div><b>Grade 7 English Practice (reading, grammar, literary concepts)</b><p>87 questions plus a 35-question Exam Practice in the exam order. Students write their name and choose 7A or 7B; every score they finish comes to your Results.</p>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="${esc(WGPREV())}">👁️ Preview</a><button class="btn pri" data-act="wgWa">📲 Send on WhatsApp</button><button class="btn" data-act="wgCopy">🔗 Copy link</button><button class="btn" data-act="wgRes">📊 Students’ results</button></div></div></div>`;
   return h.slice(0,i+6)+card+h.slice(i+6)})(quizView);
 
+/* ---------- Grade 9 English Practice Test (SAT style): name + class gate; score, time and mistakes come to the teacher ---------- */
+const G9ID='pt9',G9PATH='g9/practice-test.html';
+const G9URL=()=>new URL(G9PATH,location.href.split('#')[0].split('?')[0]).href;
+const G9PREV=()=>(S.hub&&S.hub.html&&S.hub.html[G9ID]?pageLink(G9ID):G9URL()+'?x=1')+'&preview=1';
+const g9OK=()=>{const c=cls();return !!c&&!isPriv(c)&&gradeNum(c.name)===9};
+async function g9Install(){if(!(S.db&&S.uid&&S.raw)||S.readOnly)return false;S.hub=S.hub||{};S.hub.html=S.hub.html||{};
+  const cl=(S.order||[]).filter(c=>S.classes[c]&&!isPriv(S.classes[c])&&gradeNum(S.classes[c].name)===9);
+  const title='Grade 9 English Practice Test';
+  try{await S.raw.doc('pub/'+S.uid+'_'+G9ID).set({owner:S.uid,id:G9ID,kind:'game',title,url:G9PATH,cl:cl.map(c=>S.classes[c].name),t:Date.now()})}catch(e){return false}
+  if(!S.hub.html[G9ID]){S.hub.html[G9ID]={title,size:0,added:Date.now(),cls:cl,game:G9PATH};queue('html/'+G9ID,()=>S.hub.html[G9ID]);S.hsubs[G9ID]=[]}
+  return true}
+(function(){let tries=0;const go=()=>{if(!(S.db&&S.uid&&S.raw&&S.status==='ready')){if(++tries<240)return setTimeout(go,500);return}
+  if(!(S.hub&&S.hub.html&&S.hub.html[G9ID]))g9Install().then(ok=>{if(ok)render()})};setTimeout(go,3000)})();
+async function g9Ready(){if(S.hub&&S.hub.html&&S.hub.html[G9ID])return true;const ok=await g9Install();if(!ok)toast('Could not set up the report. Check your internet and try again.');else render();return ok}
+Object.assign(A,{
+  async g9Wa(){if(!await g9Ready())return;const msg='Grade 9 English 📘 Practice Test\n35 questions: unseen reading, seen reading, vocabulary, grammar and literary terms (45 minutes).\nThese questions will not come in the exam. This is practice only.\nOpen the link, write your name, choose your class and start. Your score comes to me.\n\n'+pageLink(G9ID);window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')},
+  async g9Copy(){if(!await g9Ready())return;cbCopy('Grade 9 English 📘 Practice Test\n'+pageLink(G9ID)+'\nOpen the link, write your name, choose your class and start.','Link copied. Paste it in WhatsApp.')},
+  g9Res(){S.pracId=G9ID;if(S.view!=='quiz'){S.view='quiz';LS.set('ch.view','quiz')}S.modal=null;A.qArena('prac')},
+  pracPick(v){S.pracId=v===G9ID?G9ID:WGID;A.qArena('prac')}});
+quizView=(f=>function(){const h=f();if(S.qe||S.qTab==='wb'||!g9OK())return h;const i=h.indexOf('</nav>');if(i<0)return h;
+  const card=`<div class="panel wbint"><span class="wbic">📘</span><div><b>Grade 9 English Practice Test</b><p>35 questions in 5 parts (unseen reading, seen reading, grammar, literary terms), 45 minutes, with Check answer and a score for each skill. Students write their name and choose their class; the score, time and mistakes come to your results.</p>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="${esc(G9PREV())}">👁️ Preview</a><button class="btn pri" data-act="g9Wa">📲 Send on WhatsApp</button><button class="btn" data-act="g9Copy">🔗 Copy link</button><button class="btn" data-act="g9Res">📊 Students’ results</button></div></div></div>`;
+  return h.slice(0,i+6)+card+h.slice(i+6)})(quizView);
+
 /* Practice results tab on the Quiz page: every student's scores in the Grade 7 English Practice game */
 function pracMis(p){const A=(p.att||[]).slice().sort((a,b)=>b.t-a.t);if(!A.length)return '';
   return `<details class="pmis" style="margin-top:6px"><summary style="cursor:pointer;font-weight:800;color:var(--pri)">See his mistakes (${A.length} ${A.length===1?'try':'tries'})</summary>${A.map(a=>`<div style="margin:8px 0 4px;padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.08)"><b>${esc(a.part)} · ${esc(a.sc)}</b> <small>${subTm(a.t)}</small>${a.L.length?`<ol style="margin:6px 0 0 18px;padding:0">${a.L.map(q=>`<li style="margin:4px 0"><span>${esc(q[0])}</span><br><small style="color:#c0392b">His answer: ${esc(q[1])}</small><br><small style="color:#1e8a4c">Correct: ${esc(q[2])}</small></li>`).join('')}</ol>${a.more?`<small>+ ${a.more} more mistakes</small>`:''}`:'<small style="display:block;color:#1e8a4c">No mistakes 🎉</small>'}</div>`).join('')}</details>`}
-function pracTab(){const st=hStats(WGID),loaded=!!S.hsubs[WGID];
+function pracTab(){const PID9=(S.pracId===G9ID)||(S.pracId!==WGID&&g9OK()),PID=PID9?G9ID:WGID;const st=hStats(PID),loaded=!!S.hsubs[PID];
   const rows=st.map(p=>{const m=String(p.ans||''),last=(m.match(/Last: ([^·]+)/)||[])[1]||'',best=(m.match(/Best: (.+)$/)||[])[1]||'';return{p,last:last.trim(),best:best.trim()}});
   const byC={};rows.forEach(r=>{const c=r.p.c||'–';byC[c]=(byC[c]||0)+1});
-  return `<section class="hero qhero cbxhh" style="margin-top:16px"><div><h1 style="font-size:30px">Practice results</h1><p class="qsub">Grade 7 English Practice: every student who wrote his name, his class, the time he spent, his last score and his best score in each part.</p></div>
-  <div class="row ed" style="gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(WGPREV())}">👁️ Preview</a><button class="btn pri" data-act="wgWa">📲 Send on WhatsApp</button><button class="btn" data-act="wgCopy">🔗 Copy link</button><button class="btn" data-act="pracRef">${ic('refresh',18)}Refresh results</button></div></section>
+  return `<section class="hero qhero cbxhh" style="margin-top:16px"><div><h1 style="font-size:30px">Practice results</h1><p class="qsub">${PID9?'Grade 9 English Practice Test':'Grade 7 English Practice'}: every student who wrote his name, his class, the time he spent, his last score${PID9?', his score in each skill and his mistakes (his answer and the correct answer).':' and his best score in each part.'}</p>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ${PID9?'':'pri'}" data-act="pracPick" data-v="${WGID}">Grade 7 English Practice</button><button class="btn ${PID9?'pri':''}" data-act="pracPick" data-v="${G9ID}">Grade 9 Practice Test</button></div></div>
+  <div class="row ed" style="gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(PID9?G9PREV():WGPREV())}">👁️ Preview</a><button class="btn pri" data-act="${PID9?'g9Wa':'wgWa'}">📲 Send on WhatsApp</button><button class="btn" data-act="${PID9?'g9Copy':'wgCopy'}">🔗 Copy link</button><button class="btn" data-act="pracRef">${ic('refresh',18)}Refresh results</button></div></section>
   <div class="kpis" style="margin-top:12px"><div class="kpi" style="--kc:#3b5bdb"><span class="kh">Students</span><b>${st.length}</b></div><div class="kpi" style="--kc:#0fa89b"><span class="kh">Finished a part</span><b>${st.filter(p=>p.sub).length}</b></div>${Object.entries(byC).map(([c,n])=>`<div class="kpi" style="--kc:#7048e8"><span class="kh">${esc(c)}</span><b>${n}</b></div>`).join('')}</div>
-  ${!loaded?'<p class="foot" style="margin-top:12px">Loading…</p>':rows.length?`<div class="sublist" style="margin-top:12px">${rows.map(r=>`<div class="subrow"><span><b>${esc(r.p.n)}</b><small>${esc(r.p.c||'')} · opened ${subTm(r.p.open||r.p.sub)} · spent ${dur(r.p.secs)}</small>${r.last?`<small>Last: <b>${esc(r.last)}</b></small>`:''}${r.best?`<small>Best: ${esc(r.best)}</small>`:''}${pracMis(r.p)}</span><span class="pill ${r.p.sub?'p-g':'p-a'}">${r.p.sub?'Played':'Opened only'}</span></div>`).join('')}</div>`:'<div class="note" style="margin-top:12px"><h3>No results yet</h3><p style="margin:0">Send the link with <b>Send on WhatsApp</b>. Each student writes his name, chooses 7A or 7B, and his score appears here when he finishes a part.</p></div>'}`}
+  ${!loaded?'<p class="foot" style="margin-top:12px">Loading…</p>':rows.length?`<div class="sublist" style="margin-top:12px">${rows.map(r=>`<div class="subrow"><span><b>${esc(r.p.n)}</b><small>${esc(r.p.c||'')} · opened ${subTm(r.p.open||r.p.sub)} · spent ${dur(r.p.secs)}</small>${r.last?`<small>Last: <b>${esc(r.last)}</b></small>`:''}${r.best?`<small>Best: ${esc(r.best)}</small>`:''}${pracMis(r.p)}</span><span class="pill ${r.p.sub?'p-g':'p-a'}">${r.p.sub?'Played':'Opened only'}</span></div>`).join('')}</div>`:`<div class="note" style="margin-top:12px"><h3>No results yet</h3><p style="margin:0">Send the link with <b>Send on WhatsApp</b>. Each student writes his name, chooses ${PID9?'his class':'7A or 7B'}, and his score appears here when he ${PID9?'submits the test':'finishes a part'}.</p></div>`}`}
 quizView=(f=>function(){const tab=S.qTab||'list';let h=f();
   h=h.replace('</nav>',`<button role="tab" aria-selected="${tab==='prac'}" class="qtab${tab==='prac'?' on':''}" data-act="qArena" data-v="prac">${ic('chart',18)}<span>Practice results</span></button></nav>`);
   if(tab!=='prac')return h;const i=h.indexOf('</nav>');return h.slice(0,i+6)+pracTab()})(quizView);
-A.qArena=(f=>function(v){f(v);if(v==='prac'){wgReady().then(ok=>{if(ok)hLoad(WGID)})}})(A.qArena);
-Object.assign(A,{pracRef(){hLoad(WGID);toast('Refreshing…')}});
+const pracCur=()=>(S.pracId===G9ID)||(S.pracId!==WGID&&g9OK())?G9ID:WGID;
+A.qArena=(f=>function(v){f(v);if(v==='prac'){const id=pracCur();(id===G9ID?g9Ready():wgReady()).then(ok=>{if(ok)hLoad(id)})}})(A.qArena);
+Object.assign(A,{pracRef(){hLoad(pracCur());toast('Refreshing…')}});
 
 /* ---------- private students: Oxford Phonics World 2 games; each unit stays locked until the teacher opens it ---------- */
 const PVG=[['u1','Unit 1','a · am · an'],['u2','Unit 2','ad · ag · ap · at'],['r1','Review 1','Units 1 & 2'],['u3','Unit 3','e · et · en · ed'],['u4','Unit 4','i · ip · ib · id'],['r2','Review 2','Units 3 & 4'],
