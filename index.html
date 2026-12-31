@@ -3984,7 +3984,7 @@ const ids0=P=>Object.keys(P.quizzes||{}).length;
         if(made&&!ids0(P)&&!(P.student.notes||[]).length){pvSave(p.id);try{pvmPub(p)}catch(e){}S.view='priv';S.pv=p.id;render();toast(`✅ ${first(p.name)} is added to your Private students. Code: ${p.code}`);return}
         const ids=Object.keys(P.quizzes||{});p.qz=[...(p.qz||[]).filter(x=>!ids.includes(x)),...ids];
         for(const d of (P.student.drop||[])){p.qz=(p.qz||[]).filter(x=>x!==d);p.mis=misOf(p).filter(m=>m.qid!==d)}
-        let nn=0;for(const n of (P.student.notes||[])){p.notes=p.notes||[];if(p.notes.some(x=>x.link&&x.link===n.link))continue;p.notes.push({id:'n'+nid(),t:Date.now()+nn,title:String(n.title||'Notes').slice(0,160),body:String(n.body||'').slice(0,4000),link:String(n.link||'').slice(0,500)});nn++}
+        let nn=0;for(const n of (P.student.notes||[])){p.notes=p.notes||[];if(p.notes.some(x=>x.link&&x.link===n.link)||(p.mis||[]).some(x=>x.url&&x.url===n.link))continue;p.notes.push({id:'n'+nid(),t:Date.now()+nn,title:String(n.title||'Notes').slice(0,160),body:String(n.body||'').slice(0,4000),link:String(n.link||'').slice(0,500)});nn++}
         pvSave(p.id);S.view='priv';S.pv=p.id;render();
         toast(`✅ Added to ${first(p.name)}'s page: `+[ids.length?`${ids.length} quizzes`:'',nn?`${nn} lesson link${nn>1?'s':''} (Notes tab)`:''].filter(Boolean).join(' and ')+(made?`. He is new on your Private list: his code is ${p.code}`:''));return}
       S.view='quiz';render();toast(add?`✅ ${add} quiz${add>1?'zes':''} added to your Quiz page${have?` (${have} already there)`:''}`:'These quizzes are already on your Quiz page')}
@@ -4219,7 +4219,7 @@ function pvmPub(p){if(!p||!p.code||!S.raw||!S.uid||S.readOnly)return;
 function proG(p){return /grade\s*(9|1[0-2])\b|secondary|ثانوي|high school/i.test(String(p&&p.grade||''))}
 /* links that were saved as notes become missions (already open, as he had them) */
 function misMigrate(p){const N=(p.notes||[]).filter(n=>n.link);if(!N.length||S.readOnly)return;
-  N.forEach(n=>misOf(p).push({id:'m'+nid(),title:String(n.title||'Lesson').slice(0,160),desc:String(n.body||'').slice(0,300),url:n.link,open:true,added:n.t||Date.now(),openedAt:n.t||Date.now()}));
+  N.forEach(n=>{if(misOf(p).some(x=>x.url&&x.url===n.link))return;misOf(p).push({id:'m'+nid(),title:String(n.title||'Lesson').slice(0,160),desc:String(n.body||'').slice(0,300),url:n.link,open:true,added:n.t||Date.now(),openedAt:n.t||Date.now()})});
   p.notes=(p.notes||[]).filter(n=>!n.link);pvSave(p.id);pvmPub(p)}
 S.pvmSynced=S.pvmSynced||{};
 const MCOL=['#e21b3c','#1368ce','#d89e00','#26890c','#864cbf','#0aa3a3'];
@@ -4228,7 +4228,8 @@ function misEmo(m){const e=String(m.title||'').match(/\p{Extended_Pictographic}/
 function misQMigrate(p){if(S.readOnly)return;const have=new Set(misOf(p).map(m=>m.qid).filter(Boolean));let ch=false;
   (p.qz||[]).forEach(qid=>{if(have.has(qid))return;const q=S.quizzes[qid];if(!q)return;misOf(p).push({id:'m'+nid(),title:String(q.title||'Quiz').slice(0,160),qid,open:true,added:q.created||Date.now(),openedAt:Date.now(),fromMis:true});ch=true});
   if(ch){pvSave(p.id);pvmPub(p)}}
-function pvMisPanel(p){misMigrate(p);misQMigrate(p);if(!S.pvmSynced[p.code]&&misOf(p).length){S.pvmSynced[p.code]=1;pvmPub(p)}
+function misDedupe(p){if(S.readOnly)return;const M=misOf(p),seen=new Set(),keep=[];let ch=false;M.forEach(m=>{const k=m.qid?'q:'+m.qid:m.url?'u:'+String(m.url).split('#')[0]:'';if(k&&seen.has(k)){ch=true;return}if(k)seen.add(k);keep.push(m)});if(ch){p.mis=keep;pvSave(p.id);pvmPub(p)}}
+function pvMisPanel(p){misMigrate(p);misQMigrate(p);misDedupe(p);if(!S.pvmSynced[p.code]&&misOf(p).length){S.pvmSynced[p.code]=1;pvmPub(p)}
   const M=misOf(p),Q=qList().filter(q=>!String(q.id).startsWith('~')),nOpen=M.filter(m=>m.open).length,nDone=M.filter(m=>m.qid?misQDone(p,m.qid):misDone(p,m.id)).length;
   return `<div class="panel cbxmis"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">🎯 Missions board</h3><span class="pill">${nOpen} open · ${nDone} finished</span></div>
   <p class="foot" style="margin:6px 0 10px">Every quiz and lesson for ${esc(first(p.name))}. <b>Tap a tile to open 🔓 or lock 🔒 it.</b> When you open one, he gets a notification; when he finishes, you get one.</p>
@@ -4559,10 +4560,10 @@ A.pvFeedOpen=function(v){if(!S.priv[v])return;S.pvTab='report';A.pvOpen(v)};
 A.pvFeedAll=function(){S.act=S.act||{};S.act.who='priv';S.act.per='all';S.act.type='all';S.act.q=S.act.q||'';S.view='activity';render();scrollTo({top:0})};
 (function(){const st=document.createElement('style');st.textContent=`.pvfeed{margin-bottom:14px}.pvfrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line,#e5e7eb);padding:10px 2px;cursor:pointer;font:inherit;color:inherit}.pvfrow:first-of-type{border-top:0;margin-top:6px}.pvfrow i{font-style:normal;font-size:20px}.pvfrow span{flex:1;min-width:0}.pvfrow b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pvfrow small{opacity:.7;font-size:12px}.pvfrow em{font-style:normal;font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px;background:#eef2ff}.pvfrow em.g{background:#d3f9d8;color:#2b8a3e}.pvfrow em.a{background:#fff3bf;color:#a66a00}.pvfrow em.r{background:#ffe3e3;color:#c92a2a}`;document.head.appendChild(st)})();
 /* WhatsApp a mission: the link opens the student's own page already signed in with his code */
-function pvWaLink(p,m){const u=MYPAGE+'?c='+encodeURIComponent(p.code)+(m&&m.qid?'&q='+encodeURIComponent(m.qid):'');
+function pvWaLink(p,m){const lu=m&&!m.qid&&m.url?String(m.url):'',own=/\/(classbuzz|daily)\//.test(lu),u=lu?(own?(()=>{let x=lu,hs='';const i=x.indexOf('#');if(i>=0){hs=x.slice(i);x=x.slice(0,i)}return x+(x.includes('?')?'&':'?')+'c='+encodeURIComponent(p.code)+'&m='+encodeURIComponent(m.id)+hs})():lu):MYPAGE+'?c='+encodeURIComponent(p.code)+(m&&m.qid?'&q='+encodeURIComponent(m.qid):'');
   const ar=proG(p)&&/[؀-ۿ]/.test(String(m&&m.title||''));
   const t=ar?`${first(p.name)}، عندك مهمة جديدة: ${pv2t(m)}\nاضغطي على الرابط، هيفتح صفحتك على طول من غير كود:\n${u}\nكودك لو احتجتيه: ${p.code}`
-    :`Hi ${first(p.name)} 👋\nNew mission from your teacher: ${pv2t(m)}\nTap this link. It opens your page straight away, no sign-in needed:\n${u}\nYour code (if it asks): ${p.code}`;
+    :`Hi ${first(p.name)} 👋\nNew mission from your teacher: ${pv2t(m)}\nTap this link to open it:\n${u}\nYour code (if it asks): ${p.code}`;
   return 'https://wa.me/?text='+encodeURIComponent(t)}
 (function(){const st=document.createElement('style');st.textContent='.pv2ac a.pvwa{background:#25d366!important;color:#fff!important;border-color:#25d366!important}.pv2ac a.pvwa span{color:#fff}';document.head.appendChild(st)})();
 /* floating "asks for another try" bell, on every screen */
