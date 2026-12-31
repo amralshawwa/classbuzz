@@ -4657,7 +4657,7 @@ const RPI={done:'✅',part:'🟡',view:'👀',none:'⚪',lock:'🔒'};
 pv2Row=(f=>function(p,m,i){let h=f(p,m,i);if(m.qid)return h;const r=rpMis(p,m),V=esc(p.id)+'|'+esc(m.id);
   h=h.replace('</small></div>',`</small><span class="pv2rs ${r.st}">${RPI[r.st]} ${esc(r.txt)}${r.t?' · '+rpT(r.t):''}</span></div>`);
   h=h.replace(/<button data-act="pvPgRep"[\s\S]*?<\/button>/,'').replace('<div class="pv2ac">',`<div class="pv2ac"><button class="pv2rb" data-act="pvMisRep" data-v="${V}">${ic('chart',15)}<span>Report</span></button>`);return h})(pv2Row);
-function rpItems(it){return (it||[]).length?`<ol class="rdit">${it.map(x=>{const l=x.l||'no',wr=!x.r&&x.m&&x.m.length>40;return `<li class="${l}"><b>${l==='ok'?'✓':l==='mid'?'≈':'✗'} ${esc(x.q||'')}</b>${x.m?`<span>${wr?'Written answer':'Answer given'}: <em>${esc(x.m)}</em></span>`:''}${l!=='ok'&&x.r?`<span class="rt">Right answer: ${esc(x.r)}</span>`:''}</li>`}).join('')}</ol>`:''}
+function rpItems(it){return (it||[]).length?`<ol class="rdit">${it.map(x=>{const l=x.l||'no',wr=!x.r&&x.m&&x.m.length>40;return `<li class="${l}"><b>${l==='ok'?'✓':l==='mid'?'≈':'✗'} ${esc(x.q||'')}</b>${x.m?`<span>${wr?'Written answer':'Answer given'}: <em>${esc(x.m)}</em></span>`:''}${l!=='ok'&&x.r?`<span class="rt">Right answer: ${esc(x.r)}</span>`:''}${l!=='ok'&&x.w?`<span class="rt" style="color:#1f4e8c">💡 Why: ${esc(x.w)}</span>`:''}</li>`}).join('')}</ol>`:''}
 function rpPage(p,m,A2,k,multi){const map=A2.maps[k]?A2.maps[k].L:[],S2=Object.values(A2.secs).filter(x=>x.pg===k),seen=new Set(),Q=A2.quiz.filter(x=>x.pg===k||(!x.pg&&!multi)),W=A2.words[k]?[...A2.words[k]]:[];
   const opened=A2.views[k]||(!multi&&A2.view)||S2.length||Q.length;
   let h=multi?`<h4 class="rdpg">${esc(RPN[k]||k)} <small>${opened?'opened '+rpT(A2.views[k]||Math.max(0,...S2.map(x=>x.t))):'<b class="rdno">not opened</b>'}</small></h4>`:'';
@@ -4679,8 +4679,25 @@ A.pvMisRep=function(v){const [pid,mid]=pvSplit(v),p=S.priv[pid];if(!p)return;con
   const d=document.createElement('div');d.className='pgmod';d.innerHTML=`<div class="pgbox rdbox" role="dialog" aria-label="Report"><button class="pgx" aria-label="Close">✕</button>
    <small>${esc(first(p.name))}'s report</small><h3>${esc(pv2t(m))}</h3><div class="pv2rs ${r.st}" style="margin:0 0 6px">${RPI[r.st]} ${esc(r.txt)}${r.t?' · '+rpT(r.t):''}</div>
    <p class="rdm" style="margin:0 0 8px">✅ 80%+ &nbsp;🟠 50–79% &nbsp;❌ under 50% &nbsp;🟡 half done &nbsp;⚪ not started. Tap a part to see every answer.</p>${body}
-   <div class="row" style="margin-top:14px;gap:8px"><button class="btn" onclick="this.closest('.pgmod').querySelectorAll('details').forEach(x=>x.open=true);setTimeout(()=>print(),100)">🖨 Print</button></div></div>`;
+   <div class="row" style="margin-top:14px;gap:8px"><button class="btn pri" data-act="rpPdf" data-v="${esc(v)}">📄 Share PDF report</button><button class="btn" onclick="this.closest('.pgmod').querySelectorAll('details').forEach(x=>x.open=true);setTimeout(()=>print(),100)">🖨 Print</button></div></div>`;
   d.onclick=e=>{if(e.target===d||e.target.closest('.pgx'))d.remove()};document.body.appendChild(d)};
+
+/* PDF of one lesson report: every part he did, each answer, the right answer and why */
+A.rpPdf=async function(v){const [pid,mid]=pvSplit(v),p=S.priv[pid];if(!p)return;const m=misOf(p).find(x=>x.id===mid);if(!m)return;toast('Making the PDF…');
+  try{const A2=rpAll(p,m),r=rpMis(p,m),D=qrPages(first(p.name)+'’s report',pv2t(m),`${p.name} · ${qrToday()}`),w=D.W-2*D.M-40;
+    D.tx(r.txt+(r.t?' · '+rpT(r.t):''),D.M,D.y,{s:24,c:'#5b6478'});D.y+=50;
+    const K=A2.K.length?A2.K:[''];let any=false;
+    K.forEach(k=>{const map=A2.maps[k]?A2.maps[k].L:[],S2=Object.values(A2.secs).filter(x=>!k||x.pg===k),order=[];
+      map.forEach(([id])=>S2.filter(x=>x.id===id||x.id.indexOf(id+'.')===0).sort((a,b)=>a.id<b.id?-1:1).forEach(x=>{if(!order.includes(x))order.push(x)}));S2.forEach(x=>{if(!order.includes(x))order.push(x)});
+      if(K.length>1){D.need(80);D.tx(RPN[k]||k,D.M,D.y+10,{s:32,w:900,c:'#0f5f78'});D.y+=50}
+      order.forEach(x=>{any=true;const o=x.o||{},pc=o.n?Math.round((o.s||0)/o.n*100):null,k2=qrCol(pc||0);D.need(110);
+        D.box(D.M,D.y,D.W-2*D.M,64,14,'#eef3fa');D.tx(D.fit(o.sec||x.id,D.W-2*D.M-260,26,900),D.M+18,D.y+42,{s:26,w:900});
+        const lab=(o.n?o.s+' / '+o.n:'')+(o.done?'':' · half done');if(lab.trim()){D.box(D.W-D.M-230,D.y+10,212,44,22,o.done?k2[1]:'#fff3bf');D.tx(D.fit(lab,200,21,900),D.W-D.M-124,D.y+40,{s:21,w:900,c:o.done?k2[0]:'#8a5a00',a:'center'})}
+        D.y+=76;(o.it||[]).forEach((q,i)=>{const ok=(q.l||'no')==='ok',Q=D.wrap((ok?'✓ ':'✗ ')+(i+1)+'. '+(q.q||''),w,23,800),M=q.m?D.wrap((q.m.length>40&&!q.r?'Written answer: ':'His answer: ')+q.m,w,22,700):[],R=!ok&&q.r?D.wrap('Correct answer: '+q.r,w,22,700):[],E=!ok&&q.w?D.wrap('Why: '+q.w,w,21,700):[],H=20+(Q.length+M.length+R.length+E.length)*30;
+          D.need(H+8);D.box(D.M,D.y,D.W-2*D.M,H,12,ok?'#f3fbf6':'#fef4f5');let Y=D.y+32;Q.forEach(l=>{D.tx(l,D.M+18,Y,{s:23,w:800,c:ok?'#15803d':'#18213d'});Y+=30});M.forEach(l=>{D.tx(l,D.M+18,Y,{s:22,c:ok?'#3b4a43':'#b4233c'});Y+=30});R.forEach(l=>{D.tx(l,D.M+18,Y,{s:22,c:'#15803d'});Y+=30});E.forEach(l=>{D.tx(l,D.M+18,Y,{s:21,c:'#1f4e8c'});Y+=30});D.y+=H+8});
+        D.y+=22})});
+    if(!any)D.tx(r.st==='none'?'He has not opened it yet.':'He opened it but has not answered anything yet.',D.M,D.y+20,{s:25,c:'#5b6478'});
+    await qrShare(D.P,p.name,pv2t(m)+' Report')}catch(e){toast('Could not make the PDF. Try again.')}};
 /* the Report tab: each assigned item gets a Details button */
 pv2Report=(f=>function(p){let h=f(p);const a=h.indexOf('<div class="pv2card"><h4>🎯 Assigned work</h4>');if(a<0)return h;const b=h.indexOf('<div class="pv2card"><h4>',a+10),M=misOf(p),ord={part:0,view:1,none:2,done:3,lock:4};
   const rows=M.map(m=>[m,rpMis(p,m)]).sort((x,y)=>ord[x[1].st]-ord[y[1].st]||y[1].t-x[1].t).map(([m,r])=>`<div class="rprow ${r.st}"><i>${RPI[r.st]}</i><span><b>${esc(pv2t(m))}</b><small>${esc(r.txt)}${r.t?' · '+rpT(r.t):''}</small>${rpSecs(r.secs)}${m.qid?(misQDone(p,m.qid)?`<button class="rpdet" data-act="pvRev" data-v="${esc(p.id)}|${esc(m.qid)}">📊 His answers</button>`:''):(r.st!=='none'&&r.st!=='lock'?`<button class="rpdet" data-act="pvMisRep" data-v="${esc(p.id)}|${esc(m.id)}">📊 Details & mistakes</button>`:'')}</span></div>`).join('');

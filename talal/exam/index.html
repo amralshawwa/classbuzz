@@ -881,27 +881,32 @@ function send(o){o=Object.assign({t:Date.now()},o);return send0(o).catch(e=>{con
 function flush(){const q=qGet();if(!q.length)return Promise.resolve(0);return Promise.all(q.map(o=>send0(o).then(()=>o,()=>null))).then(r=>{LSs(QK,q.filter((o,i)=>!r[i]))})}
 setTimeout(()=>flush().catch(()=>{}),1500);setInterval(()=>{if(qGet().length)flush().catch(()=>{})},30000);
 const toastR=t=>{const x=$('#rpToast');x.textContent=t;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2600)};
-const sec=(p,name,s,n,it)=>{const o={u:TITLE+' · '+NAME,sec:name,s,n,done:true,it};let a=JSON.stringify(o);
- while(a.length>1150&&o.it.some(z=>(z.m+z.q).length>40)){o.it.forEach(z=>{z.q=z.q.slice(0,Math.max(30,Math.floor(z.q.length*.8)));z.m=z.m.slice(0,Math.floor(z.m.length*.8))});a=JSON.stringify(o)}
- return send({k:'quiz',q:'ev|sec|'+KEYID+'~'+p,a})};
 const clean=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-/* exercise sets: first try for each question, sent when the set is finished */
+/* one part may be sent in pieces so each piece stays small; every item keeps its explanation */
+const secC=(p,name,n,it,done)=>{const G=[];let cur=[];const sz=L=>JSON.stringify({u:TITLE+' · '+NAME,sec:name+' (9/9)',s:0,n:0,done:true,it:L}).length;
+ it.forEach(x=>{if(sz([x])>1150){x.w=x.w.slice(0,Math.max(0,x.w.length-(sz([x])-1150)-4))}const t=cur.concat([x]);if(sz(t)>1150&&cur.length){G.push(cur);cur=[x]}else cur=t});if(cur.length||!G.length)G.push(cur);
+ return Promise.all(G.map((L,i)=>{const o={u:TITLE+' · '+NAME,sec:G.length>1?name+' ('+(i+1)+'/'+G.length+')':name,s:L.filter(x=>x.l==='ok').length,n:G.length>1?L.length:n,done:!!done,it:L};
+  return send({k:'quiz',q:'ev|sec|'+KEYID+'~'+p+(G.length>1?'.'+(i+1):''),a:JSON.stringify(o)})}))};
+/* exercise sets: his first try on each question, sent after every answer (done when the set is finished) */
 const SN={ilMatch:'“In Line” words · quick check',wb26a:'WB p. 26 · Practice A',wb26b:'WB p. 26 · Practice B',wb26c:'WB p. 26 · Practice C',wb27:'WB p. 27 · Multiple meanings',wb102a:'WB p. 102 · Poem words A',wb102b:'WB p. 102 · Poem words B',roots:'WB p. 103 · Roots',saQ:'Synonyms & antonyms'};
-const FT=LSg('cb-tlexam-ft')||{};
-$$('[data-set]').forEach(box=>{const k=box.dataset.set,arr=SETS[k];if(!arr)return;if(!box.closest('#v-inline,#v-vocab'))return;
- box.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;const c=b.closest('.it');const i=+c.dataset.i,j=+b.dataset.j;
-  FT[k]=FT[k]||{};if(FT[k][i]==null)FT[k][i]=j;LSs('cb-tlexam-ft',FT);
-  setTimeout(()=>{if(box.querySelectorAll('.it.good').length===arr.length&&!box.dataset.sent){box.dataset.sent=1;
-   const it=arr.map((q,n)=>{const f=FT[k][n];return{q:clean(q[0]).slice(0,80),m:f!=null?clean(q[1][f]):'(no answer)',r:f===q[2]?'':clean(q[1][q[2]]),l:f===q[2]?'ok':'no'}});
-   sec(k,SN[k]||k,it.filter(x=>x.l==='ok').length,arr.length,it).then(()=>toastR('✅ Sent to your teacher'),()=>toastR('Saved. It will be sent when you are online.'))}},50)},true)});
-/* practice test: each part + total */
-const sub0=submit;submit=function(){sub0();try{const by={},it={};T.forEach((q,i)=>{const k=q[0],a=st.a[i];(it[k]=it[k]||[]).push({q:clean(q[1]).slice(0,80),m:a!=null?clean(q[2][a]):'(no answer)',r:a===q[3]?'':clean(q[2][q[3]]),l:a===q[3]?'ok':'no'})});
- let tot=0;const jobs=Object.keys(it).map(k=>{const ok=it[k].filter(x=>x.l==='ok').length;tot+=ok;return sec('t-'+k,'Practice test · '+SK[k][0],ok,it[k].length,it[k])});
- jobs.push(sec('t-total','PRACTICE TEST TOTAL · '+NAME,tot,T.length,Object.keys(it).map(k=>({q:SK[k][0],m:it[k].filter(x=>x.l==='ok').length+' / '+it[k].length,r:'',l:it[k].every(x=>x.l==='ok')?'ok':'mid'}))));
+const FT=LSg('cb-tlexam-ft')||{},TM={};
+const setSend=k=>{const arr=SETS[k],box=$(`#v-inline [data-set="${k}"],#v-vocab [data-set="${k}"]`);if(!arr||!box)return;const all=box.querySelectorAll('.it.good').length===arr.length;
+ const it=[];arr.forEach((q,n)=>{const f=(FT[k]||{})[n];if(f==null)return;const ok=f===q[2];it.push({q:clean(q[0]).slice(0,90),m:clean(q[1][f]),r:ok?'':clean(q[1][q[2]]),l:ok?'ok':'no',w:ok?'':clean(((q[4]&&q[4][f])?q[4][f]+' ':'')+(q[3]||''))})});
+ if(!it.length)return;secC(k,SN[k]||k,arr.length,it,all).then(()=>{if(all&&!box.dataset.sent){box.dataset.sent=1;toastR('✅ Sent to your teacher')}},()=>{})};
+$$('[data-set]').forEach(box=>{const k=box.dataset.set,arr=SETS[k];if(!arr||!box.closest('#v-inline,#v-vocab'))return;
+ box.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;const c=b.closest('.it');if(c.dataset.d)return;const i=+c.dataset.i,j=+b.dataset.j;
+  FT[k]=FT[k]||{};if(FT[k][i]==null){FT[k][i]=j;LSs('cb-tlexam-ft',FT);clearTimeout(TM[k]);TM[k]=setTimeout(()=>setSend(k),1800)}},true)});
+/* practice test: each part + total, with the reason for every mistake */
+const sub0=submit;submit=function(){sub0();try{const it={};T.forEach((q,i)=>{const k=q[0],a=st.a[i],ok=a===q[3];(it[k]=it[k]||[]).push({q:clean(q[1]).slice(0,90),m:a!=null?clean(q[2][a]):'(no answer)',r:ok?'':clean(q[2][q[3]]),l:ok?'ok':'no',w:ok?'':clean(((a!=null&&q[5]&&q[5][a])?q[5][a]+' ':'')+q[4])})});
+ let tot=0;const jobs=Object.keys(it).map(k=>{tot+=it[k].filter(x=>x.l==='ok').length;return secC('t-'+k,'Practice test · '+SK[k][0],it[k].length,it[k],true)});
+ jobs.push(secC('t-total','Practice test · total',T.length,Object.keys(it).map(k=>({q:SK[k][0],m:it[k].filter(x=>x.l==='ok').length+' / '+it[k].length+' right',r:'',l:it[k].every(x=>x.l==='ok')?'ok':'mid',w:''})),true));
  Promise.all(jobs).then(()=>toastR('✅ Your score was sent to your teacher'),()=>toastR('Saved. Your score will be sent when you are online.'))}catch(e){}};
+/* reading pages he opened */
+const RD=LSg('cb-tlexam-rd')||{};let rdT=0;window.cbRead=n=>{RD[n]=(RD[n]||0)+1;LSs('cb-tlexam-rd',RD);clearTimeout(rdT);rdT=setTimeout(()=>{const L=Object.keys(RD).sort((a,b)=>a-b);secC('read','Read & mark · story pages opened',19,L.map(n=>({q:'Page '+n,m:'opened',r:'',l:'ok',w:''})),L.length>=19).catch(()=>{})},4000)};
 /* name + view */
-const secs=Object.keys(SN).filter(k=>$(`#v-inline [data-set="${k}"],#v-vocab [data-set="${k}"]`)).map(k=>[k,SN[k],SETS[k].length]).concat(Object.keys(SK).filter(k=>T.some(q=>q[0]===k)).map(k=>['t-'+k,'Practice test · '+SK[k][0],T.filter(q=>q[0]===k).length]),[['t-total','Practice test total',T.length]]);
+const secs=Object.keys(SN).filter(k=>$(`#v-inline [data-set="${k}"],#v-vocab [data-set="${k}"]`)).map(k=>[k,SN[k],SETS[k].length]).concat([['read','Read & mark · story pages opened',19]],Object.keys(SK).filter(k=>T.some(q=>q[0]===k)).map(k=>['t-'+k,'Practice test · '+SK[k][0],T.filter(q=>q[0]===k).length]),[['t-total','Practice test · total',T.length]]);
 const view=()=>send({k:'quiz',q:'ev|view|'+KEYID,a:JSON.stringify({title:TITLE,secs})}).catch(()=>{});
+setTimeout(()=>{Object.keys(FT).forEach(k=>setSend(k))},3000);
 if(NAME)view();else{$('#nmGate').hidden=false;setTimeout(()=>$('#nmIn').focus(),300)}
 $('#nmGo').onclick=()=>{const n=$('#nmIn').value.trim().replace(/\s+/g,' ');if(n.length<2){$('#nmE').textContent='Please write your name.';return}NAME=n;LSs('cb-tlexam-name',n);$('#nmGate').hidden=true;view();toastR('Welcome, '+n.split(' ')[0]+'!')};
 $('#nmIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#nmGo').click()});
@@ -917,7 +922,7 @@ function size(){can.width=img.naturalWidth||1100;can.height=img.naturalHeight||1
 function stroke(s){ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=s.c;ctx.lineWidth=s.t==='hl'?can.width*.026:can.width*.006;ctx.globalCompositeOperation=s.t==='hl'?'multiply':'source-over';ctx.beginPath();s.p.forEach(([x,y],i)=>{x*=can.width;y*=can.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});if(s.p.length===1){const[x,y]=s.p[0];ctx.lineTo(x*can.width+.1,y*can.height)}ctx.stroke();ctx.globalCompositeOperation='source-over'}
 function draw(){ctx.clearRect(0,0,can.width,can.height);const d=D[cur];if(d)d.s.forEach(stroke);notes()}
 function notes(){const d=D[cur];$('#rdNotes').innerHTML=(d?d.n:[]).map((n,i)=>`<div class="nt" style="left:${n.x*100}%;top:${n.y*100}%"><b data-del="${i}">×</b>${n.t.replace(/</g,'&lt;')}</div>`).join('')}
-function show(n){cur=n;img.src='pg/p'+n+'.jpg';$('#rdLbl').textContent='p. '+n;$$('#pgChips button').forEach(b=>b.classList.toggle('on',+b.dataset.pg===n));const b=$('#pgChips [data-pg="'+n+'"]');if(b)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});const c=CRQ[n];$('#rdCR').hidden=!c;if(c){$('#rdCRh').textContent=c[0]+' · p. '+n;$('#rdCRq').textContent=c[1]}$('#rdPrev').disabled=n===42;$('#rdNext').disabled=n===60}
+function show(n){cur=n;try{window.cbRead&&window.cbRead(n)}catch(e){}img.src='pg/p'+n+'.jpg';$('#rdLbl').textContent='p. '+n;$$('#pgChips button').forEach(b=>b.classList.toggle('on',+b.dataset.pg===n));const b=$('#pgChips [data-pg="'+n+'"]');if(b)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});const c=CRQ[n];$('#rdCR').hidden=!c;if(c){$('#rdCRh').textContent=c[0]+' · p. '+n;$('#rdCRq').textContent=c[1]}$('#rdPrev').disabled=n===42;$('#rdNext').disabled=n===60}
 img.addEventListener('load',size);
 $('#pgChips').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)show(+b.dataset.pg)});
 $('#rdPrev').onclick=()=>{if(cur>42){show(cur-1);$('#rdTools').scrollIntoView({block:'start',behavior:'smooth'})}};
