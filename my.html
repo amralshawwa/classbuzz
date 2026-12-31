@@ -200,7 +200,7 @@ var GU=[['u1','Unit 1','a · am · an','🐜','#0b7285'],['u2','Unit 2','ad · a
 var G={d:null,un:null,key:''},M={d:null,un:null,key:''};
 function mUrl(m){var u=String(m.url||'');if(!/\/(classbuzz|daily)\//.test(u)||!S.code)return u;var h='';var i=u.indexOf('#');if(i>=0){h=u.slice(i);u=u.slice(0,i)}return u+(u.indexOf('?')<0?'?':'&')+'c='+encodeURIComponent(S.code)+'&m='+encodeURIComponent(m.id)+h}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.mtl');if(!a||/\/classbuzz\//.test(a.href)||!S.code)return;var m=mItems().filter(function(x){return x.id===a.dataset.mid})[0];if(!m)return;e.preventDefault();var go=function(){location.href=a.href};try{send({k:'quiz',q:'ev|view|'+m.id,a:JSON.stringify({title:m.title})}).then(go,go);setTimeout(go,900)}catch(x){go()}},true);
-function mItems(){return M.d&&Array.isArray(M.d.items)?M.d.items:[]}
+function mItems(){var L=M.d&&Array.isArray(M.d.items)?M.d.items:[],seen={},out=[];L.forEach(function(m){var k=m&&m.qid?'q:'+m.qid:(m&&m.url?'u:'+String(m.url).split('#')[0]:'');if(k&&seen[k])return;if(k)seen[k]=1;out.push(m)});return out}
 function mOn(){return mItems().length>0}
 function mOpen(){return mItems().filter(function(m){return m.open})}
 function mDone(m){return m.qid?done(m.qid)!=null:ticked(m.id)}
