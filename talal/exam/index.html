@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam prep: In Line and Praise Song for the Day</title>
+<meta name="claude:search" content="A cinematic misty-forest themed interactive exam preparation page for two literature selections, a short story and a poem, with warm-up discussion, illustrated vocabulary flip cards with pronunciation, scene-by-scene and stanza-by-stanza analysis, answer keys, workbook vocabulary lessons on synonyms, multiple-meaning words and word roots, an unseen reading practice and a practice test with a bubble answer sheet. Foggy pine forest and wet road visuals with moss green and road-yellow accents.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1a16;--ink:#f3f6f1;--mut:#b5c7bf;--line:rgba(220,240,230,.14);--card:rgba(14,38,31,.80);--gold:#ffc233;--gold2:#ffd970;--pap:#f4f6ef;--pink:#14231d;--ok:#2ecc71;--no:#ff5a4f;--c1:#ffc233;--c2:#ff8a3d;--c3:#3ec5c0;--c4:#8ab6ff;--c5:#6fdc8c;--ac:var(--gold)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
+body{margin:0;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,#5d7472 0%,#2c3f3c 28%,#15211f 55%,#0c1513 100%) fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='%23324a46' opacity='.55'%3E%3Cpath d='M0 520 L40 380 L80 520 L120 360 L160 520 L210 340 L260 520 L300 390 L350 520 L400 350 L450 520 L500 380 L560 520 L610 330 L660 520 L710 370 L760 520 L820 340 L870 520 L930 380 L980 520 L1040 350 L1090 520 L1150 370 L1200 520 V800 H0Z'/%3E%3C/g%3E%3Cg fill='%231c2c29' opacity='.8'%3E%3Cpath d='M0 640 L30 470 L60 640 L100 430 L140 640 L190 450 L240 640 L280 420 L320 640 L880 640 L930 430 L970 640 L1010 410 L1060 640 L1110 440 L1160 640 L1200 460 V800 H0Z'/%3E%3C/g%3E%3Cg fill='%230f1a18'%3E%3Cpath d='M0 800 V300 L25 120 L50 300 L60 800Z M70 800 V360 L110 160 L150 360 L160 800Z M1040 800 V340 L1080 140 L1120 340 L1130 800Z M1130 800 V280 L1165 100 L1200 280 V800Z'/%3E%3C/g%3E%3C/svg%3E") bottom/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(210,225,222,.18),transparent 40%),repeating-linear-gradient(105deg,transparent 0 18px,rgba(220,235,232,.05) 18px 19px);animation:rain .9s linear infinite}
+@keyframes rain{to{background-position:0 0,-38px 120px}}
+main,header{position:relative;z-index:1}
+h1,h2,h3{font-family:Oswald,Inter,sans-serif;font-weight:600;line-height:1.15;margin:0 0 .4em;letter-spacing:.01em}
+h2{font-size:clamp(26px,5vw,38px);color:var(--ac)}h3{font-size:21px;color:var(--gold2)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(10,20,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{padding-top:8px;padding-bottom:8px}
+.brand{font:600 15px Oswald,sans-serif;letter-spacing:.04em;color:var(--gold2);display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.brand button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 10px;font-weight:700;color:var(--gold2)}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.nav button{border:0;background:transparent;border-radius:10px;padding:6px 2px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mut);line-height:1.15;text-align:center;transition:.25s}
+.nav i{font-style:normal;font-size:19px}
+.nav button.on{color:var(--k);background:rgba(255,255,255,.07);box-shadow:inset 0 -3px 0 var(--k)}
+@media(min-width:820px){.nav button{flex-direction:row;font-size:14px;gap:6px}}
+html.board body{font-size:20px}
+</style>
+<header class="top"><div class="wrap">
+ <div class="brand"><span>Talal · Exam prep</span><button id="bigBtn" title="Bigger text">A+</button></div>
+ <nav class="nav" id="nav">
+  <button data-go="home" style="--k:#ffe08a"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></i>Home</button>
+  <button data-go="inline" style="--k:var(--c1)"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></i>In Line</button>
+  <button data-go="read" style="--k:var(--c2)"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i>Read</button>
+  <button data-go="vocab" style="--k:var(--c3)"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9 5l5 14M6 14h6"/><path d="M15 19v-5a3 3 0 0 1 6 0v5M15 16h6"/></svg></i>Words</button>
+  <button data-go="test" style="--k:var(--c4)"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></i>Test</button>
+ </nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block;animation:rise .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.hero{padding:30px 0 10px}
+.hero h1{font-size:clamp(32px,7vw,56px);color:#fff;max-width:18ch;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.road{width:100%;height:clamp(170px,32vw,260px);display:block;border-radius:18px;margin-bottom:16px;box-shadow:0 20px 50px -20px #000}
+.hero p{color:var(--mut);max-width:60ch}
+.card{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 16px 40px -26px #000}
+.pap{background:var(--pap);color:var(--pink);border-radius:14px;padding:14px 16px;margin:10px 0}
+.pap h3,.pap b{color:#2f5a3f}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.map button{text-align:left;border:1.5px solid color-mix(in srgb,var(--k) 55%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--k) 22%,#132320),#0d1816 70%);border-radius:16px;padding:16px;color:var(--ink);min-height:140px;display:flex;flex-direction:column;gap:6px;transition:.3s}
+.map button:hover{transform:translateY(-4px)}
+.map b{font:600 19px Oswald,sans-serif;color:var(--k)}.map span{color:var(--mut);font-size:15px}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px}.ex b{color:var(--gold2)}
+.btn{border:0;border-radius:12px;padding:11px 18px;min-height:46px;font-weight:700;background:var(--ac);color:#1b1505;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.s{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--ac) 50%,transparent);min-height:40px;padding:7px 12px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.small{font-size:14.5px;color:var(--mut)}
+.sec-h{padding:26px 0 6px;border-bottom:1px solid var(--line)}
+.sec-h .k{color:var(--ac);font-weight:700;font-size:14px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.sub button{border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:9px 14px;min-height:44px;font-weight:700;color:var(--mut);transition:.25s}
+.sub button.on{background:var(--ac);border-color:var(--ac);color:#1b1505}
+.pane{display:none}.pane.on{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+.say{border:0;background:rgba(255,255,255,.08);border-radius:8px;padding:2px 8px;min-height:32px}
+.teach{border-left:4px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{font-weight:700;color:var(--gold2)}
+</style>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home"><div class="wrap">
+ <div class="hero"><div class="hbox">
+  <div class="fogd"><i></i><i></i></div>
+  <svg class="road" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb6b2"/><stop offset=".55" stop-color="#4c6461"/><stop offset="1" stop-color="#1a2826"/></linearGradient></defs>
+   <rect width="800" height="260" fill="url(#fog)"/>
+   <path d="M0 150 L40 70 L80 150 L130 60 L180 150 L230 80 L280 150 L520 150 L570 70 L620 150 L670 55 L720 150 L770 75 L800 150 V260 H0Z" fill="#355049" opacity=".7"/>
+   <g fill="#14211e"><path d="M40 -10 L15.5 42 L64.5 42Z"/><path d="M40 24 L6.399999999999999 76 L73.6 76Z"/><path d="M40 58 L-2.6999999999999957 110 L82.69999999999999 110Z"/><path d="M40 92 L-11.799999999999997 144 L91.8 144Z"/><path d="M40 126 L-20.9 178 L100.9 178Z"/><path d="M40 160 L-30.0 212 L110.0 212Z"/><rect x="36" y="190" width="8" height="80"/></g><g fill="#182724"><path d="M150 30 L130.75 82 L169.25 82Z"/><path d="M150 64 L123.6 116 L176.4 116Z"/><path d="M150 98 L116.45 150 L183.55 150Z"/><path d="M150 132 L109.3 184 L190.7 184Z"/><path d="M150 166 L102.15 218 L197.85 218Z"/><path d="M150 200 L95.0 252 L205.0 252Z"/><rect x="146" y="230" width="8" height="80"/></g><g fill="#182724"><path d="M660 20 L639.0 72 L681.0 72Z"/><path d="M660 54 L631.2 106 L688.8 106Z"/><path d="M660 88 L623.4 140 L696.6 140Z"/><path d="M660 122 L615.6 174 L704.4 174Z"/><path d="M660 156 L607.8 208 L712.2 208Z"/><path d="M660 190 L600.0 242 L720.0 242Z"/><rect x="656" y="220" width="8" height="80"/></g><g fill="#14211e"><path d="M760 -20 L733.75 32 L786.25 32Z"/><path d="M760 14 L724.0 66 L796.0 66Z"/><path d="M760 48 L714.25 100 L805.75 100Z"/><path d="M760 82 L704.5 134 L815.5 134Z"/><path d="M760 116 L694.75 168 L825.25 168Z"/><path d="M760 150 L685.0 202 L835.0 202Z"/><rect x="756" y="180" width="8" height="80"/></g>
+   <path d="M330 150 Q390 150 410 160 Q470 190 300 260 L560 260 Q520 195 450 160 Q430 150 470 150Z" fill="#2d3634"/>
+   <path d="M398 152 Q412 158 420 168 Q440 200 380 260" stroke="#e3b341" stroke-width="3" fill="none"/><path d="M404 152 Q418 158 426 168 Q446 200 388 260" stroke="#e3b341" stroke-width="3" fill="none"/>
+   <rect width="800" height="260" fill="#cfe0dc" opacity=".12"><animate attributeName="opacity" values=".08;.18;.08" dur="7s" repeatCount="indefinite"/></rect>
+  </svg>
+  <div class="htxt"><span class="kk">Exam · Tuesday 5 January 2027</span><h1>“In Line” &amp; Vocabulary</h1><p>The story to read and mark up, its words, the answers to the questions we did, and practice for the exam.</p>
+   <div class="row"><button class="btn" data-go="inline">Start with “In Line” <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn g" data-go="test">Practice test</button></div></div>
+ </div></div>
+
+ <h3 class="lbl">WHAT WE COVERED</h3>
+ <div class="parts">
+  <div class="part" style="--k:var(--c1)"><span class="pn">1</span><div class="pi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></div><b>“In Line” by Elsa Marston</b><p>SE pp. 42–61 · warm-up, 7 words, the story in 8 scenes</p><div class="row"><button class="lnk" data-go="inline">Study the story <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="lnk" data-go="read">Read &amp; mark <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  <div class="part" style="--k:var(--c2)"><span class="pn">2</span><div class="pi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></div><b>Book questions</b><p>Close Reading 1–5 and Critical Reading 1–6, with model answers</p><button class="lnk" data-go="inline" data-sub="key">Answer key <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="part" style="--k:var(--c3)"><span class="pn">3</span><div class="pi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6"/><path d="M15 19v-5a3 3 0 0 1 6 0v5M15 16h6"/></svg></div><b>Vocabulary</b><p>WB p. 26 · WB p. 27 Multiple meanings · WB pp. 102–103 words &amp; roots</p><button class="lnk" data-go="vocab">Study vocabulary <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+ </div>
+
+ <h3 class="lbl">YOUR STUDY PLAN</h3>
+ <ol class="plan">
+  <li style="--k:var(--c1)"><span>1</span><div><b>Read &amp; mark</b> read the story pages with your teacher</div><button class="lnk" data-go="read"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+  <li style="--k:var(--c2)"><span>2</span><div><b>“In Line”</b> words, scenes and the answer key</div><button class="lnk" data-go="inline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+  <li style="--k:var(--c3)"><span>3</span><div><b>Vocabulary</b> WB pp. 26, 27, 102–103</div><button class="lnk" data-go="vocab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+  <li style="--k:var(--c4)"><span>4</span><div><b>Practice test</b> <span id="nQ">17</span> questions with explanations</div><button class="lnk" data-go="test"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+ </ol>
+</div></section>
+
+<!-- IN LINE -->
+<section class="view" id="v-inline" style="--ac:var(--c1)"><div class="wrap">
+ <div class="sec-h"><div class="hi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></div><div class="k">Selection 1 · Unit 1: Face to Face · SE pp. 42–61</div><h2>“In Line” by Elsa Marston</h2>
+ <div class="sub" data-g="il"><button data-p="warm" class="on">1 Warm-up</button><button data-p="words">2 Vocabulary</button><button data-p="story">3 The story</button><button data-p="key">4 Answer key</button></div></div>
+
+ <div class="pane on" data-pp="il-warm">
+  <div class="card">
+   <svg viewBox="0 0 640 220" style="width:100%;display:block;border-radius:12px" aria-label="Two girls by a canal at sunset">
+    <defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a35c"/><stop offset="1" stop-color="#fbe2a6"/></linearGradient></defs>
+    <rect width="640" height="220" fill="url(#sk1)"/><circle cx="520" cy="70" r="34" fill="#fff4c9"/>
+    <rect y="140" width="640" height="80" fill="#3b7f7a"/><path d="M0 140 Q160 128 320 140 T640 140 V150 H0Z" fill="#6aa86b"/>
+    <g fill="#2a3f3c"><rect x="60" y="80" width="6" height="62"/><circle cx="63" cy="78" r="20"/><rect x="560" y="90" width="6" height="52"/><circle cx="563" cy="86" r="16"/></g>
+    <g transform="translate(270 70)"><circle cx="20" cy="12" r="11" fill="#3a2a22"/><rect x="10" y="22" width="20" height="40" rx="6" fill="#e86f8a"/><rect x="12" y="60" width="6" height="14" fill="#333"/><rect x="22" y="60" width="6" height="14" fill="#333"/>
+     <circle cx="60" cy="12" r="11" fill="#2b1d16"/><rect x="50" y="22" width="20" height="46" rx="6" fill="#5b8cff"/><rect x="52" y="66" width="6" height="8" fill="#333"/><rect x="62" y="66" width="6" height="8" fill="#333"/>
+     <g fill="#e11d48"><circle cx="84" cy="30" r="4"/><circle cx="90" cy="26" r="4"/><circle cx="88" cy="34" r="4"/></g></g>
+    <g fill="#f472b6"><circle cx="330" cy="170" r="3"/><circle cx="350" cy="176" r="3"/><circle cx="340" cy="183" r="3"/></g>
+   </svg>
+   <h3 style="margin-top:14px">Look and talk</h3>
+   <ul>
+    <li>Two girls from <b>very different lives</b> become friends. Can a friendship work if your families are very different?</li>
+    <li>Have you ever moved to a new place? How did you feel?</li>
+    <li>Do your parents choose your friends? Should they?</li>
+    <li>The title is “In Line”. What does it mean to <b>stay in line</b>? (Hint: follow the rules.)</li>
+   </ul>
+   <div class="teach"><b>Unit question: Face to Face.</b> When two people from different worlds meet face to face, what can they learn from each other?</div>
+  </div>
+  <div class="card"><h3>Background</h3>
+   <p>Elsa Marston is an American author who writes stories about the Middle East. In this story, <b>Rania</b>, a 13-year-old girl from <b>Cairo</b>, moves with her family to a <b>small village in the Nile Delta</b>. Life there is very different.</p>
+   <p class="q">Close Reading Focus: As you read, notice how Rania changes over the course of the story.</p>
+  </div>
+ </div>
+
+ <div class="pane" data-pp="il-words"><div class="card"><h3>7 words from “In Line”</h3><p class="small">Tap a card to flip it. Tap the speaker to hear the word.</p><div class="flips" id="ilWords"></div></div>
+  <div class="card"><h3>Quick check: match the word</h3><div data-set="ilMatch"></div></div></div>
+
+ <div class="pane" data-pp="il-story">
+  <div class="card"><h3>The characters</h3><div class="chars" id="ilChars"></div></div>
+  <div class="card"><h3>The story in 8 scenes</h3><p class="small">Use the arrows. Each scene shows the page and what happens.</p>
+   <div class="scene" id="ilScene"></div>
+   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn g" id="ilPrev">◂ Back</button><span class="small" id="ilPos"></span><button class="btn" id="ilNext">Next ▸</button></div></div>
+  <div class="card"><h3>How Rania changes</h3>
+   <div class="change"><div><b>At the beginning</b><ul><li>shy and lonely</li><li>disgusted by village life (the dead donkey)</li><li>obeys her mother: she stays “in line”</li></ul></div><div class="arrow">➜</div><div><b>At the end</b><ul><li>brave and independent</li><li>loves village life and her friend</li><li>makes her own choice: she gives Fayza the skates and is “stepping out of line, a little”</li></ul></div></div></div>
+  <div class="card"><h3>Key ideas for the exam</h3>
+   <div class="ideas">
+    <div class="pap"><b>Conflict</b><br>Rania wants to be friends with Fayza, a farmer’s daughter. Her mother does not approve because of <b>social status</b> (rich city family vs poor village family).</div>
+    <div class="pap"><b>Theme</b><br>True friendship can cross the lines of social class. People should be free to choose their friends.</div>
+    <div class="pap"><b>Title: two meanings</b><br>① <b>in-line skates</b>, the gift Rania shares. ② <b>staying in line</b>, obeying the rules. At the end Rania steps out of line.</div>
+    <div class="pap"><b>Simile (p. 54)</b><br>Rania feels like a stuffed animal with its cotton falling out: empty, sad, with no energy, after her mother ends her visits.</div>
+    <div class="pap"><b>Metaphor (p. 45)</b><br>Her mother says she is “a fish far from the Nile”: unhappy and out of place in the village.</div>
+    <div class="pap"><b>Point of view</b><br>First person: Rania tells the story (“I”), so we know her feelings.</div>
+   </div></div>
+ </div>
+
+ <div class="pane" data-pp="il-key"><div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Answer key</h3><button class="btn s" data-all="ilKey">Show all answers</button></div>
+  <p class="small">Try to answer first, then tap the question to see a model answer.</p><div id="ilKey"></div></div></div>
+</div></section>
+
+<!-- PRAISE SONG -->
+
+<!-- VOCAB -->
+<!-- READ & MARK -->
+<section class="view" id="v-read" style="--ac:var(--c2)"><div class="wrap">
+ <div class="sec-h"><div class="hi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><div class="k">The whole story · SE pp. 42–60</div><h2>Read &amp; mark</h2></div>
+ <p class="small" style="margin:14px 2px 0">Choose a tool, then draw on the page. Your marks stay on this device. A gold dot = a Close Reading question we answered.</p>
+ <div class="rdbar" id="rdTools">
+  <button data-tool="hand" class="on" title="Scroll"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L3 13.5a1.6 1.6 0 0 1 2.6-1.8L8 14"/></svg><span>Scroll</span></button>
+  <button data-tool="hl" data-c="rgba(255,214,0,.42)" title="Highlight"><i style="background:#ffd600"></i><span>Yellow</span></button>
+  <button data-tool="hl" data-c="rgba(80,220,120,.38)" title="Highlight"><i style="background:#50dc78"></i><span>Green</span></button>
+  <button data-tool="hl" data-c="rgba(255,120,190,.38)" title="Highlight"><i style="background:#ff78be"></i><span>Pink</span></button>
+  <button data-tool="pen" data-c="#d62828" title="Pen"><i style="background:#d62828;border-radius:50%"></i><span>Red pen</span></button>
+  <button data-tool="pen" data-c="#1d4ed8" title="Pen"><i style="background:#1d4ed8;border-radius:50%"></i><span>Blue pen</span></button>
+  <button data-tool="note" title="Note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4"/></svg><span>Note</span></button>
+  <button data-act="undo" title="Undo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>
+  <button data-act="clear" title="Clear page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Clear</span></button>
+  <button data-act="wide" title="Full width"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Big</span></button>
+ </div>
+ <div class="pgchips" id="pgChips"><button data-pg="42" class=on>42</button><button data-pg="43">43</button><button data-pg="44">44<em></em></button><button data-pg="45">45<em></em></button><button data-pg="46">46</button><button data-pg="47">47<em></em></button><button data-pg="48">48<em></em></button><button data-pg="49">49<em></em></button><button data-pg="50">50</button><button data-pg="51">51</button><button data-pg="52">52</button><button data-pg="53">53</button><button data-pg="54">54</button><button data-pg="55">55</button><button data-pg="56">56</button><button data-pg="57">57</button><button data-pg="58">58</button><button data-pg="59">59</button><button data-pg="60">60</button></div>
+ <div class="rdwrap" id="rdWrap"><div class="rdpage" id="rdPage"><img id="rdImg" src="pg/p42.jpg" alt="Student book page" draggable="false"><canvas id="rdCan"></canvas><div id="rdNotes"></div></div></div>
+ <div class="rdnav"><button class="btn g" id="rdPrev">◂ Page</button><b id="rdLbl">p. 42</b><button class="btn" id="rdNext">Page ▸</button></div>
+ <div class="card" id="rdCR" hidden><h3 id="rdCRh"></h3><p id="rdCRq" style="margin:0"></p><button class="lnk" data-go="inline" data-sub="key" style="margin-top:10px">See the model answer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div></section>
+
+<section class="view" id="v-vocab" style="--ac:var(--c3)"><div class="wrap">
+ <div class="sec-h"><div class="hi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6"/><path d="M15 19v-5a3 3 0 0 1 6 0v5M15 16h6"/></svg></div><div class="k">Part III · Workbook pp. 26, 27, 102–103</div><h2>Vocabulary</h2>
+ <div class="sub" data-g="vo"><button data-p="sel" class="on">WB p. 26 · “In Line” words</button><button data-p="mm">WB p. 27 · Multiple meanings</button><button data-p="ps">WB p. 102 · Poem words</button><button data-p="root">WB p. 103 · Roots</button><button data-p="sa">Synonyms &amp; antonyms</button></div></div>
+
+ <div class="pane on" data-pp="vo-sel">
+  <div class="card"><h3>Practice A · Which word belongs in the group?</h3><div data-set="wb26a"></div></div>
+  <div class="card"><h3>Practice B · Complete the paragraph</h3><div data-set="wb26b"></div></div>
+  <div class="card"><h3>Apply · Yes or no? Why?</h3><div data-set="wb26c"></div></div>
+ </div>
+
+ <div class="pane" data-pp="vo-mm">
+  <div class="card"><h3>Multiple-meaning words</h3>
+   <div class="ideas">
+    <div class="pap"><b>Homonyms</b><br>same spelling + <u>same</u> sound, different meanings.<br><i>bear · fan · point · right · ring · season</i><br>That is the <b>right</b> answer. (correct) / Make a <b>right</b> turn. (direction)</div>
+    <div class="pap"><b>Homographs</b><br>same spelling, <u>different</u> sound and meaning.<br><i>bow · lead · present · wind · wound</i><br>a pretty <b>bow</b> (BOH) in her hair / a <b>bow</b> (BOW) after the show</div>
+   </div>
+   <div class="teach"><b>The trick:</b> read the words around it (the <b>context</b>) to know which meaning is meant.</div></div>
+  <div class="card"><h3>Tap to see two meanings</h3><div class="mmgrid" id="mmGrid"></div></div>
+  <div class="card"><h3>Which meaning?</h3><div data-set="wb27"></div></div>
+  <div class="card"><h3>WB p. 27 · Practice and Apply (model answers)</h3>
+   <div class="pap"><b>1. bear</b><br>a) I cannot <b>bear</b> the loud noise in this room. (= stand, accept)<br>b) We saw a big brown <b>bear</b> at the zoo. (= the animal)</div>
+   <div class="pap"><b>2. present</b><br>a) She gave her friend a birthday <b>present</b>. (= a gift, PREZ-ent)<br>b) I will <b>present</b> my project to the class. (= show, pre-ZENT)</div>
+   <p class="small">Remember: write <b>two</b> sentences for each word, one for each meaning.</p></div>
+ </div>
+
+ <div class="pane" data-pp="vo-ps">
+  <div class="card"><h3>Practice A · Circle the synonym</h3><div data-set="wb102a"></div></div>
+  <div class="card"><h3>Practice B · Which sentence uses the word correctly?</h3><div data-set="wb102b"></div></div>
+  <div class="card"><h3>Apply · model answers</h3>
+   <div class="pap">1. The <b>edifices</b> I saw in Hong Kong were <u>tall, shiny and magnificent</u>.</div>
+   <div class="pap">2. The class made a <b>collective</b> decision to <u>plant a school garden together</u>.</div>
+   <div class="pap">3. If you have a <b>grievance</b> about the contest results, you can <u>write a complaint to the judges</u>.</div></div>
+ </div>
+
+ <div class="pane" data-pp="vo-root">
+  <div class="card"><h3>Base words, roots and affixes</h3>
+   <div class="build" id="build"></div>
+   <div class="ideas" style="margin-top:12px">
+    <div class="pap"><b>Base word / root</b><br>the main part that gives the meaning. <i>-bio-</i> = life</div>
+    <div class="pap"><b>Prefix</b><br>comes <u>before</u>: <b>re</b>consider, <b>un</b>happy, <b>bi</b>cycle</div>
+    <div class="pap"><b>Suffix</b><br>comes <u>after</u>: care<b>ful</b>, gracious<b>ly</b>, biolog<b>y</b></div>
+   </div></div>
+  <div class="card"><h3>Greek root -bio- (“life”)</h3>
+   <div class="ideas"><div class="pap"><b>biology</b><br>the science of studying life</div><div class="pap"><b>biography</b><br>a real person’s life story</div><div class="pap"><b>amphibious</b><br>an animal that can live on land and water</div></div></div>
+  <div class="card"><h3>WB p. 103 · Practice and Apply</h3>
+   <p>In the poem: “words to consider, reconsider.”</p>
+   <div class="pap"><b>consider</b> = to think carefully about something</div>
+   <div class="pap"><b>reconsider</b> = <b>re-</b> means “again”, so: to think about something <u>again</u>, maybe to change your mind</div></div>
+  <div class="card"><h3>Practice</h3><div data-set="roots"></div></div>
+ </div>
+
+ <div class="pane" data-pp="vo-sa"><div class="card"><h3>All 12 selection words: synonyms and antonyms</h3><div class="sat" id="saTable"></div></div>
+  <div class="card"><h3>Practice</h3><div data-set="saQ"></div></div></div>
+</div></section>
+
+<!-- UNSEEN -->
+
+<!-- TEST -->
+<section class="view" id="v-test" style="--ac:var(--c4)"><div class="wrap">
+ <div class="sec-h"><div class="hi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg></div><div class="k">“In Line” &amp; vocabulary</div><h2>Practice test</h2>
+ <div class="sub" id="tTabs"><button data-t="how" class="on">How it works</button><button data-t="go">Test</button><button data-t="res">Results &amp; review</button></div></div>
+ <div class="tp on" data-tp="how"><div class="card"><ul>
+  <li><span class="nQ2"></span> questions: “In Line”, selection vocabulary, multiple meanings and roots.</li>
+  <li>Use the <b>answer sheet</b> to jump to any question. ⚑ = marked for review.</li>
+  <li><b>Check answer</b> tells you if you are right and <b>why</b>.</li>
+  <li><b>Submit</b> to see your score for each part.</li></ul>
+  <label class="row" style="margin:10px 0"><input type="checkbox" id="tTimer" style="width:22px;height:22px"> Use a 20-minute timer</label>
+  <button class="btn" id="tStart">Start ▸</button></div></div>
+ <div class="tp" data-tp="go"><div class="row" style="justify-content:space-between;font-weight:700"><span id="tPos"></span><span id="tTime"></span></div>
+  <div class="tgrid"><div class="pap" id="tQ"></div><div class="card sheet"><b>Answer sheet</b><div id="tSheet"></div><button class="btn" id="tSub" style="width:100%;margin-top:12px;--ac:#ef4444">Submit</button></div></div></div>
+ <div class="tp" data-tp="res"><div class="card" id="tRes"><p>Submit the test to see your results.</p></div></div>
+</div></section>
+</main>
+
+<style>
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.fc{perspective:900px;height:230px;border:0;background:transparent;padding:0;text-align:left}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.fc.on .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.fc .f{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 28%,#152622),#0e1916);border:1.5px solid color-mix(in srgb,var(--ac) 60%,transparent);align-items:center;justify-content:center;text-align:center}
+.fc .f .em{font-size:44px}.fc .f .w{font:600 27px Oswald,sans-serif;color:var(--gold2)}.fc .f .pr{color:var(--mut);font-size:14px}
+.fc .b{background:var(--pap);color:var(--pink);transform:rotateY(180deg);font-size:15px;overflow:auto}
+.fc .b b{color:#2f5a3f}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.ch{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px}.ch b{display:block;color:var(--ac);font:700 18px Lora,serif}.ch span{font-size:15px;color:var(--mut)}
+.scene{background:var(--pap);color:var(--pink);border-radius:16px;padding:18px;min-height:220px}
+.scene .pg{font-size:13px;font-weight:700;color:#3d6b4c}.scene h4{font:700 22px Lora,serif;margin:4px 0 8px;color:#1f2433}
+.scene .em{font-size:40px;float:right;margin-left:10px}
+.change{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.change>div:not(.arrow){background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px}.change b{color:var(--ac)}.change ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.arrow{font-size:28px;color:var(--ac)}@media(max-width:600px){.change{grid-template-columns:1fr}.arrow{text-align:center;transform:rotate(90deg)}}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.ideas .pap{margin:0;font-size:16px}
+.st{border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.st summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:600}
+.st summary::-webkit-details-marker{display:none}
+.st summary .n{flex:none;width:44px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--ac) 25%,transparent);display:grid;place-items:center;font-size:12px;font-weight:700}
+.st[open] summary{background:rgba(255,255,255,.05)}.st .m{padding:4px 16px 14px;font-size:16px}.st .m em{color:var(--gold2);font-style:normal;font-weight:600}
+.kq{border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.kq summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:600}.kq summary::-webkit-details-marker{display:none}
+.kq summary .tg{display:inline-block;font-size:12px;font-weight:700;color:#1b1505;background:var(--ac);border-radius:6px;padding:1px 7px;margin-right:8px}
+.kq .a{background:var(--pap);color:var(--pink);margin:0 12px 12px;border-radius:10px;padding:12px 14px;font-size:16px;animation:rise .35s}
+.kq .a b{color:#2f5a3f}
+.it{background:var(--pap);color:var(--pink);border:2px solid transparent;border-radius:14px;padding:12px 14px;margin:10px 0;transition:border-color .25s}
+.it.good{border-color:var(--ok)}.it.badx{border-color:var(--no)}
+.it .qq{font:600 18px Lora,Georgia,serif;margin-bottom:8px}.it .nn{font-size:12px;font-weight:700;color:#3d6b4c}
+.ops{display:flex;flex-wrap:wrap;gap:6px}
+.op{border:1.5px solid #cfd8cc;background:#fff;color:var(--pink);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:600;text-align:left;transition:.15s}
+.op:hover{border-color:#3d6b4c}.op.r{background:var(--ok);border-color:var(--ok);color:#fff}.op.x{background:var(--no);border-color:var(--no);color:#fff;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.why{margin-top:8px;font-size:15px;background:#e3ebe0;border-radius:8px;padding:8px 10px}
+.score{font-weight:700;color:var(--gold2);margin-top:8px}
+.mmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.mm{border:1.5px solid var(--line);background:rgba(255,255,255,.04);border-radius:12px;padding:12px;min-height:84px;text-align:left;transition:.3s}
+.mm b{font:700 19px Lora,serif;color:var(--gold2);display:block}.mm span{display:none;font-size:14px}.mm.on span{display:block;animation:rise .3s}.mm small{color:var(--mut)}
+.build{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 24px Lora,serif;justify-content:center;padding:10px 0}
+.build .pc{padding:10px 16px;border-radius:12px;animation:rise .5s both}.build .pc small{display:block;font:600 11px Inter;opacity:.85}
+.sat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.sat .pap{margin:0;font-size:15px}.sat .pap b{font:700 18px Lora,serif;color:#1f2433}.sat .sy{color:#0f7a3d}.sat .an{color:#b42318}
+.steps5 li{margin:6px 0}
+.passage p{margin:0 0 8px}
+.tp{display:none}.tp.on{display:block;animation:rise .4s}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;align-items:start;margin-top:8px}@media(max-width:780px){.tgrid{grid-template-columns:1fr}}
+#tQ .tq{font:600 19px Lora,Georgia,serif;margin:4px 0 10px}
+.to{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid #cfd8cc;background:#fff;color:var(--pink);border-radius:12px;padding:10px 12px;margin:6px 0;min-height:50px}
+.to .bb{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #1f2433;display:grid;place-items:center;font-weight:700;font-size:13px}
+.to.sel{border-color:#1f2433}.to.sel .bb{background:#1f2433;color:#fff}.to.r{border-color:var(--ok);background:#e3f6e8}.to.x{border-color:var(--no);background:#fde4e1}
+#tSheet{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+#tSheet button{aspect-ratio:1;border-radius:50%;border:2px solid var(--c4);background:transparent;color:var(--ink);font-weight:700;font-size:13px;position:relative;min-height:36px}
+#tSheet button.a{background:var(--c4);color:#160f2c}#tSheet button.cur{box-shadow:0 0 0 3px var(--gold2)}#tSheet button.m::after{content:"⚑";position:absolute;top:-8px;right:-4px;font-size:12px;color:var(--gold)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:#1b1505}
+.bars .br{margin:10px 0}.bars .tr{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}.bars .fl{height:100%;width:0;border-radius:6px;transition:width 1s}
+.rv{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+</style>
+
+<style>
+/* premium layer */
+body{background:#0b1210;font-size:16.5px;letter-spacing:.005em}
+body::before{opacity:.9;filter:saturate(.7)}
+body::after{background:radial-gradient(120% 80% at 50% 0%,rgba(200,215,210,.10),transparent 60%),radial-gradient(140% 100% at 50% 120%,rgba(0,0,0,.65),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:none}
+.top{background:rgba(8,13,12,.82);border-bottom:1px solid rgba(241,239,232,.07)}
+.brand{font:500 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.brand button{border-color:rgba(241,239,232,.14);color:var(--ink);font-size:12px;letter-spacing:.06em}
+.nav button{color:#7f8d87;font-weight:500;font-size:11px;letter-spacing:.03em}
+.nav button i{display:grid;place-items:center}
+.nav button.on{color:#f1efe8;background:transparent;box-shadow:inset 0 -2px 0 var(--k)}
+.nav button.on i{color:var(--k)}
+@media(min-width:820px){.nav button{font-size:13px}}
+h2{font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:#f4f1ea!important;font-size:clamp(26px,4.6vw,40px)}
+h3{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.03em;color:#f4f1ea;font-size:19px;text-transform:uppercase}
+.sec-h{border-bottom:1px solid rgba(241,239,232,.08);padding-top:34px}
+.sec-h .k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ac)}
+.hero{position:relative;padding:20px 0 6px}
+.road{height:clamp(240px,46vw,380px)!important;border-radius:16px!important;filter:saturate(.75) contrast(1.05)}
+.hero::after{content:"";position:absolute;left:0;right:0;top:20px;height:clamp(240px,46vw,380px);border-radius:16px;background:linear-gradient(180deg,transparent 35%,rgba(8,13,12,.92));pointer-events:none}
+.hero h1{position:relative;z-index:2;margin:calc(-1 * clamp(110px,16vw,150px)) 22px 0;font:500 clamp(30px,6.4vw,58px)/1.02 Oswald,sans-serif!important;letter-spacing:.03em;text-shadow:none}
+.hero p{position:relative;z-index:2;margin:10px 22px 22px;color:#c6cdc8;font-size:15.5px}
+.card{background:var(--card);border:1px solid rgba(241,239,232,.08);border-radius:14px;padding:20px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -30px rgba(0,0,0,.9)}
+.map button{border:1px solid rgba(241,239,232,.09);border-top:2px solid var(--k);background:rgba(13,21,19,.74);backdrop-filter:blur(6px);border-radius:14px;min-height:130px}
+.map button:hover{transform:translateY(-3px);border-color:rgba(241,239,232,.18)}
+.map b{font:500 18px Oswald,sans-serif!important;letter-spacing:.03em;text-transform:uppercase;color:#f4f1ea!important}
+.ex b{color:var(--ac)}
+.btn{border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;background:var(--ac);color:#15120a;box-shadow:none;padding:11px 18px}
+.btn.g{border:1px solid rgba(241,239,232,.18);text-transform:uppercase}
+.btn.s{background:transparent;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600;border-radius:8px}
+.sub{gap:0;background:rgba(241,239,232,.04);border:1px solid rgba(241,239,232,.08);border-radius:10px;padding:4px;display:inline-flex;flex-wrap:wrap}
+.sub button{border:0;border-radius:7px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;color:var(--mut)}
+.sub button.on{background:rgba(241,239,232,.10);color:#f4f1ea;box-shadow:inset 0 -2px 0 var(--ac)}
+.pap{background:var(--pap);color:var(--pink);border-radius:10px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.pap b,.pap h3{color:#1c2a24!important;font-weight:700}
+.teach{border-left:2px solid var(--ac);background:rgba(241,239,232,.04);border-radius:0 10px 10px 0}
+.q{color:var(--ac)}
+.fc{height:240px}
+.fc .f{background:linear-gradient(170deg,rgba(26,38,34,.95),rgba(11,18,16,.95));border:1px solid rgba(241,239,232,.10);border-top:2px solid var(--ac)}
+.fc .f .em{display:none}
+.fc .f .w{font:500 30px Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f4f1ea}
+.fc .f .pr{color:var(--ac);letter-spacing:.06em;font-size:13px}
+.fc .f::after{content:"Tap to flip";position:absolute;bottom:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6f7d77}
+.fc .b{background:#eef0ea;border-radius:16px}
+.say{background:rgba(241,239,232,.08);border-radius:6px}
+.ch{background:rgba(241,239,232,.03);border:1px solid rgba(241,239,232,.08)}
+.ch b{font:500 17px Oswald,sans-serif!important;letter-spacing:.03em;color:var(--ac)!important;text-transform:uppercase}
+.scene{background:#eef0ea;border-radius:12px;border-top:3px solid var(--ac)}
+.scene .em{font-size:30px;opacity:.85}
+.scene h4{font:500 22px Oswald,sans-serif!important;letter-spacing:.03em;text-transform:uppercase}
+.scene .pg{color:#6b5a2e!important;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px}
+.change>div:not(.arrow){background:rgba(241,239,232,.03)}
+.st,.kq{border:1px solid rgba(241,239,232,.08);border-radius:10px;background:rgba(241,239,232,.02)}
+.st summary .n{background:transparent;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ac)}
+.kq summary .tg{background:transparent;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);letter-spacing:.04em}
+.kq .a{background:#eef0ea;border-radius:8px}
+.it{background:#eef0ea;border:1px solid transparent;border-radius:10px}
+.it.good{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.op{background:#fff;border:1px solid #cfd6cf;border-radius:8px;font-weight:500}
+.op:hover{border-color:#1c2a24}
+.op.r{background:var(--ok);border-color:var(--ok)}.op.x{background:var(--no);border-color:var(--no)}
+.why{background:#e2e7df}
+.score{color:var(--ac);letter-spacing:.04em}
+.mm{background:rgba(241,239,232,.03);border:1px solid rgba(241,239,232,.08)}
+.mm b{font:500 19px Oswald,sans-serif!important;text-transform:uppercase;letter-spacing:.04em;color:#f4f1ea!important}
+.sat .pap b{font:500 17px Oswald,sans-serif!important;text-transform:uppercase;letter-spacing:.03em}
+.sat .sy{color:#2f6f48}.sat .an{color:#9a3c33}
+#tQ{border-radius:12px}
+.to{border:1px solid #cfd6cf;border-radius:8px}
+#tSheet button{border:1px solid rgba(241,239,232,.25);color:#c6cdc8}
+#tSheet button.a{background:var(--ac);border-color:var(--ac);color:#15120a}
+.tag{border-radius:4px;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
+.bars .tr{height:8px}
+.nav button{border-radius:0}
+.hero h1{max-width:15ch;margin-top:calc(-1 * clamp(120px,15vw,170px))!important}
+.hero h1 .kk{display:block;font:600 11.5px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+@media(min-width:900px){.hero h1{font-size:60px!important}}
+</style>
+<style>
+/* bold Oregon layer */
+body{background:linear-gradient(180deg,#5f8f86 0%,#24524a 26%,#123129 52%,#0b1a16 100%) fixed!important}
+body::before{opacity:1;filter:saturate(1.25)}
+body::after{animation:rain .8s linear infinite!important;background:radial-gradient(120% 80% at 50% 0%,rgba(255,226,160,.12),transparent 55%),repeating-linear-gradient(105deg,transparent 0 22px,rgba(230,245,240,.06) 22px 23px)!important}
+.road{filter:saturate(1.35) contrast(1.08)!important}
+.hero::after{background:linear-gradient(180deg,transparent 30%,rgba(7,20,16,.9))!important}
+.hero h1{font-weight:600!important;letter-spacing:.02em}
+.hero h1 .kk{background:var(--gold);color:#1a1405;display:inline-block;padding:5px 12px;border-radius:999px;letter-spacing:.14em}
+.fogd{position:absolute;left:0;right:0;top:20px;height:clamp(240px,46vw,380px);border-radius:16px;overflow:hidden;pointer-events:none;z-index:1}
+.fogd i{position:absolute;width:70%;height:50%;top:38%;left:-30%;background:radial-gradient(closest-side,rgba(225,240,236,.32),transparent);filter:blur(8px);animation:drift 18s linear infinite}
+.fogd i:nth-child(2){top:52%;animation-duration:26s;animation-delay:-9s;opacity:.8}
+@keyframes drift{to{transform:translateX(160%)}}
+.nav button.on{color:#fff;background:color-mix(in srgb,var(--k) 22%,transparent);box-shadow:inset 0 -3px 0 var(--k);border-radius:10px 10px 0 0}
+.nav button.on i{color:var(--k);filter:drop-shadow(0 0 6px var(--k))}
+.sec-h{margin:20px 0 12px;padding:24px 20px 16px;border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 30%,#123129),#0e231d 75%);box-shadow:0 24px 50px -28px var(--ac)}
+.sec-h .k{color:var(--ac)!important}
+.sec-h h2{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.sub{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.12)}
+.sub button.on{background:var(--ac)!important;color:#15110a!important;box-shadow:0 6px 16px -6px var(--ac)!important}
+.card{background:var(--card)!important;border:1px solid rgba(220,240,230,.12)!important;border-radius:18px!important}
+.card>h3:first-child,.card>.row:first-child h3{color:#fff}
+.card>h3:first-child::before,.card>.row:first-child h3::before{content:"";display:inline-block;width:6px;height:18px;border-radius:3px;background:var(--ac);margin-right:10px;vertical-align:-2px;box-shadow:0 0 10px var(--ac)}
+.map button{border-top:3px solid var(--k)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 20%,#123129),#0d211b 75%)!important}
+.map button:hover{box-shadow:0 20px 40px -18px var(--k)}
+.map b{color:var(--k)!important}
+.btn{background:var(--ac);color:#15110a;box-shadow:0 8px 20px -8px var(--ac)}
+.btn.s{color:#fff;border-color:color-mix(in srgb,var(--ac) 70%,transparent);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.fc .f{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 35%,#16392f),#0d2019)!important;border-top:3px solid var(--ac)!important;box-shadow:0 18px 30px -18px var(--ac)}
+.fc .f .em{display:block!important;font-size:40px;margin-bottom:2px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.fc .f .pr{color:var(--ac)!important}
+.ch b{color:var(--ac)!important}
+.scene{border-top:4px solid var(--ac)!important}
+.scene .em{font-size:44px!important;opacity:1!important}
+.st summary .n,.kq summary .tg{background:var(--ac)!important;color:#15110a!important;border:0!important}
+.it.good{box-shadow:0 0 0 2px var(--ok),0 0 22px -6px var(--ok)!important}
+.op.r{background:var(--ok)!important}.op.x{background:var(--no)!important}
+.score{color:var(--ac)!important}
+#tSheet button.a{background:var(--c4)!important;border-color:var(--c4)!important}
+.cf{position:fixed;width:10px;height:10px;border-radius:0 70% 0 70%;pointer-events:none;z-index:99}
+</style>
+<style>
+/* polish */
+.hero{padding:18px 0 4px}.hero::after{display:none!important}
+.hbox{position:relative;border-radius:20px;overflow:hidden;min-height:clamp(560px,60vw,480px);box-shadow:0 30px 60px -30px #000;border:1px solid rgba(220,240,230,.12)}
+.hbox .road{position:absolute;inset:0;width:100%;height:100%!important;margin:0;border-radius:0!important}
+.hbox .fogd{top:0;height:100%;border-radius:0;z-index:2}
+.htxt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px 24px 24px;background:linear-gradient(180deg,transparent,rgba(6,18,14,.78) 35%,rgba(6,18,14,.95))}
+.htxt .kk{display:inline-block;background:var(--gold);color:#1a1405;font:700 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.htxt h1{margin:10px 0 6px!important;font:600 clamp(32px,6.5vw,58px)/1.02 Oswald,sans-serif!important;text-transform:uppercase;letter-spacing:.02em;color:#fff;max-width:none}
+.htxt p{margin:0 0 14px!important;color:#d3ddd8;max-width:56ch;font-size:16px}
+.btn svg{vertical-align:-3px;margin-left:4px}
+.lbl{margin:28px 0 10px;font:600 13px Inter,sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--mut)!important}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.part{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 16%,#123129),#0d211b 80%);border:1px solid rgba(220,240,230,.12);border-top:3px solid var(--k);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.part .pn{position:absolute;top:14px;right:16px;font:600 30px Oswald,sans-serif;color:color-mix(in srgb,var(--k) 55%,transparent)}
+.part .pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 20%,transparent);color:var(--k)}
+.part b{font:600 19px Oswald,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.part p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.lnk{--k2:var(--k,var(--ac));display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--k2) 55%,transparent);background:color-mix(in srgb,var(--k2) 12%,transparent);color:#fff;border-radius:999px;padding:7px 14px;min-height:40px;font-weight:600;font-size:14px;align-self:flex-start;transition:.2s}
+.lnk:hover{background:color-mix(in srgb,var(--k2) 30%,transparent)}
+.plan{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plan li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid rgba(220,240,230,.10);border-left:3px solid var(--k);border-radius:14px;padding:10px 12px}
+.plan li>span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 16px Oswald,sans-serif;background:color-mix(in srgb,var(--k) 22%,transparent);color:var(--k)}
+.plan li>div{flex:1;font-size:15px;color:var(--mut)}.plan li b{display:block;color:#fff;font-size:16px}
+.plan .lnk{padding:0;width:40px;justify-content:center}
+.sec-h{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+.sec-h .hi{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent)}
+.sec-h .sub,.sec-h #tTabs{grid-column:1/-1}
+.sub{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:4px!important;width:100%}
+.sub::-webkit-scrollbar{display:none}
+.sub button{white-space:nowrap;text-align:center}
+.say{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;color:var(--ac);vertical-align:middle}
+.fc .f .mono{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:600 28px Oswald,sans-serif;color:#1a1405;background:var(--ac);box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 22%,transparent)}
+.fc .b .say,.sat .say{color:#2f6b4c;background:#e2ebe3}
+.scene .dots{display:flex;gap:5px;margin-bottom:10px}.scene .dots i{height:4px;flex:1;border-radius:2px;background:#d5ddd3}.scene .dots i.dn{background:color-mix(in srgb,var(--ac) 45%,#d5ddd3)}.scene .dots i.on{background:var(--ac)}
+.card>h3:first-child{display:flex;align-items:center}
+@media(min-width:760px){.hbox{min-height:460px}}
+@media(max-width:759px){.hbox{min-height:0;display:flex;flex-direction:column}.hbox .road{position:relative;inset:auto;height:230px!important}.hbox .fogd{height:230px}.htxt{position:relative;margin-top:-70px;padding-top:40px}}
+</style>
+<style>
+/* platform layer: Apple / Gamma-grade polish, same Oregon theme */
+:root{--ink:#eef3ef;--mut:#a3b3ab;--card:rgba(255,255,255,.055);--gold:#f5b83d;--gold2:#f8d27e;--ac:#f5b83d;--c1:#f5b83d;--c2:#e8956f;--c3:#7cc4c0;--c4:#a4bdf2;--c5:#93d3a2;--ok:#34c77b;--no:#f0645a;--pap:#f6f7f3;--pink:#16201c;--r:20px}
+body{font:16.5px/1.6 Inter,-apple-system,"SF Pro Text",system-ui,sans-serif!important;letter-spacing:-.005em;background:linear-gradient(180deg,#52786f 0%,#1d3f37 24%,#0f241e 50%,#0a1814 100%) fixed!important;-webkit-font-smoothing:antialiased}
+body::after{display:none!important}
+body::before{opacity:.75!important;filter:none!important}
+h1,h2,h3,.htxt h1,.sec-h h2,.part b,.fc .f .w,.scene h4,.ch b,.mm b,.sat .pap b,.map b{font-family:Inter,-apple-system,"SF Pro Display",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:-.025em!important;font-weight:700!important}
+h3,.card>h3:first-child{font-size:20px!important;color:#fff!important;font-weight:650!important;letter-spacing:-.015em!important}
+.card>h3:first-child::before,.card>.row:first-child h3::before{display:none!important}
+/* top bar */
+.top{background:rgba(10,22,18,.62)!important;backdrop-filter:saturate(1.6) blur(20px)!important;-webkit-backdrop-filter:saturate(1.6) blur(20px)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important}
+.brand{font:600 13px Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#dfe8e3!important}
+.brand button{border-radius:999px!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;background:rgba(255,255,255,.06)!important;font-weight:600!important}
+.nav{gap:2px!important;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:3px}
+.nav button{border-radius:11px!important;color:#a7b6ae!important;font-weight:500!important;min-height:50px!important;box-shadow:none!important;transition:background .25s,color .25s}
+.nav button.on{background:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)!important}
+.nav button.on i{color:var(--gold)!important;filter:none!important}
+/* hero */
+.hbox{border-radius:28px!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)!important}
+.road{filter:saturate(1.1)!important}
+.htxt{background:linear-gradient(180deg,rgba(8,20,16,0),rgba(8,20,16,.72) 38%,rgba(8,20,16,.92))!important;padding:28px!important}
+.htxt .kk{background:rgba(255,255,255,.14)!important;color:#fff!important;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);font:600 12px Inter,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;padding:6px 12px!important}
+.htxt h1{font-size:clamp(34px,6.8vw,64px)!important;line-height:1.02!important;letter-spacing:-.035em!important;font-weight:800!important;margin:14px 0 10px!important}
+.htxt p{color:#cfdad4!important;font-size:17px!important}
+/* buttons */
+.btn{border-radius:999px!important;text-transform:none!important;letter-spacing:-.005em!important;font-weight:600!important;font-size:15px!important;background:#fff!important;color:#0e1d18!important;box-shadow:0 6px 20px -8px rgba(0,0,0,.45)!important;padding:12px 20px!important}
+.btn:hover{transform:translateY(-1px)}
+.btn.g{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;backdrop-filter:blur(10px)}
+.it .btn.g,#tQ .btn.g{background:#fff!important;color:#16201c!important;border:1px solid #d9dfd8!important}
+.btn.s{background:rgba(245,184,61,.14)!important;color:#ffdc8f!important;border:1px solid rgba(245,184,61,.35)!important;text-transform:none!important}
+#tQ .btn.s,.it .btn.s{color:#7a5410!important;background:#fff3d6!important}
+#tSub{background:#f0645a!important;color:#fff!important}
+.lnk{border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;font-weight:600!important;color:#fff!important}
+.lnk:hover{background:rgba(255,255,255,.16)!important}
+/* section labels + headers */
+.lbl{font:600 12px Inter,sans-serif!important;letter-spacing:.08em!important;color:#9fb1a8!important;margin:34px 2px 12px!important}
+.sec-h{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:28px!important;box-shadow:none!important;backdrop-filter:blur(18px);padding:26px 24px 20px!important}
+.sec-h .k{font:600 12.5px Inter,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--ac)!important}
+.sec-h h2{font-size:clamp(28px,5vw,44px)!important;font-weight:800!important;letter-spacing:-.03em!important;text-shadow:none!important;margin-top:2px}
+.sec-h .hi,.part .pi{background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 55%,#fff),var(--ac))!important;color:#13211b!important;border:0!important;border-radius:14px!important;box-shadow:0 10px 24px -12px var(--ac),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.part .pi{background:linear-gradient(145deg,color-mix(in srgb,var(--k) 55%,#fff),var(--k))!important}
+.sub{background:rgba(0,0,0,.22)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important;padding:4px!important}
+.sub button{border-radius:10px!important;font-weight:600!important;color:#b7c5be!important;background:transparent!important}
+.sub button.on{background:#fff!important;color:#10201a!important;box-shadow:0 4px 14px -6px rgba(0,0,0,.5)!important}
+/* cards */
+.card,.part,.plan li,.map button{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:var(--r)!important;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 30px 60px -40px rgba(0,0,0,.7)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.part{border-top:1px solid rgba(255,255,255,.09)!important;padding:22px!important}
+.part .pn{font:700 13px Inter,sans-serif!important;letter-spacing:.04em;color:#8ea097!important;top:22px!important;right:22px!important}
+.part b{font-size:20px!important;color:#fff!important}
+.plan li{border-left:1px solid rgba(255,255,255,.09)!important;padding:12px 14px!important}
+.plan li>span{background:color-mix(in srgb,var(--k) 22%,transparent)!important;color:var(--k)!important;font:700 15px Inter,sans-serif!important}
+.teach{background:rgba(245,184,61,.08)!important;border-left:3px solid var(--gold)!important;border-radius:0 14px 14px 0!important}
+.pap,.kq .a,.scene,.fc .b,.it,#tQ{background:var(--pap)!important;color:var(--pink)!important;border-radius:16px!important}
+.pap b,.pap h3,.kq .a b,.fc .b b{color:#2c5a43!important}
+.ideas .pap{border:0!important;box-shadow:0 10px 24px -18px rgba(0,0,0,.6)}
+/* flip cards */
+.fc{height:236px!important}
+.fc .f{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.12)!important;border-top:1px solid rgba(255,255,255,.12)!important;box-shadow:0 30px 50px -36px #000!important;backdrop-filter:blur(16px)}
+.fc .f .mono{background:linear-gradient(145deg,#ffe2a3,var(--gold))!important;color:#2a1d04!important;box-shadow:0 12px 26px -12px var(--gold)!important;font:800 26px Inter,sans-serif!important;width:56px!important;height:56px!important;border-radius:16px!important}
+.fc .f .w{font-size:28px!important;color:#fff!important;font-weight:750!important}
+.fc .f .pr{color:#cfdad4!important;letter-spacing:0!important;font-size:14px!important}
+.fc .f::after{content:"Tap to flip"!important;letter-spacing:.02em!important;text-transform:none!important;color:#8ea097!important;font-weight:500!important}
+.say{background:rgba(255,255,255,.10)!important;color:#fff!important;border-radius:10px!important}
+.fc .b .say,.sat .say,.it .say{background:#e7ece6!important;color:#2c5a43!important}
+.ch{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important}
+.ch b{color:#fff!important;font-size:17px!important}.ch span{color:var(--mut)!important}
+.scene{border-top:0!important;box-shadow:0 20px 40px -26px #000}
+.scene .pg{color:#8a6a1f!important;letter-spacing:.01em!important;text-transform:none!important;font-weight:600!important;font-size:13px!important}
+.scene h4{color:#16201c!important;font-size:23px!important}
+.change>div:not(.arrow){background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:16px!important}
+.change b{color:#fff}.arrow{color:var(--gold)!important}
+.st,.kq{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:16px!important}
+.st summary .n,.kq summary .tg{background:rgba(245,184,61,.16)!important;color:#ffd98a!important;border:0!important;border-radius:8px!important;font-weight:600!important;letter-spacing:0!important}
+.st .m em{color:var(--gold2)!important}
+/* exercises */
+.it{border:1px solid #e2e6df!important;box-shadow:0 14px 30px -24px rgba(0,0,0,.7)}
+.it .qq{font-family:Inter,sans-serif!important;font-weight:600!important;font-size:17.5px!important;letter-spacing:-.01em}
+.it .nn{color:#8a6a1f!important}
+.it.good{border-color:var(--ok)!important;box-shadow:0 0 0 3px rgba(52,199,123,.18)!important}
+.op{background:#fff!important;border:1px solid #d9dfd8!important;border-radius:12px!important;font-weight:500!important;color:#16201c!important;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.op:hover{border-color:#16201c!important}
+.op.r{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.op.x{background:var(--no)!important;border-color:var(--no)!important;color:#fff!important}
+.why{background:#eceee8!important;color:#16201c!important;border-radius:10px!important}
+.score{color:var(--gold2)!important;font-weight:600!important}
+.mm{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:16px!important}.mm b{color:#fff!important}
+.sat .pap b{color:#16201c!important}.sat .sy{color:#21794c!important}.sat .an{color:#b54a3f!important}
+.build .pc{border-radius:14px!important;font-family:Inter,sans-serif;font-weight:700}
+/* test */
+#tQ .tq{font-family:Inter,sans-serif!important;font-weight:600!important}
+.to{border:1px solid #d9dfd8!important;border-radius:12px!important;background:#fff!important}
+.to.sel{border-color:#16201c!important}.to.sel .bb{background:#16201c!important;border-color:#16201c!important}
+#tSheet button{border:1px solid rgba(255,255,255,.22)!important;color:#d6e0da!important;background:transparent!important}
+#tSheet button.a{background:#fff!important;color:#10201a!important;border-color:#fff!important}
+.tag{text-transform:none!important;letter-spacing:0!important;border-radius:8px!important;color:#14110a!important}
+.bars .tr{background:rgba(255,255,255,.10)!important;height:8px!important}
+.ex b{color:var(--gold2)!important}
+</style>
+<style>
+.rdbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px 0 10px;padding:5px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.09);border-radius:16px;position:sticky;top:var(--navh,120px);z-index:5;backdrop-filter:blur(16px)}
+.rdbar button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px;padding:7px 6px;border:0;border-radius:11px;background:transparent;color:#cfdad4;font:600 11.5px Inter,sans-serif}
+.rdbar button i{display:block;width:20px;height:20px;border-radius:6px}
+.rdbar button.on{background:#fff;color:#10201a}
+.pgchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.pgchips button{flex:0 0 auto;position:relative;min-width:44px;height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#dfe8e3;font:600 14px Inter,sans-serif}
+.pgchips button.on{background:var(--gold);color:#1b1505;border-color:var(--gold)}
+.pgchips em{position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.pgchips button.on em{background:#1b1505}
+.rdwrap{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -36px #000}
+.rdpage{position:relative;touch-action:pan-y pinch-zoom}
+.rdpage img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.rdpage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rdpage.draw canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+.rdpage.note{cursor:copy}
+#rdNotes .nt{position:absolute;transform:translate(-6px,-6px);max-width:44%;background:#fff6b0;color:#2a2205;font:600 14px/1.35 Inter,sans-serif;padding:7px 10px;border-radius:8px 8px 8px 2px;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);border:1px solid #e7d66a}
+#rdNotes .nt b{float:right;margin-left:8px;cursor:pointer;color:#8a7a1c}
+.rdnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}
+.rdnav b{color:#fff;font-size:16px}
+body.rdbig .wrap:has(#rdWrap){max-width:100%!important;padding-left:8px;padding-right:8px}
+@supports not (color:color-mix(in srgb,red 50%,blue)){.sec-h .hi{background:var(--ac)!important}.part .pi{background:var(--k)!important}.plan li>span{background:rgba(255,255,255,.12)!important}.btn.s{background:rgba(245,184,61,.16)!important}.map button{background:#132320!important}}
+.nav{display:grid!important;grid-template-columns:repeat(5,1fr)!important}
+@media(max-width:380px){.nav button{font-size:11px!important;padding-left:2px!important;padding-right:2px!important}.rdbar button{min-width:52px}}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let AC=null;const tone=(f,t,d,ty='sine',v=.14)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+.02)}catch(e){}};
+let PX=innerWidth/2,PY=innerHeight/2;addEventListener('pointerdown',e=>{PX=e.clientX;PY=e.clientY},true);
+const confetti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const C=['#f5b83d','#93d3a2','#7cc4c0','#e8956f','#f8d27e','#ffffff'];for(let i=0;i<20;i++){const d=document.createElement('i');d.className='cf';d.style.cssText=`left:${PX}px;top:${PY}px;background:${C[i%6]}`;document.body.appendChild(d);const a=Math.random()*6.28,r=50+Math.random()*80;d.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+70}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:1000+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>d.remove()}};
+const good=()=>{tone(660,0,.14);tone(880,.12,.22);confetti()},bad=()=>tone(210,0,.28,'square',.06);
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* navigation */
+const V=['home','inline','read','vocab','test'];let CUR='';
+function go(id){if(!V.includes(id))id='home';if(id===CUR)return;CUR=id;$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;go(g.dataset.go);if(g.dataset.sub){const b=document.querySelector('#v-'+g.dataset.go+' .sub [data-p="'+g.dataset.sub+'"]');if(b)setTimeout(()=>b.click(),60)}try{history.replaceState(null,'','#'+g.dataset.go)}catch(x){}});
+addEventListener('hashchange',()=>{try{go(location.hash.slice(1))}catch(x){}});
+{let h='';try{h=location.hash.slice(1)}catch(x){}go(h)}
+$$('.sub[data-g]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$$(`[data-pp^="${s.dataset.g}-"]`).forEach(p=>p.classList.toggle('on',p.dataset.pp===s.dataset.g+'-'+b.dataset.p))}));
+$('#bigBtn').onclick=()=>document.documentElement.classList.toggle('board');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();say(s.dataset.say)}},true);
+
+/* vocabulary cards */
+const IL=[
+ ['🌹','bedraggled','bih-DRAG-uhld','adj.','wet, dirty, and worn out','The roses were so bedraggled they looked like a free gift from the flower seller.','After the storm, the cat looked bedraggled.','messy, untidy','neat, fresh'],
+ ['🕯️','solemn','SOL-uhm','adj.','serious','The girls tried to look solemn as they gave the donkey a “funeral”.','Everyone was solemn at the graduation prayer.','serious, grave','cheerful, silly'],
+ ['😤','exasperation','ehg-ZAS-puhr-AY-shuhn','n.','extreme annoyance','Rania nearly snorted with exasperation at her mother’s questions about Fayza.','He sighed with exasperation when the bus was late again.','frustration, irritation','calm, patience'],
+ ['🤝','graciously','GRAY-shuhs-lee','adv.','politely or respectfully','Rania’s mother greeted Fayza politely and smiled graciously.','The winner graciously thanked the other players.','politely, kindly','rudely'],
+ ['🫖','tactful','TAKT-fuhl','adj.','careful not to offend or upset others','Um-Sayid was tactful: she never made Rania feel like a silly city girl.','Be tactful when you tell a friend his idea will not work.','polite, careful','rude, tactless'],
+ ['😏','wry','RY','adj.','showing a touch of humor or sarcasm','Rania’s mother gave a wry smile about using skates in a muddy village.','He gave a wry smile when his team lost again.','dry, ironic','serious, sincere'],
+ ['🪰','nuisance','NOO-suhns','n.','someone or something that is bothersome','Rania thought the little kids were a nuisance at the skating place.','The fly buzzing around my head is a nuisance.','annoyance, bother','help, pleasure']];
+const PS=[
+ ['📣','declaimed','dih-KLAYMD','v.','said in a loud and formal way','Words can be whispered or declaimed.','The actor declaimed his lines to the whole theater.','announced, proclaimed','whispered, murmured'],
+ ['🏛️','edifices','EH-duh-fihs-ehs','n.','large and impressive buildings','Workers built the glittering edifices brick by brick.','The old edifices of Jeddah’s Al-Balad are beautiful.','buildings, structures','huts, sheds'],
+ ['👨‍👦','filial','FIH-lee-uhl','adj.','relating to a child in a family','The poem talks about love beyond marital, filial and national love.','He showed filial respect by helping his father every day.','family, of a son or daughter','(no direct opposite)'],
+ ['😠','grievance','GREE-vuhns','n.','a feeling of unfair treatment','Love does not need to wait for a grievance.','The workers wrote a letter about their grievance.','complaint, protest','satisfaction, praise'],
+ ['🌄','cusp','KUHSP','n.','a point of transition or change','We are on the brink, on the brim, on the cusp of a new time.','She is on the cusp of becoming a teenager.','edge, brink','middle, center']];
+function cards(el,arr){el.innerHTML=arr.map(([em,w,pr,pos,m,st,ex,sy,an])=>`<button class="fc"><div class="in"><div class="f"><div class="mono">${w[0].toUpperCase()}</div><div class="w">${w}</div><div class="pr">${pr} · ${pos}</div><span class="say" data-say="${w}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span></div>
+ <div class="b"><div><b>${w}</b> <span class="say" data-say="${w}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span></div><div><b>Meaning:</b> ${m}</div><div><b>In the story:</b> ${st}</div><div><b>Example:</b> ${ex}</div><div><b>Synonym:</b> ${sy}</div></div></div></button>`).join('');
+ el.addEventListener('click',e=>{const c=e.target.closest('.fc');if(c&&!e.target.closest('.say')){c.classList.toggle('on');tone(520,0,.06)}})}
+cards($('#ilWords'),IL);
+
+/* characters + scenes (In Line) */
+const CH=[['Rania Gamal','13, the narrator. From Cairo. Shy at first, then brave and independent.'],['Mummy (Rania’s mother)','Educated city lady (degree in English literature). Cares about social status, cleanliness and exams.'],['Fayza Hamada','Rania’s classmate, a farmer’s daughter. Smart, kind to animals, wants to be a veterinarian.'],['Um-Sayid','Fayza’s mother. Warm, funny and tactful.'],['Sayid','Fayza’s older brother, 14. Quiet and polite.'],['Ameen','Rania’s little brother, 9.']];
+$('#ilChars').innerHTML=CH.map(([n,d])=>`<div class="ch"><b>${n}</b><span>${d}</span></div>`).join('');
+const SC=[
+ ['🐴','pp. 43–45','The canal and the donkey','On the way home, Rania meets Fayza at the canal. A dead donkey lies in the water. Rania is disgusted, but Fayza feels sad for it. They throw roses on the donkey like a funeral, laugh together, and become friends.'],
+ ['🏡','p. 45','A new life in the village','Rania’s father works for the government, so the family moved from Cairo to a small village in the Delta. Her mother hates it: she is “a fish far from the Nile”. Rania was lonely for four months.'],
+ ['🥘','pp. 46–48','The big question','In the kitchen, Mummy asks about Fayza’s family. Fayza’s father is a farmer, and Mummy does not like that. Rania finally asks to go to Fayza’s house for lunch. Mummy agrees, but says: wash your hands and peel everything.'],
+ ['🧕','p. 49','Mummy meets Fayza','Mummy puts on makeup and an elegant hijab to show she is a sophisticated lady from the city, different from the village women.'],
+ ['🐄','pp. 50–52','A perfect day','Rania hunts for eggs, cuts berseem for the cow, gets muddy, and eats on the floor with Fayza’s family. Um-Sayid is tactful and kind. Rania is very happy.'],
+ ['😞','pp. 53–55','Mummy says no','Mummy is upset: dirty clothes, work in the fields. From now on Fayza must come to their house, and Rania must study for exams. Rania feels empty. Fayza never comes.'],
+ ['🛼','pp. 55–58','The skates','Aunt Sadiyya sends in-line skates. Rania secretly takes them to Fayza, and they skate at the government compound. Rania falls against Sayid. Mummy arrives, angry.'],
+ ['✉️','pp. 59–60','Stepping out of line','Rania must move to Cairo to a girls’ school. She gives Fayza the skates, and they promise to write. Walking home, she knows she is “stepping out of line, a little” and she likes it.']];
+let si=0;const drawSc=()=>{const [em,pg,t,d]=SC[si];$('#ilScene').innerHTML=`<div class="dots">${SC.map((_,k)=>`<i class="${k===si?'on':k<si?'dn':''}"></i>`).join('')}</div><div class="pg">Scene ${si+1} of ${SC.length} · ${pg}</div><h4>${t}</h4><p>${d}</p>`;$('#ilPos').textContent=`${si+1} / ${SC.length}`;$('#ilScene').animate([{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'none'}],{duration:300})};
+$('#ilPrev').onclick=()=>{si=(si+SC.length-1)%SC.length;drawSc()};$('#ilNext').onclick=()=>{si=(si+1)%SC.length;drawSc();tone(500,0,.05)};drawSc();
+
+/* stanzas */
+const STZ=[
+ ['1–3','Every day, people go about their lives, pass each other, look or do not look at each other, and talk.','Everyday life of ordinary people.'],
+ ['4–6','The world around us is full of <em>noise</em>. Our ancestors are “on our tongues”: their words and stories still live in our language.','We carry our ancestors with us.'],
+ ['7–9','Someone is fixing a hem, a hole in a uniform, a tire: people repair the things that need repair.','Imagery of hard work. The country also needs “repair”.'],
+ ['10–12','Someone makes music with whatever they have: wooden spoons on an oil drum, a cello, a boom box, a harmonica, a voice.','People make beauty with simple things.'],
+ ['13–15','A woman and her son wait for the bus, a farmer looks at the changing sky, a teacher says “Begin”.','Ordinary people; the teacher’s “Begin” hints at a new beginning.'],
+ ['16–18','We meet each other through <em>words</em>: words can be sharp (spiny) or gentle (smooth), quiet (whispered) or loud (declaimed). Words make us think and think again.','Words are powerful. (Close Reading 1)'],
+ ['19–21','We cross dirt roads and highways built by people who wanted to see what was on the other side.','Courage and determination to move forward.'],
+ ['22–24','The speaker believes there is something better ahead, a safe place. We walk toward a future we cannot see yet.','Hope for the future.'],
+ ['25–27','Say it clearly: many people died for this day. Sing the names of the dead who laid the train tracks and raised the bridges.','Remember the sacrifice of ancestors.'],
+ ['28–30','They picked cotton and lettuce and built the glittering <em>edifices</em> brick by brick, buildings they then cleaned and worked inside.','The hard work of people who were treated unfairly.'],
+ ['31–33','“Praise song” for struggle and for the day, for every hand-lettered sign (protest signs) and for families solving problems at kitchen tables.','Celebrating the struggle for civil rights.'],
+ ['34–36','People live by different rules: love your neighbor, do no harm, take only what you need. The speaker asks: what if the mightiest word is <em>love</em>?','The big idea: love is the most powerful word.'],
+ ['37–39','Love that is bigger than love for a husband or wife, a family (<em>filial</em>) or a country; love that spreads like a widening pool of light; love that does not wait for a <em>grievance</em>.','Love for all people.'],
+ ['40–43','On this sharp, sparkling winter day, anything can be made, any sentence begun. We are on the brink, the brim, the <em>cusp</em>: praise song for walking forward in that light.','A new beginning full of hope.']];
+if($('#psStanzas'))$('#psStanzas').innerHTML=STZ.map(([l,m,t])=>`<details class="st"><summary><span class="n">${l}</span>${t}</summary><div class="m">${m}</div></details>`).join('');
+
+/* answer keys */
+const KEY_IL=[
+ ['Close Reading 1 · p. 44','Compare and contrast the two girls’ reactions to the dead donkey.','<b>Rania</b> is disgusted. She says “Ugh! How awful!” and asks why people allow it. <b>Fayza</b> agrees it is bad for health, but she also feels <b>sad</b> for the poor donkey and wishes all creatures could have happy lives. <b>Both</b> think it is ugly, <b>but</b> only Fayza feels sorry for the animal.'],
+ ['Close Reading 2 · p. 45','What does Rania’s mother mean when she says she is “a fish far from the Nile”?','She feels out of place and unhappy in the village, like a fish out of water. She misses Cairo, her job, her friends and the things she liked.'],
+ ['Close Reading 3 · p. 47','Describe the difference between Rania’s and Fayza’s backgrounds. How does Rania’s mother feel about it?','Rania is from a rich, educated city family; her father is a government official from Cairo. Fayza is from a poor farming family in the village. Rania’s mother looks down on Fayza’s family and does not want Rania to be close to them.'],
+ ['Close Reading 4 · p. 48','What is the “big question”? Why is it difficult to ask?','She wants to ask if she can go to Fayza’s house for lunch. It is difficult because she is afraid her mother will say no: her mother does not approve of farming families.'],
+ ['Close Reading 5 · p. 49','Why does Rania’s mother wear a headcovering when she meets Fayza? How does her way of dressing compare with Fayza’s mother’s?','She wants to show that she is a sophisticated lady from the city, different from the village women. She wears eye makeup and a fancy white hijab with fringe; Fayza’s mother wears a wrinkled little black kerchief and a faded, loose dress.'],
+ ['Close Reading 6 · p. 50','Why does Rania want to help Fayza gather eggs and feed the cow?','Everything is new and fun for her. She wants to share Fayza’s life and enjoy the green fields, because she may never have a chance like this again.'],
+ ['Close Reading 7 · p. 52','Cite details that show Fayza’s family is curious about Rania.','Sayid keeps staring at her. Um-Sayid says they do not see many city people and the children have never met a city girl their age, so they are curious.'],
+ ['Close Reading 8 · p. 53','How does Rania’s mother feel about Rania’s day at Fayza’s house?','She does not like it. She is upset that Rania worked in the fields and got her clothes dirty, she does not like that they ate on the floor, and she says friends must come to their house from now on, “for cleanliness”.'],
+ ['Close Reading 9 · p. 54','Identify the simile. How does it show how Rania feels?','Rania feels “like a stuffed animal with all the cotton falling out.” It shows she feels empty, sad and without energy because her happiness is being taken away.'],
+ ['Close Reading 10 · p. 56','How is Rania starting to show her independent thought and spirit?','She decides not to wait for her parents. She secretly takes the skates to share them with Fayza: she makes her own choice.'],
+ ['Close Reading 11 · p. 58','Why does Rania agree to keep skating, even though she is “not really very good”?','Sayid asks her to show him, and she feels she cannot refuse. She does not want to look scared in front of him.'],
+ ['Close Reading 12 · p. 59','What does Fayza understand about Rania’s words? What inference does she make?','She understands that Rania’s parents want to keep them apart. She infers that Rania’s mother does not approve of their friendship, and her own mother is strict too.'],
+ ['Close Reading 13 · p. 60','Will Rania and Fayza keep in touch? Support your answer.','Yes, probably. They promise to write to each other, and Rania gives Fayza the skates and asks her to tell her how she is doing on them.'],
+ ['Critical Viewing · p. 47','Which details in the photo help you understand Fayza’s family?','The farmer plows the field with two cows. Fayza’s father is a farmer too: the family keeps chickens, a donkey and a cow and grows cotton. Their life is simple and full of hard work.'],
+ ['Critical Viewing · p. 52','How does this family meal resemble the meal at Fayza’s home? What differences do you notice?','Alike: people sit on the floor in a circle and share food from the middle. Different: in the photo each person has many small plates; at Fayza’s house there is a big pot of chicken stew and a platter of stuffed cabbage.'],
+ ['Discuss · p. 60','How does social status separate groups of people?','Open answer. Example: rich and poor families often live, study and make friends separately. Rania’s mother thinks a farmer’s family is not good enough. The story shows that friendship does not have to follow these lines.'],
+ ['Critical Reading 1 · p. 61','COMPARE AND CONTRAST: What is Rania like at the beginning? How does she change?','At the beginning she is shy, lonely, unhappy in the village and she obeys her mother. By the end she is brave and independent: she makes her own choices and gives Fayza the skates.'],
+ ['Critical Reading 2 · p. 61','ANALYZE: What future does Rania’s mother want? How does it influence her actions?','She wants a high-level future for Rania: top grades in the General Secondary Exam, a top university, a job like doctor, architect or professor. So she controls Rania’s friends, makes her study, and sends her to a girls’ school in Cairo.'],
+ ['Critical Reading 3 · p. 61','COMPARE: What does Rania learn from Fayza? What does Fayza learn from Rania?','Rania learns about village life, kindness to animals and joy in simple things. Fayza learns to try new things (skating) and that a city girl can be a true friend.'],
+ ['Critical Reading 4 · p. 61','EVALUATE: What impact does the skating experience have on Rania?','She learns that she can do hard things and feels proud and free. But it also makes her mother angry, and it leads to her being sent to Cairo.'],
+ ['Critical Reading 5 · p. 61','INTERPRET: What theme about the difference in backgrounds does the story suggest?','Friendship can cross the lines of social class: differences in money and status should not separate people.'],
+ ['Critical Reading 6 · p. 61','SYNTHESIZE: How does the ending relate to the title “In Line”?','The title has two meanings: the <b>in-line skates</b> she gives Fayza, and staying <b>in line</b> (obeying). At the end Rania is “stepping out of line, a little”: she breaks her mother’s rules for her friend, and she likes it.']];
+const KEY_PS=[
+ ['Critical Viewing · p. 136','What similarities and differences do you notice between the photos and the speaker’s descriptions of daily life?','Alike: the photos show ordinary people working and making music, like the people in the poem (someone stitching, someone making music). Different: the musicians use real instruments, but the poem also mentions simple things like wooden spoons on an oil drum and a boom box.'],
+ ['Close Reading 1 · p. 136','What is the author’s main point in the third stanza on this page (lines 16–18)?','We meet and connect with each other through words. Words can be harsh or gentle, quiet or loud, and they make us think and think again, so words are powerful.'],
+ ['Close Reading 2 · p. 137','Which words or phrases support the theme of determination, and why?','“something better down the road”, “walk into that which we cannot yet see”, “many have died for this day”, “laid the train tracks, raised the bridges”, “built brick by brick”, “praise song for struggle”. They show people kept working and moving forward even when it was hard.'],
+ ['Discuss · p. 138','Is love the mightiest word? What other words are powerful?','Open answer. Example: Yes, because love brings people together and stops hate. Other powerful words: peace, hope, freedom, sorry, thank you, family.'],
+ ['Critical Reading 3 · p. 139','PARAPHRASE the main idea of the poem.','Every day ordinary people work, talk and struggle. We should remember the people who worked and died to bring us to this day, and walk forward together into the future with hope and love.'],
+ ['Critical Reading 4 · p. 139','EVALUATE: What are the most important details? How can you tell?','The details about people who died for this day and built the tracks, bridges and buildings, and the question “What if the mightiest word is love?” You can tell they are important because they are repeated (“praise song”), they come near the end, and they connect to the theme.'],
+ ['Critical Reading 1, 2, 5, 6 · p. 139','These questions are also about “The Open Door”.','“The Open Door” is not in your exam list (Selection 1 is “In Line”, Selection 2 is “Praise Song”). For question 5, the Praise Song part is: the poem shows determination through people who kept struggling and working for a better future.']];
+function key(el,arr){el.innerHTML=arr.map(([t,q,a])=>`<details class="kq"><summary><span class="tg">${t}</span>${q}</summary><div class="a">${a}</div></details>`).join('')}
+key($('#ilKey'),KEY_IL.filter(k=>/^Close Reading [1-5] |^Critical Reading [1-6] /.test(k[0])));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(!b)return;const ds=$$('#'+b.dataset.all+' details'),open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);b.textContent=open?'Hide all answers':'Show all answers'});
+
+/* multiple meanings */
+const MM=[['bear','homonym','a big wild animal','to accept or stand something'],['fan','homonym','a machine that moves air','a person who loves a team or star'],['point','homonym','the sharp end of a pencil','the main idea; a score in a game'],['right','homonym','correct','the direction (not left)'],['ring','homonym','jewelry on your finger','the sound of a bell or phone'],['season','homonym','spring, summer, autumn, winter','to add salt or spices to food'],['bow','homograph','BOH: a knot with loops','BOW: to bend at the waist'],['lead','homograph','LEED: to guide or be first','LED: a heavy gray metal'],['present','homograph','PREZ-ent: a gift / now','pre-ZENT: to show or give'],['wind','homograph','WIND: moving air','WYND: to turn or twist (wind a clock)'],['wound','homograph','WOOND: an injury','WOWND: past of wind (I wound the rope)']];
+$('#mmGrid').innerHTML=MM.map(([w,t,a,b])=>`<button class="mm"><b>${w}</b><small>${t}</small><span>① ${a}<br>② ${b}</span></button>`).join('');
+$('#mmGrid').onclick=e=>{const b=e.target.closest('.mm');if(b){b.classList.toggle('on');say(b.querySelector('b').textContent)}};
+
+/* roots builder */
+{const B=[[['re','prefix: again','#38bdf8'],['consider','base word: think carefully','#f59e0b']],[['bio','root: life','#34d399'],['logy','suffix: study of','#a78bfa']],[['bio','root: life','#34d399'],['graphy','suffix: writing','#e76f8a']]];let k=0;
+ const draw=()=>{const p=B[k];$('#build').innerHTML=p.map((x,i)=>`<span class="pc" style="background:${x[2]}33;border:1.5px solid ${x[2]};animation-delay:${i*.15}s">${x[0]}<small>${x[1]}</small></span>`).join('<span>+</span>')+`<span>=</span><span class="pc" style="background:#ffffff14;animation-delay:.35s">${p.map(x=>x[0]).join('')}</span><button class="btn s" id="bNext" style="font:600 14px Inter">Next ▸</button>`;$('#bNext').onclick=()=>{k=(k+1)%B.length;draw();tone(520,0,.06)}};draw()}
+
+/* synonyms & antonyms table */
+$('#saTable').innerHTML=[...IL,...PS].map(x=>`<div class="pap"><b>${x[1]}</b> <span class="say" data-say="${x[1]}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><br>${x[4]}<br><span class="sy">＝ ${x[7]}</span><br><span class="an">≠ ${x[8]}</span></div>`).join('');
+
+/* exercise sets: q, options, answer, why-right, why-wrong (per option, optional) */
+const SETS={
+ilMatch:[
+ ['The flowers were wet, dirty and worn out. They were…',['solemn','bedraggled','tactful'],1,'bedraggled = wet, dirty and worn out.',['solemn means serious.','','tactful means careful not to upset people.']],
+ ['She was careful not to upset anyone. She was…',['tactful','wry','solemn'],0,'tactful = careful not to offend others.',['','wry means with a touch of humor or sarcasm.','solemn means serious.']],
+ ['The buzzing fly was very bothersome. It was a…',['grievance','nuisance','exasperation'],1,'nuisance = someone or something that is bothersome.',['grievance is a feeling of unfair treatment.','','exasperation is the feeling of extreme annoyance, not the thing.']],
+ ['He smiled with a touch of humor and sarcasm. It was a … smile.',['gracious','solemn','wry'],2,'wry = showing a touch of humor or sarcasm.',['gracious means polite.','solemn means serious, the opposite.','']]],
+psMatch:[
+ ['“Large and impressive buildings” are…',['edifices','cusps','grievances'],0,'edifices = large and impressive buildings.',['','a cusp is a point of change.','a grievance is a feeling of unfair treatment.']],
+ ['The actor said his lines in a loud and formal way. He … them.',['whispered','declaimed','reconsidered'],1,'declaimed = said in a loud and formal way.',['whispered is the opposite: very quietly.','','reconsidered means thought about again.']],
+ ['“On the cusp of change” means…',['at the point where change begins','far away from change','afraid of change'],0,'cusp = a point of transition or change.',['','A cusp is the edge, not far away.','The word is about a moment, not a feeling.']],
+ ['“Filial” love is the love of…',['a country','a child for the family','a husband and wife'],1,'filial = relating to a child in a family.',['That is national love.','','That is marital love.']]],
+wb26a:[
+ ['1. serious · thoughtful · ____',['solemn','wry','nuisance'],0,'solemn = serious, so it fits with serious and thoughtful.',['','wry is humorous, not serious.','nuisance is a thing that bothers you.']],
+ ['2. agreeably · nicely · ____',['tactful','graciously','bedraggled'],1,'graciously = politely. It ends in -ly like agreeably and nicely.',['tactful is close in meaning, but it is an adjective; the group has adverbs (-ly).','','bedraggled means dirty and worn out.']],
+ ['3. annoyance · irritation · ____',['exasperation','nuisance','graciously'],0,'exasperation = extreme annoyance, a feeling, like annoyance and irritation.',['','nuisance is the thing or person that annoys you, not the feeling. It is a good guess, but exasperation fits better.','graciously means politely.']],
+ ['4. careful · polite · ____',['solemn','wry','tactful'],2,'tactful = careful not to offend others, so careful and polite.',['solemn means serious.','wry means sarcastic.','']]],
+wb26b:[
+ ['After the heavy rain, the flowers were dirty and limp. People saw them as a ____ …',['nuisance','grievance','cusp'],0,'nuisance: something bothersome. People did not like the ugly flowers.',['','grievance is a feeling of unfair treatment.','cusp is a point of change.']],
+ ['… because of their ____ appearance.',['solemn','bedraggled','tactful'],1,'bedraggled: wet, dirty and worn out, like the flowers after rain.',['solemn means serious.','','tactful is about people, not flowers.']],
+ ['The gardener’s ____ increased when lots of weeds popped up, too.',['exasperation','nuisance','edifice'],0,'exasperation: extreme annoyance, a feeling that can increase.',['','A nuisance is a thing; here we need her feeling.','edifice is a building.']],
+ ['Fortunately, the neighbors ____ volunteered to help her fix up the garden.',['wry','graciously','solemn'],1,'graciously: politely and kindly. The neighbors were kind.',['wry is an adjective about humor.','','solemn is an adjective meaning serious.']]],
+wb26c:[
+ ['1. Does your teacher display a wry look when explaining a difficult math problem?',['Yes','No'],1,'No. A teacher looks serious and focused, not sarcastic or joking.',['A wry look shows sarcasm; that is not how a teacher explains a hard problem.','']],
+ ['2. If your neighbors played loud music at night, would it be a nuisance?',['Yes','No'],0,'Yes. Loud music at night is annoying and stops people from sleeping.',['','It bothers people, so it is a nuisance.']],
+ ['3. Would a plant that was properly cared for look bedraggled?',['Yes','No'],1,'No. A plant that is cared for looks healthy and fresh, not dirty and worn out.',['Bedraggled means dirty and worn out; a cared-for plant is healthy.','']],
+ ['4. Would a party be a solemn event?',['Yes','No'],1,'No. A party is fun and lively, not serious.',['Solemn means serious; a party is happy.','']],
+ ['5. If someone speaks kindly and carefully, is the person being tactful?',['Yes','No'],0,'Yes. Speaking kindly and carefully so you do not upset others is being tactful.',['','Speaking kindly and carefully is exactly what tactful means.']]],
+wb27:[
+ ['“The baby will not stop crying. I can’t <b>bear</b> it!” Here bear means…',['a wild animal','to accept or stand'],1,'You cannot stand (accept) the noise.',['There is no animal in this sentence; read the context.','']],
+ ['“Please <b>present</b> your project to the class.” How do you say present?',['PREZ-ent (a gift)','pre-ZENT (to show)'],1,'Here it is a verb: to show something. Say pre-ZENT.',['PREZ-ent is the noun, a gift. Here present is an action.','']],
+ ['“The <b>wind</b> blew the leaves off the tree.” This is…',['WIND: moving air','WYND: to turn'],0,'Leaves are blown by moving air: WIND.',['','You cannot turn leaves like a clock; the context is weather.']],
+ ['“Winter is my favorite <b>season</b>.” Season means…',['a time of the year','to add spices'],0,'Winter is a time of the year.',['','There is no food in this sentence.']],
+ ['Which word is a <b>homograph</b> (different sound)?',['right','lead','fan'],1,'lead: LEED (guide) and LED (metal) are spelled the same but sound different.',['right is a homonym: the same sound.','','fan is a homonym: the same sound.']]],
+wb102a:[
+ ['1. grievance',['complaint','joy','comfort'],0,'A grievance is a complaint about unfair treatment.',['','joy is the opposite feeling.','comfort is a good feeling, not a complaint.']],
+ ['2. assail',['compliment','attack','praise'],1,'assail = attack (with words or force).',['A compliment is kind words, the opposite.','','praise is the opposite of attack.']],
+ ['3. cusp',['bottom','top','edge'],2,'cusp = edge, a point of change (on the brink).',['A cusp is not the bottom.','Close, but a cusp is the edge or point, not the top.','']],
+ ['4. collective',['separate','cooperative','hurried'],1,'collective = done together by a group: cooperative.',['separate is the opposite.','','hurried means fast.']]],
+wb102b:[
+ ['1. demonstrators',['The demonstrators walked in the streets to protest.','The demonstrators waited patiently at school.'],0,'Demonstrators are people who protest in public.',['','People waiting at school are not protesting.']],
+ ['2. cusp',['He was at the cusp of the line.','He was on the cusp of understanding division.'],1,'He was at the point of change: about to understand.',['A line has a front or an end, not a cusp. Cusp is a moment of change.','']],
+ ['3. edifices',['The markets are beautiful edifices.','The skyscrapers are beautiful edifices.'],1,'Skyscrapers are large and impressive buildings.',['A market is a place, often not a large impressive building.','']],
+ ['4. filial',['The children had a filial connection to their parents.','The children had a filial connection to their neighbors.'],0,'Filial is about a child and his parents.',['','Neighbors are not family.']]],
+roots:[
+ ['re- in <b>reconsider</b> means…',['again','not','before'],0,'re- = again: re-read, re-write, re-consider.',['','not is un- or dis-.','before is pre-.']],
+ ['-bio- means…',['life','writing','water'],0,'bio = life: biology, biography.',['','writing is -graph-.','water is not bio.']],
+ ['A <b>biography</b> is…',['the study of plants','a real person’s life story','an animal of land and water'],1,'bio (life) + graphy (writing) = a written life story.',['That is botany/biology.','','That is amphibious.']],
+ ['In <b>graciously</b>, the suffix is…',['grac-','-ious','-ly'],2,'-ly comes after the base and makes an adverb (how).',['That is the start of the base word.','-ious is also a suffix, but the last suffix is -ly.','']],
+ ['What does <b>rewrite</b> mean?',['to write again','to not write','to write before'],0,'re- = again.',['','That would be “not write”.','That would be pre-.']]],
+saQ:[
+ ['Synonym of <b>solemn</b>',['serious','silly','noisy'],0,'solemn = serious.',['','silly is the opposite.','noisy is not related.']],
+ ['Antonym of <b>declaimed</b>',['shouted','whispered','announced'],1,'declaimed = said loudly; whispered = said very quietly.',['shouted is close in meaning (synonym).','','announced is a synonym.']],
+ ['Synonym of <b>edifices</b>',['buildings','huts','roads'],0,'edifices = large buildings.',['','huts are small, the opposite.','roads are not buildings.']],
+ ['Antonym of <b>tactful</b>',['polite','rude','careful'],1,'tactful = polite; rude is the opposite.',['polite is a synonym.','','careful is a synonym.']],
+ ['Synonym of <b>exasperation</b>',['frustration','patience','calm'],0,'exasperation = extreme annoyance, frustration.',['','patience is the opposite.','calm is the opposite.']],
+ ['Antonym of <b>bedraggled</b>',['dirty','neat','worn out'],1,'bedraggled = dirty and worn out; neat is the opposite.',['dirty is a synonym.','','worn out is part of the meaning.']]],
+unseenQ:[
+ ['1. What is the main idea of the passage?',['Phones are bad.','Teenagers need enough sleep, and small changes can help.','Energy drinks are popular.'],1,'Every paragraph talks about teenagers and sleep: why it matters and how to get more.',['Phones are only one detail in paragraph 3.','','Energy drinks are a small detail in paragraph 4.']],
+ ['2. How many hours of sleep do teenagers need?',['six or seven','eight to ten','one'],1,'Paragraph 1: between eight and ten hours.',['That is what most teenagers get, not what they need.','','One hour is about phones before bed.']],
+ ['3. What happens in the brain while we sleep?',['It stores what we learned.','It stops working.','It watches the screen.'],0,'Paragraph 2: the brain stores the things we learned during the day.',['','The passage says the brain is busy, not stopped.','Screens are in paragraph 3, before sleep.']],
+ ['4. Why do phones make it hard to sleep?',['They are heavy.','Their light tells the brain it is still daytime.','They are expensive.'],1,'Paragraph 3 explains the bright light.',['Not in the passage.','','Not in the passage.']],
+ ['5. In paragraph 4, “fresh” means…',['new food','full of energy, not tired','cold'],1,'Context: feel fresh, calm and ready to learn, so not tired.',['That meaning is for food, not people here.','','Cold does not fit “ready to learn”.']],
+ ['6. What is the writer’s purpose?',['to entertain with a story','to inform and give advice','to sell phones'],1,'The writer gives facts and tips: to inform and advise.',['There is no story.','','The writer says to put phones away.']]]
+};
+function render(box,arr){box.innerHTML=arr.map((it,i)=>{const two=it[1].length<=2,ord=two?it[1].map((_,j)=>j):shuffle(it[1].map((_,j)=>j));return `<div class="it" data-i="${i}"><div class="qq">${it[0]}</div><div class="ops">${ord.map(j=>`<button class="op" data-j="${j}">${it[1][j]}</button>`).join('')}</div><div class="fb"></div></div>`}).join('')+'<div class="score"></div>';
+ const sc=()=>{box.querySelector('.score').textContent=`Score: ${box.querySelectorAll('.it.good').length} / ${arr.length}`};sc();
+ box.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;const c=b.closest('.it');if(c.dataset.d)return;const it=arr[+c.dataset.i],j=+b.dataset.j,f=c.querySelector('.fb');
+  if(j===it[2]){b.classList.add('r');c.classList.add('good');c.classList.remove('badx');c.dataset.d=1;c.querySelectorAll('.op').forEach(x=>x.disabled=true);f.innerHTML=`<div class="why">✓ Right! ${it[3]}</div>`;good()}
+  else{b.classList.add('x');c.classList.add('badx');setTimeout(()=>b.classList.remove('x'),500);const w=(it[4]&&it[4][j])||'Read again and try another answer.';f.innerHTML=`<div class="why">✗ Not quite. ${w}</div>`;bad()}sc()})}
+$$('[data-set]').forEach(b=>render(b,SETS[b.dataset.set]));
+
+/* practice test */
+const SK={IL:['“In Line”','#f5b83d'],PS:['“Praise Song”','#e8956f'],VO:['Vocabulary','#7cc4c0'],MM:['Multiple meanings','#93d3a2'],RO:['Roots','#a4bdf2']};
+const T0=[
+ ['IL','Where did Rania’s family live before the village?',['Alexandria','Cairo','Luxor','Aswan'],1,'They moved from Cairo to a village in the Delta.',['Alexandria is not in the story.','','Luxor is not in the story.','Aswan is not in the story.']],
+ ['IL','How does Fayza feel about the dead donkey?',['happy','angry at Rania','sad for the poor animal','bored'],2,'She says it is sad and wishes all creatures could have happy lives.',['She is not happy about it.','She is not angry at Rania.','','She cares a lot.']],
+ ['IL','“I am a fish far from the Nile” means Rania’s mother…',['loves fishing','feels out of place and unhappy','wants to live by the sea','is hungry'],1,'Like a fish out of water: she does not belong in the village.',['It is not about real fishing.','','The Nile is a river; it is about missing Cairo.','It is not about food.']],
+ ['IL','Why does Rania’s mother wear makeup and a fancy hijab to meet Fayza?',['It is a holiday.','To show she is a sophisticated city lady.','Fayza asked her to.','She is going to a wedding.'],1,'Rania thinks her mother wants to show she is different from village women.',['There is no holiday.','','Fayza did not ask.','She is not going to a wedding.']],
+ ['IL','“I felt like a stuffed animal with all the cotton falling out.” This is a…',['metaphor','simile','rhyme','question'],1,'It compares two things using “like”: a simile.',['A metaphor compares without like or as.','','It does not rhyme.','It is a statement.']],
+ ['IL','What does Rania give Fayza at the end?',['a book','her pink top','her in-line skates','a letter'],2,'She pushes the skates into Fayza’s hands.',['Not a book.','Not the top.','','They promise to write later.']],
+ ['IL','At the end, Rania is “stepping out of line, a little.” This shows she is…',['more independent','more afraid','angry with Fayza','tired of skating'],0,'She makes her own choice, even if her mother will disapprove.',['','She is braver, not more afraid.','She loves Fayza.','It is about rules, not skating.']],
+ ['PS','“Praise Song for the Day” was written for…',['a wedding','Barack Obama’s first inauguration','a school','a sports match'],1,'Elizabeth Alexander read it at the inauguration in 2009.',['Not a wedding.','','Not a school event.','Not a match.']],
+ ['PS','Which line shows the theme of determination?',['“Someone is trying to make music”','“many have died for this day”','“A farmer considers the changing sky”','“this winter air”'],1,'People gave their lives for this day: they did not give up.',['This is about music in daily life.','','This is about daily life.','This describes the weather.']],
+ ['PS','“words spiny or smooth”: spiny words are…',['sharp and hurtful','soft and kind','very long','in Spanish'],0,'Spiny = with sharp points, the opposite of smooth.',['','That is “smooth”.','Not about length.','Not about language.']],
+ ['PS','“On the brink, on the brim, on the cusp” means we are…',['at the end of everything','at the start of a big change','very tired','in the middle of a war'],1,'brink, brim and cusp all mean the edge of something new.',['It is a new beginning, not an end.','','Not about being tired.','Not about war.']],
+ ['PS','The speaker asks: “What if the mightiest word is…”',['peace','freedom','love','hope'],2,'The poem suggests love is the most powerful word.',['Not the word in the poem.','Not the word in the poem.','','Not the word in the poem.']],
+ ['VO','The roses were <b>bedraggled</b>. They were…',['fresh and pretty','wet, dirty and worn out','expensive','red'],1,'bedraggled = wet, dirty and worn out.',['That is the opposite.','','Not about price.','Not about color.']],
+ ['VO','Um-Sayid was <b>tactful</b>. She was…',['careful not to upset others','very loud','sarcastic','bothersome'],0,'tactful = careful not to offend.',['','Not about loudness.','That is wry.','That is a nuisance.']],
+ ['VO','<b>Edifices</b> are…',['large impressive buildings','small gardens','old roads','rivers'],0,'edifices = large and impressive buildings.',['','Not gardens.','Not roads.','Not rivers.']],
+ ['VO','A <b>grievance</b> is…',['a gift','a feeling of unfair treatment','a happy song','a building'],1,'grievance = complaint about unfair treatment.',['Not a gift.','','The opposite.','That is an edifice.']],
+ ['VO','Which is a synonym of <b>exasperation</b>?',['patience','frustration','joy','respect'],1,'exasperation = extreme annoyance = frustration.',['Opposite.','','Opposite.','Not related.']],
+ ['VO','The mother gave a <b>wry</b> smile. It showed…',['deep sadness','a touch of humor or sarcasm','fear','love'],1,'wry = a touch of humor or sarcasm.',['Not sadness.','','Not fear.','Not love.']],
+ ['MM','Homographs are words with the same spelling but…',['the same sound and meaning','different sound and meaning','different spelling','no meaning'],1,'Example: bow (BOH) / bow (BOW).',['That would be the same word.','','The spelling is the same.','They have meanings.']],
+ ['MM','“Make a <b>right</b> turn.” Here right means…',['correct','a direction','a law','a hand'],1,'Context: turn, so it is a direction.',['That meaning fits “the right answer”.','','Not here.','Not here.']],
+ ['RO','In <b>reconsider</b>, the prefix re- means…',['not','again','before','after'],1,'reconsider = think about again.',['not is un-/dis-.','','before is pre-.','after is post-.']],
+ ['RO','The root <b>-bio-</b> means…',['life','earth','water','sound'],0,'biology = study of life; biography = life story.',['','earth is geo-.','water is hydro-.','sound is phono-.']]];
+const T=T0.filter(q=>q[0]!=='PS');
+const st={a:{},m:{},c:{},i:0,done:false,tid:null,left:0};
+const tt=$('#tTabs');const tab=t=>{tt.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.tp').forEach(p=>p.classList.toggle('on',p.dataset.tp===t))};
+tt.onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
+const sheet=()=>{$('#tSheet').innerHTML=T.map((q,i)=>`<button class="${st.a[i]!=null?'a':''} ${st.m[i]?'m':''} ${i===st.i?'cur':''}" data-q="${i}">${i+1}</button>`).join('')};
+function qv(){const q=T[st.i],k=SK[q[0]],sh=st.c[st.i]||st.done,me=st.a[st.i];$('#tPos').textContent=`Question ${st.i+1} of ${T.length}`;
+ $('#tQ').innerHTML=`<span class="tag" style="background:${k[1]}">${k[0]}</span><div class="tq">${st.i+1}. ${q[1]}</div>${q[2].map((o,j)=>`<button class="to ${me===j?'sel':''} ${sh&&j===q[3]?'r':''} ${sh&&me===j&&j!==q[3]?'x':''}" data-o="${j}" ${st.done?'disabled':''}><span class="bb">${'ABCD'[j]}</span>${o}</button>`).join('')}
+ ${sh&&me!=null?`<div class="why">${me===q[3]?'✓ Right! '+q[4]:'✗ '+q[5][me]+' The answer is '+'ABCD'[q[3]]+': '+q[4]}</div>`:''}
+ <div class="row" style="margin-top:12px"><button class="btn g" data-n="-1" style="color:#1f2433;border-color:#9fb3a6">◂ Back</button><button class="btn g" data-mk style="color:#1f2433;border-color:#9fb3a6">${st.m[st.i]?'⚑ Marked':'⚐ Mark'}</button><button class="btn s" data-ck style="color:#1f2433" ${st.done?'disabled':''}>Check answer</button><button class="btn" data-n="1">Next ▸</button></div>`;sheet()}
+$('#tQ').onclick=e=>{const o=e.target.closest('[data-o]');if(o&&!st.done){st.a[st.i]=+o.dataset.o;tone(560,0,.05);qv();return}
+ const n=e.target.closest('[data-n]');if(n){st.i=Math.max(0,Math.min(T.length-1,st.i+ +n.dataset.n));qv();return}
+ if(e.target.closest('[data-mk]')){st.m[st.i]=!st.m[st.i];qv();return}
+ if(e.target.closest('[data-ck]')&&st.a[st.i]!=null){st.c[st.i]=1;st.a[st.i]===T[st.i][3]?good():bad();qv()}};
+$('#tSheet').onclick=e=>{const b=e.target.closest('[data-q]');if(b){st.i=+b.dataset.q;qv()}};
+const fmt=s=>`${String(s/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+$('#tStart').onclick=()=>{clearInterval(st.tid);Object.assign(st,{a:{},m:{},c:{},i:0,done:false,left:20*60});$('#tTime').textContent='';
+ if($('#tTimer').checked){$('#tTime').textContent='⏱ '+fmt(st.left);st.tid=setInterval(()=>{st.left--;$('#tTime').textContent='⏱ '+fmt(st.left);if(st.left<=0)submit()},1000)}tab('go');qv()};
+let arm=false;$('#tSub').onclick=()=>{const un=T.length-Object.keys(st.a).length;if(un&&!arm){arm=true;$('#tSub').textContent=`${un} unanswered · tap again`;setTimeout(()=>{arm=false;$('#tSub').textContent='Submit'},3500);return}arm=false;$('#tSub').textContent='Submit';submit()};
+function submit(){clearInterval(st.tid);st.done=true;const by={};let tot=0;T.forEach((q,i)=>{by[q[0]]=by[q[0]]||[0,0];by[q[0]][1]++;if(st.a[i]===q[3]){by[q[0]][0]++;tot++}});const pc=Math.round(tot/T.length*100);
+ $('#tRes').innerHTML=`<h3>Score: ${tot} / ${T.length} (${pc}%)</h3><p>${pc>=85?'Excellent! You are ready. 🌟':pc>=60?'Good. Review the parts with short bars.':'Keep going: go back to the Learn sections and try again.'}</p>
+ <div class="bars">${Object.keys(SK).map(k=>`<div class="br"><div class="row" style="justify-content:space-between"><b>${SK[k][0]}</b><span>${by[k][0]} / ${by[k][1]}</span></div><div class="tr"><div class="fl" style="background:${SK[k][1]}" data-w="${by[k][0]/by[k][1]*100}"></div></div></div>`).join('')}</div>
+ <h3 style="margin-top:16px">Your mistakes</h3>${T.map((q,i)=>st.a[i]===q[3]?'':`<div class="rv"><b>${i+1}.</b> ${q[1]}<br><span class="small">Your answer: ${st.a[i]!=null?q[2][st.a[i]]:'(none)'}${st.a[i]!=null?' · '+q[5][st.a[i]]:''}</span><br>✓ <b>${q[2][q[3]]}</b>: ${q[4]}</div>`).join('')||'<p>No mistakes. Brilliant!</p>'}
+ <button class="btn" id="tAgain" style="margin-top:12px">Try again</button>`;
+ tab('res');requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.fl').forEach(f=>f.style.width=f.dataset.w+'%')));$('#tAgain').onclick=()=>tab('how');pc>=60?good():bad();sheet()}
+
+/* READ & MARK */
+(()=>{const P=[];for(let n=42;n<=60;n++)P.push(n);
+const CRQ={};KEY_IL.forEach(k=>{const m=k[0].match(/^Close Reading ([1-5]) · p\. (\d+)/);if(m)CRQ[m[2]]=['Close Reading '+m[1],k[1]]});
+const img=$('#rdImg'),can=$('#rdCan'),pg=$('#rdPage'),ctx=can.getContext('2d');let cur=42,tool='hand',col='',D={};
+try{D=JSON.parse(localStorage.getItem('talal-inline-marks')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('talal-inline-marks',JSON.stringify(D))}catch(e){}};
+const data=()=>D[cur]||(D[cur]={s:[],n:[]});
+function size(){can.width=img.naturalWidth||1100;can.height=img.naturalHeight||1400;draw()}
+function stroke(s){ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=s.c;ctx.lineWidth=s.t==='hl'?can.width*.026:can.width*.006;ctx.globalCompositeOperation=s.t==='hl'?'multiply':'source-over';ctx.beginPath();s.p.forEach(([x,y],i)=>{x*=can.width;y*=can.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});if(s.p.length===1){const[x,y]=s.p[0];ctx.lineTo(x*can.width+.1,y*can.height)}ctx.stroke();ctx.globalCompositeOperation='source-over'}
+function draw(){ctx.clearRect(0,0,can.width,can.height);const d=D[cur];if(d)d.s.forEach(stroke);notes()}
+function notes(){const d=D[cur];$('#rdNotes').innerHTML=(d?d.n:[]).map((n,i)=>`<div class="nt" style="left:${n.x*100}%;top:${n.y*100}%"><b data-del="${i}">×</b>${n.t.replace(/</g,'&lt;')}</div>`).join('')}
+function show(n){cur=n;img.src='pg/p'+n+'.jpg';$('#rdLbl').textContent='p. '+n;$$('#pgChips button').forEach(b=>b.classList.toggle('on',+b.dataset.pg===n));const b=$('#pgChips [data-pg="'+n+'"]');if(b)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});const c=CRQ[n];$('#rdCR').hidden=!c;if(c){$('#rdCRh').textContent=c[0]+' · p. '+n;$('#rdCRq').textContent=c[1]}$('#rdPrev').disabled=n===42;$('#rdNext').disabled=n===60}
+img.addEventListener('load',size);
+$('#pgChips').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)show(+b.dataset.pg)});
+$('#rdPrev').onclick=()=>{if(cur>42){show(cur-1);$('#rdTools').scrollIntoView({block:'start',behavior:'smooth'})}};
+$('#rdNext').onclick=()=>{if(cur<60){show(cur+1);$('#rdTools').scrollIntoView({block:'start',behavior:'smooth'})}};
+$('#rdTools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act==='undo'){const d=data();if(d.s.length)d.s.pop();else d.n.pop();save();draw();return}
+ if(b.dataset.act==='clear'){if(confirm('Clear all marks on page '+cur+'?')){D[cur]={s:[],n:[]};save();draw()}return}
+ if(b.dataset.act==='wide'){document.body.classList.toggle('rdbig');b.classList.toggle('on');return}
+ $$('#rdTools [data-tool]').forEach(x=>x.classList.toggle('on',x===b));tool=b.dataset.tool;col=b.dataset.c||'';
+ pg.classList.toggle('draw',tool==='hl'||tool==='pen');pg.classList.toggle('note',tool==='note')});
+const pos=e=>{const r=can.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+let live=null;
+can.addEventListener('pointerdown',e=>{if(tool!=='hl'&&tool!=='pen')return;e.preventDefault();can.setPointerCapture(e.pointerId);live={t:tool,c:col,p:[pos(e)]};data().s.push(live);draw()});
+can.addEventListener('pointermove',e=>{if(!live)return;let p=pos(e);if(live.t==='hl'){p=[p[0],live.p[0][1]]}live.p.push(p);draw()});
+const end=()=>{if(live){if(live.t==='hl'&&live.p.length>2)live.p=[live.p[0],live.p[live.p.length-1]];live=null;save();draw()}};
+can.addEventListener('pointerup',end);can.addEventListener('pointercancel',end);
+pg.addEventListener('click',e=>{const del=e.target.closest('[data-del]');if(del){data().n.splice(+del.dataset.del,1);save();notes();return}
+ if(tool!=='note'||e.target.closest('.nt'))return;const r=pg.getBoundingClientRect();const t=prompt('Write a note:');if(!t)return;data().n.push({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,t});save();notes()});
+show(42);if(img.complete)size();
+document.querySelectorAll('#nQ,.nQ2').forEach(x=>x.textContent=T.length);
+})();
+}
+</script>
+<script src="../../cbback.js"></script>
+</body>
+</html>
