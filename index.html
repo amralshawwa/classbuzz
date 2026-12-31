@@ -4895,6 +4895,27 @@ pvDetail=(f=>function(p){let h=f(p);if(!hasPh(p))return h;const on=S.pvTab==='op
 .opwbk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;background:#eef1f7;padding:4px;border-radius:14px}.opwbk button{border:0;background:none;padding:10px;border-radius:11px;font:800 14.5px Nunito,Inter,sans-serif;color:#64748b;cursor:pointer}.opwbk button.on.sb{background:#2f9e44;color:#fff}.opwbk button.on.wb{background:#f59f00;color:#fff}
 @media(max-width:520px){.opwlv{grid-template-columns:repeat(3,1fr)}}`;document.head.appendChild(st)})();
 
+
+/* ===== Motion layer: rolling numbers, sliding class tab, pointer spotlight ===== */
+(function(){
+  const RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* NumberFlow-style rolling digits for every number that used to count up */
+  if(typeof countUp==='function'){const old=countUp;countUp=function(root){if(RM())return;try{root.querySelectorAll('[data-count]').forEach(el=>{const raw=String(el.dataset.count),suf=el.dataset.suffix||'';if(!/^\d{1,6}$/.test(raw))return old.call(this,{querySelectorAll:()=>[el]});
+      el.setAttribute('aria-label',raw+suf);el.classList.add('nf');el.classList.remove('go');
+      el.innerHTML=[...raw].map((c,i)=>`<span class="nfd" aria-hidden="true"><span style="--d:${c};--i:${i}">${'0123456789'.split('').map(x=>`<i>${x}</i>`).join('')}</span></span>`).join('')+(suf?`<span aria-hidden="true">${suf}</span>`:'');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('go')))})}catch(e){try{old(root)}catch(_){}}}}
+  /* Animate UI-style highlight that slides from the old class to the new one */
+  if(typeof render==='function'){const r0=render;render=function(){const c=document.getElementById('classes'),p=c&&c.querySelector('button.on'),pid=p&&p.dataset.v,cr=c&&c.getBoundingClientRect(),pr=p&&p.getBoundingClientRect(),ps=p&&getComputedStyle(p);
+      const out=r0.apply(this,arguments);
+      try{const on=c&&c.querySelector('button.on');if(!RM()&&p&&on&&on.dataset.v!==pid&&pr&&pr.width){const nr=on.getBoundingClientRect(),pill=document.createElement('span');pill.className='cbpill';
+        Object.assign(pill.style,{left:(pr.left-cr.left+c.scrollLeft)+'px',top:(pr.top-cr.top)+'px',width:pr.width+'px',height:pr.height+'px',background:ps.backgroundColor,borderRadius:ps.borderRadius,boxShadow:ps.boxShadow});
+        c.appendChild(pill);on.classList.add('cbhide');requestAnimationFrame(()=>{pill.style.transform=`translateX(${nr.left-pr.left}px)`;pill.style.width=nr.width+'px'});
+        setTimeout(()=>{on.classList.remove('cbhide');pill.remove()},470)}}catch(e){}
+      return out}}
+  /* React Bits-style spotlight that follows the pointer */
+  document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('.htool,.hcard,.pv2m,.kpi');if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+})();
+
 }
 </script>
 <style id="cbpremium">
@@ -4957,6 +4978,45 @@ html body .dwrap{display:flex!important;align-items:center;gap:18px;flex-wrap:wr
 html body .dwrap>svg.donut{width:150px!important;height:150px!important;max-width:150px;flex:0 0 150px;position:static!important}
 html body .dwrap>.dleg{flex:1 1 170px;min-width:0;position:static!important}
 @media (prefers-reduced-motion:reduce){html body *{animation:none!important;transition:none!important}}
+</style>
+<style id="cbmotion">
+/* ===== Motion layer (Dec 2026): ideas from NumberFlow, Animate UI, Magic UI, React Bits, Motion and Bézier Easing, rebuilt in plain CSS/JS ===== */
+:root{--cb-spring:cubic-bezier(.34,1.56,.64,1);--cb-out:cubic-bezier(.22,1,.36,1);--cb-snap:cubic-bezier(.2,.9,.1,1)}
+/* NumberFlow: digits roll into place */
+.nf{display:inline-flex;align-items:baseline}
+.nfd{display:inline-block;height:1.08em;overflow:hidden;line-height:1.08em;vertical-align:bottom}
+.nfd>span{display:flex;flex-direction:column;transform:translateY(0);transition:transform 1s var(--cb-out);transition-delay:calc(var(--i) * 70ms)}
+.nf.go .nfd>span{transform:translateY(calc(var(--d) * -1.08em))}
+.nfd i{font-style:normal;display:block;height:1.08em;line-height:1.08em}
+/* Animate UI: the class tab highlight slides between classes */
+#classes{position:relative}
+#classes>button{position:relative;z-index:1}
+#classes>button.cbhide{background:transparent!important;box-shadow:none!important}
+.cbpill{position:absolute;z-index:0;pointer-events:none;transition:transform .45s var(--cb-spring),width .45s var(--cb-spring)}
+/* Motion: springy press on everything you tap */
+html body button,html body .btn,html body a.btn{transition:transform .18s var(--cb-spring),box-shadow .2s var(--cb-out),background-color .2s,color .2s}
+html body button:active:not(:disabled),html body .btn:active{transform:scale(.96)}
+/* bottom bar: the chosen icon pops */
+html body .nav button.on svg,html body .nav a.on svg{animation:cbPop .5s var(--cb-spring)}
+@keyframes cbPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+/* Magic UI: a light sweep across main buttons */
+html body .btn.pri{position:relative;overflow:hidden;isolation:isolate}
+html body .btn.pri::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--cb-out)}
+@media (hover:hover){html body .btn.pri:hover::after{transform:translateX(120%)}}
+/* Magic UI: a slow light beam around the home welcome box */
+html body .hhero{position:relative}
+html body .hhero::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--cbang,0deg),transparent 0 70%,rgba(255,200,61,.9) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:cbBeam 6s linear infinite;pointer-events:none}
+@property --cbang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes cbBeam{to{--cbang:360deg}}
+/* React Bits: spotlight that follows the pointer on cards (computer only) */
+@media (hover:hover){html body .htool,html body .hcard,html body .pv2m,html body .kpi{background-image:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px),rgba(16,128,138,.09),transparent 60%)}}
+/* Motion: windows open with a soft spring */
+#ov:not([hidden])>*{animation:cbIn .38s var(--cb-spring) both}
+@keyframes cbIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+/* toasts slide up */
+html body .toast{animation:cbToast .4s var(--cb-spring) both}
+@keyframes cbToast{from{opacity:0;transform:translate(-50%,16px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.nfd>span{transition:none}.cbpill{display:none}html body .hhero::before{animation:none;display:none}#ov>*{animation:none!important}}
 </style>
 </body>
 </html>
