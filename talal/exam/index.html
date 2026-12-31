@@ -80,6 +80,8 @@ html.board body{font-size:20px}
 .q{font-weight:700;color:var(--gold2)}
 </style>
 
+<div id="nmGate" hidden><div class="nmBox"><b>Hi! What is your name?</b><p>Your teacher will see your answers and your test score.</p><input id="nmIn" autocomplete="name" placeholder="Your name" maxlength="60"><p class="nmE" id="nmE"></p><button class="btn" id="nmGo">Start</button></div></div>
+<div id="rpToast"></div>
 <main>
 <!-- HOME -->
 <section class="view" id="v-home"><div class="wrap">
@@ -610,6 +612,16 @@ body.rdbig .wrap:has(#rdWrap){max-width:100%!important;padding-left:8px;padding-
 .nav{display:grid!important;grid-template-columns:repeat(5,1fr)!important}
 @media(max-width:380px){.nav button{font-size:11px!important;padding-left:2px!important;padding-right:2px!important}.rdbar button{min-width:52px}}
 </style>
+<style>
+#nmGate{position:fixed;inset:0;z-index:99;background:rgba(6,16,13,.72);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px}
+#nmGate[hidden]{display:none}
+.nmBox{background:#f6f7f3;color:#16201c;border-radius:22px;padding:24px;max-width:360px;width:100%;box-shadow:0 30px 60px -20px #000}
+.nmBox b{font-size:22px;letter-spacing:-.02em}.nmBox p{color:#55625c;font-size:15px;margin:6px 0 14px}
+.nmBox input{width:100%;font:500 18px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid #cfd6ce;margin-bottom:6px;box-sizing:border-box}
+.nmBox .btn{width:100%;background:#16201c!important;color:#fff!important}.nmE{color:#c0392b!important;min-height:18px;margin:2px 0 8px!important}
+#rpToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;transition:.35s;z-index:98;background:#fff;color:#10201a;font:600 15px Inter,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);max-width:90vw;text-align:center;border-radius:18px!important}
+#rpToast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -848,11 +860,52 @@ $('#tStart').onclick=()=>{clearInterval(st.tid);Object.assign(st,{a:{},m:{},c:{}
 let arm=false;$('#tSub').onclick=()=>{const un=T.length-Object.keys(st.a).length;if(un&&!arm){arm=true;$('#tSub').textContent=`${un} unanswered · tap again`;setTimeout(()=>{arm=false;$('#tSub').textContent='Submit'},3500);return}arm=false;$('#tSub').textContent='Submit';submit()};
 function submit(){clearInterval(st.tid);st.done=true;const by={};let tot=0;T.forEach((q,i)=>{by[q[0]]=by[q[0]]||[0,0];by[q[0]][1]++;if(st.a[i]===q[3]){by[q[0]][0]++;tot++}});const pc=Math.round(tot/T.length*100);
  $('#tRes').innerHTML=`<h3>Score: ${tot} / ${T.length} (${pc}%)</h3><p>${pc>=85?'Excellent! You are ready. 🌟':pc>=60?'Good. Review the parts with short bars.':'Keep going: go back to the Learn sections and try again.'}</p>
- <div class="bars">${Object.keys(SK).map(k=>`<div class="br"><div class="row" style="justify-content:space-between"><b>${SK[k][0]}</b><span>${by[k][0]} / ${by[k][1]}</span></div><div class="tr"><div class="fl" style="background:${SK[k][1]}" data-w="${by[k][0]/by[k][1]*100}"></div></div></div>`).join('')}</div>
+ <div class="bars">${Object.keys(SK).filter(k=>by[k]).map(k=>`<div class="br"><div class="row" style="justify-content:space-between"><b>${SK[k][0]}</b><span>${by[k][0]} / ${by[k][1]}</span></div><div class="tr"><div class="fl" style="background:${SK[k][1]}" data-w="${by[k][0]/by[k][1]*100}"></div></div></div>`).join('')}</div>
  <h3 style="margin-top:16px">Your mistakes</h3>${T.map((q,i)=>st.a[i]===q[3]?'':`<div class="rv"><b>${i+1}.</b> ${q[1]}<br><span class="small">Your answer: ${st.a[i]!=null?q[2][st.a[i]]:'(none)'}${st.a[i]!=null?' · '+q[5][st.a[i]]:''}</span><br>✓ <b>${q[2][q[3]]}</b>: ${q[4]}</div>`).join('')||'<p>No mistakes. Brilliant!</p>'}
  <button class="btn" id="tAgain" style="margin-top:12px">Try again</button>`;
  tab('res');requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.fl').forEach(f=>f.style.width=f.dataset.w+'%')));$('#tAgain').onclick=()=>tab('how');pc>=60?good():bad();sheet()}
 
+
+/* REPORTS to the teacher on ClassBuzz (same report box as Talal's other pages) */
+(()=>{const KEYID='tlexam',TITLE='Exam prep · In Line & Vocabulary',LSg=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let NAME=LSg('cb-tlexam-name')||'';
+let CODE='';try{const p=new URLSearchParams(location.search);CODE=(p.get('c')||localStorage.getItem('cb_my_code')||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase()}catch(e){}
+let fs=null;try{const cfg=window.CLASSBUZZ_FIREBASE;if(window.firebase&&cfg){if(!firebase.apps.length)firebase.initializeApp(cfg);fs=firebase.firestore()}}catch(e){}
+const QK='cb-tlexam-q',qGet=()=>LSg(QK)||[];
+function send0(o){if(!fs)return Promise.reject(new Error('offline'));
+ if(CODE)return fs.collection('pv/'+CODE+'/subs').add(o);
+ const OWN='2GJXvYjGD6cgHptbwwLUzBMKUco2',id='e'+o.t.toString(36)+Math.random().toString(36).slice(2,8),txt=JSON.stringify({k:o.k||'quiz',q:o.q||'',h:o.h||'',v:!!o.v,a:o.a||'',t:o.t}),Z=280,N=Math.max(1,Math.ceil(txt.length/Z)),Pr=[];
+ for(let i=0;i<N;i++)Pr.push(fs.doc('pub/'+OWN+'_pvbox-talal/subs/'+id+'_'+i+'_'+N).set({n:(NAME||'Talal').slice(0,80),c:'pv',a:txt.slice(i*Z,(i+1)*Z),t:o.t}));
+ return Promise.all(Pr)}
+function send(o){o=Object.assign({t:Date.now()},o);return send0(o).catch(e=>{const q=qGet();if(!q.some(x=>x.t===o.t&&x.q===o.q))q.push(o);LSs(QK,q);throw e})}
+function flush(){const q=qGet();if(!q.length)return Promise.resolve(0);return Promise.all(q.map(o=>send0(o).then(()=>o,()=>null))).then(r=>{LSs(QK,q.filter((o,i)=>!r[i]))})}
+setTimeout(()=>flush().catch(()=>{}),1500);setInterval(()=>{if(qGet().length)flush().catch(()=>{})},30000);
+const toastR=t=>{const x=$('#rpToast');x.textContent=t;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2600)};
+const sec=(p,name,s,n,it)=>{const o={u:TITLE+' · '+NAME,sec:name,s,n,done:true,it};let a=JSON.stringify(o);
+ while(a.length>1150&&o.it.some(z=>(z.m+z.q).length>40)){o.it.forEach(z=>{z.q=z.q.slice(0,Math.max(30,Math.floor(z.q.length*.8)));z.m=z.m.slice(0,Math.floor(z.m.length*.8))});a=JSON.stringify(o)}
+ return send({k:'quiz',q:'ev|sec|'+KEYID+'~'+p,a})};
+const clean=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+/* exercise sets: first try for each question, sent when the set is finished */
+const SN={ilMatch:'“In Line” words · quick check',wb26a:'WB p. 26 · Practice A',wb26b:'WB p. 26 · Practice B',wb26c:'WB p. 26 · Practice C',wb27:'WB p. 27 · Multiple meanings',wb102a:'WB p. 102 · Poem words A',wb102b:'WB p. 102 · Poem words B',roots:'WB p. 103 · Roots',saQ:'Synonyms & antonyms'};
+const FT=LSg('cb-tlexam-ft')||{};
+$$('[data-set]').forEach(box=>{const k=box.dataset.set,arr=SETS[k];if(!arr)return;if(!box.closest('#v-inline,#v-vocab'))return;
+ box.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;const c=b.closest('.it');const i=+c.dataset.i,j=+b.dataset.j;
+  FT[k]=FT[k]||{};if(FT[k][i]==null)FT[k][i]=j;LSs('cb-tlexam-ft',FT);
+  setTimeout(()=>{if(box.querySelectorAll('.it.good').length===arr.length&&!box.dataset.sent){box.dataset.sent=1;
+   const it=arr.map((q,n)=>{const f=FT[k][n];return{q:clean(q[0]).slice(0,80),m:f!=null?clean(q[1][f]):'(no answer)',r:f===q[2]?'':clean(q[1][q[2]]),l:f===q[2]?'ok':'no'}});
+   sec(k,SN[k]||k,it.filter(x=>x.l==='ok').length,arr.length,it).then(()=>toastR('✅ Sent to your teacher'),()=>toastR('Saved. It will be sent when you are online.'))}},50)},true)});
+/* practice test: each part + total */
+const sub0=submit;submit=function(){sub0();try{const by={},it={};T.forEach((q,i)=>{const k=q[0],a=st.a[i];(it[k]=it[k]||[]).push({q:clean(q[1]).slice(0,80),m:a!=null?clean(q[2][a]):'(no answer)',r:a===q[3]?'':clean(q[2][q[3]]),l:a===q[3]?'ok':'no'})});
+ let tot=0;const jobs=Object.keys(it).map(k=>{const ok=it[k].filter(x=>x.l==='ok').length;tot+=ok;return sec('t-'+k,'Practice test · '+SK[k][0],ok,it[k].length,it[k])});
+ jobs.push(sec('t-total','PRACTICE TEST TOTAL · '+NAME,tot,T.length,Object.keys(it).map(k=>({q:SK[k][0],m:it[k].filter(x=>x.l==='ok').length+' / '+it[k].length,r:'',l:it[k].every(x=>x.l==='ok')?'ok':'mid'}))));
+ Promise.all(jobs).then(()=>toastR('✅ Your score was sent to your teacher'),()=>toastR('Saved. Your score will be sent when you are online.'))}catch(e){}};
+/* name + view */
+const secs=Object.keys(SN).filter(k=>$(`#v-inline [data-set="${k}"],#v-vocab [data-set="${k}"]`)).map(k=>[k,SN[k],SETS[k].length]).concat(Object.keys(SK).filter(k=>T.some(q=>q[0]===k)).map(k=>['t-'+k,'Practice test · '+SK[k][0],T.filter(q=>q[0]===k).length]),[['t-total','Practice test total',T.length]]);
+const view=()=>send({k:'quiz',q:'ev|view|'+KEYID,a:JSON.stringify({title:TITLE,secs})}).catch(()=>{});
+if(NAME)view();else{$('#nmGate').hidden=false;setTimeout(()=>$('#nmIn').focus(),300)}
+$('#nmGo').onclick=()=>{const n=$('#nmIn').value.trim().replace(/\s+/g,' ');if(n.length<2){$('#nmE').textContent='Please write your name.';return}NAME=n;LSs('cb-tlexam-name',n);$('#nmGate').hidden=true;view();toastR('Welcome, '+n.split(' ')[0]+'!')};
+$('#nmIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#nmGo').click()});
+})();
 /* READ & MARK */
 (()=>{const P=[];for(let n=42;n<=60;n++)P.push(n);
 const CRQ={};KEY_IL.forEach(k=>{const m=k[0].match(/^Close Reading ([1-5]) · p\. (\d+)/);if(m)CRQ[m[2]]=['Close Reading '+m[1],k[1]]});
@@ -888,6 +941,10 @@ document.querySelectorAll('#nQ,.nQ2').forEach(x=>x.textContent=T.length);
 })();
 }
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../../firebase-config.js"></script>
+<script src="../../pvsend.js"></script>
 <script src="../../cbback.js"></script>
 </body>
 </html>

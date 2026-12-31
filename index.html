@@ -4622,6 +4622,7 @@ function rpKeys(url){const u=String(url||'').split(/[?#]/)[0],f=u.split('/').pop
   if(/\/daily\//.test(u))return [f.replace('.html','')];
   if(/\/talal\/voice-quiz/.test(u))return ['tlvoice'];
   if(/\/talal\/writing/.test(u))return ['tlwrite'];
+  if(/\/talal\/exam/.test(u))return ['tlexam'];
   if(/\/g4\//.test(u))return f==='index.html'?Object.values(G4K):(G4K[f]?[G4K[f]]:[]);return []}
 function rpAll(p,m){const E=rpEv(p),K=m.url?rpKeys(m.url):[];let view=0;const secs={},quiz=[],words={},maps={},views={};
   E.forEach(g=>{const h=String(g.h||''),k=h.split('~')[0];
