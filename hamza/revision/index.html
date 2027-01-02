@@ -90,9 +90,19 @@ textarea:disabled{background:#f2f6f8}
 .sheet{max-height:58vh;padding-top:12px}.sheet p{font-size:16px}
 .pass{font-size:15.5px;max-height:38vh}.poem{font-size:17px;padding:14px}
 }
+.gd h3{font:400 clamp(20px,4.6vw,27px)/1.25 "Bowlby One",Outfit;margin:0 0 12px}
+.gd h4{font:800 18px Outfit;color:var(--teal);margin:16px 0 8px}.gd p{margin:6px 0;line-height:1.55}
+.gs{margin:0;padding-left:22px;display:grid;gap:8px;line-height:1.5}.gs li::marker{color:var(--flag);font-weight:800}
+.gt{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0;font-size:15.5px;line-height:1.4;border-radius:14px;overflow:hidden;border:2px solid #cfe7ee}
+.gt th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:800}.gt td{padding:8px 10px;border-top:1px solid #dcecf1;vertical-align:top}.gt tr:nth-child(odd) td{background:#f4fbfd}
+.gt td:first-child{font-weight:800;color:var(--navy)}
+.gx{background:#fff2c2;border-radius:14px;padding:12px 14px;margin:12px 0;line-height:1.55}.gx b:first-child{display:block;color:#8a5a00;margin-bottom:4px}
+.chkl{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}.chkl li{padding-left:30px;position:relative}.chkl li::before{content:"✓";position:absolute;left:4px;top:0;color:var(--ok);font-weight:800}
+.ico.gbtn{display:inline-flex;align-items:center;gap:4px;padding:0 12px;width:auto;font-size:15px;white-space:nowrap}
+@media(max-width:700px){.gt{font-size:14px}.gt th,.gt td{padding:6px 8px}}
 </style></head><body>
 <main id="app"></main><div id="sh" aria-live="polite"></div>
-<script src="data.js?v=1"></script>
+<script src="data.js?v=2"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="../../firebase-config.js"></script>
@@ -103,7 +113,7 @@ textarea:disabled{background:#f2f6f8}
 const $=s=>document.querySelector(s),app=$('#app'),sh=$('#sh');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clean=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-const SECS=window.SECS||[],SON=window.SONNET||{lines:[],parts:[]},ESS=window.ESSAYS||[];
+const GD=window.GUIDES||{},gkey=m=>GD[m.id]?m.id:(m.g==='rd'?'rd':null),SECS=window.SECS||[],SON=window.SONNET||{lines:[],parts:[]},ESS=window.ESSAYS||[];
 /* missions: the sheet's sections in order, then the poem notes and the essay topics */
 const GROUPS=[['u1','Unit One · Scaling the Heights','Sheet pages 5–28'],['u2','Unit Two · Like Comment Share','Sheet pages 40–58'],['dlg','Writing dialogues','Three model dialogues'],['rd','Reading comprehension','Three passages · 8 questions each'],['play','The Government Inspector · Act 1','Questions 1–9 and quotations 1–8'],['lit','Sonnet 18 and essay writing','Class notes and essay topics']];
 const MS=SECS.map(s=>({id:s.id,g:s.tab,name:s.title,sub:s.src+' · '+s.qs.length+' question'+(s.qs.length>1?'s':''),type:s.type,S:s,n:s.qs.length}));
@@ -163,18 +173,19 @@ app.innerHTML=`<section class="hero"><div class="in"><div class="tx"><span class
 <g class="bob"><circle cx="196" cy="208" r="11" fill="#c98a5b"/><path d="M186 202a11 11 0 0 1 20 0z" fill="#ff6b3d"/><path d="M186 218h20l4 30h-28z" fill="#b0135a"/><path d="M184 222l-14 18M208 222l12-22" stroke="#c98a5b" stroke-width="6" stroke-linecap="round"/><path d="M190 248l-6 24M202 248l8 22" stroke="#0b2545" stroke-width="7" stroke-linecap="round"/><path d="M220 200l-70-80" stroke="#ffd86b" stroke-width="3" stroke-dasharray="6 5"/></g></svg></div><div class="land"></div></section>
 <section class="map"><div class="wrap"><div class="stat"><span>⛰️ ${done} of ${MS.length} stages climbed</span><span>⭐ ${S.pts} points</span></div>
 ${GROUPS.map(g=>{const L=MS.map((m,i)=>[m,i]).filter(x=>x[0].g===g[0]);if(!L.length)return'';return `<h2>${esc(g[1])}<small>${esc(g[2])}</small></h2><ol class="path">${L.map(([m,i])=>`<li class="${nx===m?'next':''}"><button data-go="${m.id}"><svg class="m" style="background:${COL[i%4]}" viewBox="0 0 24 24" aria-hidden="true">${I[m.type]||I.mtn}</svg><span class="t"><span class="big">${esc(m.name)}</span><span>${esc(m.sub)}</span></span>${stars(S.stars[m.id]||0)}</button></li>`).join('')}</ol>`}).join('')}
-<p style="margin-top:30px;opacity:.75;font-size:14px;text-align:center">ClassBuzz · Mr Amr Elshawa</p></div></section>`;scrollTo(0,0)};
+<h2>📘 Guides<small>How to answer each kind of question · read them any time</small></h2><ol class="path">${Object.keys(GD).map((k,i)=>`<li><button data-guide="${k}"><svg class="m" style="background:${COL[(i+1)%4]}" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-1 .2V20a2 2 0 0 1 2-2h4z" fill="currentColor"/></svg><span class="t"><span class="big">${esc(GD[k].t)}</span></span></button></li>`).join('')}</ol><p style="margin-top:30px;opacity:.75;font-size:14px;text-align:center">ClassBuzz · Mr Amr Elshawa</p></div></section>`;scrollTo(0,0)};
 
 /* ---------- a stage ---------- */
-const start=id=>{const m=MS.find(x=>x.id===id);if(!m)return home();M={m,id,i:0,n:m.n,right:0,firstBad:0,pick:null,tr:0,miss:[],val:'',streak:0};S.cur=id;save();draw();scrollTo(0,0)};
+const start=id=>{const m=MS.find(x=>x.id===id);if(!m)return home();M={m,id,i:0,n:m.n,right:0,firstBad:0,pick:null,tr:0,miss:[],val:'',streak:0,guide:!!gkey(m)};S.cur=id;save();draw();scrollTo(0,0)};
 let shown=0;
 const sheet=(cls,t,body,btns)=>{shown=Date.now();sh.innerHTML=`<div class="sheet ${cls}"><div class="wrap"><div class="big">${t}</div>${body}<div class="row">${btns}</div></div></div>`};
 const YES=['Correct!','Great job!','Well done!','You got it!','Brilliant!'],yes=()=>YES[M.i%5];
 const rec=(i,o)=>{S.ans[M.id]=S.ans[M.id]||{};if(!S.ans[M.id][i]||M.map)S.ans[M.id][i]=o;save();RP.sec(M.m,Object.keys(S.ans[M.id]).length>=M.m.n)};
 const rightly=()=>{if(!M.tr){M.right++;M.streak++;S.pts+=10+(M.streak>2?5:0);save()}good()};
 const wrongly=()=>{if(!M.tr)M.firstBad++;M.tr++;M.streak=0;bad()};
-const top=()=>{const pr=M.i/M.n*100;return `<div class="bar"><button class="ico" data-home aria-label="All stages">${ic('x')}</button><div class="prog" role="progressbar" aria-valuenow="${Math.round(pr)}"><i style="width:${pr}%"></i></div><span class="pts">⭐ ${S.pts}</span>${muteB()}</div>`};
+const top=()=>{const pr=M.i/M.n*100;return `<div class="bar"><button class="ico" data-home aria-label="All stages">${ic('x')}</button><div class="prog" role="progressbar" aria-valuenow="${Math.round(pr)}"><i style="width:${pr}%"></i></div><span class="pts">⭐ ${S.pts}</span>${gkey(M.m)&&!M.guide?'<button class="ico gbtn" data-guidenow aria-label="Guide">📘 Guide</button>':''}${muteB()}</div>`};
 const draw=()=>{sh.innerHTML='';if(M.end)return ending();const m=M.m,s=m.S,i=M.i,p=M.pick;let h='';
+if(M.guide){const g=GD[gkey(m)||M.gk];app.innerHTML=`<div class="wrap">${M.only?`<div class="bar"><button class="ico" data-home aria-label="All stages">${ic('x')}</button><span style="flex:1"></span>${muteB()}</div>`:top()}<div class="stage"><span class="tag">📘 Guide${m?' · '+esc(m.name):''}</span><div class="card pad gd"><h3>${esc(g.t)}</h3>${g.h}</div><div class="row stick">${M.only?'<button class="btn alt" data-home>All stages</button>':''}${m&&!M.only?`<button class="btn org" data-act="unguide">${M.i?'Back to the questions':'Start the questions →'}</button>`:''}</div></div></div>`;scrollTo(0,0);return}
 if(m.type==='mc'){const q=CQ(),lg=q[1].some(o=>o.length>20);
  h=`<span class="tag">${esc(s.title)}</span><h2>Question ${NUM()}${M.streak>2?` · ${M.streak} in a row!`:''}</h2>${passH(s)}<div class="card"><div class="q ${q[0].length>110?'l':''}">${spk(q[0].replace(/\.{5,}/,'blank'))}${qText(s,q[0],p)}</div></div>
  <div class="opts ${lg?'long':''}">${q[1].map((o,k)=>`<button data-o="${k}" style="background:${COL[k]}" class="${p!=null&&k===q[2]?'good':p===k?'bad':''}" ${p!=null?'disabled':''}><i>${L4[k]}</i>${esc(o)}</button>`).join('')}</div>`}
@@ -209,6 +220,7 @@ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if
 if(d.say)return say(d.say);
 if('mute'in d){S.mute=!S.mute;save();b.innerHTML=ic(S.mute?'mute':'spk');return}
 if('home'in d)return home();if(d.go)return start(d.go);
+if(d.guide){const k=d.guide,m=MS.find(x=>gkey(x)===k)||null;M={m,id:m?m.id:k,i:0,n:1,guide:true,only:true,gk:k,miss:[]};return draw()}
 if('redo'in d){const L=M.miss.slice().sort((a,b)=>a-b),m=M.m;M={m,id:m.id,i:0,n:L.length,right:0,firstBad:0,pick:null,tr:0,miss:[],val:'',streak:0,map:L};return draw()}
 if(!M)return;const i=M.i;
 if(d.o!=null){const q=CQ();M.pick=+d.o;const ok=M.pick===q[2];rec(qi(),{m:q[1][M.pick],r:q[1][q[2]],l:ok?'ok':'no',w:q[3]});if(ok)rightly();else{wrongly();if(!M.miss.includes(qi()))M.miss.push(qi())}return draw()}
@@ -216,6 +228,8 @@ if(d.act==='rw'){const q=CQ(),t=($('#ta')||{}).value||'';M.val=t;if(!t.trim())re
 if(d.act==='open'){const t=($('#ta')||{}).value||'';M.val=t;M.pick=1;return draw()}
 if(d.act==='self'){const q=CQ(),ok=d.v==='ok';rec(qi(),{m:M.val||'(no answer written)',r:q[1],l:ok?'ok':'no',w:q[2]});if(ok){M.right++;S.pts+=10;save();good()}else{if(!M.miss.includes(qi()))M.miss.push(qi())}return next()}
 if(d.act==='again'){M.pick=null;draw();const t=$('#ta');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}return}
+if('guidenow'in d){M.guide=true;M.still=false;return draw()}
+if(d.act==='unguide'){M.guide=false;M.still=false;draw();scrollTo(0,0);return}
 if(d.act==='back'){M.i=Math.max(0,M.i-1);M.still=false;return draw()}
 if(d.act==='essdone'){S.pts+=20;save();return finish()}
 if(d.act==='next')return next();
@@ -223,7 +237,7 @@ if(d.act==='next')return next();
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.ps')&&M)M.open=e.target.open},true);
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='ta'&&M)M.val=t.value;if(t.dataset&&t.dataset.ess!=null){S.ess[t.dataset.ess]=t.value;save();const w=t.value.trim()?t.value.trim().split(/\s+/).length:0;const c=$('#wc'+t.dataset.ess);if(c)c.textContent=w+' words'+(w>=160?' ✅':'')}});
 /* go straight to the questions: continue where he stopped, or start the first stage */
-const go0=()=>{const cur=S.cur&&MS.find(m=>m.id===S.cur);const nx=cur||nextM();if(nx)start(nx.id);else home()};
+const go0=()=>{const cur=S.cur&&MS.find(m=>m.id===S.cur);const nx=cur||nextM();if(nx){start(nx.id);if(M&&M.guide){M.guide=false;draw()}}else home()};
 go0();
 }
 </script></body></html>
